@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796007671453,
+  "updatedAt": 1796016844889,
   "keyless": true,
   "settings": {
     "totalMinutes": 120,
@@ -2780,10 +2780,11 @@
                   "title": "Restatement (Parafrase Akademik)",
                   "audioUrl": "",
                   "script": "Man: Did you see the new thesis proposal schedule posted on the faculty board this morning?\nWoman: Tell me about it! We barely have two weeks to revise our first three chapters before the seminar.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u1-q1",
                       "q": "",
                       "o": [
                         "She already finished revising her thesis chapters.",
@@ -2793,8 +2794,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversatiom",
-                      "id": "la-u1-q1"
+                      "topic": "Short conversatiom"
                     }
                   ]
                 },
@@ -2803,10 +2803,11 @@
                   "title": "Negative Expressions",
                   "audioUrl": "",
                   "script": "Man: Are you heading over to the Kajen food stalls for nasi megono right after this lecture?\nWoman: Not until I get my advisor's signature on my KRS form.\nPause: 2\nNarrator: What does the woman imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u2-q1",
                       "q": "",
                       "o": [
                         "She will eat lunch after her advisor signs her form.",
@@ -2816,8 +2817,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u2-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2826,10 +2826,11 @@
                   "title": "Suggestions (Fasilitas Kampus)",
                   "audioUrl": "",
                   "script": "Man: My boarding house Wi-Fi has been down all day, and I need to upload my journal review tonight.\nWoman: Why don't you head over to the central library's digital corner before it closes at eight?\nPause: 2\nNarrator: What does the woman suggest the man do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u3-q1",
                       "q": "",
                       "o": [
                         "Ask his landlord to fix the boarding house Wi-Fi.",
@@ -2839,8 +2840,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u3-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2849,10 +2849,11 @@
                   "title": "Passive Voice (Budaya Lokal & Kampus)",
                   "audioUrl": "",
                   "script": "Man: Notice anything different about the attire in the auditorium today?\nWoman: Yes, all student committee members were instructed to wear traditional Pekalongan Jlamprang batik for the national seminar.\nPause: 2\nNarrator: What does the woman say about the student committee?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u4-q1",
                       "q": "",
                       "o": [
                         "They designed their own batik patterns for the event.",
@@ -2862,8 +2863,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u4-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2872,10 +2872,11 @@
                   "title": "Conditionals / Wishes (Perjuangan Mahasiswa)",
                   "audioUrl": "",
                   "script": "Man: Are you coming with us to watch the indie film screening at the cultural center tonight?\nWoman: I wish I could, but I've got to finish translating ten pages of classical texts for tomorrow's morning class.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u5-q1",
                       "q": "",
                       "o": [
                         "She cannot go to the screening because she has coursework.",
@@ -2885,8 +2886,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u5-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2895,10 +2895,11 @@
                   "title": "Contrary-to-Fact Conditionals (Cuaca Pantura)",
                   "audioUrl": "",
                   "script": "Man: Look at us, completely soaked before even reaching the main campus gate!\nWoman: Well, if you had checked the coastal weather forecast instead of rushing out, we would have brought our raincoats.\nPause: 2\nNarrator: What does the woman imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u6-q1",
                       "q": "",
                       "o": [
                         "They brought raincoats because they checked the forecast.",
@@ -2908,8 +2909,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u6-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2918,10 +2918,11 @@
                   "title": "Inference (Kehidupan Anak Kos & Transportasi)",
                   "audioUrl": "",
                   "script": "Man: Have you seen Rudi lately? He missed two consecutive morning lectures this week.\nWoman: Haven't you heard? His motorcycle broke down near Wiradesa on Monday, and he's been waiting for spare parts ever since.\nPause: 2\nNarrator: What can be inferred about Rudi?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u7-q1",
                       "q": "",
                       "o": [
                         "He moved to a new boarding house in Wiradesa.",
@@ -2931,8 +2932,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u7-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2941,10 +2941,11 @@
                   "title": "Phrasal Verbs (Organisasi Mahasiswa / UKM)",
                   "audioUrl": "",
                   "script": "Man: Did the student executive board approve the funding for our campus theater production?\nWoman: They didn't turn it down, but they decided to put off the final decision until after the budget audit.\nPause: 2\nNarrator: What did the student executive board do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u8-q1",
                       "q": "",
                       "o": [
                         "They rejected the theater group's funding request.",
@@ -2954,8 +2955,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u8-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2964,10 +2964,11 @@
                   "title": "Double Negatives (Folklore & Tradisi Lokal)",
                   "audioUrl": "",
                   "script": "Man: Do you think our folklore research paper on the legend of Dewi Lanjar will impress Professor Hasan?\nWoman: Well, our field interviews with local fishermen are certainly not unconvincing; we gathered plenty of rare oral histories.\nPause: 2\nNarrator: What does the woman imply about their research paper?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u9-q1",
                       "q": "",
                       "o": [
                         "Their field data is strong and persuasive.",
@@ -2977,8 +2978,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u9-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -2987,10 +2987,11 @@
                   "title": "Agreement with Positive Statements (Pop Culture & Musik)",
                   "audioUrl": "",
                   "script": "Man: That live acoustic cover of classic Javanese folk songs at the campus festival last night was phenomenal!\nWoman: I'll say! I've had their performance stuck in my head all morning.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u10-q1",
                       "q": "",
                       "o": [
                         "She thought the acoustic performance was too loud.",
@@ -3000,8 +3001,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u10-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3010,10 +3010,11 @@
                   "title": "Assumptions / Surprise (Keterkejutan Akademik)",
                   "audioUrl": "",
                   "script": "Man: Did you hear that Dimas passed his comprehensive English proficiency test on his very first try?\nWoman: Really? So he did manage to raise his listening score after all!\nPause: 2\nNarrator: What had the woman previously assumed about Dimas?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u11-q1",
                       "q": "",
                       "o": [
                         "He had already passed the test last semester.",
@@ -3023,8 +3024,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u11-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3033,10 +3033,11 @@
                   "title": "Functions: Offers (Gotong Royong Mahasiswa)",
                   "audioUrl": "",
                   "script": "Man: I have to print fifty copies of this KKN community program booklet before the village briefing at one.\nWoman: Let me take half of the files to the print shop across the street while you format the cover page.\nPause: 2\nNarrator: What does the woman offer to do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u12-q1",
                       "q": "",
                       "o": [
                         "Design the cover page for the KKN booklet.",
@@ -3046,8 +3047,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u12-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3056,10 +3056,11 @@
                   "title": "Emphatic Expressions of Surprise (Beasiswa & Prestasi)",
                   "audioUrl": "",
                   "script": "Man: Guess what? Our debate team just qualified for the national round in Yogyakarta!\nWoman: No way! After all those late-night practice sessions, you guys actually pulled it off!\nPause: 2\nNarrator: What does the woman's response indicate?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u13-q1",
                       "q": "",
                       "o": [
                         "She is thrilled and impressed by the team's achievement.",
@@ -3069,8 +3070,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u13-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3079,10 +3079,11 @@
                   "title": "Who/What/Where Inference (Lokasi Khas Lokal)",
                   "audioUrl": "",
                   "script": "Man: Excuse me, I'm looking for authentic hand-drawn batik fabric with coastal motifs for a graduation gift.\nWoman: Right this way, sir. Our traditional batik tulis collection from Setono artisans is displayed on the second floor.\nPause: 2\nNarrator: Where does this conversation most likely take place?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u14-q1",
                       "q": "",
                       "o": [
                         "At a university registrar's office.",
@@ -3092,8 +3093,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u14-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3102,10 +3102,11 @@
                   "title": "Causative Verbs (Have/Get Something Done)",
                   "audioUrl": "",
                   "script": "Man: Your laptop runs so smoothly now! Did you spend the weekend reinstalling the operating system yourself?\nWoman: Not at all. I had it upgraded at that small repair shop near the Rowolaku intersection.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u15-q1",
                       "q": "",
                       "o": [
                         "She fixed the laptop software on her own.",
@@ -3115,8 +3116,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u15-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3125,10 +3125,11 @@
                   "title": "Comparisons (Pilihan Kos vs PP)",
                   "audioUrl": "",
                   "script": "Man: How is commuting from Batang every morning compared to renting a room near campus?\nWoman: The morning traffic along the Pantura highway can be tiring, but nothing beats saving money and eating home-cooked meals every day.\nPause: 2\nNarrator: What does the woman imply about commuting?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u16-q1",
                       "q": "",
                       "o": [
                         "She prefers commuting because of the financial and home benefits.",
@@ -3138,8 +3139,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u16-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3148,10 +3148,11 @@
                   "title": "Almost Negative Expressions (Hardly, Rarely, Seldom)",
                   "audioUrl": "",
                   "script": "Man: Does Pak Bambang ever excuse students who arrive fifteen minutes late to his jurisprudence class?\nWoman: Hardly ever. Once the door is closed, you might as well head straight to the library.\nPause: 2\nNarrator: What does the woman say about Pak Bambang?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u17-q1",
                       "q": "",
                       "o": [
                         "He frequently arrives fifteen minutes late to class.",
@@ -3161,8 +3162,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u17-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3171,10 +3171,11 @@
                   "title": "Multiple Nouns / Pronoun Reference (Aktivitas Mahasiswa)",
                   "audioUrl": "",
                   "script": "Man: Did Fajar tell you why he skipped yesterday's futsal match with the sophomore team?\nWoman: He texted his roommate, Ilham, who told me Fajar had to pick up his parents at Pekalongan Station.\nPause: 2\nNarrator: Why did Fajar miss the futsal match?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u18-q1",
                       "q": "",
                       "o": [
                         "Ilham forgot to remind him about the game.",
@@ -3184,8 +3185,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u18-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3194,10 +3194,11 @@
                   "title": "Idioms: Health & Fatigue (Musim UAS & Skripsi)",
                   "audioUrl": "",
                   "script": "Man: You look completely drained today. Are you catching a fever?\nWoman: I'm fine, just burning the midnight oil all week to finish my qualitative data coding before Friday.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u19-q1",
                       "q": "What does the woman mean?",
                       "o": [
                         "She accidentally broke her desk lamp while studying.",
@@ -3207,8 +3208,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u19-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3217,10 +3217,11 @@
                   "title": "Modals of Probability (Must have / Could have)",
                   "audioUrl": "",
                   "script": "Man: I can't find my student ID card anywhere in my wallet!\nWoman: You must have left it at the library circulation desk when you checked out those reference books this morning.\nPause: 2\nNarrator: What does the woman think happened to the ID card?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u20-q1",
                       "q": "",
                       "o": [
                         "Someone stole his wallet at the library.",
@@ -3230,8 +3231,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u20-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3240,10 +3240,11 @@
                   "title": "Functions: Refusing an Invitation Politely (Pop Culture / Nongkrong)",
                   "audioUrl": "",
                   "script": "Man: A bunch of us are going to watch the new Indonesian horror movie at the mall tonight. Wanna join?\nWoman: Thanks for inviting me, but I've got an early morning recitation session with my study circle tomorrow.\nPause: 2\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u21-q1",
                       "q": "",
                       "o": [
                         "She will watch the movie after her morning session.",
@@ -3253,8 +3254,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u21-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3263,10 +3263,11 @@
                   "title": "Idiomatic Expressions: Money & Cost (Realita Anak Kos)",
                   "audioUrl": "",
                   "script": "Man: Did you end up buying that imported hardcover edition of the sociology textbook?\nWoman: Are you kidding? It costs an arm and a leg! I borrowed the digital copy from the repository instead.\nPause: 2\nNarrator: Why did the woman use the digital copy?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u22-q1",
                       "q": "",
                       "o": [
                         "The campus bookstore ran out of hardcover copies.",
@@ -3276,8 +3277,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u22-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -3286,10 +3286,11 @@
                   "title": "Inference: Folklore & Cultural Tourism (Eksplorasi Lokal)",
                   "audioUrl": "",
                   "script": "Man: Have you ever visited the old heritage temples up in the Petungkriyono highlands?\nWoman: Not yet, though our cultural anthropology class is planning a weekend field trip there next month to document local forest legends.\nPause: 2\nNarrator: What can be inferred from the woman's statement?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u23-q1",
                       "q": "",
                       "o": [
                         "She grew up near the Petungkriyono highlands.",
@@ -3299,8 +3300,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u23-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 }
@@ -3318,10 +3318,11 @@
                   "title": "Conversation 1: Researching Eco-Friendly Batik in Pekalongan",
                   "audioUrl": "",
                   "script": "Narrator: Questions one through four. Listen to a conversation between two students discussing a research project.\nPause: 3\nMan: Hey, Maya! Have you finalized our topic for the community service research grant yet? The faculty deadline is this Friday.\nWoman: Almost, Reza. I was thinking we could examine how traditional batik workshops along the Kupang River are transitioning to natural, plant-based dyes to reduce river pollution.\nMan: That's super relevant, especially with all the recent local campaigns about coastal environmental recovery. Have you contacted any artisans in Kauman or Pesindon yet?\nWoman: Yes, I spoke with Pak Hendra, a third-generation batik tulis artisan. He said using indigo leaves and mangrove bark is much safer for the water, though the production takes twice as long as synthetic coloring.\nMan: Makes sense. Higher labor costs and longer drying times are probably why smaller workshops hesitate to switch completely.\nWoman: Exactly. So our paper won't just look at the environmental impact; we'll also analyze the economic challenges artisans face and how digital marketing helps them reach eco-conscious buyers.\nMan: Brilliant! Let's head to the campus library now to pull some recent journal articles on sustainable textiles before we draft the proposal.\nPause: 3\nNarrator: Number 1. What is the main topic of the conversation?\nPause: 5\nNarrator: Number 2. According to the woman, what is one drawback of using natural dyes?\nPause: 5\nNarrator: Number 3. Besides environmental impact, what else will the students analyze in their paper?\nPause: 5\nNarrator: Number 4. What will the speakers probably do next?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u1-q1",
                       "q": "",
                       "o": [
                         "Organizing a campus fashion show for local batik designers.",
@@ -3331,10 +3332,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u1-q1"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u1-q2",
                       "q": "",
                       "o": [
                         "The colors fade immediately after the first wash.",
@@ -3344,10 +3345,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u1-q2"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u1-q3",
                       "q": "",
                       "o": [
                         "Economic hurdles and digital marketing strategies for artisans.",
@@ -3357,10 +3358,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u1-q3"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u1-q4",
                       "q": "",
                       "o": [
                         "Visit Pak Hendra's workshop in Pesindon immediately.",
@@ -3370,8 +3371,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u1-q4"
+                      "topic": "Long conversation"
                     }
                   ]
                 },
@@ -3380,10 +3380,11 @@
                   "title": "Conversation 2 (Questions 5–8): Planning a Cultural Field Trip to Petungkriyono",
                   "audioUrl": "",
                   "script": "Narrator: Questions five through eight. Listen to a conversation between two people discussing Planning a Trip\nPause: 3\nWoman: Are you all packed for tomorrow's cultural anthropology field trip up to Petungkriyono?\nMan: Mostly, though I'm still double-checking my rain gear. Everyone says the mountain mist and afternoon drizzle up there can catch you off guard even when it's sunny down here in Kajen.\nWoman: Good call! Don't forget to bring extra notebooks and a voice recorder too. Our main assignment is documenting oral folklore from the village elders near the old Nagapertala temple site.\nMan: Right, the stories about ancient guardians of the rainforest and how traditional taboos actually help protect endangered wildlife like the Javan gibbon.\nWoman: Exactly. Professor Larasati emphasized that we shouldn't treat those legends merely as myths, but as local ecological wisdom passed down through generations.\nMan: That's a fascinating angle. By the way, what time is the campus minibus leaving from the main gate tomorrow?\nWoman: Sharp at six in the morning! If you're even ten minutes late, you'll have to catch a ride up the winding mountain road on your own.\nPause: 3\nNarrator: Number 5. Why is the man bringing rain gear for the trip?\nPause: 5\nNarrator: Number 6. What is the students' main assignment during the field trip?\nPause: 5\nNarrator: Number 7. How does Professor Larasati view the local legends?\nPause: 5\nNarrator: Number 8. What does the woman warn the man about at the end of the conversation?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u2-q1",
                       "q": "",
                       "o": [
                         "The weather in the highlands is unpredictable and often misty.",
@@ -3393,10 +3394,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u2-q1"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u2-q2",
                       "q": "",
                       "o": [
                         "Mapping hiking trails around the Petungkriyono forest.",
@@ -3406,10 +3407,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u2-q2"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u2-q3",
                       "q": "",
                       "o": [
                         "As fictional entertainment created for modern tourists.",
@@ -3419,10 +3420,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u2-q3"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u2-q4",
                       "q": "",
                       "o": [
                         "The campus minibus has limited seating capacity.",
@@ -3432,8 +3433,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u2-q4"
+                      "topic": "Long conversation"
                     }
                   ]
                 },
@@ -3442,10 +3442,11 @@
                   "title": "Conversation 3 (Questions 9–11): Organizing a Campus Culinary Bazaar",
                   "audioUrl": "",
                   "script": "Narrator: Questions nine through eleven. Listen to a conversation between two student committee members organizing a campus bazaar.\nPause: 3\nMan: Hey, Tari! Have you checked the booth registrations for next week's student entrepreneurship bazaar yet?\nWoman: I just went over the spreadsheet this morning, Bagas. All twenty-five stalls are officially booked, and most students are selling creative fusions of local Pekalongan snacks—like megono rice bowls and spiced palm-sugar coffee.\nMan: That sounds delicious! It'll definitely draw crowds from neighboring campuses too. How are we handling the electrical setup for the food warmers and blenders?\nWoman: Well, the campus facility office agreed to provide heavy-duty extension cables, though they warned us that each booth can only plug in one high-wattage appliance at a time to avoid tripping the main circuit breaker.\nMan: Good thing we asked beforehand. I'll send a quick reminder in the participants' WhatsApp group tonight so they bring portable gas stoves as backups.\nWoman: Smart move. Let's also remind them to bring reusable containers or paper packaging since the student union is enforcing a strict zero-plastic policy for the entire event.\nPause: 2\nNarrator: Number nine. What is the main purpose of the conversation?\nPause: 5\nNarrator: Number ten. What restriction did the campus facility office place on the food booths?\nPause: 5\nNarrator: Number eleven. What will the man probably do tonight?\nPause: 5",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u3-q1",
                       "q": "",
                       "o": [
                         "To taste-test new recipes for a local restaurant in Pekalongan.",
@@ -3455,10 +3456,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u3-q1"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u3-q2",
                       "q": "",
                       "o": [
                         "Booths are not allowed to sell hot beverages or coffee.",
@@ -3468,10 +3469,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u3-q2"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u3-q3",
                       "q": "",
                       "o": [
                         "Purchase twenty-five portable gas stoves for the committee.",
@@ -3481,8 +3482,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u3-q3"
+                      "topic": "Long conversation"
                     }
                   ]
                 },
@@ -3491,10 +3491,11 @@
                   "title": "Conversation 4 (Questions 12–15): Reserving a Group Study Room at the Campus Library",
                   "audioUrl": "",
                   "script": "Narrator: Questions twelve through fifteen. Listen to a conversation between two classmates preparing for a group presentation.\nWoman: Hi, Dani! Did you manage to book a discussion room at the central library for our study group this afternoon?\nMan: Yes, I did, Rina. I reserved Room 204 on the second floor from two to four o'clock. It has a large whiteboard and a smart TV so we can practice our slides together.\nWoman: Awesome! That's much better than sitting in the noisy campus cafeteria. By the way, do we need to bring our own HDMI cable to connect my laptop to the TV?\nMan: No need. The librarian at the front desk told me we can borrow an adapter kit for free as long as one of us leaves a student ID card as a deposit.\nWoman: Great, I'll bring my student card just in case. Have you already shared the presentation outline with the other two group members?\nMan: Not yet. I'm heading to the computer lab right now to finish formatting the charts, and I'll upload the file to our class group chat right after lunch.\nNarrator: Number twelve. Why are the speakers meeting at the library this afternoon?\nPause: 5\nNarrator: Number thirteen. How can the students borrow an adapter kit at the library?\nPause: 5\nNarrator: Number fourteen. What does the woman say she will bring?\nPause: 5\nNarrator: Number fifteen. What will the man do right after lunch?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u4-q1",
                       "q": "",
                       "o": [
                         "To return overdue textbooks to the front desk.",
@@ -3504,10 +3505,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u4-q1"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u4-q2",
                       "q": "",
                       "o": [
                         "By paying a small rental fee at the computer lab.",
@@ -3517,10 +3518,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u4-q2"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u4-q3",
                       "q": "",
                       "o": [
                         "Her own HDMI cable.",
@@ -3530,10 +3531,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u4-q3"
+                      "topic": "Long conversation"
                     },
                     {
+                      "id": "lb-u4-q4",
                       "q": "",
                       "o": [
                         "Share the presentation outline in their group chat.",
@@ -3543,8 +3544,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long conversation",
-                      "id": "lb-u4-q4"
+                      "topic": "Long conversation"
                     }
                   ]
                 }
@@ -3562,10 +3562,11 @@
                   "title": "Talk 1 (Questions 1–4): Cultural History – The Philosophy of Pekalongan Coastal Batik",
                   "audioUrl": "",
                   "script": "Narrator: Questions one through four. Listen to a talk given by a guest speaker in a cultural studies class. Speaker (Woman): Good morning, everyone. Today, we're going to explore why Pekalongan batik looks so different from the traditional batik found in inland royal cities like Yogyakarta or Solo. Because Pekalongan has been a busy port town along Java's northern coast for centuries, local artisans frequently interacted with traders from China, the Middle East, India, and Europe. Instead of following strict royal rules about which colors or patterns ordinary people could wear, coastal batik makers freely blended these foreign influences into their own designs. For instance, you'll see bright reds, blues, and greens alongside motifs of Chinese phoenixes, European flower bouquets, and Arabic calligraphy. In particular, the famous Jlamprang pattern reflects Indian geometric textiles while symbolizing spiritual harmony. By studying these vibrant fabrics, historians can actually trace centuries of peaceful cultural exchange right here along the northern coast.\nPause: 2\nNarrator: Number one. What is the main topic of the talk?\nPause: 5\nNarrator: Number two. Why did Pekalongan batik develop brighter colors and varied motifs?\nPause: 5\nNarrator: Number three. Which pattern is mentioned as reflecting Indian geometric textiles?\nPause: 5\nNarrator: Number four. According to the speaker, what can historians learn from studying coastal batik?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u1-q1",
                       "q": "",
                       "o": [
                         "How foreign trade shaped the unique style of Pekalongan batik.",
@@ -3575,10 +3576,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u1-q1"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u1-q2",
                       "q": "",
                       "o": [
                         "Local kings ordered artisans to copy European paintings.",
@@ -3588,10 +3589,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u1-q2"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u1-q3",
                       "q": "",
                       "o": [
                         "Chinese phoenix motifs.",
@@ -3601,10 +3602,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u1-q3"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u1-q4",
                       "q": "",
                       "o": [
                         "How ancient ships were built in northern port towns.",
@@ -3614,8 +3615,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u1-q4"
+                      "topic": "Long talk"
                     }
                   ]
                 },
@@ -3624,10 +3624,11 @@
                   "title": "Talk 2 (Questions 5–8): Environmental Science – Mangrove Forests Along the Pantura Coast",
                   "audioUrl": "",
                   "script": "Narrator: Questions five through eight. Listen to a lecture in an environmental science class. Speaker (Man): If you've ever traveled along the northern coast of Central Java, you've probably noticed dense green mangrove forests growing right where the land meets the sea. For decades, many coastal communities cleared these trees to make room for fish farms and urban development. However, environmental scientists now recognize that mangroves are one of our strongest natural defenses against coastal erosion and tidal flooding—locally known as rob. Unlike regular trees, mangroves have tangled, stilt-like roots that slow down strong ocean waves and trap sediment, which actually helps build up the shoreline over time. Even better, their underwater root systems serve as safe nurseries for young fish, crabs, and shrimp, directly supporting local fishermen's livelihoods. That's why university student groups and coastal villages have recently teamed up to plant thousands of new mangrove seedlings every year.\nPause: 2\nNarrator: Number five. What is the lecture mainly about?\nPause: 5\nNarrator: Number six. Why were many mangrove forests cleared in the past?\nPause: 5\nNarrator: Number seven. How do mangrove roots help protect the coastline?\nPause: 5\nNarrator: Number eight. How do mangroves benefit local fishermen?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u2-q1",
                       "q": "",
                       "o": [
                         "How to build profitable fish farms along the northern coast.",
@@ -3637,10 +3638,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u2-q1"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u2-q2",
                       "q": "",
                       "o": [
                         "To build fish farms and expand urban areas.",
@@ -3650,10 +3651,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u2-q2"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u2-q3",
                       "q": "",
                       "o": [
                         "By absorbing salt water and turning it into fresh water.",
@@ -3663,10 +3664,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u2-q3"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u2-q4",
                       "q": "",
                       "o": [
                         "Their leaves are used to weave durable fishing nets.",
@@ -3676,8 +3677,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u2-q4"
+                      "topic": "Long talk"
                     }
                   ]
                 },
@@ -3686,10 +3686,11 @@
                   "title": "Talk 3 (Questions 9–12): Digital Humanities – Using AI to Preserve Ancient Manuscripts",
                   "audioUrl": "",
                   "script": "Narrator: Questions nine through twelve. Listen to a talk in a digital humanities seminar. Speaker (Woman): Across Indonesia, thousands of centuries-old manuscripts written on palm leaves—known as lontar—and traditional tree-bark paper are stored in local museums, Islamic boarding schools, and family collections. These texts contain priceless records of traditional medicine, local history, astronomy, and poetry. Unfortunately, tropical humidity and insects constantly threaten to destroy these fragile pages before scholars can read them. Today, researchers are turning to artificial intelligence to speed up preservation. First, high-resolution scanners capture digital images of each fragile page without touching the surface. Then, specialized AI software trained on ancient scripts like Pegon and Kawi automatically recognizes faded handwriting and transcribes it into searchable digital text. While human philologists still need to double-check the translations for cultural context, this technology cuts down transcription time from years to just a few weeks, opening up ancient wisdom to modern students everywhere.\nPause: 2\nNarrator: Number nine. What is the main purpose of the talk?\nPause: 5\nNarrator: Number ten. What threatens the physical survival of ancient Indonesian manuscripts?\nPause: 5\nNarrator: Number eleven. What role does AI software play in the preservation process?\nPause: 5\nNarrator: Number twelve. According to the speaker, why are human scholars still needed?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u3-q1",
                       "q": "",
                       "o": [
                         "To explain how artificial intelligence helps preserve and transcribe ancient manuscripts.",
@@ -3699,10 +3700,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u3-q1"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u3-q2",
                       "q": "",
                       "o": [
                         "Frequent earthquakes in mountainous regions.",
@@ -3712,10 +3713,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u3-q2"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u3-q3",
                       "q": "",
                       "o": [
                         "It repairs torn palm leaves using synthetic glue.",
@@ -3725,10 +3726,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u3-q3"
+                      "topic": "Long talk"
                     },
                     {
+                      "id": "lc-u3-q4",
                       "q": "",
                       "o": [
                         "To operate the high-resolution scanning machines.",
@@ -3738,8 +3739,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Long talk",
-                      "id": "lc-u3-q4"
+                      "topic": "Long talk"
                     }
                   ]
                 }
@@ -3763,10 +3763,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u1-q1",
                       "q": "The newly inaugurated university auditorium, _____ more than two thousand students during graduation ceremonies, features modern acoustic panels.",
                       "o": [
                         "it accommodates",
@@ -3776,8 +3777,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u1-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3786,10 +3786,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u2-q1",
                       "q": "Not only _____ high-speed internet access across all faculties, but the campus library also provides free access to international academic journals.",
                       "o": [
                         "the university offers",
@@ -3799,8 +3800,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u2-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3809,10 +3809,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u3-q1",
                       "q": "_____ coastal communities plant mangrove seedlings every rainy season helps reduce tidal flooding along the Pantura shoreline.",
                       "o": [
                         "Because",
@@ -3822,8 +3823,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u3-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3832,10 +3832,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u4-q1",
                       "q": "A comprehensive series of qualitative interviews with local fishermen, together with historical archives from the municipal museum, _____ the core data for her undergraduate thesis.",
                       "o": [
                         "forms",
@@ -3845,8 +3846,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u4-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3855,10 +3855,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u5-q1",
                       "q": "Traditional batik tulis artisans in Setono carefully apply hot wax to cotton fabric before _____ the cloth into natural indigo dye vats.",
                       "o": [
                         "immerse",
@@ -3868,8 +3869,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u5-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3878,10 +3878,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u6-q1",
                       "q": "Heavy monsoon rains delayed the regional train schedule yesterday, _____ dozens of commuting students still arrived on time for their morning lectures.",
                       "o": [
                         "so",
@@ -3891,8 +3892,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u6-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3901,10 +3901,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u7-q1",
                       "q": "Dr. Hasanuddin, _____ in Islamic jurisprudence and contemporary social ethics, will deliver the keynote speech at next week's national seminar.",
                       "o": [
                         "is a leading scholar",
@@ -3914,8 +3915,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u7-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3924,10 +3924,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u8-q1",
                       "q": "The student entrepreneurship committee has not yet decided _____ to hold the annual culinary bazaar indoors or in the open courtyard.",
                       "o": [
                         "either",
@@ -3937,8 +3938,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u8-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3947,10 +3947,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u9-q1",
                       "q": "_____ carefully preserved inside climate-controlled museum cabinets, ancient palm-leaf manuscripts can easily deteriorate due to tropical humidity.",
                       "o": [
                         "Unless",
@@ -3960,8 +3961,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u9-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3970,10 +3970,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u10-q1",
                       "q": "Many fresh graduates prefer working at creative digital startups because the work environment is flexible, collaborative, and _____.",
                       "o": [
                         "innovation",
@@ -3983,8 +3984,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u10-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -3993,10 +3993,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u11-q1",
                       "q": "The upland villages of Petungkriyono, _____ rare Javanese gibbons still inhabit the dense rainforest canopy, attract ecological researchers from around the world.",
                       "o": [
                         "which",
@@ -4006,8 +4007,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u11-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4016,10 +4016,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u12-q1",
                       "q": "Rarely _____ such enthusiastic student participation in campus environmental clean-up campaigns as we witnessed this semester.",
                       "o": [
                         "we have seen",
@@ -4029,8 +4030,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u12-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4039,10 +4039,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u13-q1",
                       "q": "Researchers analyzing coastal erosion patterns discovered _____ played a major role in stabilizing the shoreline over the past decade.",
                       "o": [
                         "how mangrove restoration",
@@ -4052,8 +4053,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u13-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4062,10 +4062,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u14-q1",
                       "q": "_____ its distinct coastal motifs and bright natural colors, Pekalongan batik has gained strong recognition in international sustainable fashion markets.",
                       "o": [
                         "Because",
@@ -4075,8 +4076,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u14-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4085,10 +4085,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u15-q1",
                       "q": "Neither the faculty advisors nor the student event organizer _____ aware that the guest speaker's flight had been rescheduled.",
                       "o": [
                         "were",
@@ -4098,8 +4099,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u15-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4108,10 +4108,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u16-q1",
                       "q": "The digital humanities workshop aims to train undergraduate students in scanning fragile historical texts, transcribing ancient scripts, and _____ searchable online archives.",
                       "o": [
                         "build",
@@ -4121,8 +4122,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u16-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -4131,10 +4131,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u17-q1",
                       "q": "Had the student research team submitted their grant proposal one day earlier, they _____ eligible for the priority funding round.",
                       "o": [
                         "will be",
@@ -4144,8 +4145,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u17-q1"
+                      "topic": ""
                     }
                   ]
                 }
@@ -4443,12 +4443,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "Before __entering__ the microbiology laboratory, all freshmen __must put__ on protective lab coats and __tie__ back __loose__ hairs.",
+                      "q": "Before __entering__ the microbiology laboratory, all freshmen __must put__ on protective lab coats and __tie__ back loose __hairs__.",
                       "o": [
                         "entering",
                         "must put",
                         "tie",
-                        "loose"
+                        "hairs"
                       ],
                       "a": -1,
                       "e": "",
@@ -4666,7 +4666,7 @@
                 },
                 {
                   "id": "sb-u23",
-                  "title": "",
+                  "title": "Unit 23",
                   "audioUrl": "",
                   "script": "",
                   "passage": "",
@@ -4701,7 +4701,568 @@
               "title": "Reading Passages",
               "directions": "Read each passage and answer the questions that follow. Five passages with ten questions each is typical.",
               "target": 50,
-              "units": []
+              "units": [
+                {
+                  "id": "ra-u1",
+                  "title": "Passage: Bioluminescence in Deep-Sea Organisms",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "Deep-sea creatures use this natural illumination for several critical purposes. Some species of anglerfish dangle a glowing lure just in front of their mouths to attract curious prey in the dark. Conversely, certain deep-sea squid release a cloud of bioluminescent fluid when threatened, blinding and confusing predators while **they** escape into the shadows. Other organisms, such as the lanternfish, arrange light-producing organs along their bellies to match the faint light filtering down from the ocean surface, effectively erasing their silhouettes from predators lurking below.\n\nBeyond its ecological role in marine ecosystems, bioluminescence has proven invaluable to modern medical and environmental research. Scientists have successfully isolated the genes responsible for light production and inserted them into laboratory bacteria and cells. By tagging cancer cells or harmful viruses with these glowing markers, researchers can track the spread of diseases inside living tissues in real time without invasive surgery.",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "What is the main idea of the passage?",
+                      "o": [
+                        "Anglerfish are the most dangerous predators in the deep ocean.",
+                        "Bioluminescence helps deep-sea organisms survive and aids modern scientific research.",
+                        "Scientists have invented a new type of cold lightbulb based on ocean bacteria.",
+                        "Sunlight cannot penetrate more than a few meters below the ocean surface."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q1"
+                    },
+                    {
+                      "q": "The word **remarkable** in paragraph 1 is closest in meaning to",
+                      "o": [
+                        "ordinary",
+                        "fragile",
+                        "extraordinary",
+                        "temporary"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q2"
+                    },
+                    {
+                      "q": "Why is bioluminescent light referred to as \"cold light\"?",
+                      "o": [
+                        "It only occurs in freezing polar waters.",
+                        "It produces very little heat compared to standard lightbulbs.",
+                        "It turns ocean water colder when luciferin reacts with oxygen.",
+                        "It stops working if the surrounding temperature rises."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q3"
+                    },
+                    {
+                      "q": "According to paragraph 1, what is luciferase?",
+                      "o": [
+                        "A type of deep-sea fish that lives without sunlight.",
+                        "A chemical molecule that absorbs oxygen from water.",
+                        "An enzyme that triggers the light-producing reaction.",
+                        "A medical instrument used to detect cancer cells."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q4"
+                    },
+                    {
+                      "q": "The word **they** in paragraph 2 refers to",
+                      "o": [
+                        "anglerfish",
+                        "predators",
+                        "shadows",
+                        "deep-sea squid"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q5"
+                    },
+                    {
+                      "q": "How does the lanternfish protect itself from predators swimming below it?",
+                      "o": [
+                        "By releasing a blinding cloud of glowing ink.",
+                        "By using underside lights to blend in with faint surface light.",
+                        "By swimming rapidly toward the sunlit surface.",
+                        "By dangling a bright lure to scare away larger fish."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q6"
+                    },
+                    {
+                      "q": "All of the following are mentioned as uses of bioluminescence by marine animals EXCEPT",
+                      "o": [
+                        "attracting prey into a trap",
+                        "confusing attacking predators",
+                        "disguising body outlines from below",
+                        "warming up cold deep-sea habitats"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q7"
+                    },
+                    {
+                      "q": "What can be inferred about medical research before the use of bioluminescent markers?",
+                      "o": [
+                        "Researchers relied more heavily on invasive surgery to track diseases inside tissues.",
+                        "Scientists did not know that bacteria existed in the deep ocean.",
+                        "Cancer cells naturally glowed bright green under standard microscopes.",
+                        "Environmental research was completely banned in marine sanctuaries."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q8"
+                    },
+                    {
+                      "q": "Where in the passage does the author explain the chemical components required to produce biological light?",
+                      "o": [
+                        "Lines 1–2 of paragraph 1",
+                        "The final sentence of paragraph 1",
+                        "The middle of paragraph 2",
+                        "The first sentence of paragraph 3"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q9"
+                    },
+                    {
+                      "q": "What is the tone of the passage?",
+                      "o": [
+                        "Skeptical and critical",
+                        "Informative and objective",
+                        "Humorous and casual",
+                        "Urgent and alarming"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u1-q10"
+                    }
+                  ]
+                },
+                {
+                  "id": "ra-u2",
+                  "title": "Passage 2 (Questions 11–20): The Rise of Urban Rooftop Farming",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "As global urban populations expand rapidly, cities face mounting challenges in securing fresh food supplies while reducing carbon emissions from long-distance transportation. In response, urban planners and community groups have increasingly turned to rooftop farming—converting unused flat roofs of apartment buildings, shopping malls, and offices into productive agricultural spaces. Unlike decorative rooftop gardens that merely feature ornamental flowers, rooftop farms are specifically designed to **cultivate** vegetables, herbs, and fruits for local consumption.\n\nBeyond supplying city residents with pesticide-free produce within hours of harvest, rooftop farms deliver substantial environmental benefits. A thick layer of soil and vegetation acts as natural insulation, absorbing solar radiation that would otherwise heat up concrete roofs. Consequently, buildings equipped with rooftop farms experience noticeably lower indoor temperatures during hot months, cutting air-conditioning energy demand by up to twenty-five percent. Additionally, the soil captures heavy rainwater, easing the burden on overwhelmed urban drainage systems during tropical storms.\n\nDespite these advantages, launching a rooftop farm requires careful structural planning. Soil, irrigation water, and mature crops add considerable weight, meaning older buildings often need costly engineering reinforcements before planting can begin. Furthermore, high-altitude wind exposure and intense midday sun demand hardy plant varieties and automated drip-irrigation systems. Nevertheless, as cities seek **resilient** solutions to climate change, rooftop agriculture continues to grow from an experimental trend into a vital pillar of urban sustainability.",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Which of the following best states the main topic of the passage?",
+                      "o": [
+                        "The history of apartment construction in crowded cities.",
+                        "The benefits and challenges of growing food on urban rooftops.",
+                        "How tropical storms destroy modern city drainage systems.",
+                        "Why ornamental flower gardens are superior to vegetable farms."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q1"
+                    },
+                    {
+                      "q": "The word **cultivate** in paragraph 1 is closest in meaning to",
+                      "o": [
+                        "import",
+                        "grow",
+                        "decorate",
+                        "store"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q2"
+                    },
+                    {
+                      "q": "How does rooftop farming differ from decorative rooftop gardens according to paragraph 1?",
+                      "o": [
+                        "Rooftop farms focus on producing edible crops for local residents.",
+                        "Decorative gardens require much heavier soil than rooftop farms.",
+                        "Rooftop farms are only allowed on government office buildings.",
+                        "Decorative gardens reduce more carbon emissions than vegetable farms."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q3"
+                    },
+                    {
+                      "q": "According to paragraph 2, how do rooftop farms help reduce building energy costs?",
+                      "o": [
+                        "By generating solar electricity through glass greenhouses.",
+                        "By insulating the roof and lowering indoor cooling needs.",
+                        "By blocking cold winter winds from entering windows.",
+                        "By recycling warm air from the building's air conditioners."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q4"
+                    },
+                    {
+                      "q": "What environmental problem during heavy storms is lessened by rooftop farms?",
+                      "o": [
+                        "Air pollution from factory chimneys",
+                        "Overloaded city drainage systems",
+                        "Soil erosion in rural river valleys",
+                        "Power outages caused by strong lightning"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q5"
+                    },
+                    {
+                      "q": "Why do some older buildings require structural reinforcement before starting a rooftop farm?",
+                      "o": [
+                        "Their flat roofs are too slippery for farmers to walk on.",
+                        "Wet soil and crops place heavy additional weight on the roof.",
+                        "City regulations require tall concrete walls around all farms.",
+                        "Automated drip-irrigation pipes vibrate loudly when operating."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q6"
+                    },
+                    {
+                      "q": "The word **resilient** in paragraph 3 is closest in meaning to",
+                      "o": [
+                        "expensive",
+                        "adaptable",
+                        "temporary",
+                        "fragile"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q7"
+                    },
+                    {
+                      "q": "It can be inferred from paragraph 3 that plants grown on high rooftops must be",
+                      "o": [
+                        "watered manually every evening with buckets",
+                        "able to withstand strong winds and direct sunlight",
+                        "harvested within two weeks of planting",
+                        "kept inside shaded wooden boxes at all times"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q8"
+                    },
+                    {
+                      "q": "How is the information in the passage organized?",
+                      "o": [
+                        "A chronological timeline of agricultural inventions",
+                        "A problem-and-solution overview followed by benefits and limitations",
+                        "A comparison between rural farmers and city office workers",
+                        "A step-by-step guide on installing drip-irrigation pipes"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q9"
+                    },
+                    {
+                      "q": "What is the author's overall purpose in writing this passage?",
+                      "o": [
+                        "To discourage building owners from planting rooftop gardens.",
+                        "To provide a balanced overview of urban rooftop agriculture.",
+                        "To advertise a specific company selling irrigation equipment.",
+                        "To argue that rural farming will soon disappear completely."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u2-q10"
+                    }
+                  ]
+                },
+                {
+                  "id": "ra-u3",
+                  "title": "Passage 3 (Questions 21–30): The Psychology of Decision Fatigue",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "Every single day, the average adult makes thousands of minor and major choices—from deciding what to eat for breakfast to evaluating complex financial or academic options. Psychologists refer to the deteriorating quality of decisions made after a long session of decision-making as \"decision fatigue.\" Unlike physical exhaustion, which sends obvious signals through sore muscles, decision fatigue operates **subtly**, quietly draining a person's mental self-control without immediate awareness.\n\nWhen the brain becomes overloaded with continuous choices, it typically reacts in one of two ways. First, individuals may become impulsive, selecting the easiest or most immediate gratification without weighing long-term consequences. This explains why supermarkets strategically place candy bars and magazines near checkout counters, right when shoppers have finished making dozens of budgeting and product comparisons. Second, people may fall into decision avoidance—procrastinating or choosing the default option simply to escape the mental effort of evaluating alternatives.\n\nTo **counteract** this cognitive drain, behavioral scientists recommend streamlining routine daily choices. Many accomplished leaders and scholars deliberately wear similar outfits every day or follow fixed morning schedules so **they** can preserve their peak mental energy for high-stakes judgments. Scheduling demanding analytical tasks earlier in the day, before minor errands accumulate, also significantly improves focus and rational judgment.",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "What is the main idea of the passage?",
+                      "o": [
+                        "Supermarkets manipulate shoppers into buying unhealthy snacks.",
+                        "Making repeated decisions depletes mental energy, though simple habits can reduce its impact.",
+                        "Physical exhaustion is much easier to cure than mental fatigue.",
+                        "Successful leaders refuse to make routine decisions for themselves."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q1"
+                    },
+                    {
+                      "q": "The word **subtly** in paragraph 1 is closest in meaning to",
+                      "o": [
+                        "loudly",
+                        "unnoticeably",
+                        "painfully",
+                        "rapidly"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q2"
+                    },
+                    {
+                      "q": "According to paragraph 1, how does decision fatigue differ from physical exhaustion?",
+                      "o": [
+                        "Decision fatigue only affects adults who work in offices.",
+                        "Physical exhaustion is easier to notice immediately through bodily pain.",
+                        "Decision fatigue makes people sleep longer at night.",
+                        "Physical exhaustion improves a person's mental self-control."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q3"
+                    },
+                    {
+                      "q": "Why do supermarkets place small impulse items near the checkout counter?",
+                      "o": [
+                        "Shoppers have more money left at the end of their trip.",
+                        "Customers' self-control is weakened after making many shopping choices.",
+                        "Checkout clerks remind customers to buy magazines and candy.",
+                        "Items near the register are usually discounted for quick sale."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q4"
+                    },
+                    {
+                      "q": "What is \"decision avoidance\" as described in paragraph 2?",
+                      "o": [
+                        "Carefully analyzing every possible outcome before acting.",
+                        "Delaying a choice or sticking to the default option to save mental effort.",
+                        "Asking friends to make all personal financial decisions.",
+                        "Refusing to shop at large supermarkets during weekends."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q5"
+                    },
+                    {
+                      "q": "The word **counteract** in paragraph 3 is closest in meaning to",
+                      "o": [
+                        "accelerate",
+                        "measure",
+                        "offset",
+                        "ignore"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q6"
+                    },
+                    {
+                      "q": "The word **they** in paragraph 3 refers to",
+                      "o": [
+                        "behavioral scientists",
+                        "routine daily choices",
+                        "accomplished leaders and scholars",
+                        "fixed morning schedules"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q7"
+                    },
+                    {
+                      "q": "Why do some scholars and leaders wear similar clothes every day?",
+                      "o": [
+                        "To save money on purchasing formal business attire.",
+                        "To save their mental energy for more important decisions.",
+                        "To follow strict workplace dress codes.",
+                        "To finish getting dressed in under five minutes."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q8"
+                    },
+                    {
+                      "q": "What can be inferred about scheduling important academic or analytical work in the late evening?",
+                      "o": [
+                        "It usually leads to better creativity than working in the morning.",
+                        "The quality of judgment may suffer due to accumulated daily decisions.",
+                        "Behavioral scientists recommend studying exclusively after dinner.",
+                        "Routine errands are harder to complete in the morning than at night."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q9"
+                    },
+                    {
+                      "q": "Where in the passage does the author give a real-world commercial example of impulsive decision-making?",
+                      "o": [
+                        "The first sentence of paragraph 1",
+                        "The middle of paragraph 2",
+                        "The opening sentence of paragraph 3",
+                        "The final sentence of paragraph 3"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u3-q10"
+                    }
+                  ]
+                },
+                {
+                  "id": "ra-u4",
+                  "title": "Passage 4 (Questions 31–40): Tan Malaka, Madilog, and the Folklore of the Mouse Deer",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "During Indonesia's long struggle for independence, intellectual resistance was just as vital as physical bravery on the battlefield. Among the era's most original thinkers was Tan Malaka, a revolutionary philosopher and educator who wrote his magnum opus, Madilog (Materialism, Dialectics, and Logic), while living in hiding in Jakarta during the Japanese occupation in 1943. Deeply concerned that centuries of colonial subjugation had trapped society in fatalistic superstition, Tan Malaka sought to equip ordinary Indonesians with scientific, rational ways of thinking. He argued that true national liberation required **emancipating** the mind from mystical passivity and analyzing social realities through observable evidence.\n\nInterestingly, Indonesia's traditional oral literature had long celebrated quick-witted intellect over brute force through the beloved folk figure of Si Kancil, the clever mouse deer. In classic tales—alongside modern local adaptations such as Salman Kancil—the physically small mouse deer repeatedly outsmarts much larger predators like crocodiles and tigers using sharp observation, calm logic, and strategic planning. Far from being mere bedtime entertainment for children, these fables subtly taught communities that critical thinking and adaptability could overcome seemingly **insurmountable** power imbalances.\n\nWhen viewed side by side, Tan Malaka's philosophical call for rational logic and the enduring popularity of mouse-deer folklore highlight a shared cultural thread across Indonesian history. Whether through formal philosophical treatises or accessible village storytelling, generations of Indonesian thinkers and storytellers have emphasized that intellect, courage, and critical reasoning remain the sharpest tools for navigating oppression and social change.",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "What is the main idea of the passage?",
+                      "o": [
+                        "Tan Malaka wrote Madilog to translate traditional Indonesian animal fables.",
+                        "Both Tan Malaka's philosophy and Kancil folklore emphasize rational wit over brute force.",
+                        "The Japanese occupation prevented Indonesian writers from publishing books in 1943.",
+                        "Si Kancil stories were originally invented to teach children about forest wildlife."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q1"
+                    },
+                    {
+                      "q": "Where and when did Tan Malaka write Madilog?",
+                      "o": [
+                        "In a Dutch prison during the late 1920s.",
+                        "While hiding in Jakarta during the Japanese occupation in 1943.",
+                        "At an overseas university after Indonesia declared independence.",
+                        "Inside a rural village library in West Sumatra in 1945."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q2"
+                    },
+                    {
+                      "q": "According to paragraph 1, what did Tan Malaka believe was holding Indonesian society back?",
+                      "o": [
+                        "A lack of natural resources in rural provinces.",
+                        "Fatalistic superstition and mystical passivity.",
+                        "Excessive reliance on modern Western technology.",
+                        "Too many public schools teaching formal logic."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q3"
+                    },
+                    {
+                      "q": "The word **emancipating** in paragraph 1 is closest in meaning to",
+                      "o": [
+                        "restricting",
+                        "freeing",
+                        "hiding",
+                        "confusing"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q4"
+                    },
+                    {
+                      "q": "How does Si Kancil (and adaptations like Salman Kancil) defeat larger predators in traditional stories?",
+                      "o": [
+                        "By gathering an army of forest animals to attack them.",
+                        "By using keen observation, calm logic, and clever strategy.",
+                        "By running faster than tigers across wide rivers.",
+                        "By asking human hunters to trap the crocodiles."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q5"
+                    },
+                    {
+                      "q": "The word **insurmountable** in paragraph 2 is closest in meaning to",
+                      "o": [
+                        "humorous",
+                        "unbeatable",
+                        "temporary",
+                        "predictable"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q6"
+                    },
+                    {
+                      "q": "What deeper social lesson did mouse-deer fables convey to traditional communities?",
+                      "o": [
+                        "Small animals should always avoid walking near rivers.",
+                        "Critical thinking and adaptability can triumph over superior physical strength.",
+                        "Crocodiles and tigers are naturally friendly toward smaller creatures.",
+                        "Storytelling is more important than formal school education."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q7"
+                    },
+                    {
+                      "q": "What can be inferred about Tan Malaka's view on national independence?",
+                      "o": [
+                        "He believed military weapons alone were insufficient without intellectual awakening.",
+                        "He thought traditional folklore should be banned from Indonesian schools.",
+                        "He preferred living abroad rather than participating in the independence movement.",
+                        "He agreed with colonial policies regarding public education."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q8"
+                    },
+                    {
+                      "q": "How does the author organize the third paragraph?",
+                      "o": [
+                        "By introducing a completely unrelated historical figure.",
+                        "By synthesizing the philosophical and folkloric themes from the first two paragraphs.",
+                        "By listing the exact chapters inside Tan Malaka's book.",
+                        "By arguing that modern youth no longer read traditional stories."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q9"
+                    },
+                    {
+                      "q": "Which of the following best describes the author's attitude toward Indonesian intellectual and folk traditions?",
+                      "o": [
+                        "Dismissive and indifferent",
+                        "Appreciative and analytical",
+                        "Sarcastic and doubtful",
+                        "Nostalgic and overly emotional"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "ra-u4-q10"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
