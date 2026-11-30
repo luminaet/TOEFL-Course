@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1794982974429,
+  "updatedAt": 1796007671453,
+  "keyless": true,
   "settings": {
     "totalMinutes": 120,
     "audioPlays": 1,
@@ -55,7 +56,7 @@
                         "It was lost.",
                         "It is too long."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -78,7 +79,7 @@
                         "On the second floor",
                         "In the professor's office"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -101,7 +102,7 @@
                         "He has already finished his homework.",
                         "He doesn't like studying at the library."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -124,7 +125,7 @@
                         "Turning on the air conditioner.",
                         "Drinking some cold water."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -147,7 +148,7 @@
                         "He hasn't watched the movie.",
                         "He wants to watch another movie."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -170,7 +171,7 @@
                         "The woman will go swimming.",
                         "The sky will become clear."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -193,7 +194,7 @@
                         "At 8:45.",
                         "At 9:15."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -216,7 +217,7 @@
                         "On the second floor.",
                         "Next to the cafeteria."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -239,7 +240,7 @@
                         "He missed the concert.",
                         "He arrived late."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -262,7 +263,7 @@
                         "She was sick.",
                         "She was out of town."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -285,7 +286,7 @@
                         "Go shopping with friends.",
                         "Stay at home."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -308,7 +309,7 @@
                         "It is bigger than her old apartment.",
                         "It is more expensive than her old apartment."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -331,7 +332,7 @@
                         "Five dollars.",
                         "Six dollars."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -354,7 +355,7 @@
                         "Leave the room.",
                         "Lock the window."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -377,7 +378,7 @@
                         "A secretary.",
                         "A police officer."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -400,7 +401,7 @@
                         "Charging the laptop.",
                         "Taking the laptop to school."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -423,7 +424,7 @@
                         "Go to the cinema.",
                         "Stop studying."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -446,7 +447,7 @@
                         "Indonesian history.",
                         "Indonesian language."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -469,7 +470,7 @@
                         "He has already carried the boxes.",
                         "He wants the woman to carry the boxes alone."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -492,7 +493,7 @@
                         "Twice a week.",
                         "Three times a week."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -515,7 +516,7 @@
                         "He woke up late.",
                         "He went to campus by car."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -538,7 +539,7 @@
                         "Go to bed early without studying.",
                         "Ask someone to replace him."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -561,7 +562,7 @@
                         "He always wakes up at five.",
                         "He never sleeps late."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -584,7 +585,7 @@
                         "It is closed today.",
                         "It is next to the hospital."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -607,7 +608,7 @@
                         "To return a library book.",
                         "To buy some food."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -630,7 +631,7 @@
                         "She is going to the library.",
                         "She is waiting for her friend."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Short conversation"
                     }
@@ -662,7 +663,7 @@
                         "He forgot about it.",
                         "He needs to travel."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Conversation detail"
                     },
@@ -675,7 +676,7 @@
                         "Meet again on Saturday",
                         "Study separately"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Conversation main idea"
                     }
@@ -698,7 +699,7 @@
                         "On the third floor.",
                         "Near the library entrance."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -711,7 +712,7 @@
                         "too weak",
                         "2 days"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -724,7 +725,7 @@
                         "Her notebook.",
                         "Her library ticket."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -747,7 +748,7 @@
                         "To ask for medicine.",
                         "To find a hospital."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -760,7 +761,7 @@
                         "At 10:15.",
                         "At 10:30."
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -783,7 +784,7 @@
                         "To the museum.",
                         "To the shopping center."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -796,7 +797,7 @@
                         "By bus.",
                         "By airplane."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -828,7 +829,7 @@
                         "In a lecture.",
                         "In a hospital."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -841,7 +842,7 @@
                         "A cup of coffee in a day.",
                         "More than 8 glasses"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -854,7 +855,7 @@
                         "The benefits of regular exercise.",
                         "The causes of sleeping problems."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -867,7 +868,7 @@
                         "They may sleep longer.",
                         "They may become hungry."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -890,7 +891,7 @@
                         "In the end of 19 century",
                         "In the early of 20th century"
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -903,7 +904,7 @@
                         "People are able to send a message.",
                         "It has internet access."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -916,7 +917,7 @@
                         "Send messages and access the internet.",
                         "Print documents without a printer."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -939,7 +940,7 @@
                         "A teacher",
                         "A scientist"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -952,7 +953,7 @@
                         "It reduces the need to study.",
                         "It helps students avoid examinations."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -965,7 +966,7 @@
                         "By encouraging students to write shorter texts only.",
                         "By making students read without understanding."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -978,7 +979,7 @@
                         "Reading increases knowledge because books contain information about many subjects",
                         "Students should make regular reading habit."
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1001,7 +1002,7 @@
                         "Four.",
                         "Five"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -1014,7 +1015,7 @@
                         "Autumn.",
                         "Winter."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -1027,7 +1028,7 @@
                         "The weather is warm, and many flowers begin to grow.",
                         "The weather is warmer, and many flowers begin to grow."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     },
@@ -1040,7 +1041,7 @@
                         "Three.",
                         "Four."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1078,7 +1079,7 @@
                         "made",
                         "making"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Verb tense"
                     }
@@ -1101,7 +1102,7 @@
                         "have",
                         "was"
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": "Subject-Verb Agreement"
                     }
@@ -1124,7 +1125,7 @@
                         "is",
                         "have"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1147,7 +1148,7 @@
                         "had analyzed",
                         "would analyze"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1170,7 +1171,7 @@
                         "would improve",
                         "would have improved"
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1193,7 +1194,7 @@
                         "are",
                         "were"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1216,7 +1217,7 @@
                         "to submit",
                         "submitting"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1239,7 +1240,7 @@
                         "did",
                         "was"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1262,7 +1263,7 @@
                         "which",
                         "who"
                       ],
-                      "a": 3,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1285,7 +1286,7 @@
                         "Because",
                         "Since"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1308,7 +1309,7 @@
                         "is a well-known environmental scientist",
                         "being a well-known environmental scientist"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1331,7 +1332,7 @@
                         "not only – but also",
                         "whether – or"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1354,7 +1355,7 @@
                         "which",
                         "whose"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1377,7 +1378,7 @@
                         "Read",
                         "To read"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1400,7 +1401,7 @@
                         "Never",
                         "Rarely"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1423,7 +1424,7 @@
                         "Have",
                         "Do"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1455,7 +1456,7 @@
                         "were",
                         "reliable"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Adverbs"
                     }
@@ -1478,7 +1479,7 @@
                         "an",
                         "by"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Subject-Verb Agreement"
                     }
@@ -1501,7 +1502,7 @@
                         "for their final examination",
                         "next week"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1524,7 +1525,7 @@
                         "during his",
                         "at home"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1547,7 +1548,7 @@
                         "close",
                         "on weekdays"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1570,7 +1571,7 @@
                         "for all students",
                         "this semester"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1593,7 +1594,7 @@
                         "could understood",
                         "easily"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1616,7 +1617,7 @@
                         "near",
                         "window"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1639,7 +1640,7 @@
                         "cooking",
                         "last weekend"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1662,7 +1663,7 @@
                         "in",
                         "today"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1685,7 +1686,7 @@
                         "would apply",
                         "for the program"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1708,7 +1709,7 @@
                         "for scientific research",
                         "in the past"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1731,7 +1732,7 @@
                         "for several years",
                         "at the university"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1754,7 +1755,7 @@
                         "in the following year",
                         "to ensure its safety"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1777,7 +1778,7 @@
                         "if exposed to extreme temperatures",
                         "for extended periods"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1800,7 +1801,7 @@
                         "in the laboratory",
                         "until midnight"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1823,7 +1824,7 @@
                         "from the participants",
                         "during the experiment"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1846,7 +1847,7 @@
                         "before the experiment",
                         "began"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1869,7 +1870,7 @@
                         "preparing",
                         "for the director"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1892,7 +1893,7 @@
                         "about climate change",
                         "in Southeast Asia"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1915,7 +1916,7 @@
                         "from the university",
                         "last year"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1938,7 +1939,7 @@
                         "by the technician",
                         "carefully"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1961,7 +1962,7 @@
                         "before the deadline",
                         "that morning"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -1984,7 +1985,7 @@
                         "their experiments",
                         "in recent years"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": ""
                     }
@@ -2022,7 +2023,7 @@
                         "How birds migrate through cities",
                         "Why all trees grow well on sidewalks"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Main idea"
                     },
@@ -2035,7 +2036,7 @@
                         "destroyed",
                         "measured"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2048,7 +2049,7 @@
                         "It cannot receive sunlight.",
                         "It stops all traffic."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Detail"
                     }
@@ -2071,7 +2072,7 @@
                         "He spent his entire life in West Sumatra.",
                         "He did not influence Indonesian history."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2084,7 +2085,7 @@
                         "The History of West Sumatra",
                         "The Independence Declaration"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2097,7 +2098,7 @@
                         "To study different ideas",
                         "To find a new home"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2110,7 +2111,7 @@
                         "stopped",
                         "forgotten"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2123,7 +2124,7 @@
                         "The development of international education",
                         "The political situation in Indonesia in 1949"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     }
@@ -2146,7 +2147,7 @@
                         "Building schools",
                         "Planting trees"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2159,7 +2160,7 @@
                         "It created more schools.",
                         "It improved transportation."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2172,7 +2173,7 @@
                         "the construction of buildings",
                         "the cleaning of rivers"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2185,7 +2186,7 @@
                         "They can contribute to environmental protection.",
                         "They must work in mining companies."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2198,7 +2199,7 @@
                         "Citizens, governments, and businesses",
                         "Foreign tourists and teachers"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     }
@@ -2221,7 +2222,7 @@
                         "October 2002",
                         "October 2005"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2234,7 +2235,7 @@
                         "Bali became a new capital city.",
                         "Hotels stopped serving food."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2247,7 +2248,7 @@
                         "competition",
                         "achievement"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2260,7 +2261,7 @@
                         "The government closed all beaches.",
                         "Restaurants moved to other countries."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2273,7 +2274,7 @@
                         "The Bali bombing and its effects",
                         "The development of restaurants in Bali"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     }
@@ -2296,7 +2297,7 @@
                         "A military training program",
                         "A tourism campaign"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     },
@@ -2309,7 +2310,7 @@
                         "They wanted to travel abroad.",
                         "They supported higher prices."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2322,7 +2323,7 @@
                         "traveled overseas",
                         "won an election"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2335,7 +2336,7 @@
                         "Political participation became more open.",
                         "Elections were no longer held."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2348,7 +2349,7 @@
                         "The economy became completely stable.",
                         "Students stopped demonstrating."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     }
@@ -2371,7 +2372,7 @@
                         "To reduce the number of teachers",
                         "To build new hospitals"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     },
@@ -2384,7 +2385,7 @@
                         "Salt",
                         "Artificial coloring"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2397,7 +2398,7 @@
                         "unusual",
                         "harmful"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2410,7 +2411,7 @@
                         "It makes students eat faster.",
                         "It reduces the number of schools."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2423,7 +2424,7 @@
                         "Schools do not need hygiene standards.",
                         "Students should prepare all meals themselves."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     }
@@ -2446,7 +2447,7 @@
                         "It is always biodegradable.",
                         "It is only used in hospitals."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2459,7 +2460,7 @@
                         "It disappears immediately.",
                         "It makes the water cleaner."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2472,7 +2473,7 @@
                         "easy to break",
                         "impossible to recycle"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2485,7 +2486,7 @@
                         "Use reusable bottles and bags.",
                         "Buy more single-use products."
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2498,7 +2499,7 @@
                         "The importance of ocean tourism",
                         "The history of recycling"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     }
@@ -2521,7 +2522,7 @@
                         "It prevents students from studying.",
                         "It makes students feel tired."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2534,7 +2535,7 @@
                         "They work in hospitals.",
                         "They exercise every morning."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2547,7 +2548,7 @@
                         "decrease",
                         "continue"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2560,7 +2561,7 @@
                         "They become more active all day.",
                         "They never feel tired."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2573,7 +2574,7 @@
                         "Keeping a regular sleep schedule",
                         "Studying without breaks"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     }
@@ -2596,7 +2597,7 @@
                         "The problems of buying vegetables in supermarkets",
                         "The importance of building more houses in cities"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     },
@@ -2609,7 +2610,7 @@
                         "In gardens, rooftops, and small spaces",
                         "In shopping centers"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2622,7 +2623,7 @@
                         "Vegetables do not need water.",
                         "People can sell food online."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2635,7 +2636,7 @@
                         "watered",
                         "transported"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2648,7 +2649,7 @@
                         "They are always located outside cities.",
                         "They require expensive equipment."
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2661,7 +2662,7 @@
                         "All city soil is too dry.",
                         "Plants cannot grow in cities."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     }
@@ -2684,7 +2685,7 @@
                         "To replace schools and universities",
                         "To provide entertainment for children only"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Main Idea"
                     },
@@ -2697,7 +2698,7 @@
                         "To teach students how to sell products",
                         "To encourage students to travel abroad"
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     },
@@ -2710,7 +2711,7 @@
                         "purchase",
                         "change"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Vocabulary"
                     },
@@ -2723,7 +2724,7 @@
                         "They do not need special knowledge.",
                         "They work only with tourists."
                       ],
-                      "a": 0,
+                      "a": -1,
                       "e": "",
                       "topic": "Inference"
                     },
@@ -2736,7 +2737,7 @@
                         "By attracting visitors who spend money",
                         "By replacing public transportation"
                       ],
-                      "a": 2,
+                      "a": -1,
                       "e": "",
                       "topic": "Cause and Effect"
                     },
@@ -2749,7 +2750,7 @@
                         "To reduce the number of historical objects",
                         "To prevent students from asking questions"
                       ],
-                      "a": 1,
+                      "a": -1,
                       "e": "",
                       "topic": "Specific Information"
                     }
@@ -2773,7 +2774,537 @@
               "title": "Part A — Short Conversations",
               "directions": "In Part A you will hear short conversations between two people. After each conversation you will hear a question about what was said. Choose the best answer, (A), (B), (C), or (D).",
               "target": 30,
-              "units": []
+              "units": [
+                {
+                  "id": "la-u1",
+                  "title": "Restatement (Parafrase Akademik)",
+                  "audioUrl": "",
+                  "script": "Man: Did you see the new thesis proposal schedule posted on the faculty board this morning?\nWoman: Tell me about it! We barely have two weeks to revise our first three chapters before the seminar.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She already finished revising her thesis chapters.",
+                        "She wants the man to read her seminar proposal.",
+                        "She strongly agrees that the deadline is very tight.",
+                        "She thinks the faculty schedule was canceled."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversatiom",
+                      "id": "la-u1-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u2",
+                  "title": "Negative Expressions",
+                  "audioUrl": "",
+                  "script": "Man: Are you heading over to the Kajen food stalls for nasi megono right after this lecture?\nWoman: Not until I get my advisor's signature on my KRS form.\nPause: 2\nNarrator: What does the woman imply?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She will eat lunch after her advisor signs her form.",
+                        "She dislikes eating nasi megono near campus.",
+                        "She already met her academic advisor this morning.",
+                        "She forgot to bring her KRS form to campus."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u2-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u3",
+                  "title": "Suggestions (Fasilitas Kampus)",
+                  "audioUrl": "",
+                  "script": "Man: My boarding house Wi-Fi has been down all day, and I need to upload my journal review tonight.\nWoman: Why don't you head over to the central library's digital corner before it closes at eight?\nPause: 2\nNarrator: What does the woman suggest the man do?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Ask his landlord to fix the boarding house Wi-Fi.",
+                        "Use the internet facilities at the campus library.",
+                        "Submit his journal review tomorrow morning instead.",
+                        "Borrow a mobile hotspot from his classmate."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u3-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u4",
+                  "title": "Passive Voice (Budaya Lokal & Kampus)",
+                  "audioUrl": "",
+                  "script": "Man: Notice anything different about the attire in the auditorium today?\nWoman: Yes, all student committee members were instructed to wear traditional Pekalongan Jlamprang batik for the national seminar.\nPause: 2\nNarrator: What does the woman say about the student committee?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "They designed their own batik patterns for the event.",
+                        "They forgot to attend the national seminar in the auditorium.",
+                        "They are selling Pekalongan batik outside the hall.",
+                        "They were told to wear local batik for the seminar."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u4-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u5",
+                  "title": "Conditionals / Wishes (Perjuangan Mahasiswa)",
+                  "audioUrl": "",
+                  "script": "Man: Are you coming with us to watch the indie film screening at the cultural center tonight?\nWoman: I wish I could, but I've got to finish translating ten pages of classical texts for tomorrow's morning class.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She cannot go to the screening because she has coursework.",
+                        "She will join the film screening after finishing her translation.",
+                        "She dislikes watching indie films at the cultural center.",
+                        "She already translated the texts yesterday afternoon."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u5-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u6",
+                  "title": "Contrary-to-Fact Conditionals (Cuaca Pantura)",
+                  "audioUrl": "",
+                  "script": "Man: Look at us, completely soaked before even reaching the main campus gate!\nWoman: Well, if you had checked the coastal weather forecast instead of rushing out, we would have brought our raincoats.\nPause: 2\nNarrator: What does the woman imply?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "They brought raincoats because they checked the forecast.",
+                        "It rarely rains heavily along the northern coast.",
+                        "The man left in a hurry without checking the weather.",
+                        "They managed to reach the campus gate before the rain started."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u6-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u7",
+                  "title": "Inference (Kehidupan Anak Kos & Transportasi)",
+                  "audioUrl": "",
+                  "script": "Man: Have you seen Rudi lately? He missed two consecutive morning lectures this week.\nWoman: Haven't you heard? His motorcycle broke down near Wiradesa on Monday, and he's been waiting for spare parts ever since.\nPause: 2\nNarrator: What can be inferred about Rudi?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "He moved to a new boarding house in Wiradesa.",
+                        "Transportation trouble kept him from attending class.",
+                        "He decided to drop both morning courses this semester.",
+                        "He bought a brand-new motorcycle on Monday."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u7-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u8",
+                  "title": "Phrasal Verbs (Organisasi Mahasiswa / UKM)",
+                  "audioUrl": "",
+                  "script": "Man: Did the student executive board approve the funding for our campus theater production?\nWoman: They didn't turn it down, but they decided to put off the final decision until after the budget audit.\nPause: 2\nNarrator: What did the student executive board do?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "They rejected the theater group's funding request.",
+                        "They immediately transferred the money to the theater club.",
+                        "They canceled the campus theater production.",
+                        "They postponed making a decision on the budget."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u8-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u9",
+                  "title": "Double Negatives (Folklore & Tradisi Lokal)",
+                  "audioUrl": "",
+                  "script": "Man: Do you think our folklore research paper on the legend of Dewi Lanjar will impress Professor Hasan?\nWoman: Well, our field interviews with local fishermen are certainly not unconvincing; we gathered plenty of rare oral histories.\nPause: 2\nNarrator: What does the woman imply about their research paper?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Their field data is strong and persuasive.",
+                        "The interviews with local fishermen were disappointing.",
+                        "Professor Hasan dislikes topics about local legends.",
+                        "They failed to collect enough oral histories."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u9-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u10",
+                  "title": "Agreement with Positive Statements (Pop Culture & Musik)",
+                  "audioUrl": "",
+                  "script": "Man: That live acoustic cover of classic Javanese folk songs at the campus festival last night was phenomenal!\nWoman: I'll say! I've had their performance stuck in my head all morning.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She thought the acoustic performance was too loud.",
+                        "She missed the campus festival last night.",
+                        "She enthusiastically agrees that the performance was great.",
+                        "She prefers modern pop music over traditional songs."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u10-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u11",
+                  "title": "Assumptions / Surprise (Keterkejutan Akademik)",
+                  "audioUrl": "",
+                  "script": "Man: Did you hear that Dimas passed his comprehensive English proficiency test on his very first try?\nWoman: Really? So he did manage to raise his listening score after all!\nPause: 2\nNarrator: What had the woman previously assumed about Dimas?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "He had already passed the test last semester.",
+                        "He might struggle to improve his listening score.",
+                        "He was planning to skip the proficiency test.",
+                        "He was the top scorer in the English department."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u11-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u12",
+                  "title": "Functions: Offers (Gotong Royong Mahasiswa)",
+                  "audioUrl": "",
+                  "script": "Man: I have to print fifty copies of this KKN community program booklet before the village briefing at one.\nWoman: Let me take half of the files to the print shop across the street while you format the cover page.\nPause: 2\nNarrator: What does the woman offer to do?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Design the cover page for the KKN booklet.",
+                        "Postpone the village briefing until tomorrow.",
+                        "Pay for all fifty copies of the booklet.",
+                        "Help print some of the booklets at a nearby shop."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u12-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u13",
+                  "title": "Emphatic Expressions of Surprise (Beasiswa & Prestasi)",
+                  "audioUrl": "",
+                  "script": "Man: Guess what? Our debate team just qualified for the national round in Yogyakarta!\nWoman: No way! After all those late-night practice sessions, you guys actually pulled it off!\nPause: 2\nNarrator: What does the woman's response indicate?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She is thrilled and impressed by the team's achievement.",
+                        "She doubts the debate team won the competition.",
+                        "She thinks the team practiced too much at night.",
+                        "She doesn't want to travel to Yogyakarta."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u13-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u14",
+                  "title": "Who/What/Where Inference (Lokasi Khas Lokal)",
+                  "audioUrl": "",
+                  "script": "Man: Excuse me, I'm looking for authentic hand-drawn batik fabric with coastal motifs for a graduation gift.\nWoman: Right this way, sir. Our traditional batik tulis collection from Setono artisans is displayed on the second floor.\nPause: 2\nNarrator: Where does this conversation most likely take place?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "At a university registrar's office.",
+                        "At a batik shop or gallery.",
+                        "At a train station ticket counter.",
+                        "At a campus cafeteria."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u14-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u15",
+                  "title": "Causative Verbs (Have/Get Something Done)",
+                  "audioUrl": "",
+                  "script": "Man: Your laptop runs so smoothly now! Did you spend the weekend reinstalling the operating system yourself?\nWoman: Not at all. I had it upgraded at that small repair shop near the Rowolaku intersection.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She fixed the laptop software on her own.",
+                        "She bought a new laptop near Rowolaku.",
+                        "Her laptop is still running very slowly.",
+                        "She paid a technician to upgrade her laptop."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u15-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u16",
+                  "title": "Comparisons (Pilihan Kos vs PP)",
+                  "audioUrl": "",
+                  "script": "Man: How is commuting from Batang every morning compared to renting a room near campus?\nWoman: The morning traffic along the Pantura highway can be tiring, but nothing beats saving money and eating home-cooked meals every day.\nPause: 2\nNarrator: What does the woman imply about commuting?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She prefers commuting because of the financial and home benefits.",
+                        "She plans to rent a boarding room near campus next month.",
+                        "Traffic on the Pantura highway is always empty in the morning.",
+                        "She dislikes eating home-cooked food."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u16-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u17",
+                  "title": "Almost Negative Expressions (Hardly, Rarely, Seldom)",
+                  "audioUrl": "",
+                  "script": "Man: Does Pak Bambang ever excuse students who arrive fifteen minutes late to his jurisprudence class?\nWoman: Hardly ever. Once the door is closed, you might as well head straight to the library.\nPause: 2\nNarrator: What does the woman say about Pak Bambang?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "He frequently arrives fifteen minutes late to class.",
+                        "He prefers holding his lectures inside the library.",
+                        "He almost never lets tardy students enter his classroom.",
+                        "He rarely checks student attendance."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u17-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u18",
+                  "title": "Multiple Nouns / Pronoun Reference (Aktivitas Mahasiswa)",
+                  "audioUrl": "",
+                  "script": "Man: Did Fajar tell you why he skipped yesterday's futsal match with the sophomore team?\nWoman: He texted his roommate, Ilham, who told me Fajar had to pick up his parents at Pekalongan Station.\nPause: 2\nNarrator: Why did Fajar miss the futsal match?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Ilham forgot to remind him about the game.",
+                        "He went to the train station to meet his parents.",
+                        "He was injured during the previous match.",
+                        "His parents visited Ilham at the boarding house."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u18-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u19",
+                  "title": "Idioms: Health & Fatigue (Musim UAS & Skripsi)",
+                  "audioUrl": "",
+                  "script": "Man: You look completely drained today. Are you catching a fever?\nWoman: I'm fine, just burning the midnight oil all week to finish my qualitative data coding before Friday.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "What does the woman mean?",
+                      "o": [
+                        "She accidentally broke her desk lamp while studying.",
+                        "She caught a high fever from working in the rain.",
+                        "She already finished coding all of her research data.",
+                        "She has been staying up very late working on her research."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u19-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u20",
+                  "title": "Modals of Probability (Must have / Could have)",
+                  "audioUrl": "",
+                  "script": "Man: I can't find my student ID card anywhere in my wallet!\nWoman: You must have left it at the library circulation desk when you checked out those reference books this morning.\nPause: 2\nNarrator: What does the woman think happened to the ID card?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Someone stole his wallet at the library.",
+                        "He dropped it while riding his motorcycle home.",
+                        "He probably forgot his ID card at the library desk.",
+                        "He never brought his ID card to campus today."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u20-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u21",
+                  "title": "Functions: Refusing an Invitation Politely (Pop Culture / Nongkrong)",
+                  "audioUrl": "",
+                  "script": "Man: A bunch of us are going to watch the new Indonesian horror movie at the mall tonight. Wanna join?\nWoman: Thanks for inviting me, but I've got an early morning recitation session with my study circle tomorrow.\nPause: 2\nNarrator: What does the woman mean?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She will watch the movie after her morning session.",
+                        "She politely declines because she has an early commitment.",
+                        "She is too scared to watch Indonesian horror films.",
+                        "She already saw the movie at the mall yesterday."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u21-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u22",
+                  "title": "Idiomatic Expressions: Money & Cost (Realita Anak Kos)",
+                  "audioUrl": "",
+                  "script": "Man: Did you end up buying that imported hardcover edition of the sociology textbook?\nWoman: Are you kidding? It costs an arm and a leg! I borrowed the digital copy from the repository instead.\nPause: 2\nNarrator: Why did the woman use the digital copy?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "The campus bookstore ran out of hardcover copies.",
+                        "She prefers reading textbooks on her phone screen.",
+                        "She lost her wallet on the way to the bookstore.",
+                        "The printed textbook was far too expensive for her."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u22-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "la-u23",
+                  "title": "Inference: Folklore & Cultural Tourism (Eksplorasi Lokal)",
+                  "audioUrl": "",
+                  "script": "Man: Have you ever visited the old heritage temples up in the Petungkriyono highlands?\nWoman: Not yet, though our cultural anthropology class is planning a weekend field trip there next month to document local forest legends.\nPause: 2\nNarrator: What can be inferred from the woman's statement?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "She grew up near the Petungkriyono highlands.",
+                        "She already wrote a book about local forest legends.",
+                        "She will likely visit the highlands for a class project soon.",
+                        "Her anthropology class was canceled for next month."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Short conversation",
+                      "id": "la-u23-q1"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "lb",
@@ -2781,7 +3312,243 @@
               "title": "Part B — Longer Conversations",
               "directions": "In Part B you will hear longer conversations. After each conversation you will answer several questions about it.",
               "target": 8,
-              "units": []
+              "units": [
+                {
+                  "id": "lb-u1",
+                  "title": "Conversation 1: Researching Eco-Friendly Batik in Pekalongan",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions one through four. Listen to a conversation between two students discussing a research project.\nPause: 3\nMan: Hey, Maya! Have you finalized our topic for the community service research grant yet? The faculty deadline is this Friday.\nWoman: Almost, Reza. I was thinking we could examine how traditional batik workshops along the Kupang River are transitioning to natural, plant-based dyes to reduce river pollution.\nMan: That's super relevant, especially with all the recent local campaigns about coastal environmental recovery. Have you contacted any artisans in Kauman or Pesindon yet?\nWoman: Yes, I spoke with Pak Hendra, a third-generation batik tulis artisan. He said using indigo leaves and mangrove bark is much safer for the water, though the production takes twice as long as synthetic coloring.\nMan: Makes sense. Higher labor costs and longer drying times are probably why smaller workshops hesitate to switch completely.\nWoman: Exactly. So our paper won't just look at the environmental impact; we'll also analyze the economic challenges artisans face and how digital marketing helps them reach eco-conscious buyers.\nMan: Brilliant! Let's head to the campus library now to pull some recent journal articles on sustainable textiles before we draft the proposal.\nPause: 3\nNarrator: Number 1. What is the main topic of the conversation?\nPause: 5\nNarrator: Number 2. According to the woman, what is one drawback of using natural dyes?\nPause: 5\nNarrator: Number 3. Besides environmental impact, what else will the students analyze in their paper?\nPause: 5\nNarrator: Number 4. What will the speakers probably do next?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "Organizing a campus fashion show for local batik designers.",
+                        "Studying the shift toward eco-friendly dyes in Pekalongan batik workshops.",
+                        "Cleaning up plastic waste along the Kupang River with student volunteers.",
+                        "Comparing modern digital printing with traditional hand-drawn batik."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u1-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "The colors fade immediately after the first wash.",
+                        "Natural ingredients are illegal to harvest near the coast.",
+                        "The production process takes twice as much time.",
+                        "Local buyers refuse to purchase naturally dyed fabrics."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u1-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Economic hurdles and digital marketing strategies for artisans.",
+                        "The history of royal batik patterns from the nineteenth century.",
+                        "Government regulations on importing synthetic chemicals.",
+                        "How to train university students to make their own batik."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u1-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Visit Pak Hendra's workshop in Pesindon immediately.",
+                        "Submit their completed research proposal to the dean.",
+                        "Interview eco-conscious buyers at the local market.",
+                        "Look for academic references at the campus library."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u1-q4"
+                    }
+                  ]
+                },
+                {
+                  "id": "lb-u2",
+                  "title": "Conversation 2 (Questions 5–8): Planning a Cultural Field Trip to Petungkriyono",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions five through eight. Listen to a conversation between two people discussing Planning a Trip\nPause: 3\nWoman: Are you all packed for tomorrow's cultural anthropology field trip up to Petungkriyono?\nMan: Mostly, though I'm still double-checking my rain gear. Everyone says the mountain mist and afternoon drizzle up there can catch you off guard even when it's sunny down here in Kajen.\nWoman: Good call! Don't forget to bring extra notebooks and a voice recorder too. Our main assignment is documenting oral folklore from the village elders near the old Nagapertala temple site.\nMan: Right, the stories about ancient guardians of the rainforest and how traditional taboos actually help protect endangered wildlife like the Javan gibbon.\nWoman: Exactly. Professor Larasati emphasized that we shouldn't treat those legends merely as myths, but as local ecological wisdom passed down through generations.\nMan: That's a fascinating angle. By the way, what time is the campus minibus leaving from the main gate tomorrow?\nWoman: Sharp at six in the morning! If you're even ten minutes late, you'll have to catch a ride up the winding mountain road on your own.\nPause: 3\nNarrator: Number 5. Why is the man bringing rain gear for the trip?\nPause: 5\nNarrator: Number 6. What is the students' main assignment during the field trip?\nPause: 5\nNarrator: Number 7. How does Professor Larasati view the local legends?\nPause: 5\nNarrator: Number 8. What does the woman warn the man about at the end of the conversation?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "The weather in the highlands is unpredictable and often misty.",
+                        "Heavy storms were forecasted across the entire coastal area.",
+                        "They plan to camp directly beside a large waterfall.",
+                        "His umbrella broke on the way to campus this morning."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u2-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Mapping hiking trails around the Petungkriyono forest.",
+                        "Recording local oral legends from village elders.",
+                        "Photographing endangered birds for a biology exhibition.",
+                        "Restoring damaged stones at an ancient temple site."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u2-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "As fictional entertainment created for modern tourists.",
+                        "As outdated beliefs that contradict scientific research.",
+                        "As traditional wisdom that supports environmental conservation.",
+                        "As historical records of ancient coastal trade routes."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u2-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "The campus minibus has limited seating capacity.",
+                        "The mountain road is currently closed for repairs.",
+                        "He must pay for his own transportation ticket.",
+                        "The bus will leave promptly at six without waiting for latecomers."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u2-q4"
+                    }
+                  ]
+                },
+                {
+                  "id": "lb-u3",
+                  "title": "Conversation 3 (Questions 9–11): Organizing a Campus Culinary Bazaar",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions nine through eleven. Listen to a conversation between two student committee members organizing a campus bazaar.\nPause: 3\nMan: Hey, Tari! Have you checked the booth registrations for next week's student entrepreneurship bazaar yet?\nWoman: I just went over the spreadsheet this morning, Bagas. All twenty-five stalls are officially booked, and most students are selling creative fusions of local Pekalongan snacks—like megono rice bowls and spiced palm-sugar coffee.\nMan: That sounds delicious! It'll definitely draw crowds from neighboring campuses too. How are we handling the electrical setup for the food warmers and blenders?\nWoman: Well, the campus facility office agreed to provide heavy-duty extension cables, though they warned us that each booth can only plug in one high-wattage appliance at a time to avoid tripping the main circuit breaker.\nMan: Good thing we asked beforehand. I'll send a quick reminder in the participants' WhatsApp group tonight so they bring portable gas stoves as backups.\nWoman: Smart move. Let's also remind them to bring reusable containers or paper packaging since the student union is enforcing a strict zero-plastic policy for the entire event.\nPause: 2\nNarrator: Number nine. What is the main purpose of the conversation?\nPause: 5\nNarrator: Number ten. What restriction did the campus facility office place on the food booths?\nPause: 5\nNarrator: Number eleven. What will the man probably do tonight?\nPause: 5",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "To taste-test new recipes for a local restaurant in Pekalongan.",
+                        "To coordinate logistics and rules for an upcoming campus bazaar.",
+                        "To complain about electrical outages in the student dormitory.",
+                        "To recruit new members for the university culinary club."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u3-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Booths are not allowed to sell hot beverages or coffee.",
+                        "Vendors must pay extra fees to rent extension cables.",
+                        "Each booth may use only one high-wattage electrical device at a time.",
+                        "Cooking equipment must be turned off before noon."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u3-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Purchase twenty-five portable gas stoves for the committee.",
+                        "Message the booth participants about bringing backup stoves.",
+                        "Cancel the zero-plastic policy with the student union.",
+                        "Inspect the main circuit breaker in the campus auditorium."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u3-q3"
+                    }
+                  ]
+                },
+                {
+                  "id": "lb-u4",
+                  "title": "Conversation 4 (Questions 12–15): Reserving a Group Study Room at the Campus Library",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions twelve through fifteen. Listen to a conversation between two classmates preparing for a group presentation.\nWoman: Hi, Dani! Did you manage to book a discussion room at the central library for our study group this afternoon?\nMan: Yes, I did, Rina. I reserved Room 204 on the second floor from two to four o'clock. It has a large whiteboard and a smart TV so we can practice our slides together.\nWoman: Awesome! That's much better than sitting in the noisy campus cafeteria. By the way, do we need to bring our own HDMI cable to connect my laptop to the TV?\nMan: No need. The librarian at the front desk told me we can borrow an adapter kit for free as long as one of us leaves a student ID card as a deposit.\nWoman: Great, I'll bring my student card just in case. Have you already shared the presentation outline with the other two group members?\nMan: Not yet. I'm heading to the computer lab right now to finish formatting the charts, and I'll upload the file to our class group chat right after lunch.\nNarrator: Number twelve. Why are the speakers meeting at the library this afternoon?\nPause: 5\nNarrator: Number thirteen. How can the students borrow an adapter kit at the library?\nPause: 5\nNarrator: Number fourteen. What does the woman say she will bring?\nPause: 5\nNarrator: Number fifteen. What will the man do right after lunch?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "To return overdue textbooks to the front desk.",
+                        "To practice their group presentation slides together.",
+                        "To attend a workshop on using smart televisions.",
+                        "To apply for new student identification cards."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u4-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "By paying a small rental fee at the computer lab.",
+                        "By filling out an online form two days in advance.",
+                        "By leaving a student ID card at the front desk.",
+                        "By asking their professor to sign a permission slip."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u4-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Her own HDMI cable.",
+                        "Whiteboard markers.",
+                        "Lunch for the whole group.",
+                        "Her student ID card."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u4-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Share the presentation outline in their group chat.",
+                        "Reserve a table at the campus cafeteria.",
+                        "Buy a new laptop for the presentation.",
+                        "Meet the librarian to cancel the room booking."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long conversation",
+                      "id": "lb-u4-q4"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "lc",
@@ -2789,7 +3556,194 @@
               "title": "Part C — Talks",
               "directions": "In Part C you will hear talks, such as a lecture or an announcement. After each talk you will answer several questions about it.",
               "target": 12,
-              "units": []
+              "units": [
+                {
+                  "id": "lc-u1",
+                  "title": "Talk 1 (Questions 1–4): Cultural History – The Philosophy of Pekalongan Coastal Batik",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions one through four. Listen to a talk given by a guest speaker in a cultural studies class. Speaker (Woman): Good morning, everyone. Today, we're going to explore why Pekalongan batik looks so different from the traditional batik found in inland royal cities like Yogyakarta or Solo. Because Pekalongan has been a busy port town along Java's northern coast for centuries, local artisans frequently interacted with traders from China, the Middle East, India, and Europe. Instead of following strict royal rules about which colors or patterns ordinary people could wear, coastal batik makers freely blended these foreign influences into their own designs. For instance, you'll see bright reds, blues, and greens alongside motifs of Chinese phoenixes, European flower bouquets, and Arabic calligraphy. In particular, the famous Jlamprang pattern reflects Indian geometric textiles while symbolizing spiritual harmony. By studying these vibrant fabrics, historians can actually trace centuries of peaceful cultural exchange right here along the northern coast.\nPause: 2\nNarrator: Number one. What is the main topic of the talk?\nPause: 5\nNarrator: Number two. Why did Pekalongan batik develop brighter colors and varied motifs?\nPause: 5\nNarrator: Number three. Which pattern is mentioned as reflecting Indian geometric textiles?\nPause: 5\nNarrator: Number four. According to the speaker, what can historians learn from studying coastal batik?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "How foreign trade shaped the unique style of Pekalongan batik.",
+                        "Strict royal rules on wearing batik in Yogyakarta and Solo.",
+                        "Step-by-step instructions for making natural textile dyes.",
+                        "The decline of ancient port cities along Java's northern coast."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u1-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Local kings ordered artisans to copy European paintings.",
+                        "Artisans interacted with international traders and faced no strict royal restrictions.",
+                        "Natural brown dyes were unavailable near the northern coast.",
+                        "Foreign merchants banned traditional Javanese patterns."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u1-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Chinese phoenix motifs.",
+                        "European flower bouquets.",
+                        "The Jlamprang pattern.",
+                        "Coastal wave patterns."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u1-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "How ancient ships were built in northern port towns.",
+                        "The exact prices of imported silk during the colonial era.",
+                        "Why inland cities stopped producing hand-drawn textiles.",
+                        "Centuries of peaceful cultural exchange among different groups."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u1-q4"
+                    }
+                  ]
+                },
+                {
+                  "id": "lc-u2",
+                  "title": "Talk 2 (Questions 5–8): Environmental Science – Mangrove Forests Along the Pantura Coast",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions five through eight. Listen to a lecture in an environmental science class. Speaker (Man): If you've ever traveled along the northern coast of Central Java, you've probably noticed dense green mangrove forests growing right where the land meets the sea. For decades, many coastal communities cleared these trees to make room for fish farms and urban development. However, environmental scientists now recognize that mangroves are one of our strongest natural defenses against coastal erosion and tidal flooding—locally known as rob. Unlike regular trees, mangroves have tangled, stilt-like roots that slow down strong ocean waves and trap sediment, which actually helps build up the shoreline over time. Even better, their underwater root systems serve as safe nurseries for young fish, crabs, and shrimp, directly supporting local fishermen's livelihoods. That's why university student groups and coastal villages have recently teamed up to plant thousands of new mangrove seedlings every year.\nPause: 2\nNarrator: Number five. What is the lecture mainly about?\nPause: 5\nNarrator: Number six. Why were many mangrove forests cleared in the past?\nPause: 5\nNarrator: Number seven. How do mangrove roots help protect the coastline?\nPause: 5\nNarrator: Number eight. How do mangroves benefit local fishermen?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "How to build profitable fish farms along the northern coast.",
+                        "The ecological and protective benefits of coastal mangrove forests.",
+                        "Different species of shrimp found in Central Java's rivers.",
+                        "Why university students avoid visiting flooded coastal areas."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u2-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "To build fish farms and expand urban areas.",
+                        "To prevent the spread of tree diseases to nearby farms.",
+                        "Because their tangled roots blocked fishing boats.",
+                        "To harvest timber for building large ocean ships."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u2-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "By absorbing salt water and turning it into fresh water.",
+                        "By blocking sunlight from warming the ocean surface.",
+                        "By slowing down ocean waves and trapping sediment.",
+                        "By attracting large whales away from shallow beaches."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u2-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Their leaves are used to weave durable fishing nets.",
+                        "Their underwater roots provide safe nurseries for young marine animals.",
+                        "Their wood is ideal for repairing wooden fishing boats.",
+                        "They keep storms from forming over the Java Sea."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u2-q4"
+                    }
+                  ]
+                },
+                {
+                  "id": "lc-u3",
+                  "title": "Talk 3 (Questions 9–12): Digital Humanities – Using AI to Preserve Ancient Manuscripts",
+                  "audioUrl": "",
+                  "script": "Narrator: Questions nine through twelve. Listen to a talk in a digital humanities seminar. Speaker (Woman): Across Indonesia, thousands of centuries-old manuscripts written on palm leaves—known as lontar—and traditional tree-bark paper are stored in local museums, Islamic boarding schools, and family collections. These texts contain priceless records of traditional medicine, local history, astronomy, and poetry. Unfortunately, tropical humidity and insects constantly threaten to destroy these fragile pages before scholars can read them. Today, researchers are turning to artificial intelligence to speed up preservation. First, high-resolution scanners capture digital images of each fragile page without touching the surface. Then, specialized AI software trained on ancient scripts like Pegon and Kawi automatically recognizes faded handwriting and transcribes it into searchable digital text. While human philologists still need to double-check the translations for cultural context, this technology cuts down transcription time from years to just a few weeks, opening up ancient wisdom to modern students everywhere.\nPause: 2\nNarrator: Number nine. What is the main purpose of the talk?\nPause: 5\nNarrator: Number ten. What threatens the physical survival of ancient Indonesian manuscripts?\nPause: 5\nNarrator: Number eleven. What role does AI software play in the preservation process?\nPause: 5\nNarrator: Number twelve. According to the speaker, why are human scholars still needed?",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "",
+                      "o": [
+                        "To explain how artificial intelligence helps preserve and transcribe ancient manuscripts.",
+                        "To teach students how to make traditional paper from tree bark.",
+                        "To compare ancient astronomy with modern space exploration.",
+                        "To encourage museums to lock away fragile palm-leaf books."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u3-q1"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "Frequent earthquakes in mountainous regions.",
+                        "Excessive exposure to bright camera flashes.",
+                        "Tropical humidity and damage from insects.",
+                        "Lack of storage space in university libraries."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u3-q2"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "It repairs torn palm leaves using synthetic glue.",
+                        "It recognizes faded ancient scripts and converts them into digital text.",
+                        "It translates modern books into ancient Kawi poetry.",
+                        "It controls the temperature inside museum storage rooms."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u3-q3"
+                    },
+                    {
+                      "q": "",
+                      "o": [
+                        "To operate the high-resolution scanning machines.",
+                        "To collect manuscripts from overseas museums.",
+                        "To design new fonts for modern digital textbooks.",
+                        "To verify the translations for accurate cultural context."
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "Long talk",
+                      "id": "lc-u3-q4"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2803,7 +3757,399 @@
               "title": "Part A — Structure",
               "directions": "Questions 1–15 are incomplete sentences. Choose the one word or phrase that best completes the sentence.",
               "target": 15,
-              "units": []
+              "units": [
+                {
+                  "id": "sa-u1",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The newly inaugurated university auditorium, _____ more than two thousand students during graduation ceremonies, features modern acoustic panels.",
+                      "o": [
+                        "it accommodates",
+                        "which accommodates",
+                        "accommodates",
+                        "accommodated"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u1-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u2",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Not only _____ high-speed internet access across all faculties, but the campus library also provides free access to international academic journals.",
+                      "o": [
+                        "the university offers",
+                        "offers the university",
+                        "does the university offer",
+                        "the university does offer"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u2-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u3",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "_____ coastal communities plant mangrove seedlings every rainy season helps reduce tidal flooding along the Pantura shoreline.",
+                      "o": [
+                        "Because",
+                        "That",
+                        "What",
+                        "When"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u3-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u4",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "A comprehensive series of qualitative interviews with local fishermen, together with historical archives from the municipal museum, _____ the core data for her undergraduate thesis.",
+                      "o": [
+                        "forms",
+                        "form",
+                        "are forming",
+                        "have formed"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u4-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u5",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Traditional batik tulis artisans in Setono carefully apply hot wax to cotton fabric before _____ the cloth into natural indigo dye vats.",
+                      "o": [
+                        "immerse",
+                        "immersed",
+                        "immersing",
+                        "they immersing"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u5-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u6",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Heavy monsoon rains delayed the regional train schedule yesterday, _____ dozens of commuting students still arrived on time for their morning lectures.",
+                      "o": [
+                        "so",
+                        "for",
+                        "yet",
+                        "nor"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u6-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u7",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Dr. Hasanuddin, _____ in Islamic jurisprudence and contemporary social ethics, will deliver the keynote speech at next week's national seminar.",
+                      "o": [
+                        "is a leading scholar",
+                        "a leading scholar",
+                        "who a leading scholar",
+                        "leading scholar he is"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u7-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u8",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The student entrepreneurship committee has not yet decided _____ to hold the annual culinary bazaar indoors or in the open courtyard.",
+                      "o": [
+                        "either",
+                        "neither",
+                        "whether",
+                        "both"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u8-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u9",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "_____ carefully preserved inside climate-controlled museum cabinets, ancient palm-leaf manuscripts can easily deteriorate due to tropical humidity.",
+                      "o": [
+                        "Unless",
+                        "Despite",
+                        "Because of",
+                        "Otherwise"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u9-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u10",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Many fresh graduates prefer working at creative digital startups because the work environment is flexible, collaborative, and _____.",
+                      "o": [
+                        "innovation",
+                        "innovatively",
+                        "innovative",
+                        "innovate"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u10-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u11",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The upland villages of Petungkriyono, _____ rare Javanese gibbons still inhabit the dense rainforest canopy, attract ecological researchers from around the world.",
+                      "o": [
+                        "which",
+                        "where",
+                        "that",
+                        "whose"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u11-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u12",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Rarely _____ such enthusiastic student participation in campus environmental clean-up campaigns as we witnessed this semester.",
+                      "o": [
+                        "we have seen",
+                        "have we seen",
+                        "we saw",
+                        "seen have we"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u12-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u13",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Researchers analyzing coastal erosion patterns discovered _____ played a major role in stabilizing the shoreline over the past decade.",
+                      "o": [
+                        "how mangrove restoration",
+                        "mangrove restoration",
+                        "that mangrove restoration",
+                        "what mangrove restoration"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u13-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u14",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "_____ its distinct coastal motifs and bright natural colors, Pekalongan batik has gained strong recognition in international sustainable fashion markets.",
+                      "o": [
+                        "Because",
+                        "Although",
+                        "Due to",
+                        "Since"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u14-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u15",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Neither the faculty advisors nor the student event organizer _____ aware that the guest speaker's flight had been rescheduled.",
+                      "o": [
+                        "were",
+                        "was",
+                        "have been",
+                        "are"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u15-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u16",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The digital humanities workshop aims to train undergraduate students in scanning fragile historical texts, transcribing ancient scripts, and _____ searchable online archives.",
+                      "o": [
+                        "build",
+                        "built",
+                        "building",
+                        "to build"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u16-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sa-u17",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Had the student research team submitted their grant proposal one day earlier, they _____ eligible for the priority funding round.",
+                      "o": [
+                        "will be",
+                        "would be",
+                        "would have been",
+                        "had been"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sa-u17-q1"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "sb",
@@ -2811,7 +4157,537 @@
               "title": "Part B — Written Expression",
               "directions": "Each sentence has four underlined parts, marked (A) to (D). Choose the one underlined part that must be changed for the sentence to be correct.",
               "target": 25,
-              "units": []
+              "units": [
+                {
+                  "id": "sb-u1",
+                  "title": "Unit 1",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Many coastal __artisans__ in Pekalongan still rely on __tradition__ hand-carved copper stamps __to apply__ hot wax __onto__ cotton cloth.",
+                      "o": [
+                        "artisans",
+                        "tradition",
+                        "to apply",
+                        "onto"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u1-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u2",
+                  "title": "Unit 2",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The university library __provides__ students with __many__ useful __informations__ regarding international __scholarship__ opportunities.",
+                      "o": [
+                        "provides",
+                        "many",
+                        "informations",
+                        "scholarship"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u2-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u3",
+                  "title": "Unit 3",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Every student __participating__ in the rural community service program __must submit__ __their__ final field report __before__ Friday afternoon.",
+                      "o": [
+                        "participating",
+                        "must submit",
+                        "their",
+                        "before"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u3-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u4",
+                  "title": "Unit 4",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Although the morning commute __along__ the northern highway can be __exhausted__, many students prefer __living__ at home __with__ their families.",
+                      "o": [
+                        "along",
+                        "exhausted",
+                        "living",
+                        "with"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u4-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u5",
+                  "title": "Unit 5",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Among all the __historic__ batik motifs displayed at the museum, the Jlamprang pattern is __widely__ considered __the more__ culturally __significant__.",
+                      "o": [
+                        "historic",
+                        "widely",
+                        "the more",
+                        "significant"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u5-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u6",
+                  "title": "Unit 6",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Undergraduate researchers __who__ conduct field interviews __in__ remote mountain villages often __does__ extensive preparation __beforehand__.",
+                      "o": [
+                        "who",
+                        "in",
+                        "does",
+                        "beforehand"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u6-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u7",
+                  "title": "Unit 7",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The guest lecturer __explained__ that preserving ancient palm-leaf manuscripts __requires__ not only __patient__ __but also__ specialized digital equipment.",
+                      "o": [
+                        "explained",
+                        "requires",
+                        "patient",
+                        "but also"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u7-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u8",
+                  "title": "Unit 8",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "__Because__ the rapid expansion of digital banking, small culinary __vendors__ around the campus now __accept__ cashless payments __via__ QR codes.",
+                      "o": [
+                        "Because",
+                        "vendors",
+                        "accept",
+                        "via"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u8-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u9",
+                  "title": "Unit 9",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The faculty __committee__ decided to postpone __to announce__ the winner of the annual essay competition __until__ all judges __had submitted__ their scores.",
+                      "o": [
+                        "committee",
+                        "to announce",
+                        "until",
+                        "had submitted"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u9-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u10",
+                  "title": "Unit 10",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "__Despite__ of heavy coastal rains __throughout__ the week, the student outdoor theater festival __attracted__ hundreds of enthusiastic __spectators__.",
+                      "o": [
+                        "Despite",
+                        "throughout",
+                        "attracted",
+                        "spectators"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u10-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u11",
+                  "title": "Unit 11",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Local environmental activists __have planted__ over five __thousands__ mangrove seedlings __along__ the eroded coastline __since__ last year.",
+                      "o": [
+                        "have planted",
+                        "thousands",
+                        "along",
+                        "since"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u11-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u12",
+                  "title": "Unit 12",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "A __number__ of graduate students __is__ currently assisting the professor __with__ her longitudinal study __on__ coastal economic resilience.",
+                      "o": [
+                        "number",
+                        "is",
+                        "with",
+                        "on"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u12-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u13",
+                  "title": "Unit 13",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Before __entering__ the microbiology laboratory, all freshmen __must put__ on protective lab coats and __tie__ back __loose__ hairs.",
+                      "o": [
+                        "entering",
+                        "must put",
+                        "tie",
+                        "loose"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u13-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u14",
+                  "title": "Unit 14",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The newly __published__ sociology textbook provides __a__ insightful analysis __of__ youth entrepreneurship __in__ secondary Indonesian cities.",
+                      "o": [
+                        "published",
+                        "a",
+                        "of",
+                        "in"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u14-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u15",
+                  "title": "Unit 15",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "In addition to __teaching__ undergraduate courses, Professor Rahmat __is__ also responsible __of__ supervising the university's __cultural__ research center.",
+                      "o": [
+                        "teaching",
+                        "is",
+                        "of",
+                        "cultural"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u15-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u16",
+                  "title": "Unit 16",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Neither the student council __president__ nor the committee members __was__ able to attend the __emergency__ meeting __yesterday__ morning.",
+                      "o": [
+                        "president",
+                        "was",
+                        "emergency",
+                        "yesterday"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u16-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u17",
+                  "title": "Unit 17",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Tourism officials __hope__ that improving public transportation __to__ the Petungkriyono highlands will attract __much__ more domestic __visitors__.",
+                      "o": [
+                        "hope",
+                        "to",
+                        "much",
+                        "visitors"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u17-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u18",
+                  "title": "Unit 18",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "When __writing__ an academic literature review, students should avoid __to copy__ sentences directly from sources without __proper__ __citation__.",
+                      "o": [
+                        "writing",
+                        "to copy",
+                        "proper",
+                        "citation"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u18-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u19",
+                  "title": "Unit 19",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The workshop __aims__ to help young artisans __make__ better use of social media platforms __for__ promote their __eco-friendly__ textiles.",
+                      "o": [
+                        "aims",
+                        "make",
+                        "for",
+                        "eco-friendly"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u19-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u20",
+                  "title": "Unit 20",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "Unlike __another__ coastal towns in Central Java, Pekalongan __developed__ a unique textile industry __influenced__ by centuries of __maritime__ trade.",
+                      "o": [
+                        "another",
+                        "developed",
+                        "influenced",
+                        "maritime"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u20-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u21",
+                  "title": "Unit 21",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "By the time the keynote speaker __arrived__ at the auditorium, the organizing committee __has already distributed__ all the seminar __booklets__ to the __audience__.",
+                      "o": [
+                        "arrived",
+                        "has already distributed",
+                        "booklets",
+                        "audience"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u21-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u22",
+                  "title": "Unit 22",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The municipal government __encourages__ local factories __to install__ modern wastewater filtration systems __so that__ river pollution can be __significant__ reduced.",
+                      "o": [
+                        "encourages",
+                        "to install",
+                        "so that",
+                        "significant"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u22-q1"
+                    }
+                  ]
+                },
+                {
+                  "id": "sb-u23",
+                  "title": "",
+                  "audioUrl": "",
+                  "script": "",
+                  "passage": "",
+                  "note": "",
+                  "questions": [
+                    {
+                      "q": "The local historian __which__ documented the oral traditions __of__ northern coastal fishing villages __received__ a national award __last month__.",
+                      "o": [
+                        "which",
+                        "of",
+                        "received",
+                        "last month"
+                      ],
+                      "a": -1,
+                      "e": "",
+                      "topic": "",
+                      "id": "sb-u23-q1"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
