@@ -47,6 +47,9 @@ h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0 3px;letter-spacing:.5px}
 .session-card .icon{width:30px;height:30px;border-radius:10px;background:#eaf1fd;display:grid;place-items:center;font-size:21px;margin-bottom:13px}
 .session-card.green .icon{background:#e6f5f0}.session-card.amber .icon{background:#fff3e3}.session-card.purple .icon{background:#f1ebfb}.session-card.red .icon{background:#fdecea}
 .session-card h3{font-size:14px;margin:0 0 7px}.session-card p{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.cards .session-card{display:flex;flex-direction:column}
+.cards .session-card p{flex:1} 
+.cards .session-card .btn{align-self:flex-start}
 .btn{border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:750;background:var(--red);color:white;text-decoration:none;display:inline-block}
 .btn:hover{filter:brightness(.94)}.btn.secondary{background:#eef1f6;color:#435067}.btn.small{padding:8px 11px}.btn:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
