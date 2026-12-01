@@ -19,6 +19,7 @@ label .opt{font-weight:500;color:#8993a4;font-size:11.5px}
 input[type=text],input:not([type]){width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
 input:focus{outline:2px solid #981f3433;border-color:var(--red)}
 input[readonly]{background:#f1f3f8;color:#536075;cursor:not-allowed}
+.uc{font-size:12px;font-weight:700;min-height:1em}.uc.ok{color:#1c7a45}.uc.no{color:#c0243b}.uc.wait{color:#8993a4;font-weight:500}
 .hint{font-size:11.5px;font-weight:500;color:#8993a4}
 button{border:0;border-radius:10px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--red);color:#fff;cursor:pointer}
 button:hover{background:var(--red-dark)}button:disabled{opacity:.6;cursor:wait}
@@ -48,8 +49,8 @@ function render(){
  var h='<h1>'+esc(cfg.title)+'</h1><p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>';
  cfg.fields.forEach(function(f){
   var id="f-"+f.key,lab=esc(f.label)+(f.required?' <span class="req">*</span>':' <span class="opt">(opsional)</span>');
-  var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' inputmode="numeric" pattern="[0-9]*" maxlength="20"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"'));
-  h+='<label for="'+id+'"><span>'+lab+'</span><input id="'+id+'" data-k="'+esc(f.key)+'"'+attr+'>'+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+'</label>';
+  var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' inputmode="numeric" pattern="[0-9]*" maxlength="20"':(f.key==="username"?' autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"')));
+  h+='<label for="'+id+'"><span>'+lab+'</span><input id="'+id+'" data-k="'+esc(f.key)+'"'+attr+'>'+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+(f.key==="username"?'<span class="uc" id="uc" aria-live="polite"></span>':'')+'</label>';
  });
  h+='<div class="hp" aria-hidden="true"><label>Website<input id="hp" tabindex="-1" autocomplete="off"></label></div><button type="submit" id="go">Daftar</button></form>';
  card.innerHTML=h;
@@ -60,7 +61,26 @@ function render(){
  }
  var nim=document.getElementById("f-nim");
  if(nim)nim.addEventListener("input",function(){var v=nim.value.replace(/\D/g,"");if(v!==nim.value)nim.value=v;});
+ var un=document.getElementById("f-username");
+ if(un)un.addEventListener("input",function(){var v=un.value.replace(/\s/g,"");if(v!==un.value)un.value=v;unCheck(v);});
  document.getElementById("f").addEventListener("submit",submit);
+}
+/* cek ketersediaan username ke server (ditunda 500 ms setelah berhenti mengetik) */
+var unT=0,unSeq=0,unOk=null,UNRE=/^[A-Za-z0-9._-]{3,30}$/;
+function unShow(c,t){var e=document.getElementById("uc");if(e){e.className="uc "+c;e.textContent=t;}}
+function unCheck(v){
+ clearTimeout(unT);unOk=null;
+ if(!v){unShow("","");return;}
+ if(!UNRE.test(v)){unShow("no",v.length<3?"Minimal 3 karakter.":"Hanya huruf, angka, titik, garis bawah, dan strip (maks. 30).");return;}
+ unShow("wait","Memeriksa ketersediaan…");
+ var my=++unSeq;
+ unT=setTimeout(function(){
+  L.api("regCheckUser",{user:v}).then(function(j){
+   if(my!==unSeq)return;
+   unOk=!!j.available;
+   unShow(j.available?"ok":"no",j.available?"✓ Username tersedia":(j.error||"Username sudah dipakai."));
+  }).catch(function(e){if(my!==unSeq)return;unOk=null;unShow("wait","Belum bisa memeriksa sekarang; akan diperiksa lagi saat Daftar.");});
+ },500);
 }
 function showErr(m){var e=document.getElementById("err");e.textContent=m;e.style.display=m?"block":"none";if(m)e.scrollIntoView({block:"center",behavior:"smooth"});}
 function submit(ev){
@@ -74,9 +94,11 @@ function submit(ev){
  });
  if(missing)return showErr(missing);
  if(!/^\d{6,20}$/.test(f.nim||""))return showErr("NIM harus berupa angka 6–20 digit, tanpa spasi.");
+ if(!UNRE.test(f.username||""))return showErr("Username 3–30 karakter: huruf, angka, titik, garis bawah, atau strip (tanpa spasi).");
+ if(unOk===false)return showErr("Username sudah dipakai. Pilih username lain.");
  var btn=document.getElementById("go");btn.disabled=true;btn.textContent="Mendaftarkan…";
  L.api("register",{f:f,hp:document.getElementById("hp").value}).then(function(j){
-  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.nim)+'</b><br>Password awal: <b>'+esc(j.user||f.nim)+'</b> (sama dengan NIM)</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
+  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.username)+'</b><br>Password awal: <b>'+esc(f.nim)+'</b> (sama dengan NIM)</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
  }).catch(function(e){btn.disabled=false;btn.textContent="Daftar";showErr(e.message||"Pendaftaran gagal. Coba lagi.");});
 }
 L.api("regGetConfig").then(function(j){cfg=j.config;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});

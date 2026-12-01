@@ -730,22 +730,22 @@ function loadReg(){
 }
 function regUrl(){return new URL("daftar.html",location.href).href;}
 function vRegister(){
- const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dan password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
  if(!REG){
   $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
   return;
  }
- const core=k=>k==="name"||k==="nim";
+ const core=k=>k==="name"||k==="nim"||k==="username";
  const rows=REG.fields.map((f,i)=>`<div class="box" style="padding:12px;margin-bottom:10px" data-i="${i}">
   <div class="grid2"><label>Label<input data-k="label" value="${esc(f.label)}" maxlength="60"></label><label>Petunjuk (opsional)<input data-k="hint" value="${esc(f.hint||"")}" maxlength="120"></label></div>
   <div class="row" style="margin-top:8px;align-items:center;gap:12px;flex-wrap:wrap">
    <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="required" style="width:auto" ${f.required?"checked":""} ${core(f.key)?"disabled":""}> Wajib diisi</label>
-   ${core(f.key)?'<span class="hint">Nama &amp; NIM selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
+   ${core(f.key)?'<span class="hint">Nama, NIM &amp; Username selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
    <input data-k="value" value="${esc(f.value||"")}" placeholder="Isi tetap, mis. UIN Gusdur" maxlength="100" style="max-width:220px" ${f.locked?"":"disabled"}>`}
    <span style="margin-left:auto" class="row"><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:-1" ${i===0?"disabled":""}>↑</button><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:1" ${i===REG.fields.length-1?"disabled":""}>↓</button>${core(f.key)?"":`<button type="button" class="btn danger small" data-act="regDel" data-id="${i}">Hapus</button>`}</span>
   </div></div>`).join("");
- const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
+ const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.user)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
  $("#view").innerHTML=head+
  `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
   <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button></div>
@@ -757,9 +757,9 @@ function vRegister(){
   <label>Pesan setelah berhasil daftar<textarea id="rg-done" rows="2" maxlength="400">${esc(REG.done)}</textarea></label>
   <div id="rg-fields">${rows}</div>
   <div class="row"><button class="btn secondary small" data-act="regAdd">＋ Tambah isian</button><button class="btn" data-act="regSave">Simpan template</button></div></div>
-  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dan password awal = NIM. NIM harus angka 6–20 digit.</p></div>
+  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dipilih mahasiswa sendiri (3–30 karakter, belum dipakai akun lain), password awal = NIM. NIM harus angka 6–20 digit dan hanya boleh mendaftar satu kali.</p></div>
  <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
-  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="6" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
+  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>USERNAME</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="7" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
  try{const cv=qrCanvas(regUrl(),"Daftar Lumina");cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
  const v=$("#view");
  v.oninput=v.onchange=e=>{
@@ -905,7 +905,7 @@ qDel(id){
  regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
  regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina").toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
  regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
- regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
+ regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim"||f.key==="username")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
  regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},
  regSave(_id,btn){
   const bad=REG.fields.find(f=>!String(f.label||"").trim());if(bad){alert("Label setiap isian tidak boleh kosong.");return;}
