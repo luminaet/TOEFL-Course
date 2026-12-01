@@ -8,6 +8,39 @@ var ex=null,examCfg=null,view="";
 var $=function(id){return document.getElementById(id);};
 var isAdmin=function(){return !!me&&me.role==="admin";};
 
+/* ---------- pengacakan soal per akun ----------
+   Setiap kali mahasiswa memulai ujian (Start / Start over / Retake) dibuat "seed" acak baru.
+   Seed disimpan di data ujian yang berjalan, jadi Resume / refresh tidak mengubah urutan.
+   Jawaban tetap disimpan dengan indeks pilihan ASLI, sehingga penilaian di server tidak berubah.
+   Ubah true/false di bawah untuk mematikan salah satu jenis pengacakan. */
+var SHUF={units:true,questions:true,options:true};
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuf(a,rnd){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newSeed(){return (Math.floor(Math.random()*2147483646)+1);}
+/* Pilihan yang saling merujuk ("all of the above", "A and B") tidak diacak */
+function refsOptions(o){return o.some(function(x){return /(all|none|neither|both)\s+of\s+the\s+above/i.test(x)||/\b(both|neither)\s+\(?[A-D]\)?\s+and\s+\(?[A-D]\)?/i.test(x)||/\b[A-D]\s+(and|&)\s+[A-D]\b/.test(x)||/\boption\s+[A-D]\b/i.test(x);});}
+function optionPerm(it,seed){
+ var id=[0,1,2,3];
+ if(!SHUF.options||it.partType==="error"||it.q.o.length!==4||it.q.o.some(function(x){return !x;})||refsOptions(it.q.o))return id;
+ return shuf(id,rng(hashStr(seed+"|"+it.id)));
+}
+/* Salinan level dengan urutan diacak. Aturan:
+   - Structure & Written Expression: soal diacak (dilepas dari unit).
+   - Listening & Reading: urutan UNIT diacak; soal tetap di dalam unitnya dan urutannya dijaga. */
+function shuffledLevel(lv,seed){
+ var c=JSON.parse(JSON.stringify(lv));
+ X.SECS.forEach(function(sec){c.sections[sec].parts.forEach(function(p){
+  var rnd=rng(hashStr(seed+"|"+p.id));
+  if(SHUF.questions&&(p.type==="structure"||p.type==="error")){
+   var qs=[];p.units.forEach(function(u){u.questions.forEach(function(q){qs.push(q);});});
+   p.units=shuf(qs,rnd).map(function(q){return {id:q.id+"-s",title:"",audioUrl:"",script:"",passage:"",note:"",questions:[q]};});
+  }else if(SHUF.units)p.units=shuf(p.units,rnd);
+ });});
+ return c;
+}
+function permOf(it){return (ex&&ex.perm&&ex.perm[it.id])||[0,1,2,3];}
+
 /* ---------- gaya & wadah ---------- */
 var css=document.createElement("style");
 css.textContent=
@@ -17,6 +50,7 @@ css.textContent=
 ".ex-nav{position:sticky;top:160px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;max-height:calc(100vh - 180px);overflow:auto}"+
 ".ex-nav h4{margin:10px 0 6px;font-size:12px}.ex-nav h4:first-child{margin-top:0}"+
 ".qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}"+
+".ex-tog{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.ex-tog:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}.ex-tog .chev{font-size:12px;color:#8993a4;transition:transform .15s}.ex-tog[aria-expanded=false] .chev{transform:rotate(-90deg)}"+
 ".qb{border:1px solid var(--line);background:#fff;border-radius:7px;height:30px;font-size:11.5px;font-weight:700;color:#536075;padding:0;position:relative}"+
 ".qb.a{background:#e6f5f0;border-color:#83c9ad;color:var(--green)}.qb.f:after{content:'';position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#e0243f}.qb.c{outline:2px solid var(--red);outline-offset:1px}"+
 ".ex-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:10px}.ex-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;border:1px solid #0002}"+
@@ -107,7 +141,7 @@ function numberLines(){
 window.addEventListener("resize",function(){if(ex&&!ex.done)numberLines();});
 function curUnit(){return ex.flat.units[ex.idx];}
 function answeredCount(sc){return ex.flat.qs.filter(function(q){return (!sc||q.section===sc)&&ex.answers[q.id]!=null;}).length;}
-function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:ex.idx,startedAt:ex.startedAt,endAt:ex.endAt});}
+function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{seed:ex.seed,answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:ex.idx,startedAt:ex.startedAt,endAt:ex.endAt});}
 function discardEx(){if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
 
 /* ---------- beranda Pre-Test ---------- */
@@ -158,8 +192,12 @@ function introHTML(lv){
 /* ---------- membangun & menjalankan ujian ---------- */
 function buildEx(level,saved){
  if(ex){clearInterval(ex.timer);stopAudio();}
- var cfg=examCfg,flat=X.flatten(cfg.levels[level]),now=Date.now();
- ex={level:level,cfg:cfg,flat:flat,answers:{},flags:{},plays:{},idx:0,startedAt:now,endAt:now+cfg.settings.totalMinutes*60000,preview:isAdmin(),done:false,user:me?me.user:"",timer:null,audio:null,playing:false,result:null};
+ var cfg=examCfg,now=Date.now(),preview=isAdmin();
+ /* seed: ujian baru = acak baru; ujian yang dilanjutkan = seed lama; data lama tanpa seed & pratinjau admin = urutan asli */
+ var seed=saved?(Number(saved.seed)||0):(preview?0:newSeed());
+ var flat=X.flatten(seed?shuffledLevel(cfg.levels[level],seed):cfg.levels[level]),perm={};
+ if(seed)flat.qs.forEach(function(it){perm[it.id]=optionPerm(it,seed);});
+ ex={level:level,cfg:cfg,flat:flat,seed:seed,perm:perm,answers:{},flags:{},plays:{},idx:0,startedAt:now,endAt:now+cfg.settings.totalMinutes*60000,preview:preview,done:false,user:me?me.user:"",timer:null,audio:null,playing:false,result:null};
  if(saved){ex.answers=saved.answers||{};ex.flags=saved.flags||{};ex.plays=saved.plays||{};ex.idx=Math.min(Number(saved.idx)||0,Math.max(0,flat.units.length-1));ex.startedAt=saved.startedAt||now;ex.endAt=saved.endAt||ex.endAt;}
 }
 function startTimer(){clearInterval(ex.timer);ex.timer=setInterval(tick,1000);tick();}
@@ -199,7 +237,7 @@ function renderUnit(){
  h+=un.qs.map(function(it){
   var a=ex.answers[it.id];
   return '<article class="question" id="exq-'+it.gi+'"><div class="q-meta">Question '+it.num+' · '+m.short+'</div>'+(it.q.q?'<div class="q-text">'+qHTML(it)+'</div>':'')+'<div class="options">'+
-   it.q.o.map(function(o,j){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[j]+". "+fmt(esc(o))+'</span></label>';}).join("")+
+   permOf(it).map(function(j,k){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+'</span></label>';}).join("")+
    '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+'</div></article>';
  }).join("");
  var last=ex.idx===ex.flat.units.length-1;
@@ -211,7 +249,8 @@ function renderNav(){
  var un=curUnit(),cur={};un.qs.forEach(function(q){cur[q.id]=1;});
  var h=X.SECS.map(function(s){
   var list=ex.flat.qs.filter(function(q){return q.section===s;});if(!list.length)return "";
-  return '<h4>'+X.META[s].ico+' '+X.META[s].short+' · '+answeredCount(s)+'/'+list.length+'</h4><div class="qgrid">'+list.map(function(q){return '<button type="button" class="qb'+(ex.answers[q.id]!=null?" a":"")+(ex.flags[q.id]?" f":"")+(cur[q.id]?" c":"")+'" data-xact="jump" data-id="'+q.gi+'" title="Question '+q.num+'">'+q.num+'</button>';}).join("")+'</div>';
+  ex.collapsed=ex.collapsed||{};var open=!ex.collapsed[s];
+  return '<h4><button type="button" class="ex-tog" data-xact="togsec" data-id="'+s+'" aria-expanded="'+open+'" title="'+(open?"Hide":"Show")+' question numbers"><span>'+X.META[s].ico+' '+X.META[s].short+' · '+answeredCount(s)+'/'+list.length+'</span><span class="chev" aria-hidden="true">▾</span></button></h4>'+(open?'<div class="qgrid">'+list.map(function(q){return '<button type="button" class="qb'+(ex.answers[q.id]!=null?" a":"")+(ex.flags[q.id]?" f":"")+(cur[q.id]?" c":"")+'" data-xact="jump" data-id="'+q.gi+'" title="Question '+q.num+'">'+q.num+'</button>';}).join("")+'</div>':"");
  }).join("");
  $("ex-nav").innerHTML=h+'<div class="ex-legend"><span><i style="background:#e6f5f0"></i>Answered</span><span><i style="background:#fff"></i>Not answered</span><span><i style="background:#e0243f"></i>Flagged</span></div>';
  var tot=ex.flat.qs.length,pr=$("ex-prog"),an=answeredCount();if(pr)pr.innerHTML='<span class="pg-long">· answered '+an+' of '+tot+'</span><span class="pg-short">'+an+'/'+tot+'</span>';
@@ -318,7 +357,7 @@ function reviewHTML(){
   un.qs.forEach(function(it){
    var a=ex.answers[it.id];
    h+='<div style="margin:10px 0"><div class="q-text" style="margin-bottom:6px">'+it.num+'. '+(it.q.q?qHTML(it):'<i>(question read in the audio)</i>')+'</div><div class="options">'+
-    it.q.o.map(function(o,j){var c=j===it.q.a?"correct":(a===j?"wrong":"");return '<div class="option '+c+'"><span>'+"ABCD"[j]+". "+fmt(esc(o))+(j===it.q.a?" ✓":"")+(a===j?" (your answer)":"")+'</span></div>';}).join("")+
+    permOf(it).map(function(j,k){var c=j===it.q.a?"correct":(a===j?"wrong":"");return '<div class="option '+c+'"><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+(j===it.q.a?" ✓":"")+(a===j?" (your answer)":"")+'</span></div>';}).join("")+
     '</div><div class="explanation show"><strong>'+(a===it.q.a?"Correct.":a==null?"Unanswered.":"Incorrect.")+'</strong> '+(it.q.e?fmt(esc(it.q.e)):"<i>Explanation has not been added yet.</i>")+'</div></div>';
   });
   h+='</div>';
@@ -355,6 +394,7 @@ function handle(e){
  else if(a==="prev")go(ex.idx-1);
  else if(a==="next")go(ex.idx+1);
  else if(a==="jump"){var it=ex.flat.qs[Number(id)];go(it.unit.idx);setTimeout(function(){var el=$("exq-"+it.gi);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},60);}
+ else if(a==="togsec"){ex.collapsed=ex.collapsed||{};ex.collapsed[id]=!ex.collapsed[id];renderNav();}
  else if(a==="flag"){ex.flags[id]=!ex.flags[id];if(!ex.flags[id])delete ex.flags[id];persist();b.classList.toggle("on",!!ex.flags[id]);b.textContent="⚑ "+(ex.flags[id]?"Flagged":"Flag for review");renderNav();}
  else if(a==="clear"){delete ex.answers[id];persist();renderUnit();}
  else if(a==="submit"){

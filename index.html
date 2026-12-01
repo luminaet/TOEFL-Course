@@ -939,6 +939,12 @@ function boot(fresh){
  });
 }
 window.addEventListener("focus",()=>{if(me&&cms)renderAlert();});
+/* setelah data dipulihkan dari server, tampilkan ulang halaman yang sedang terbuka */
+window.addEventListener("lumina-restored",()=>{try{
+ renderAlert();
+ const cur=[...document.querySelectorAll(".page")].find(p=>!p.classList.contains("hidden"));
+ if(cur&&R[cur.id]&&cur.id!=="exam"&&cur.id!=="run")R[cur.id]();
+}catch(e){}});
 /* login lewat QR: index.html?qr=KODE (kode dibuang dari alamat setelah dibaca) */
 (function(){
  const m=location.search.match(/[?&]qr=([0-9a-f]{64})/);

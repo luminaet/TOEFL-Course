@@ -478,7 +478,33 @@ function flushOut(user){
  }).catch(function(e){flushing=false;schedFlush(user,e&&e.api?600000:60000);});
 }
 /* dicek berkala: begitu ada sesi mahasiswa (termasuk tepat setelah login), progres lama + antrean langsung dikirim */
-function autoFlush(){var s=getSession();if(s&&s.role==="student")flushOut(s.user);}
+/* pemulihan: progres + hasil Pre-Test milik sendiri diambil dari server lalu digabung ke browser (sekali per sesi login) */
+function restoreMine(user){
+ if(!canSync(user))return Promise.resolve();
+ var fk="luminaRestored:"+user;try{if(sessionStorage.getItem(fk))return Promise.resolve();sessionStorage.setItem(fk,"1");}catch(e){}
+ return api("myProgress").then(function(j){
+  var p={since:0,visits:[],acts:[],attempts:[]};
+  (j.rows||[]).forEach(function(r){
+   var ts=r[0],kind=r[2],ak=r[3],skill=r[4],sec=r[5],lv=r[6];
+   if(!p.since||ts<p.since)p.since=ts;
+   if(kind==="visit")p.visits.push({skill:skill,ts:ts});
+   else if(kind==="act")p.acts.push({k:sec,ref:skill,ts:ts});
+   else if(kind==="attempt")p.attempts.push({kind:ak==="pretest"?"pretest":"skill",skill:skill,section:sec,level:lv,score:r[7],total:r[8],pct:r[9],ts:ts,answered:r[10]});
+  });
+  var cur=loadProg(user),m=mergeProg(cur,cleanProg(p));
+  var changed=m.visits.length!==cur.visits.length||m.acts.length!==cur.acts.length||m.attempts.length!==cur.attempts.length;
+  if(changed)saveProg(user,m);
+  var res=Array.isArray(j.results)?j.results:[];
+  if(res.length){
+   var key="luminaExamRes:"+user,loc=[];try{loc=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}
+   if(!Array.isArray(loc))loc=[];var n0=loc.length;
+   res.forEach(function(r){if(!loc.some(function(x){return x.level===r.level&&Math.abs(x.ts-r.ts)<180000;})){r.restored=true;loc.push(r);}});
+   if(loc.length!==n0){loc.sort(function(a,b){return a.ts-b.ts;});try{localStorage.setItem(key,JSON.stringify(loc.slice(-40)));changed=true;}catch(e){}}
+  }
+  if(changed){try{window.dispatchEvent(new Event("lumina-restored"));}catch(e){}}
+ }).catch(function(){try{sessionStorage.removeItem(fk);}catch(e){}});
+}
+function autoFlush(){var s=getSession();if(s&&s.role==="student")restoreMine(s.user).then(function(){flushOut(s.user);});}
 setTimeout(autoFlush,3000);setInterval(autoFlush,10000);
 function mergeProg(a,b){
  var seenV={},seenA={},out={since:0,acts:[],visits:[],attempts:[]};
