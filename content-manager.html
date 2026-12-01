@@ -956,9 +956,17 @@ qDel(id){
    <label style="display:flex;gap:8px;align-items:center"><input id="am-fv" type="checkbox" style="width:auto" ${!a.expiresAt?"checked":""}> Aktif selamanya (tanpa masa berlaku)</label>
    <label style="display:flex;gap:8px;align-items:center"><input id="am-act" type="checkbox" style="width:auto" ${a.active!==false?"checked":""}> Akun aktif <span class="hint">(hapus centang = dinonaktifkan manual, bukan pembekuan otomatis)</span></label>`}
    ${adm?"":'<div class="box" id="qr-box"><h3>Login lewat QR</h3><div id="qr-body" class="hint">Memuat…</div></div>'}${prof}<div><b style="font-size:12px">Riwayat</b>${hist}</div>
+   ${adm?"":'<div class="box" style="border-color:#f3c5cc;background:#fff8f8"><h3 style="color:#8f2234">Hapus akun</h3><p class="hint">Menghapus akun ini secara permanen beserta profil, foto, dan kode QR-nya. Tidak bisa dibatalkan. Untuk berhenti sementara, cukup hapus centang “Akun aktif”.</p><button class="btn danger small" type="button" id="am-del">🗑 Hapus akun ini</button></div>'}
    <div class="row">${adm?"":'<button class="btn" type="submit">Simpan</button>'}<button class="btn secondary" type="button" id="am-c">Tutup</button></div></form>`,()=>{
    $("#am-c").onclick=closeModal;
    if(!adm)qrPanel(user);
+   if($("#am-del"))$("#am-del").onclick=()=>{
+    const t=prompt("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:");
+    if(t===null)return;
+    if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
+    const b=$("#am-del");b.disabled=true;
+    L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();}).catch(e=>{b.disabled=false;alert(e.message);});
+   };
    if($("#am-re"))$("#am-re").onclick=()=>{const pr=A.accReactivate(user,$("#am-re"));if(pr)pr.then(ok=>{if(ok)closeModal();});};
    if(!adm)$("#am-type").onchange=()=>{const t=$("#am-type").value;$("#am-fv").checked=(t==="dummy");$("#am-exp").value=t==="dummy"?"":new Date(L.defaultExpiry(t)).toISOString().slice(0,10);};
    $("#am-form").onsubmit=e=>{
