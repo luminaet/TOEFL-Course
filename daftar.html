@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#981f34">
+<title>Pendaftaran Akun | Lumina Project</title>
+<style>
+:root{--red:#981f34;--red-dark:#751629;--ink:#20283a;--muted:#697589;--line:#e3e8f0;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;display:grid;place-items:start center;padding:24px 16px}
+.card{width:100%;max-width:480px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:22px 20px;box-shadow:0 10px 30px #26334b14}
+h1{font-size:20px;margin:0 0 6px}
+.intro{font-size:13px;line-height:1.6;color:#536075;margin:0 0 16px}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#344158}
+label .req{color:#c0243b}
+label .opt{font-weight:500;color:#8993a4;font-size:11.5px}
+input[type=text],input:not([type]){width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid #981f3433;border-color:var(--red)}
+input[readonly]{background:#f1f3f8;color:#536075;cursor:not-allowed}
+.hint{font-size:11.5px;font-weight:500;color:#8993a4}
+button{border:0;border-radius:10px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--red);color:#fff;cursor:pointer}
+button:hover{background:var(--red-dark)}button:disabled{opacity:.6;cursor:wait}
+.err{background:#fdecea;color:#8f2234;border:1px solid #f3c5cc;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;display:none}
+.ok{display:grid;gap:12px;text-align:center}
+.ok .big{font-size:42px}
+.cred{background:#f7f8fb;border:1px dashed #cfd6e2;border-radius:12px;padding:12px;text-align:left;font-size:14px;line-height:1.8}
+.cred b{font-variant-numeric:tabular-nums}
+a.btn{display:block;text-decoration:none;text-align:center;border-radius:10px;padding:13px 16px;font-weight:800;background:var(--red);color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.loading{text-align:center;color:#6b7589;padding:20px 0}
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="loading">Memuat formulir…</div></div>
+<script src="lumina-core.js"></script>
+<script>
+(function(){
+"use strict";
+var L=window.Lumina,card=document.getElementById("card"),cfg=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* huruf awal setiap kata menjadi besar (saat mengetik); dirapikan penuh saat selesai mengisi */
+function capInitials(s){return s.replace(/(^|[\s\-.])([a-zà-ɏ])/g,function(m,a,b){return a+b.toUpperCase();});}
+function titleCase(s){return capInitials(s.replace(/\s+/g," ").trim().toLowerCase());}
+function render(){
+ if(!cfg.open){card.innerHTML='<h1>'+esc(cfg.title)+'</h1><p class="intro">Pendaftaran sedang ditutup. Silakan hubungi admin.</p>';return;}
+ var h='<h1>'+esc(cfg.title)+'</h1><p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>';
+ cfg.fields.forEach(function(f){
+  var id="f-"+f.key,lab=esc(f.label)+(f.required?' <span class="req">*</span>':' <span class="opt">(opsional)</span>');
+  var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' inputmode="numeric" pattern="[0-9]*" maxlength="20"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"'));
+  h+='<label for="'+id+'"><span>'+lab+'</span><input id="'+id+'" data-k="'+esc(f.key)+'"'+attr+'>'+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+'</label>';
+ });
+ h+='<div class="hp" aria-hidden="true"><label>Website<input id="hp" tabindex="-1" autocomplete="off"></label></div><button type="submit" id="go">Daftar</button></form>';
+ card.innerHTML=h;
+ var name=document.getElementById("f-name");
+ if(name){
+  name.addEventListener("input",function(){var v=capInitials(name.value);if(v!==name.value){var p=name.selectionStart;name.value=v;try{name.setSelectionRange(p,p);}catch(e){}}});
+  name.addEventListener("blur",function(){name.value=titleCase(name.value);});
+ }
+ var nim=document.getElementById("f-nim");
+ if(nim)nim.addEventListener("input",function(){var v=nim.value.replace(/\D/g,"");if(v!==nim.value)nim.value=v;});
+ document.getElementById("f").addEventListener("submit",submit);
+}
+function showErr(m){var e=document.getElementById("err");e.textContent=m;e.style.display=m?"block":"none";if(m)e.scrollIntoView({block:"center",behavior:"smooth"});}
+function submit(ev){
+ ev.preventDefault();showErr("");
+ var f={},missing="";
+ cfg.fields.forEach(function(fl){
+  var el=document.getElementById("f-"+fl.key),v=(el.value||"").replace(/\s+/g," ").trim();
+  if(fl.key==="name"){v=titleCase(v);el.value=v;}
+  if(fl.required&&!v&&!missing)missing=fl.label+" wajib diisi.";
+  f[fl.key]=v;
+ });
+ if(missing)return showErr(missing);
+ if(!/^\d{6,20}$/.test(f.nim||""))return showErr("NIM harus berupa angka 6–20 digit, tanpa spasi.");
+ var btn=document.getElementById("go");btn.disabled=true;btn.textContent="Mendaftarkan…";
+ L.api("register",{f:f,hp:document.getElementById("hp").value}).then(function(j){
+  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.nim)+'</b><br>Password awal: <b>'+esc(j.user||f.nim)+'</b> (sama dengan NIM)</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
+ }).catch(function(e){btn.disabled=false;btn.textContent="Daftar";showErr(e.message||"Pendaftaran gagal. Coba lagi.");});
+}
+L.api("regGetConfig").then(function(j){cfg=j.config;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
+})();
+</script>
+</body>
+</html>

@@ -173,7 +173,7 @@ const SEC_LABEL={general:"Umum",listening:"Listening",swo:"Structure",reading:"R
 const SEC_FULL={general:"Umum (TOEFL Materials)",listening:"Listening Comprehension",swo:"Structure & Written Expression",reading:"Reading Comprehension"};
 const MAT_CHIPS=["listening","swo","reading","general"];
 const LV={easy:"Mudah (Easy)",medium:"Sedang (Medium)",hard:"Sulit (Hard)"};
-const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["recap","📊","Rekap mahasiswa"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
+const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["recap","📊","Rekap mahasiswa"],["register","📝","Form pendaftaran"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
 const HL=["#fff3a3","#c9f2d9","#ffd3de","#cfe3ff","#ffdcb0"], TC=["#c0192f","#1d6fd0","#15803d","#b45309","#6d28d9"];
 const TAG_COLORS=["","#c0192f","#3979ce","#16866b","#bd7922","#7952b5"];
 const BUL_COLORS=["#c0192f","#e8590c","#bd7922","#2f9e44","#16866b","#3979ce","#7952b5","#d6336c","#495057"];
@@ -283,7 +283,7 @@ function go(t){
  try{history.replaceState(null,"","#"+t);}catch(e){}
 }
 function render(){
- ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,recap:vRecap,settings:vSettings,backup:vBackup})[tab]();
+ ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,recap:vRecap,register:vRegister,settings:vSettings,backup:vBackup})[tab]();
  renderBanner();
 }
 const title=(k,h,p)=>`<div class="page-title"><div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p></div>`;
@@ -528,7 +528,7 @@ function vPretest(){
 
 /* ---------- AKUN ---------- */
 const TL=k=>(L.TYPES[k]||{label:k}).label;
-const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["Dibekukan","bad"]};
+const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["❄️ Dibekukan","bad"]};
 /* Status akun: pakai status dari server (frozen/inactive/expired/active); dibekukan otomatis ditandai frozenAt di sheet. */
 function accSt(a,now){
  const k=(a.role!=="admin"&&a.frozenAt&&(a.status==="frozen"||!a.status))?"frozen":(a.status&&STT[a.status]?a.status:L.accStatus(a,now));
@@ -586,7 +586,7 @@ function vAccounts(){
  const rows=ACC.map(a=>{
   const st=accSt(a,now),frz=st.frz;
   const stTag=`<span class="tag ${st.cls}" ${frz?'title="Dibekukan otomatis karena tidak belajar 5 hari. Hanya admin yang bisa mengaktifkan kembali."':""}>${st.label}</span>`+(frz?`<div class="hint">sejak ${fmtDate(a.frozenAt)}</div>`:(st.waiting?`<div class="hint" style="color:#a15c00">⏳ ${st.days} hari tidak aktif, menunggu pembekuan otomatis</div>`:(st.days!==null&&a.type==="mahasiswa"&&st.k==="active"?`<div class="hint">terakhir aktif ${fmtDate(a.lastActiveAt)}</div>`:"")));
-  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":""}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
+  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":""}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">▶ Aktifkan kembali</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
  }).join("");
  $("#view").innerHTML=title("AKUN & LOGIN","Akun & login web","Jenis akun: Admin, Mahasiswa, Student Plus, Customer (masa berlaku 6 bulan, bisa dibuat selamanya), dan Dummy (hanya melihat). Akun tidak dihapus; akun yang berakhir tetap tercatat dan bisa diperpanjang.")+
  (accErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(accErr)} <button class="btn small" data-act="accReload">Coba lagi</button></div>`:"")+
@@ -722,6 +722,53 @@ function rcCsv(){
 }
 
 /* ---------- PENGATURAN ---------- */
+/* ---------- FORM PENDAFTARAN ---------- */
+let REG=null,REGL=[],regErr="",regBusy=false;
+function loadReg(){
+ regBusy=true;
+ return Promise.all([L.api("regGetConfig"),L.api("regList")]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
+}
+function regUrl(){return new URL("daftar.html",location.href).href;}
+function vRegister(){
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dan password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
+ if(!REG){
+  $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
+  if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
+  return;
+ }
+ const core=k=>k==="name"||k==="nim";
+ const rows=REG.fields.map((f,i)=>`<div class="box" style="padding:12px;margin-bottom:10px" data-i="${i}">
+  <div class="grid2"><label>Label<input data-k="label" value="${esc(f.label)}" maxlength="60"></label><label>Petunjuk (opsional)<input data-k="hint" value="${esc(f.hint||"")}" maxlength="120"></label></div>
+  <div class="row" style="margin-top:8px;align-items:center;gap:12px;flex-wrap:wrap">
+   <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="required" style="width:auto" ${f.required?"checked":""} ${core(f.key)?"disabled":""}> Wajib diisi</label>
+   ${core(f.key)?'<span class="hint">Nama &amp; NIM selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
+   <input data-k="value" value="${esc(f.value||"")}" placeholder="Isi tetap, mis. UIN Gusdur" maxlength="100" style="max-width:220px" ${f.locked?"":"disabled"}>`}
+   <span style="margin-left:auto" class="row"><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:-1" ${i===0?"disabled":""}>↑</button><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:1" ${i===REG.fields.length-1?"disabled":""}>↓</button>${core(f.key)?"":`<button type="button" class="btn danger small" data-act="regDel" data-id="${i}">Hapus</button>`}</span>
+  </div></div>`).join("");
+ const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
+ $("#view").innerHTML=head+
+ `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
+  <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button></div>
+  <p class="hint">Tautan menuju <code>daftar.html</code> di folder yang sama dengan Content Manager. Pastikan file itu sudah diunggah.</p></div></div></div>
+ <div class="box"><h3>Template formulir</h3><div class="form">
+  <label style="display:flex;gap:8px;align-items:center"><input id="rg-open" type="checkbox" style="width:auto" ${REG.open?"checked":""}> Pendaftaran dibuka</label>
+  <label>Judul<input id="rg-title" value="${esc(REG.title)}" maxlength="100"></label>
+  <label>Pengantar<textarea id="rg-intro" rows="2" maxlength="400">${esc(REG.intro)}</textarea></label>
+  <label>Pesan setelah berhasil daftar<textarea id="rg-done" rows="2" maxlength="400">${esc(REG.done)}</textarea></label>
+  <div id="rg-fields">${rows}</div>
+  <div class="row"><button class="btn secondary small" data-act="regAdd">＋ Tambah isian</button><button class="btn" data-act="regSave">Simpan template</button></div></div>
+  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dan password awal = NIM. NIM harus angka 6–20 digit.</p></div>
+ <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
+  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="6" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
+ try{const cv=qrCanvas(regUrl(),"Daftar Lumina");cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
+ const v=$("#view");
+ v.oninput=v.onchange=e=>{
+  const t=e.target,box=t.closest&&t.closest("[data-i]");
+  if(t.id==="rg-open")REG.open=t.checked;else if(t.id==="rg-title")REG.title=t.value;else if(t.id==="rg-intro")REG.intro=t.value;else if(t.id==="rg-done")REG.done=t.value;
+  else if(box&&t.dataset.k){const f=REG.fields[+box.dataset.i],k=t.dataset.k;f[k]=(t.type==="checkbox")?t.checked:t.value;
+   if(k==="locked"){const vi=box.querySelector('[data-k="value"]');if(vi)vi.disabled=!t.checked;}}
+ };
+}
 function vSettings(){
  const s=D.settings;
  $("#view").innerHTML=title("PENGATURAN","Pengaturan belajar","Aturan yang dipakai untuk portofolio dan peringatan mahasiswa.")+
@@ -854,6 +901,18 @@ qDel(id){
   });
  },
  rcReload(){PRG=null;vRecap();},
+ regReload(){REG=null;regErr="";vRegister();},
+ regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
+ regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina").toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
+ regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
+ regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
+ regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},
+ regSave(_id,btn){
+  const bad=REG.fields.find(f=>!String(f.label||"").trim());if(bad){alert("Label setiap isian tidak boleh kosong.");return;}
+  if(REG.fields.some(f=>f.locked&&!String(f.value||"").trim())){alert("Isian yang dikunci harus punya isi tetap.");return;}
+  if(btn)btn.disabled=true;
+  L.api("regSaveConfig",{cfg:REG}).then(j=>{REG=j.config;toast("Template disimpan ✓");vRegister();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
+ },
  accReload(){loadAcc().then(()=>toast("Data akun dimuat ulang"));},
  async accImport(){
   let list=[];
@@ -890,7 +949,7 @@ qDel(id){
   const photo=pf&&pf.photoUrl?`<a class="btn secondary small" href="${esc(pf.photoUrl)}" target="_blank" rel="noopener">🖼 Buka foto di Drive ↗</a>`:(pf&&pf.photo?`<img src="${pf.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:"");
   const prof=pf&&pf.name?`<div class="box"><h3>Profil</h3><div class="row">${photo}</div>
    <div class="sub">${esc(pf.name)}<br>${esc(pf.email)} · ${esc(pf.wa)}<br>Pekerjaan: ${esc(pf.job||"—")} · Semester: ${esc(pf.semester||"—")}</div></div>`:`<p class="hint">Belum ada data profil dari mahasiswa ini.</p>`;
-  const sx=accSt(a,Date.now()),stt=sx.k,frz=(sx.frz&&!adm),stTag=frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${(STT[stt]||STT.active)[1]}">${(STT[stt]||STT.active)[0]}</span>`;
+  const sx=accSt(a,Date.now()),stt=sx.k,frz=(sx.frz&&!adm),stTag=frz?'<span class="tag bad">❄️ Dibekukan</span>':`<span class="tag ${(STT[stt]||STT.active)[1]}">${(STT[stt]||STT.active)[0]}</span>`;
   const stBox=adm?"":`<div class="row" style="align-items:center;gap:10px"><b style="font-size:12px">Status</b>${stTag}${frz?'<button class="btn small" type="button" id="am-re">▶ Aktifkan kembali</button>':""}</div>`;
   modal(`<h3>${esc(a.name)} <span class="hint">(${esc(a.user)})</span></h3><form class="form" id="am-form">${stBox}
    ${adm?'<p class="hint">Akun admin tidak diubah dari sini (ganti password lewat tombol “Ganti password”).</p>':`<div class="grid2"><label>Jenis akun<select id="am-type">${L.TYPE_KEYS.map(k=>`<option value="${k}" ${k===a.type?"selected":""}>${TL(k)}</option>`).join("")}</select></label><label>Berlaku sampai<input id="am-exp" type="date" value="${dstr}"><span class="hint">Diabaikan jika “Aktif selamanya” dicentang.</span></label></div>
