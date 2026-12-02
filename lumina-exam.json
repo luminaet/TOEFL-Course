@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796085163614,
+  "updatedAt": 1796249497267,
   "keyless": true,
   "settings": {
     "totalMinutes": 120,
@@ -1067,11 +1067,10 @@
                   "title": "s1",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u1-q1",
                       "q": "The committee _____ the final decision yesterday.",
                       "o": [
                         "make",
@@ -1081,7 +1080,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Verb tense"
+                      "topic": "",
+                      "id": "sa-u1-q1"
                     }
                   ]
                 },
@@ -1090,11 +1090,10 @@
                   "title": "s2",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u2-q1",
                       "q": "Neither the students nor the teacher _____ aware of the schedule change.",
                       "o": [
                         "were",
@@ -1104,7 +1103,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Subject-Verb Agreement"
+                      "topic": "",
+                      "id": "sa-u2-q1"
                     }
                   ]
                 },
@@ -1113,11 +1113,10 @@
                   "title": "s3",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u3-q1",
                       "q": "The professor, along with several research assistants, ______ preparing the experiment.",
                       "o": [
                         "are",
@@ -1127,7 +1126,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u3-q1"
                     }
                   ]
                 },
@@ -1136,11 +1136,10 @@
                   "title": "s4",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u4-q1",
                       "q": "If the researchers ______ the data more carefully, they would have discovered the error.",
                       "o": [
                         "analyze",
@@ -1150,7 +1149,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u4-q1"
                     }
                   ]
                 },
@@ -1159,11 +1159,10 @@
                   "title": "s5",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u5-q1",
                       "q": "Had the company invested more money in technology, it _____ its productivity significantly.",
                       "o": [
                         "improves",
@@ -1173,7 +1172,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u5-q1"
                     }
                   ]
                 },
@@ -1182,11 +1182,10 @@
                   "title": "s6",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u6-q1",
                       "q": "The number of students participating in the international program _____ increased considerably.",
                       "o": [
                         "have",
@@ -1196,7 +1195,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u6-q1"
                     }
                   ]
                 },
@@ -1205,11 +1205,10 @@
                   "title": "s7",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u7-q1",
                       "q": "The manager asked the employees _____ the report before Friday.",
                       "o": [
                         "submit",
@@ -1219,7 +1218,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u7-q1"
                     }
                   ]
                 },
@@ -1228,11 +1228,10 @@
                   "title": "s8",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u8-q1",
                       "q": "No sooner _____ the lecture started than the electricity went out.",
                       "o": [
                         "has",
@@ -1242,7 +1241,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u8-q1"
                     }
                   ]
                 },
@@ -1251,11 +1251,10 @@
                   "title": "s9",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u9-q1",
                       "q": "The scholarship is awarded to students _____ demonstrate outstanding academic achievement.",
                       "o": [
                         "whose",
@@ -1265,7 +1264,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u9-q1"
                     }
                   ]
                 },
@@ -1274,11 +1274,10 @@
                   "title": "s10",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u10-q1",
                       "q": "_____ the limited availability of laboratory equipment, the researchers managed to complete the experiment.",
                       "o": [
                         "Although",
@@ -1288,7 +1287,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u10-q1"
                     }
                   ]
                 },
@@ -1297,11 +1297,10 @@
                   "title": "s11",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u11-q1",
                       "q": "Dr. Anderson, _____, has published several articles on environmental science.",
                       "o": [
                         "a well-known environmental scientist",
@@ -1311,7 +1310,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u11-q1"
                     }
                   ]
                 },
@@ -1320,12 +1320,11 @@
                   "title": "s12",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u12-q1",
-                      "q": "The researcher was interested _____ the historical development of the language _____ its modern applications.",
+                      "q": "The researcher was interested in _____ the historical development of the language _____ its modern applications.",
                       "o": [
                         "either – or",
                         "neither – nor",
@@ -1334,7 +1333,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u12-q1"
                     }
                   ]
                 },
@@ -1343,11 +1343,10 @@
                   "title": "s13",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u13-q1",
                       "q": "The lecturer explained _____ the experiment had produced inconsistent results.",
                       "o": [
                         "what",
@@ -1357,7 +1356,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u13-q1"
                     }
                   ]
                 },
@@ -1366,11 +1366,10 @@
                   "title": "s14",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u14-q1",
                       "q": "_____ the instructions carefully, the students began working on the assignment.",
                       "o": [
                         "Reading",
@@ -1380,7 +1379,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u14-q1"
                     }
                   ]
                 },
@@ -1389,11 +1389,10 @@
                   "title": "s15",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u15-q1",
                       "q": "_____ had the researchers collected the data than they began analyzing the results.",
                       "o": [
                         "No sooner",
@@ -1403,7 +1402,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u15-q1"
                     }
                   ]
                 },
@@ -1412,11 +1412,10 @@
                   "title": "s16",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sa-u16-q1",
                       "q": "_____ the research findings available to the public before the final report was published?",
                       "o": [
                         "Were",
@@ -1426,7 +1425,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sa-u16-q1"
                     }
                   ]
                 }
@@ -1444,11 +1444,10 @@
                   "title": "e1",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u1-q1",
                       "q": "The __researcher__ collected the data __careful__, so the results __were__ __reliable__.",
                       "o": [
                         "researcher",
@@ -1458,7 +1457,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Adverbs"
+                      "topic": "",
+                      "id": "sb-u1-q1"
                     }
                   ]
                 },
@@ -1467,11 +1467,10 @@
                   "title": "e2",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u2-q1",
                       "q": "Each of the __students__ __have__ to submit __an__ essay __by__ Friday.",
                       "o": [
                         "students",
@@ -1481,7 +1480,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Subject-Verb Agreement"
+                      "topic": "",
+                      "id": "sb-u2-q1"
                     }
                   ]
                 },
@@ -1490,11 +1490,10 @@
                   "title": "e3",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u3-q1",
                       "q": "The students __who__ study in this classroom __is preparing__ for their final __examination__ __next week__.",
                       "o": [
                         "who",
@@ -1504,7 +1503,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u3-q1"
                     }
                   ]
                 },
@@ -1513,11 +1513,10 @@
                   "title": "e4",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u4-q1",
                       "q": "My brother __enjoys__ __to read__ English novels __during his__ free time __at home__.",
                       "o": [
                         "enjoys",
@@ -1527,7 +1526,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u4-q1"
                     }
                   ]
                 },
@@ -1536,11 +1536,10 @@
                   "title": "e5",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u5-q1",
                       "q": "The library __opens__ at eight o'clock __every morning__ and __close__ at five in the afternoon __on weekdays__.",
                       "o": [
                         "opens",
@@ -1550,7 +1549,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u5-q1"
                     }
                   ]
                 },
@@ -1559,11 +1559,10 @@
                   "title": "e6",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u6-q1",
                       "q": "The information __about__ the new course __are available__ on the university website __for all students__ this __semester__.",
                       "o": [
                         "about",
@@ -1573,7 +1572,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u6-q1"
                     }
                   ]
                 },
@@ -1582,11 +1582,10 @@
                   "title": "e7",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u7-q1",
                       "q": "The teacher __explained__ the lesson __carefully__ so that the students __could understood__ it __easily__.",
                       "o": [
                         "explained",
@@ -1596,7 +1595,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u7-q1"
                     }
                   ]
                 },
@@ -1605,11 +1605,10 @@
                   "title": "e8",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u8-q1",
                       "q": "The books __which belong__ to the professor __was placed__ on the table __near__ the __window__ yesterday.",
                       "o": [
                         "which belong",
@@ -1619,7 +1618,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u8-q1"
                     }
                   ]
                 },
@@ -1628,11 +1628,10 @@
                   "title": "e9",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u9-q1",
                       "q": "The food __was prepared__ by the students who __participate__ in the __cooking__ competition __last weekend__.",
                       "o": [
                         "was prepared",
@@ -1642,7 +1641,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u9-q1"
                     }
                   ]
                 },
@@ -1651,11 +1651,10 @@
                   "title": "e10",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u10-q1",
                       "q": "The development of new technology __have changed__ the way students __learn English__ __in__ the classroom __today__.",
                       "o": [
                         "have changed",
@@ -1665,7 +1664,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u10-q1"
                     }
                   ]
                 },
@@ -1674,11 +1674,10 @@
                   "title": "e11",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u11-q1",
                       "q": "____Were__ the university ____to offers__ additional scholarships, more students ____would apply__ ____for the program__.",
                       "o": [
                         "Were",
@@ -1688,7 +1687,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u11-q1"
                     }
                   ]
                 },
@@ -1697,11 +1697,10 @@
                   "title": "e12",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u12-q1",
                       "q": "The new laboratory operates more efficiently ____than do the previous facilities__ ____used by the university__ ____for scientific research__ ____in the past__.",
                       "o": [
                         "than do the previous facilities",
@@ -1711,7 +1710,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u12-q1"
                     }
                   ]
                 },
@@ -1720,11 +1720,10 @@
                   "title": "e13",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u13-q1",
                       "q": "The professor speaks English more fluently ____than does his students__ ____who have studied abroad__ ____for several years__ ____at the university__.",
                       "o": [
                         "than does his students",
@@ -1734,7 +1733,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u13-q1"
                     }
                   ]
                 },
@@ -1743,11 +1743,10 @@
                   "title": "e14",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u14-q1",
                       "q": "The new bridge __was carefully analyze__ by the engineers __before construction began__ __in the following year__ __to ensure its safety__.",
                       "o": [
                         "was carefully analyze",
@@ -1757,7 +1756,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u14-q1"
                     }
                   ]
                 },
@@ -1766,11 +1766,10 @@
                   "title": "e15",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u15-q1",
                       "q": "The laboratory equipment __must be maintained__ regularly because __they__ can become damaged __if exposed to extreme temperatures__ __for extended periods__.",
                       "o": [
                         "must be maintained",
@@ -1780,7 +1779,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u15-q1"
                     }
                   ]
                 },
@@ -1789,11 +1789,10 @@
                   "title": "e16",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u16-q1",
                       "q": "__Despite__ the weather was cold, the students __continued__ their research __in the laboratory__ __until midnight__.",
                       "o": [
                         "Despite",
@@ -1803,7 +1802,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u16-q1"
                     }
                   ]
                 },
@@ -1812,11 +1812,10 @@
                   "title": "e17",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u17-q1",
                       "q": "Both the professor __and the research assistants__ __was responsible__ for collecting the data __from the participants__ __during the experiment__.",
                       "o": [
                         "and the research assistants",
@@ -1826,7 +1825,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u17-q1"
                     }
                   ]
                 },
@@ -1835,11 +1835,10 @@
                   "title": "e18",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u18-q1",
                       "q": "The students were __confusing__ by the complicated instructions __given by__ the instructor __before the experiment__ __began__.",
                       "o": [
                         "confusing",
@@ -1849,7 +1848,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u18-q1"
                     }
                   ]
                 },
@@ -1858,11 +1858,10 @@
                   "title": "e19",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u19-q1",
                       "q": "The committee plans __to evaluate__ the proposal, __to revise__ the budget, and __preparing__ a final report __for the director__.",
                       "o": [
                         "to evaluate",
@@ -1872,7 +1871,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u19-q1"
                     }
                   ]
                 },
@@ -1881,11 +1881,10 @@
                   "title": "e20",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u20-q1",
                       "q": "The articles __published by the researchers__ __contains__ important findings __about climate change__ __in Southeast Asia__.",
                       "o": [
                         "published by the researchers",
@@ -1895,7 +1894,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u20-q1"
                     }
                   ]
                 },
@@ -1904,11 +1904,10 @@
                   "title": "e21",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u21-q1",
                       "q": "The scientist __which__ developed the new technology __received an award__ __from the university__ __last year__.",
                       "o": [
                         "which",
@@ -1918,7 +1917,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u21-q1"
                     }
                   ]
                 },
@@ -1927,11 +1927,10 @@
                   "title": "e22",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u22-q1",
                       "q": "__While walking through the laboratory__, the equipment __was inspected__ __by the technician__ __carefully__.",
                       "o": [
                         "While walking through the laboratory",
@@ -1941,7 +1940,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u22-q1"
                     }
                   ]
                 },
@@ -1950,11 +1950,10 @@
                   "title": "e23",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u23-q1",
                       "q": "The lecturer asked the students __whether had they completed__ __the assignment__ __before the deadline__ __that morning__.",
                       "o": [
                         "whether had they completed",
@@ -1964,7 +1963,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u23-q1"
                     }
                   ]
                 },
@@ -1973,11 +1973,10 @@
                   "title": "e24",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u24-q1",
                       "q": "Rarely __the researchers have encountered__ such unusual results __during__ their experiments__ __in recent years__.",
                       "o": [
                         "the researchers have",
@@ -1987,7 +1986,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u24-q1"
                     }
                   ]
                 }
@@ -5416,10 +5416,11 @@
                   "title": "Restatement & Implicit Tone",
                   "audioUrl": "",
                   "script": "Man: Professor Vance certainly didn't mince words when critiquing my dissertation prospectus.\nWoman: Well, at least you know precisely which methodological flaws need overhauling before the committee review.\nPause: 1\nNarrator: What does the woman imply about Professor Vance's feedback?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u1-q1",
                       "q": "",
                       "o": [
                         "It was overly vague and unhelpful.",
@@ -5429,8 +5430,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u1-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5439,10 +5439,11 @@
                   "title": "Double Negatives",
                   "audioUrl": "",
                   "script": "Woman: Do you think the faculty senate will overturn the new graduate residency requirement?\nMan: It's not entirely out of the question, given how fiercely the department chairs opposed it yesterday.\nPause: 1\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u2-q1",
                       "q": "",
                       "o": [
                         "There is still a slight possibility the rule could be reversed.",
@@ -5452,8 +5453,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u2-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5462,10 +5462,11 @@
                   "title": "Contrary-to-Fact Conditionals",
                   "audioUrl": "",
                   "script": "Man: Too bad our grant application missed the federal funding cycle this quarter.\nWoman: Had the accounting office verified our indirect cost calculations on time, we wouldn't be scrambling for bridge funding now.\nPause: 1\nNarrator: What does the woman imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u3-q1",
                       "q": "",
                       "o": [
                         "They received federal funding ahead of schedule.",
@@ -5475,8 +5476,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u3-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5485,10 +5485,11 @@
                   "title": "Idiomatic Expressions (Academic Overload)",
                   "audioUrl": "",
                   "script": "Woman: You look as though you've been burning the candle at both ends since midterms started.\nMan: Tell me about it—between TA grading duties and running lab assays, I've barely caught four hours of sleep a night.\nPause: 1\nNarrator: What does the man say about his current schedule?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u4-q1",
                       "q": "",
                       "o": [
                         "He has finished grading all the midterm exams.",
@@ -5498,8 +5499,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u4-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5508,10 +5508,11 @@
                   "title": "Phrasal Verbs (Three-Word Verbs)",
                   "audioUrl": "",
                   "script": "Man: Are you still planning to audit Dr. Klein's seminar on quantum mechanics?\nWoman: I had to drop out of it; the prerequisite readings alone were cutting too deeply into my thesis research.\nPause: 1\nNarrator: Why did the woman stop attending the seminar?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u5-q1",
                       "q": "",
                       "o": [
                         "The professor canceled the seminar due to low enrollment.",
@@ -5521,8 +5522,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u5-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5531,10 +5531,11 @@
                   "title": "Emphatic Expressions of Surprise",
                   "audioUrl": "",
                   "script": "Woman: Guess what? The university press just offered me a contract to publish my revised master's thesis!\nMan: You're pulling my leg! I thought they rarely accepted manuscripts from first-time authors.\nPause: 1\nNarrator: What had the man previously assumed?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u6-q1",
                       "q": "",
                       "o": [
                         "The university press seldom publishes work by new writers.",
@@ -5544,8 +5545,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u6-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5554,10 +5554,11 @@
                   "title": "Passive Causatives",
                   "audioUrl": "",
                   "script": "Man: Your vintage typewriter works like a charm again! Did you manage to realign the keys yourself?\nWoman: Hardly. I had it overhauled by a specialist downtown who still stocks parts for pre-war models.\nPause: 1\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u7-q1",
                       "q": "",
                       "o": [
                         "She repaired the typewriter using spare parts she found.",
@@ -5567,8 +5568,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u7-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5577,10 +5577,11 @@
                   "title": "Almost Negative Expressions",
                   "audioUrl": "",
                   "script": "Woman: Does the archival library ever allow graduate students to check out rare manuscripts overnight?\nMan: Seldom, if ever, unless the department chair countersigns a special curatorial waiver.\nPause: 1\nNarrator: What does the man say about borrowing rare manuscripts?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u8-q1",
                       "q": "",
                       "o": [
                         "Graduate students may borrow them freely on weekends.",
@@ -5590,8 +5591,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u8-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5600,10 +5600,11 @@
                   "title": "Agreement with Negative Statements",
                   "audioUrl": "",
                   "script": "Man: I can't make heads or tails of the statistical regression output from last week's survey.\nWoman: Neither can I, and the data analyst won't be back from the conference until Thursday.\nPause: 1\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u9-q1",
                       "q": "",
                       "o": [
                         "She has already interpreted the statistical output.",
@@ -5613,8 +5614,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u9-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5623,10 +5623,11 @@
                   "title": "Wishes & Untrue Conditions",
                   "audioUrl": "",
                   "script": "Woman: Are you attending the symposium on sustainable urbanism in Chicago this weekend?\nMan: I wish I could, but my flight got grounded due to the blizzard, and all alternate routes are booked solid.\nPause: 1\nNarrator: What does the man imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u10-q1",
                       "q": "",
                       "o": [
                         "Severe weather prevents him from attending the symposium.",
@@ -5636,8 +5637,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u10-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5646,10 +5646,11 @@
                   "title": "Idiomatic Expressions (Budget Constraints)",
                   "audioUrl": "",
                   "script": "Man: Did the dean approve the full budget for the annual linguistics colloquium?\nWoman: Not quite—we'll have to tighten our belts and scale back the catering if we want to cover the keynote speaker's airfare.\nPause: 1\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u11-q1",
                       "q": "",
                       "o": [
                         "The dean doubled the funding for the colloquium.",
@@ -5659,8 +5660,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u11-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5669,10 +5669,11 @@
                   "title": "Multiple Nouns & Pronoun Reference",
                   "audioUrl": "",
                   "script": "Woman: Did Marcus explain why he missed yesterday's faculty-student liaison meeting?\nMan: He left a voicemail with his lab partner, Kevin, who told me Marcus was stuck at the immigration office renewing his visa.\nPause: 1\nNarrator: Why was Marcus absent from the meeting?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u12-q1",
                       "q": "",
                       "o": [
                         "Kevin forgot to pass along the meeting reminder.",
@@ -5682,8 +5683,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u12-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5692,10 +5692,11 @@
                   "title": "Functions: Polite Refusal",
                   "audioUrl": "",
                   "script": "Man: A few of us are heading over to the faculty club to celebrate finishing the accreditation audit. Care to join us?\nWoman: I'd love to, really, but I promised my advisor I'd have these revised syllabi on her desk before eight tomorrow.\nPause: 1\nNarrator: What does the woman imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u13-q1",
                       "q": "",
                       "o": [
                         "She will join the celebration after meeting her advisor.",
@@ -5705,8 +5706,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u13-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5715,10 +5715,11 @@
                   "title": "Subjunctive / Hypothetical Advice",
                   "audioUrl": "",
                   "script": "Woman: The registrar's office still hasn't posted my transfer credits from last summer's exchange program.\nMan: If I were in your shoes, I'd demand that the records clerk verify the official transcript while you're standing right there.\nPause: 1\nNarrator: What does the man advise the woman to do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u14-q1",
                       "q": "",
                       "o": [
                         "Insist that the clerk confirm her transcript in person.",
@@ -5728,8 +5729,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u14-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5738,10 +5738,11 @@
                   "title": "Idiomatic Expressions (Indecision)",
                   "audioUrl": "",
                   "script": "Man: Have you decided whether to accept the postdoctoral fellowship in Boston or the lectureship in Seattle?\nWoman: Honestly, I'm still on the fence—Boston offers superior lab facilities, while Seattle provides a clear path to tenure.\nPause: 1\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u15-q1",
                       "q": "",
                       "o": [
                         "She has already signed the contract in Boston.",
@@ -5751,8 +5752,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u15-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5761,10 +5761,11 @@
                   "title": "Comparisons & Contrast",
                   "audioUrl": "",
                   "script": "Woman: How does the acoustics in the renovated recital hall compare to the old auditorium?\nMan: Night and day! Even from the back balcony, every subtle nuance of the string quartet comes through crystal clear.\nPause: 1\nNarrator: What does the man say about the renovated recital hall?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u16-q1",
                       "q": "",
                       "o": [
                         "The back balcony still suffers from poor sound projection.",
@@ -5774,8 +5775,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u16-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5784,10 +5784,11 @@
                   "title": "Negative Conditionals (Unless)",
                   "audioUrl": "",
                   "script": "Man: Should we reserve the large lecture hall for Friday's guest lecture?\nWoman: Hold off on that unless the sociology department confirms by noon that their majors are required to attend.\nPause: 1\nNarrator: What will the speakers probably do if the sociology department does not confirm by noon?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u17-q1",
                       "q": "",
                       "o": [
                         "Cancel the guest lecture altogether.",
@@ -5797,8 +5798,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u17-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5807,10 +5807,11 @@
                   "title": "Inference: Academic Context (Who/Where)",
                   "audioUrl": "",
                   "script": "Woman: I'd like to place these twelve reference volumes on two-hour reserve for my undergraduate historiography seminar.\nMan: Certainly, Professor. Just fill out this course-code slip, and we'll shelve them behind the main circulation desk by this afternoon.\nPause: 1\nNarrator: Where does this conversation most likely take place?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u18-q1",
                       "q": "",
                       "o": [
                         "At a library reserve desk.",
@@ -5820,8 +5821,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u18-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5830,10 +5830,11 @@
                   "title": "Phrasal Verbs (Figurative Shift)",
                   "audioUrl": "",
                   "script": "Man: How did the department chair react when you proposed merging the two introductory linguistics courses?\nWoman: At first he brushed the idea aside, but once I showed him the enrollment projections, he warmed up to it considerably.\nPause: 1\nNarrator: What happened when the woman presented her proposal?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u19-q1",
                       "q": "",
                       "o": [
                         "The chair immediately approved the merger without questions.",
@@ -5843,8 +5844,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u19-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5853,10 +5853,11 @@
                   "title": "Modals of Past Deduction",
                   "audioUrl": "",
                   "script": "Woman: I can't find the original signed consent forms anywhere in the locked filing cabinet!\nMan: You must have left them in the scanner tray when you were digitizing the participant records yesterday.\nPause: 1\nNarrator: What does the man think happened to the consent forms?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u20-q1",
                       "q": "",
                       "o": [
                         "Someone broke into the filing cabinet and stole them.",
@@ -5866,8 +5867,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u20-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5876,10 +5876,11 @@
                   "title": "Idiomatic Expressions (Precision)",
                   "audioUrl": "",
                   "script": "Man: Did the external reviewer agree with your critique of the new macroeconomic model?\nWoman: Completely—she said my analysis hit the nail on the head regarding its flawed inflation assumptions.\nPause: 1\nNarrator: What does the woman say about the external reviewer's reaction?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u21-q1",
                       "q": "",
                       "o": [
                         "The reviewer found major errors in the woman's calculations.",
@@ -5889,8 +5890,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u21-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5899,10 +5899,11 @@
                   "title": "Tag Questions & Intonation",
                   "audioUrl": "",
                   "script": "Woman: Professor Lin isn't cancelling tomorrow's organic chemistry lab despite the power outage in the north wing, is she?\nMan: Actually, she just sent an email relocating our section to the East Science Annex.\nPause: 1\nNarrator: What will happen to tomorrow's chemistry lab?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u22-q1",
                       "q": "",
                       "o": [
                         "It will take place in a different building.",
@@ -5912,8 +5913,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u22-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5922,10 +5922,11 @@
                   "title": "Idiomatic Expressions (Comprehension)",
                   "audioUrl": "",
                   "script": "Man: How are you holding up in that graduate seminar on post-structuralist literary theory?\nWoman: Frankly, half of the assigned readings go right over my head unless I spend hours unpacking the terminology afterward.\nPause: 1\nNarrator: What does the woman mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u23-q1",
                       "q": "",
                       "o": [
                         "She finds the seminar readings effortless to understand.",
@@ -5935,8 +5936,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u23-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -5945,10 +5945,11 @@
                   "title": "Functions: Offering Assistance",
                   "audioUrl": "",
                   "script": "Woman: The projector in Room 302 keeps flickering, and my guest lecturer is due to start in ten minutes!\nMan: Let me call audiovisual support on the emergency line while you escort your guest to the podium.\nPause: 1\nNarrator: What does the man offer to do?\nMan: I wish I hadn't skipped last Friday's workshop on bibliographic citation software.\nWoman: Well, if you had attended, you wouldn't be manually formatting three hundred footnotes right now!\nPause: 1\nNarrator: What does the woman imply?\nWoman: Do you think the university board will freeze tuition rates for the upcoming academic year?\nMan: When pigs fly! With energy and maintenance costs skyrocketing, another hike is practically guaranteed.\nPause: 1\nNarrator: What does the man mean?\nMan: So, what did you think of the keynote speaker's two-hour address on globalization?\nWoman: Let's just say his slides were visually stunning, though I'm still waiting to hear a single original thesis.\nPause: 1\nNarrator: What does the woman imply about the speech?\nWoman: Did the ethics review board finally sign off on your human-subjects research protocol?\nMan: Yes, after two rounds of minor revisions, they gave me the green light to begin data collection next Monday.\nPause: 1\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u24-q1",
                       "q": "",
                       "o": [
                         "Escort the guest lecturer to Room 302.",
@@ -5958,10 +5959,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u24-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "la-u24-q2",
                       "q": "",
                       "o": [
                         "The man attended the workshop but forgot how to use the software.",
@@ -5971,10 +5972,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u24-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "la-u24-q3",
                       "q": "",
                       "o": [
                         "He considers a tuition freeze virtually impossible.",
@@ -5984,10 +5985,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u24-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "la-u24-q4",
                       "q": "",
                       "o": [
                         "It was both visually appealing and intellectually groundbreaking.",
@@ -5997,10 +5998,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u24-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "la-u24-q5",
                       "q": "",
                       "o": [
                         "The review board rejected his research protocol twice.",
@@ -6010,8 +6011,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "la-u24-q5"
+                      "topic": ""
                     }
                   ]
                 }
@@ -6029,10 +6029,11 @@
                   "title": "Graduate Research Grant & Archival Methodology",
                   "audioUrl": "",
                   "script": "Narrator: Questions 29 through 33. Listen to a conversation between a graduate student and her faculty advisor.\nWoman: Professor Sterling, thank you for reviewing the revised draft of my dissertation grant proposal. Were the methodological adjustments sufficient to satisfy the review panel's concerns?\nMan: Much better, Elena. Narrowing your chronological scope from fifty years to the post-war decade makes the archival workload far more feasible. However, the committee will still scrutinize how you intend to mitigate selection bias in those municipal newspapers.\nWoman: I anticipated that, so I've proposed cross-referencing the editorials against surviving chamber-of-commerce ledgers and oral history transcripts housed at the state historical society.\nMan: That's a solid triangulation strategy, though accessing the chamber's pre-1960 ledgers requires formal clearance from their board of directors—and that process notoriously drags on for months.\nWoman: Actually, I contacted their archivist last week, and she confirmed that digitized microfilms of those exact ledgers were just transferred to the university's special collections wing last month.\nMan: Really? That spares you a bureaucratic nightmare. Make sure you highlight that institutional availability explicitly in your budget justification so the reviewers know you won't incur costly out-of-state travel expenses.\nWoman: Will do. I'll revise that section tonight and drop the final packet off at the graduate school office before tomorrow's five-o'clock cutoff.\nPause: 2\nNarrator: What is the main purpose of the conversation?\nPause: 6\nNarrator: Why did the woman narrow the chronological scope of her research?\nPause: 6\nNarrator: How does the woman plan to address potential selection bias in the newspapers?\nPause: 6\nNarrator: What unexpected advantage regarding the chamber-of-commerce ledgers does the woman mention?\nPause: 6\nNarrator: What does the professor advise the woman to emphasize in her budget justification?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u1-q1",
                       "q": "",
                       "o": [
                         "To negotiate funding for an out-of-state archival trip.",
@@ -6042,10 +6043,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u1-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u1-q2",
                       "q": "",
                       "o": [
                         "The review panel requested a broader historical overview.",
@@ -6055,10 +6056,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u1-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u1-q3",
                       "q": "",
                       "o": [
                         "By comparing newspaper articles with business ledgers and oral histories.",
@@ -6068,10 +6069,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u1-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u1-q4",
                       "q": "",
                       "o": [
                         "The board of directors waived all clearance requirements for graduate students.",
@@ -6081,10 +6082,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u1-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u1-q5",
                       "q": "",
                       "o": [
                         "The high cost of purchasing microfilm reading equipment.",
@@ -6094,8 +6095,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u1-q5"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6104,10 +6104,11 @@
                   "title": "Conversation 2 (Questions 6–9): Acoustic Ecology & Sensor Calibration",
                   "audioUrl": "",
                   "script": "Narrator: Questions 34 through 37. Listen to a conversation between two environmental science researchers preparing for fieldwork.\nMan: Have you finished calibrating the autonomous acoustic recorders for tomorrow's deployment in the cedar wetlands?\nWoman: Almost, though I ran into an unexpected snag with the low-frequency hydrophones. When tested in the tank this morning, two units picked up persistent electrical hum below fifty hertz.\nMan: Could it be battery interference, or is the shielding on the coaxial cables compromised?\nWoman: Neither, actually. The lab technician traced it to the newly installed fluorescent ballasts overhead, which emit electromagnetic noise at that exact frequency band. Once we shielded the units inside an aluminum mesh box, the baseline readings flattened out completely.\nMan: Good catch—that could have easily skewed our nocturnal amphibian vocalization data. What about the weatherproof housings for the canopy microphones?\nWoman: All sealed and pressure-tested. However, given the unseasonable frost warning forecasted for Thursday night, we should swap out the standard alkaline packs for lithium cells so the units don't shut down prematurely in sub-freezing temperatures.\nMan: Agreed. I'll swing by the central equipment depot right after lunch to requisition the lithium batteries while you log the calibration serial numbers into the field database.\nPause: 2\nNarrator: What problem did the woman encounter while testing the hydrophones?\nPause: 6\nNarrator: What turned out to be the cause of the interference?\nPause: 6\nNarrator: Why do the researchers decide to use lithium batteries instead of alkaline ones?\nPause: 6\nNarrator: What will the man probably do right after lunch?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lb-u2-q1",
                       "q": "",
                       "o": [
                         "Water leaked into the protective housings during the tank test.",
@@ -6117,10 +6118,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u2-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u2-q2",
                       "q": "",
                       "o": [
                         "Faulty battery packs inside the recorders.",
@@ -6130,10 +6131,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u2-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u2-q3",
                       "q": "",
                       "o": [
                         "Lithium batteries are significantly cheaper to requisition from the depot.",
@@ -6143,10 +6144,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u2-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "lb-u2-q4",
                       "q": "",
                       "o": [
                         "Obtain lithium batteries from the central equipment depot.",
@@ -6156,8 +6157,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lb-u2-q4"
+                      "topic": ""
                     }
                   ]
                 }
@@ -6175,10 +6175,11 @@
                   "title": "Paleoclimatology – Ice Core Analysis",
                   "audioUrl": "",
                   "script": "Narrator: Questions 38 through 41. Listen to a lecture in a paleoclimatology class. Speaker (Woman): To reconstruct Earth's climate hundreds of thousands of years before the invention of thermometers, paleoclimatologists rely heavily on ice cores drilled from polar ice sheets in Antarctica and Greenland. As snow accumulates year after year and compresses under its own weight into dense glacial ice, tiny bubbles of ancient atmosphere become trapped inside the crystalline structure. By extracting these air pockets in vacuum chambers, researchers can directly measure past concentrations of greenhouse gases like carbon dioxide and methane. Equally revealing is the isotopic composition of the frozen water molecules themselves. Water contains both light oxygen-16 and heavier oxygen-18 isotopes. Because water molecules containing the lighter isotope evaporate more readily from the oceans—while heavier isotopes condense and precipitate out sooner as air masses cool—the ratio between these two isotopes in a given ice layer acts as a remarkably precise proxy for ancient global temperatures. When combined with trapped volcanic ash layers that serve as chronological markers, ice cores provide an unbroken, high-resolution archive of abrupt climate shifts spanning up to eight hundred thousand years.\nPause: 2\nNarrator: What is the primary subject of the lecture?\nPause: 6\nNarrator: How do scientists determine past atmospheric gas concentrations from ice cores?\nPause: 6\nNarrator: What does the ratio of oxygen-16 to oxygen-18 isotopes in an ice layer reveal?\nPause: 6\nNarrator: What role do volcanic ash layers play in ice core research?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u1-q1",
                       "q": "",
                       "o": [
                         "How volcanic eruptions accelerate the melting of polar ice sheets.",
@@ -6188,10 +6189,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u1-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u1-q2",
                       "q": "",
                       "o": [
                         "By measuring the thickness of annual snow accumulation layers.",
@@ -6201,10 +6202,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u1-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u1-q3",
                       "q": "",
                       "o": [
                         "The exact year a nearby volcano erupted.",
@@ -6214,10 +6215,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u1-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u1-q4",
                       "q": "",
                       "o": [
                         "They prevent trapped air bubbles from escaping during drilling.",
@@ -6227,8 +6228,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u1-q4"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6237,10 +6237,11 @@
                   "title": "Talk 2 (Questions 5–8): Architectural History – Acoustics of the Ancient Greek Theater at Epidaurus",
                   "audioUrl": "",
                   "script": "Narrator: Questions 42 through 45. Listen to a talk in an architectural history seminar. Speaker (Man): Built in the fourth century B.C.E., the open-air Theater of Epidaurus in Greece has long fascinated architects and physicists alike for its extraordinary acoustic clarity. Even without electronic amplification, a spectator seated in the highest tier—nearly sixty meters away from the circular stage—can distinctly hear an actor whispering or striking a match below. For centuries, scholars attributed this phenomenon solely to the theater's steep fifty-four-row semicircular slope and prevailing gentle breezes blowing uphill from the stage. However, acoustic engineers conducting frequency simulations discovered a crucial hidden factor: the stepped limestone seats themselves act as a sophisticated acoustic filter. Specifically, the corrugated geometry of the stone benches selectively suppresses low-frequency background noise—such as wind rustling through trees and the murmur of the crowd—below five hundred hertz. Simultaneously, this limestone arrangement reflects and amplifies higher-frequency sounds, which happen to correspond precisely to the vocal range of human speech. Thus, the ancient builders inadvertently engineered a passive sound-filtering structure centuries before modern wave physics was ever formulated.\nPause: 2\nNarrator: What is the talk mainly about?\nPause: 6\nNarrator: What earlier explanation for the theater's acoustics does the speaker mention?\nPause: 6\nNarrator: How do the limestone seats affect sound frequencies inside the theater?\nPause: 6\nNarrator: What does the speaker imply about the ancient builders of Epidaurus?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u2-q1",
                       "q": "",
                       "o": [
                         "The restoration of damaged limestone benches in ancient Greek theaters.",
@@ -6250,10 +6251,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u2-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u2-q2",
                       "q": "",
                       "o": [
                         "Hollow bronze jars hidden beneath the circular stage.",
@@ -6263,10 +6264,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u2-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u2-q3",
                       "q": "",
                       "o": [
                         "They absorb all vocal frequencies above five hundred hertz.",
@@ -6276,10 +6277,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u2-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u2-q4",
                       "q": "",
                       "o": [
                         "They relied on written textbooks on wave physics when designing the seats.",
@@ -6289,8 +6290,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u2-q4"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6299,10 +6299,11 @@
                   "title": "Talk 3 (Questions 9–13): Neurobiology – The Glymphatic System and Sleep",
                   "audioUrl": "",
                   "script": "Narrator: Questions 46 through 50. Listen to a lecture in a neurobiology course. Speaker (Woman): Until roughly a decade ago, neuroscientists faced a puzzling anatomical question: how does the brain clear away toxic metabolic waste products when it lacks the conventional lymphatic vessels found throughout the rest of the human body? The answer emerged with the discovery of the glymphatic system—a specialized waste-clearance network driven by glial cells. During wakefulness, brain cells are tightly packed together, restricting the flow of cerebrospinal fluid through narrow intercellular spaces. However, once an individual enters deep, slow-wave sleep, glial cells called astrocytes actually shrink by up to sixty percent. This cellular contraction dramatically widens the channels between neurons, allowing cerebrospinal fluid to flush rapidly through brain tissue like a nocturnal cleansing wave. In doing so, the fluid sweeps away potentially neurotoxic proteins, including beta-amyloid, whose accumulation is strongly linked to neurodegenerative disorders such as Alzheimer's disease. Consequently, chronic sleep deprivation does far more than impair short-term memory; it physically deprives the brain of its primary physiological maintenance cycle.\nPause: 2\nNarrator: What anatomical puzzle led to the discovery of the glymphatic system?\nPause: 6\nNarrator: What happens to astrocytes when a person enters deep, slow-wave sleep?\nPause: 6\nNarrator: According to the lecture, what is the primary function of cerebrospinal fluid during deep sleep?\nPause: 6\nNarrator: Why does the speaker mention Alzheimer's disease?\nPause: 6\nNarrator: What can be inferred about the consequences of chronic sleep deprivation?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "lc-u3-q1",
                       "q": "",
                       "o": [
                         "Why glial cells outnumber neurons in the human cerebral cortex.",
@@ -6312,10 +6313,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u3-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u3-q2",
                       "q": "",
                       "o": [
                         "They expand to block cerebrospinal fluid from entering brain tissue.",
@@ -6325,10 +6326,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u3-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u3-q3",
                       "q": "",
                       "o": [
                         "To supply oxygen directly to inactive muscle fibers.",
@@ -6338,10 +6339,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u3-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u3-q4",
                       "q": "",
                       "o": [
                         "To illustrate a condition linked to the buildup of unremoved neurotoxic proteins.",
@@ -6351,10 +6352,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u3-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "lc-u3-q5",
                       "q": "",
                       "o": [
                         "It causes astrocytes to shrink permanently during waking hours.",
@@ -6364,8 +6365,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "lc-u3-q5"
+                      "topic": ""
                     }
                   ]
                 }
@@ -6389,10 +6389,11 @@
                   "title": "Unit 1",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u1-q1",
                       "q": "Not until the late nineteenth century _____ the biochemical mechanisms underlying cellular respiration.",
                       "o": [
                         "biochemists began to unravel",
@@ -6402,8 +6403,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u1-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6412,10 +6412,11 @@
                   "title": "Unit 2",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u2-q1",
                       "q": "The archipelagic nation's coral reefs, _____ harbor nearly a quarter of all known marine species, face unprecedented thermal stress from rising ocean temperatures.",
                       "o": [
                         "which",
@@ -6425,8 +6426,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u2-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6435,10 +6435,11 @@
                   "title": "Unit 3",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u3-q1",
                       "q": "_____ the atmospheric concentration of greenhouse gases continues to accelerate remains a central concern among climate modelers worldwide.",
                       "o": [
                         "Because",
@@ -6448,8 +6449,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u3-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6458,10 +6458,11 @@
                   "title": "Unit 4",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u4-q1",
                       "q": "Had the engineers accounted for soil liquefaction during the preliminary geological survey, the coastal viaduct _____ extensive structural retrofitting after the tremor.",
                       "o": [
                         "will not require",
@@ -6471,8 +6472,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u4-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6481,10 +6481,11 @@
                   "title": "Unit 5",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u5-q1",
                       "q": "Rarely _____ such an intricate synthesis of classical harmonic counterpoint and indigenous percussive rhythms as in the composer's final symphony.",
                       "o": [
                         "contemporary audiences have heard",
@@ -6494,8 +6495,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u5-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6504,10 +6504,11 @@
                   "title": "Unit 6",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u6-q1",
                       "q": "_____ from volcanic ash layers preserved within Antarctic ice cores, paleoclimatologists can pinpoint the exact chronology of prehistoric eruptions.",
                       "o": [
                         "Extracting data",
@@ -6517,8 +6518,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u6-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6527,10 +6527,11 @@
                   "title": "Unit 7",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u7-q1",
                       "q": "The newly discovered manuscript, _____ to the early fourteenth century, challenges long-held assumptions regarding pre-colonial maritime trade networks.",
                       "o": [
                         "dates back",
@@ -6540,8 +6541,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u7-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6550,10 +6550,11 @@
                   "title": "Unit 8",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u8-q1",
                       "q": "Neither the principal investigator nor her postdoctoral fellows _____ able to replicate the anomalous superconductivity readings observed during the initial trial.",
                       "o": [
                         "was",
@@ -6563,8 +6564,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u8-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6573,10 +6573,11 @@
                   "title": "Unit 9",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u9-q1",
                       "q": "The symposium committee stipulated that every keynote presenter _____ an abstract of no more than three hundred words prior to registration.",
                       "o": [
                         "submits",
@@ -6586,8 +6587,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u9-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6596,10 +6596,11 @@
                   "title": "Unit 10",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u10-q1",
                       "q": "_____ its remarkably dense molecular structure, osmium ranks as the heaviest naturally occurring element in the Earth's crust.",
                       "o": [
                         "Owing to",
@@ -6609,8 +6610,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u10-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6619,10 +6619,11 @@
                   "title": "Unit 11",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u11-q1",
                       "q": "So severe _____ the geomagnetic storm triggered by the solar flare that high-frequency radio communications were disrupted across high latitudes for hours.",
                       "o": [
                         "were",
@@ -6632,8 +6633,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u11-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6642,10 +6642,11 @@
                   "title": "Unit 12",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u12-q1",
                       "q": "A comprehensive series of longitudinal studies on bilingual cognitive development, alongside neuroimaging scans from three laboratories, _____ compelling evidence of enhanced executive control.",
                       "o": [
                         "provide",
@@ -6655,8 +6656,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u12-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6665,10 +6665,11 @@
                   "title": "Unit 13",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u13-q1",
                       "q": "Modern deep-sea submersibles are engineered not only to withstand crushing hydrostatic pressure _____ to collect fragile biological specimens intact.",
                       "o": [
                         "and also",
@@ -6678,8 +6679,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u13-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6688,10 +6688,11 @@
                   "title": "Unit 14",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u14-q1",
                       "q": "Researchers investigating nocturnal pollination discovered _____ rely heavily on floral scent plumes rather than visual cues to locate blossoms.",
                       "o": [
                         "that moths",
@@ -6701,8 +6702,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u14-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6711,10 +6711,11 @@
                   "title": "Unit 15",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u15-q1",
                       "q": "Were the central bank _____ benchmark interest rates abruptly, short-term liquidity across emerging bond markets would likely tighten.",
                       "o": [
                         "raises",
@@ -6724,8 +6725,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u15-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6734,10 +6734,11 @@
                   "title": "Unit 16",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u16-q1",
                       "q": "Unlike conventional optical telescopes, radio interferometers can operate continuously during daylight hours, _____ atmospheric cloud cover does not block longer radio wavelengths.",
                       "o": [
                         "yet",
@@ -6747,8 +6748,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u16-q1"
+                      "topic": ""
                     }
                   ]
                 }
@@ -6766,10 +6766,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u1-q1",
                       "q": "__Despite__ the macroeconomic indicators appeared favorable on paper, central bank policymakers __remained__ cautious __about__ tightening monetary policy __too abruptly__.",
                       "o": [
                         "Despite",
@@ -6779,8 +6780,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u1-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6789,10 +6789,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u2-q1",
                       "q": "The archaeological expedition uncovered __a__ extensive network of subterranean aqueducts __that__ had supplied fresh water __to__ the ancient citadel __for centuries__.",
                       "o": [
                         "a",
@@ -6802,8 +6803,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u2-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6812,10 +6812,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u3-q1",
                       "q": "Every doctoral candidate __submitting__ a dissertation to the graduate school __must ensure__ that __their__ bibliography adheres __strictly__ to institutional formatting guidelines.",
                       "o": [
                         "submitting",
@@ -6825,8 +6826,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u3-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6835,10 +6835,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u4-q1",
                       "q": "Not only __the new synchrotron facility__ enables physicists to observe atomic structures in real time, __but__ it also accelerates breakthroughs __in__ pharmaceutical __research__.",
                       "o": [
                         "the new synchrotron facility",
@@ -6848,8 +6849,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u4-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6858,10 +6858,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u5-q1",
                       "q": "__Having conducted__ thorough clinical trials across three continents, the new vaccine __was finally approved__ __by__ international health __authorities__.",
                       "o": [
                         "Having conducted",
@@ -6871,8 +6872,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u5-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6881,10 +6881,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u6-q1",
                       "q": "The symphony orchestra's rendition of the nineteenth-century concerto __was__ widely praised __for__ its technical precision, emotional depth, and __rhythmic complex__.",
                       "o": [
                         "was",
@@ -6894,8 +6895,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u6-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6904,10 +6904,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u7-q1",
                       "q": "A __significant__ percentage of migratory shorebirds __rely__ on coastal mudflats __to replenish__ their energy reserves __during__ long transoceanic flights.",
                       "o": [
                         "significant",
@@ -6917,8 +6918,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u7-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6927,10 +6927,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u8-q1",
                       "q": "__Alike__ other noble gases, xenon is chemically inert __under__ standard conditions, __yet__ it can form stable compounds with highly electronegative elements __such as__ fluorine.",
                       "o": [
                         "Alike",
@@ -6940,8 +6941,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u8-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6950,10 +6950,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u9-q1",
                       "q": "The marine biology institute has acquired __several__ sophisticated underwater __equipments__ capable of mapping hydrothermal vents __at__ extreme ocean __depths__.",
                       "o": [
                         "several",
@@ -6963,8 +6964,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u9-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6973,10 +6973,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u10-q1",
                       "q": "The ethics committee insisted that the principal investigator __revises__ the participant consent form __before__ initiating any __clinical__ data __collection__.",
                       "o": [
                         "revises",
@@ -6986,8 +6987,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u10-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -6996,10 +6996,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u11-q1",
                       "q": "__Seldom__ historians have encountered such a well-preserved collection __of__ medieval maritime charts __illustrating__ early navigational __routes__.",
                       "o": [
                         "Seldom",
@@ -7009,8 +7010,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u11-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7019,10 +7019,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u12-q1",
                       "q": "Although the theoretical physicist's lecture was __intellectually__ stimulating, several graduate students found the mathematical derivations __too__ __confused__ to follow __without__ prior preparation.",
                       "o": [
                         "intellectually",
@@ -7032,8 +7033,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u12-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7042,10 +7042,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u13-q1",
                       "q": "Neither the senior botanist __or__ her graduate assistants __were__ able to identify the rare epiphytic orchid __discovered__ in the cloud __forest__.",
                       "o": [
                         "or",
@@ -7055,8 +7056,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u13-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7065,10 +7065,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u14-q1",
                       "q": "The newly __constructed__ suspension bridge spans the estuary __more__ graceful than any __other__ engineering structure __in__ the region.",
                       "o": [
                         "constructed",
@@ -7078,8 +7079,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u14-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7088,10 +7088,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u15-q1",
                       "q": "Paleontologists __excavating__ the sedimentary basin uncovered over three __hundreds__ fossilized ammonite shells __dating__ back to the Cretaceous __period__.",
                       "o": [
                         "excavating",
@@ -7101,8 +7102,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u15-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7111,10 +7111,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u16-q1",
                       "q": "The university press delayed __to publish__ the anthology of postcolonial essays __until__ all copyright permissions __had been secured__ from the original __authors__.",
                       "o": [
                         "to publish",
@@ -7124,8 +7125,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u16-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7134,10 +7134,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u17-q1",
                       "q": "By the time the rescue vessel __reached__ the remote volcanic island, the stranded geologists __have already rationed__ their remaining freshwater __supplies__ for nearly a __week__.",
                       "o": [
                         "reached",
@@ -7147,8 +7148,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u17-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7157,10 +7157,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u18-q1",
                       "q": "In contrast __with__ traditional fossil-fuel power plants, geothermal installations generate baseload electricity __with__ minimal greenhouse gas __emissions__ and negligible land __footprint__.",
                       "o": [
                         "with",
@@ -7170,8 +7171,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u18-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7180,10 +7180,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u19-q1",
                       "q": "The architectural critic argued that the new museum's asymmetrical glass facade was __far__ __more bolder__ than __anything__ previously built __in__ the historic district.",
                       "o": [
                         "far",
@@ -7193,8 +7194,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u19-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7203,10 +7203,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u20-q1",
                       "q": "Tropical mangrove ecosystems play a vital role __in__ buffering coastal settlements __against__ storm surges, __filtering__ agricultural runoff, and __they provide__ nurseries for juvenile fish.",
                       "o": [
                         "in",
@@ -7216,8 +7217,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u20-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7226,10 +7226,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u21-q1",
                       "q": "The chemical engineer recommended __installing__ secondary containment valves __so that__ hazardous solvents would not leak __into__ the groundwater __supplying__.",
                       "o": [
                         "installing",
@@ -7239,8 +7240,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u21-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7249,10 +7249,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u22-q1",
                       "q": "__Because__ the high refractive index of synthetic sapphire, optical engineers frequently utilize __it__ to manufacture scratch-resistant lenses __for__ deep-sea __cameras__.",
                       "o": [
                         "Because",
@@ -7262,8 +7263,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u22-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7272,10 +7272,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u23-q1",
                       "q": "The sociologist's longitudinal study examines __how__ rapid urbanization affects intergenerational family structures, __kinship__ networks, and __economically__ mobility in emerging __metropolises__.",
                       "o": [
                         "how",
@@ -7285,8 +7286,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u23-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7295,10 +7295,11 @@
                   "title": "",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sb-u24-q1",
                       "q": "Among all the manuscripts __preserved__ in the monastic archive, the illuminated astronomical treatise is __widely__ regarded as __the more__ scientifically __significant__.",
                       "o": [
                         "preserved",
@@ -7308,8 +7309,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sb-u24-q1"
+                      "topic": ""
                     }
                   ]
                 }
@@ -7333,10 +7333,11 @@
                   "title": "Passage 1 (Questions 1–10): Paleoseismology and Subduction Zone Megathrusts",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "Along convergent tectonic plate boundaries, where dense oceanic lithosphere subducts beneath lighter continental crust, immense frictional stresses accumulate over centuries. When these locked fault segments abruptly rupture, they generate megathrust earthquakes—the most energetic seismic events on Earth, capable of displacing vast columns of seawater and triggering transoceanic tsunamis. Because instrumental seismographs have only recorded global seismicity for roughly a century, geologists must turn to paleoseismology to reconstruct the recurrence intervals of prehistoric megathrust events.\n\nOne of the most diagnostic archives of past subduction earthquakes lies preserved within coastal marsh stratigraphy. During the centuries between major ruptures, tectonic strain causes the overriding coastal plate to bulge upward gradually, allowing freshwater or brackish marsh vegetation to colonize tidal flats. However, when a megathrust fault finally slips, the coastal margin undergoes instantaneous coseismic subsidence, dropping by up to two meters within minutes. Ocean water surges inland, burying the terrestrial peat soil beneath a sterile sheet of marine sand carried by the accompanying tsunami. Over subsequent decades, tidal mud accumulates atop this sand layer until the coastline rebounds and marsh plants re-establish themselves.\n\nBy extracting deep sediment cores from coastal wetlands and applying radiocarbon dating to buried plant macrofossils directly beneath tsunami sand sheets, researchers can establish a chronological sequence of ancient catastrophes. In regions such as the Cascadia Subduction Zone along the Pacific Northwest and the Sunda Megathrust off western Sumatra, these alternating strata of peat and marine sand reveal a stochastic yet unmistakable pattern of catastrophic ruptures recurring every three to six centuries—critical empirical data for modern seismic hazard modeling.",
                   "note": "",
+                  "passage": "Along convergent tectonic plate boundaries, where dense oceanic lithosphere subducts beneath lighter continental crust, immense frictional stresses accumulate over centuries. When these locked fault segments abruptly rupture, they generate megathrust earthquakes—the most energetic seismic events on Earth, capable of displacing vast columns of seawater and triggering transoceanic tsunamis. Because instrumental seismographs have only recorded global seismicity for roughly a century, geologists must turn to paleoseismology to reconstruct the recurrence intervals of prehistoric megathrust events.\n\nOne of the most diagnostic archives of past subduction earthquakes lies preserved within coastal marsh stratigraphy. During the centuries between major ruptures, tectonic strain causes the overriding coastal plate to bulge upward gradually, allowing freshwater or brackish marsh vegetation to colonize tidal flats. However, when a megathrust fault finally slips, the coastal margin undergoes instantaneous coseismic subsidence, dropping by up to two meters within minutes. Ocean water surges inland, burying the terrestrial peat soil beneath a sterile sheet of marine sand carried by the accompanying tsunami. Over subsequent decades, tidal mud accumulates atop this sand layer until the coastline rebounds and marsh plants re-establish themselves.\n\nBy extracting deep sediment cores from coastal wetlands and applying radiocarbon dating to buried plant macrofossils directly beneath tsunami sand sheets, researchers can establish a chronological sequence of ancient catastrophes. In regions such as the Cascadia Subduction Zone along the Pacific Northwest and the Sunda Megathrust off western Sumatra, these alternating strata of peat and marine sand reveal a stochastic yet unmistakable pattern of catastrophic ruptures recurring every three to six centuries—critical empirical data for modern seismic hazard modeling.",
                   "questions": [
                     {
+                      "id": "ra-u1-q1",
                       "q": "What is the primary purpose of the passage?",
                       "o": [
                         "To explain how instrumental seismographs measure modern ocean tsunamis.",
@@ -7346,10 +7347,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q2",
                       "q": "Why must geologists rely on paleoseismology rather than seismographs to study megathrust recurrence intervals?",
                       "o": [
                         "Seismographs cannot function properly near coastal wetlands.",
@@ -7359,10 +7360,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q3",
                       "q": "The word **diagnostic** in paragraph 2 is closest in meaning to",
                       "o": [
                         "decorative",
@@ -7372,10 +7373,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q4",
                       "q": "According to paragraph 2, what happens to the overriding coastal plate during the centuries between megathrust ruptures?",
                       "o": [
                         "It sinks steadily beneath the ocean floor.",
@@ -7385,10 +7386,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q5",
                       "q": "Which of the following best describes \"coseismic subsidence\" as explained in paragraph 2?",
                       "o": [
                         "The gradual accumulation of freshwater peat over centuries.",
@@ -7398,10 +7399,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q5"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q6",
                       "q": "Why do researchers apply radiocarbon dating specifically to plant macrofossils found directly beneath tsunami sand sheets?",
                       "o": [
                         "Because marine sand contains too much radioactive carbon to measure accurately.",
@@ -7411,10 +7412,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q6"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q7",
                       "q": "The word **stochastic** in paragraph 3 is closest in meaning to",
                       "o": [
                         "strictly uniform",
@@ -7424,10 +7425,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q7"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q8",
                       "q": "What can be inferred about a coastal wetland core containing five distinct tsunami sand sheets separated by thick peat layers?",
                       "o": [
                         "The coastline experienced five separate megathrust subsidence events over many centuries.",
@@ -7437,10 +7438,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q8"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q9",
                       "q": "All of the following are mentioned in the passage as components of coastal marsh stratigraphy EXCEPT",
                       "o": [
                         "terrestrial peat soil",
@@ -7450,10 +7451,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q9"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u1-q10",
                       "q": "Where in the passage does the author cite specific geographic regions where coastal stratigraphy has been studied?",
                       "o": [
                         "The opening sentence of paragraph 1",
@@ -7463,8 +7464,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u1-q10"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7473,10 +7473,11 @@
                   "title": "Passage 2 (Questions 11–20): The Manila Galleon Trade and Early Modern Globalization",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "For two and a half centuries, from 1565 until 1815, a fleet of heavily armed Spanish merchant ships known as the Manila Galleons maintained an annual maritime link across the Pacific Ocean, connecting Manila in the Philippines with Acapulco on the western coast of Mexico. Historians increasingly regard this trans-Pacific route not merely as a colonial supply line, but as the true birth of globalized commerce, linking the economies of Asia, the Americas, and Europe into a single continuous circuit for the first time in human history.\n\nThe economic engine driving this perilous voyage was an insatiable European and Spanish-American demand for Asian luxury commodities—principally Chinese raw silk, porcelain, lacquerware, and Southeast Asian spices. Conversely, Ming and early Qing dynasty China possessed a vast, self-sufficient agrarian economy with little appetite for European woolen textiles or manufactured goods. What China desperately required, however, was silver to underpin its newly monetized tax system, known as the Single Whip Reform. Because the Spanish Empire controlled extraordinarily rich silver mines at Potosí in Upper Peru and Zacatecas in Mexico, Manila emerged as an indispensable entrepôt where American silver bullion was exchanged directly for Chinese merchandise.\n\nNavigating the return route from Manila to Acapulco, known as the tornaviaje, posed formidable navigational hazards. Sailing northward into the higher latitudes of the North Pacific to catch the prevailing westerly winds and the Kuroshio Current, vessels spent up to six months at sea, plagued by scurvy, dehydration, and violent typhoons. Yet despite losing dozens of ships to shipwrecks and privateers, the staggering profit margins—often exceeding one hundred percent upon arrival in Acapulco—ensured that the galleons continued their arduous crossings until the Mexican War of Independence severed Spain's Pacific monopoly.",
                   "note": "",
+                  "passage": "For two and a half centuries, from 1565 until 1815, a fleet of heavily armed Spanish merchant ships known as the Manila Galleons maintained an annual maritime link across the Pacific Ocean, connecting Manila in the Philippines with Acapulco on the western coast of Mexico. Historians increasingly regard this trans-Pacific route not merely as a colonial supply line, but as the true birth of globalized commerce, linking the economies of Asia, the Americas, and Europe into a single continuous circuit for the first time in human history.\n\nThe economic engine driving this perilous voyage was an insatiable European and Spanish-American demand for Asian luxury commodities—principally Chinese raw silk, porcelain, lacquerware, and Southeast Asian spices. Conversely, Ming and early Qing dynasty China possessed a vast, self-sufficient agrarian economy with little appetite for European woolen textiles or manufactured goods. What China desperately required, however, was silver to underpin its newly monetized tax system, known as the Single Whip Reform. Because the Spanish Empire controlled extraordinarily rich silver mines at Potosí in Upper Peru and Zacatecas in Mexico, Manila emerged as an indispensable entrepôt where American silver bullion was exchanged directly for Chinese merchandise.\n\nNavigating the return route from Manila to Acapulco, known as the tornaviaje, posed formidable navigational hazards. Sailing northward into the higher latitudes of the North Pacific to catch the prevailing westerly winds and the Kuroshio Current, vessels spent up to six months at sea, plagued by scurvy, dehydration, and violent typhoons. Yet despite losing dozens of ships to shipwrecks and privateers, the staggering profit margins—often exceeding one hundred percent upon arrival in Acapulco—ensured that the galleons continued their arduous crossings until the Mexican War of Independence severed Spain's Pacific monopoly.",
                   "questions": [
                     {
+                      "id": "ra-u2-q1",
                       "q": "What is the main topic of the passage?",
                       "o": [
                         "The architectural design of sixteenth-century Spanish warships.",
@@ -7486,10 +7487,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q2",
                       "q": "Why do historians consider the Manila Galleon route the true beginning of globalized trade?",
                       "o": [
                         "It was the first maritime route to rely entirely on steam-powered vessels.",
@@ -7499,10 +7500,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q3",
                       "q": "According to paragraph 2, why did Chinese merchants show little interest in purchasing European manufactured goods?",
                       "o": [
                         "Ming and Qing China already had a large, self-sufficient economy.",
@@ -7512,10 +7513,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q4",
                       "q": "What role did the Single Whip Reform play in the trans-Pacific trade?",
                       "o": [
                         "It banned foreign silver from entering southern Chinese ports.",
@@ -7525,10 +7526,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q5",
                       "q": "The word **entrepôt** in paragraph 2 is closest in meaning to",
                       "o": [
                         "military fortress",
@@ -7538,10 +7539,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q5"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q6",
                       "q": "How did Spanish galleons manage to sail eastward from Manila back to Acapulco?",
                       "o": [
                         "By following coastal currents southward past Australia.",
@@ -7551,10 +7552,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q6"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q7",
                       "q": "The word **arduous** in paragraph 3 is closest in meaning to",
                       "o": [
                         "lucrative",
@@ -7564,10 +7565,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q7"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q8",
                       "q": "What can be inferred about the profitability of the Manila Galleon trade?",
                       "o": [
                         "Merchants barely recovered the cost of building their ships.",
@@ -7577,10 +7578,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q8"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q9",
                       "q": "Which of the following is NOT mentioned as a hazard faced by sailors on the tornaviaje?",
                       "o": [
                         "Scurvy",
@@ -7590,10 +7591,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q9"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q10",
                       "q": "What event ultimately brought an end to the Manila Galleon trade?",
                       "o": [
                         "The collapse of the Ming dynasty in China",
@@ -7603,10 +7604,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q10"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q11",
                       "q": "What is the main idea of the passage?",
                       "o": [
                         "Fungal infections are the leading cause of death among young forest seedlings.",
@@ -7616,10 +7617,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q11"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q12",
                       "q": "How was the relationship between fungi and tree roots traditionally understood before recent isotope experiments?",
                       "o": [
                         "As a destructive parasitic invasion of healthy root tissue.",
@@ -7629,10 +7630,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q12"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q13",
                       "q": "According to paragraph 2, how do \"hub trees\" assist shaded understory seedlings?",
                       "o": [
                         "By shedding their upper leaves to let more sunlight reach the forest floor.",
@@ -7642,10 +7643,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q13"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q14",
                       "q": "What did the isotope-labeling experiment involving Douglas fir and paper birch trees demonstrate?",
                       "o": [
                         "Carbon can move underground between trees of different species based on resource needs.",
@@ -7655,10 +7656,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q14"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q15",
                       "q": "The word **it** in paragraph 2 refers to",
                       "o": [
                         "a defoliating insect",
@@ -7668,10 +7669,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q15"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q16",
                       "q": "How do neighboring trees respond when they receive chemical stress signals through the fungal network?",
                       "o": [
                         "They drop their leaves immediately to conserve water.",
@@ -7681,10 +7682,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q16"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q17",
                       "q": "The word **they** in paragraph 3 refers to",
                       "o": [
                         "contemporary forest ecologists",
@@ -7694,10 +7695,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q17"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q18",
                       "q": "Why do some ecologists warn against viewing mycorrhizal networks as purely cooperative systems?",
                       "o": [
                         "Fungi may withhold nutrients from weaker trees in favor of better carbon providers.",
@@ -7707,10 +7708,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q18"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q19",
                       "q": "What are \"mycoheterotrophs\" as described in paragraph 3?",
                       "o": [
                         "Beneficial soil bacteria that convert nitrogen into usable fertilizer.",
@@ -7720,10 +7721,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q19"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u2-q20",
                       "q": "What is the tone of the third paragraph?",
                       "o": [
                         "Cautious and analytical",
@@ -7733,8 +7734,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u2-q20"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7743,10 +7743,11 @@
                   "title": "Passage 4 (Questions 31–40): Chandrasekhar Limit and the Fate of Dying Stars",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "Throughout most of a star's active lifetime, its structural stability depends on a delicate hydrostatic equilibrium: the inward crush of its own immense gravity is precisely balanced by the outward thermal pressure generated by nuclear fusion in its core. However, once a low- to medium-mass star—such as our Sun—exhausts its core hydrogen and helium fuel, fusion ceases, and gravity compresses the stellar remnant into a dense Earth-sized sphere known as a white dwarf. Within a white dwarf, further gravitational collapse is halted not by thermal heat, but by a quantum-mechanical phenomenon called electron degeneracy pressure, which arises because the Pauli exclusion principle forbids electrons from occupying identical quantum states.\n\nIn 1930, while sailing from India to England to begin graduate studies at Cambridge, nineteen-year-old astrophysicist Subrahmanyan Chandrasekhar calculated the maximum mass that electron degeneracy pressure could support. Combining quantum mechanics with Albert Einstein's theory of special relativity, Chandrasekhar demonstrated that as a white dwarf's mass increases, its electrons are forced to move at speeds approaching the speed of light, rendering the star increasingly unstable. He proved that if a white dwarf's mass exceeds approximately 1.4 times the mass of the Sun—a threshold now universally known as the Chandrasekhar limit—electron degeneracy pressure inevitably fails.\n\nInitially met with fierce skepticism from leading astronomers of the era, Chandrasekhar's theoretical breakthrough revolutionized modern stellar astrophysics. Stars whose remnant cores exceed the 1.4-solar-mass threshold cannot settle peacefully into white dwarfs; instead, they undergo catastrophic core collapse, triggering violent Type Ia or core-collapse supernovae that forge heavy elements and leave behind ultra-dense neutron stars or stellar-mass black holes.",
                   "note": "",
+                  "passage": "Throughout most of a star's active lifetime, its structural stability depends on a delicate hydrostatic equilibrium: the inward crush of its own immense gravity is precisely balanced by the outward thermal pressure generated by nuclear fusion in its core. However, once a low- to medium-mass star—such as our Sun—exhausts its core hydrogen and helium fuel, fusion ceases, and gravity compresses the stellar remnant into a dense Earth-sized sphere known as a white dwarf. Within a white dwarf, further gravitational collapse is halted not by thermal heat, but by a quantum-mechanical phenomenon called electron degeneracy pressure, which arises because the Pauli exclusion principle forbids electrons from occupying identical quantum states.\n\nIn 1930, while sailing from India to England to begin graduate studies at Cambridge, nineteen-year-old astrophysicist Subrahmanyan Chandrasekhar calculated the maximum mass that electron degeneracy pressure could support. Combining quantum mechanics with Albert Einstein's theory of special relativity, Chandrasekhar demonstrated that as a white dwarf's mass increases, its electrons are forced to move at speeds approaching the speed of light, rendering the star increasingly unstable. He proved that if a white dwarf's mass exceeds approximately 1.4 times the mass of the Sun—a threshold now universally known as the Chandrasekhar limit—electron degeneracy pressure inevitably fails.\n\nInitially met with fierce skepticism from leading astronomers of the era, Chandrasekhar's theoretical breakthrough revolutionized modern stellar astrophysics. Stars whose remnant cores exceed the 1.4-solar-mass threshold cannot settle peacefully into white dwarfs; instead, they undergo catastrophic core collapse, triggering violent Type Ia or core-collapse supernovae that forge heavy elements and leave behind ultra-dense neutron stars or stellar-mass black holes.",
                   "questions": [
                     {
+                      "id": "ra-u3-q1",
                       "q": "What is the primary subject of the passage?",
                       "o": [
                         "How nuclear fusion converts hydrogen into helium inside young stars.",
@@ -7756,10 +7757,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q2",
                       "q": "What prevents a white dwarf from collapsing further under its own gravity?",
                       "o": [
                         "Continuous nuclear fusion of heavy iron atoms in its core.",
@@ -7769,10 +7770,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q3",
                       "q": "According to paragraph 1, why does electron degeneracy pressure occur?",
                       "o": [
                         "High core temperatures cause electrons to expand outward rapidly.",
@@ -7782,10 +7783,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q4",
                       "q": "How did Chandrasekhar arrive at his 1930 discovery?",
                       "o": [
                         "By observing exploding supernovae through Cambridge's largest telescope.",
@@ -7795,10 +7796,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q5",
                       "q": "The word **rendering** in paragraph 2 is closest in meaning to",
                       "o": [
                         "painting",
@@ -7808,10 +7809,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q5"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q6",
                       "q": "What happens when a stellar remnant's mass exceeds approximately 1.4 times the mass of the Sun?",
                       "o": [
                         "It expands back into a stable yellow star like the Sun.",
@@ -7821,10 +7822,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q6"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q7",
                       "q": "The word **they** in paragraph 3 refers to",
                       "o": [
                         "leading astronomers",
@@ -7834,10 +7835,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q7"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q8",
                       "q": "What can be inferred about our Sun based on the passage?",
                       "o": [
                         "It will eventually explode as a core-collapse supernova and form a black hole.",
@@ -7847,10 +7848,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q8"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q9",
                       "q": "How did prominent astronomers initially react to Chandrasekhar's 1930 calculations?",
                       "o": [
                         "They immediately awarded him the Nobel Prize in Physics.",
@@ -7860,10 +7861,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q9"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u3-q10",
                       "q": "Where in the passage does the author mention the cosmic objects formed after a massive stellar core collapses?",
                       "o": [
                         "The first sentence of paragraph 1",
@@ -7873,8 +7874,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u3-q10"
+                      "topic": ""
                     }
                   ]
                 },
@@ -7883,10 +7883,11 @@
                   "title": "Passage 5 (Questions 41–50): Linguistic Relativity and Spatial Cognition",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "Does the native language we speak subtly shape how we perceive and navigate the physical world? This question lies at the heart of the linguistic relativity hypothesis—often associated with linguists Edward Sapir and Benjamin Lee Whorf. While extreme linguistic determinism, which claimed that language strictly imprisons thought, has long been discredited by cognitive scientists, contemporary psycholinguistic research demonstrates that habitual grammatical structures can significantly influence attention, memory, and spatial reasoning.\n\nStriking empirical evidence comes from cross-cultural studies comparing how different speech communities encode spatial orientation. Speakers of English and most Indo-European languages predominantly rely on an egocentric (relative) coordinate system, describing locations relative to the observer's own body—such as \"the cup is to the left of the plate.\" Conversely, speakers of Guugu Yimithirr, an indigenous Australian language, lack relative spatial terms like \"left\" or \"right\" altogether; instead, they employ an absolute geographic coordinate system based on cardinal directions, stating that \"the cup is north of the plate.\"\n\nBecause Guugu Yimithirr speakers must constantly track cardinal directions simply to construct grammatically coherent sentences, they develop an extraordinary internal compass. In controlled navigation experiments, Guugu Yimithirr speakers blindfolded and rotated inside unfamiliar rooms effortlessly pointed toward true north with remarkable precision, whereas English speakers frequently became disoriented. Furthermore, when asked to arrange sequential photographs depicting temporal progression—such as a person aging from childhood to old age—English speakers consistently ordered images from left to right, mirroring their writing system, while Guugu Yimithirr speakers arranged them from east to west regardless of which direction they were facing.",
                   "note": "",
+                  "passage": "Does the native language we speak subtly shape how we perceive and navigate the physical world? This question lies at the heart of the linguistic relativity hypothesis—often associated with linguists Edward Sapir and Benjamin Lee Whorf. While extreme linguistic determinism, which claimed that language strictly imprisons thought, has long been discredited by cognitive scientists, contemporary psycholinguistic research demonstrates that habitual grammatical structures can significantly influence attention, memory, and spatial reasoning.\n\nStriking empirical evidence comes from cross-cultural studies comparing how different speech communities encode spatial orientation. Speakers of English and most Indo-European languages predominantly rely on an egocentric (relative) coordinate system, describing locations relative to the observer's own body—such as \"the cup is to the left of the plate.\" Conversely, speakers of Guugu Yimithirr, an indigenous Australian language, lack relative spatial terms like \"left\" or \"right\" altogether; instead, they employ an absolute geographic coordinate system based on cardinal directions, stating that \"the cup is north of the plate.\"\n\nBecause Guugu Yimithirr speakers must constantly track cardinal directions simply to construct grammatically coherent sentences, they develop an extraordinary internal compass. In controlled navigation experiments, Guugu Yimithirr speakers blindfolded and rotated inside unfamiliar rooms effortlessly pointed toward true north with remarkable precision, whereas English speakers frequently became disoriented. Furthermore, when asked to arrange sequential photographs depicting temporal progression—such as a person aging from childhood to old age—English speakers consistently ordered images from left to right, mirroring their writing system, while Guugu Yimithirr speakers arranged them from east to west regardless of which direction they were facing.",
                   "questions": [
                     {
+                      "id": "ra-u4-q1",
                       "q": "What is the main topic of the passage?",
                       "o": [
                         "Why ancient languages are disappearing faster than modern European languages.",
@@ -7896,10 +7897,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q1"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q2",
                       "q": "According to paragraph 1, how do modern cognitive scientists view \"extreme linguistic determinism\"?",
                       "o": [
                         "They consider it proven beyond any scientific doubt.",
@@ -7909,10 +7910,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q2"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q3",
                       "q": "The word **egocentric** in paragraph 2 is closest in meaning to",
                       "o": [
                         "geographically fixed",
@@ -7922,10 +7923,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q3"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q4",
                       "q": "How do speakers of Guugu Yimithirr describe the location of nearby objects?",
                       "o": [
                         "By referencing their own left and right hands.",
@@ -7935,10 +7936,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q4"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q5",
                       "q": "Why do Guugu Yimithirr speakers maintain such an accurate sense of direction even indoors?",
                       "o": [
                         "Their villages are built strictly along north-south magnetic grids.",
@@ -7948,10 +7949,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q5"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q6",
                       "q": "What happened during the controlled navigation experiments described in paragraph 3?",
                       "o": [
                         "Both English and Guugu Yimithirr speakers lost their sense of direction when blindfolded.",
@@ -7961,10 +7962,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q6"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q7",
                       "q": "The word **they** in paragraph 3 refers to",
                       "o": [
                         "sequential photographs",
@@ -7974,10 +7975,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q7"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q8",
                       "q": "What does the photograph-arranging task reveal about how Guugu Yimithirr speakers conceptualize time?",
                       "o": [
                         "They view time as moving circularly rather than linearly.",
@@ -7987,10 +7988,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q8"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q9",
                       "q": "Which of the following is NOT mentioned in the passage?",
                       "o": [
                         "Speakers of Indo-European languages typically use relative spatial terms.",
@@ -8000,10 +8001,10 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q9"
+                      "topic": ""
                     },
                     {
+                      "id": "ra-u4-q10",
                       "q": "How is the information in the passage organized?",
                       "o": [
                         "A theoretical introduction followed by contrasting linguistic case studies and experimental proof",
@@ -8013,8 +8014,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "ra-u4-q10"
+                      "topic": ""
                     }
                   ]
                 }
