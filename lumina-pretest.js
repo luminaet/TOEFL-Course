@@ -109,7 +109,7 @@ css.textContent+=
 "body.exam-mode #exam .ex-pass{top:102px;max-height:30vh;padding:8px 10px}"+
 "}";
 css.textContent+=
-".tk-row{text-align:right;margin-top:4px}.tk-btn{font:inherit;font-size:9px;line-height:1;padding:2px 6px;border:1px solid #e3a5ae;background:#fff;color:#c0243b;border-radius:6px;cursor:pointer;opacity:.7}.tk-btn:hover{opacity:1}"+
+".tk-btn{margin-left:auto;font:inherit;font-size:9px;line-height:1;padding:2px 6px;border:1px solid #e3a5ae;background:#fff;color:#c0243b;border-radius:6px;cursor:pointer;opacity:.7}.tk-btn:hover{opacity:1}"+
 ".tk-box{margin-top:5px;border:1px dashed #e3a5ae;background:#fff8f8;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.55;color:#434e62;text-align:left}.tk-box b.k{color:#1c7a45}";
 css.textContent+=
 "@media(min-width:901px){"+
@@ -244,7 +244,7 @@ function renderUnit(){
   var a=ex.answers[it.id];
   return '<article class="question" id="exq-'+it.gi+'"><div class="q-meta">Question '+it.num+' · '+m.short+'</div>'+(it.q.q?'<div class="q-text">'+qHTML(it)+'</div>':'')+'<div class="options">'+
    permOf(it).map(function(j,k){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+'</span></label>';}).join("")+
-   '</div>'+(isTeach()?'<div class="tk-row"><button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑 key</button></div><div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'<div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+'</div></article>';
+   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+(isTeach()?'<button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑</button>':"")+'</div>'+(isTeach()?'<div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'</article>';
  }).join("");
  var last=ex.idx===ex.flat.units.length-1;
  h+='<div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn secondary" data-xact="prev"'+(ex.idx===0?" disabled":"")+'>← Previous</button>'+(last?'<button class="btn" data-xact="submit">Review &amp; submit</button>':'<button class="btn" data-xact="next">Next →</button>')+'</div>';
@@ -436,7 +436,7 @@ body.addEventListener("change",function(e){
  var r=e.target.closest("input[data-qid]");if(!r||!ex||ex.done)return;
  ex.answers[r.dataset.qid]=Number(r.value);persist();renderNav();
  if(me&&me.role==="student"&&me.type!=="dummy"&&!ex.preview){try{L.recordAct(me.user,"try","exam:"+ex.level);renderAlert();}catch(e){}}
- var q=r.closest(".question");if(q&&!q.querySelector('[data-xact="clear"]')){var f=q.querySelector(".ex-q-foot");if(f){var c=document.createElement("button");c.type="button";c.className="btn secondary small";c.dataset.xact="clear";c.dataset.id=r.dataset.qid;c.textContent="Clear answer";f.appendChild(c);}}
+ var q=r.closest(".question");if(q&&!q.querySelector('[data-xact="clear"]')){var f=q.querySelector(".ex-q-foot");if(f){var c=document.createElement("button");c.type="button";c.className="btn secondary small";c.dataset.xact="clear";c.dataset.id=r.dataset.qid;c.textContent="Clear answer";f.insertBefore(c,f.querySelector(".tk-btn"));}}
 });
 /* peringatan sebelum menutup tab saat ujian berjalan */
 window.addEventListener("beforeunload",function(e){if(ex&&!ex.done&&!ex.preview){e.preventDefault();e.returnValue="";}});
