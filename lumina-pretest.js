@@ -14,6 +14,9 @@ var isAdmin=function(){return !!me&&me.role==="admin";};
    Jawaban tetap disimpan dengan indeks pilihan ASLI, sehingga penilaian di server tidak berubah.
    Ubah true/false di bawah untuk mematikan salah satu jenis pengacakan. */
 var SHUF={units:true,questions:true,options:true};
+/* Akun bersama untuk mengajar: soal TIDAK diacak + ada tombol kecil "kunci" (butuh password mengajar). Samakan dengan TEACH_USERS di Code.gs. */
+var TEACH_USERS=["Kampret","General"];
+function isTeach(){return !!me&&TEACH_USERS.indexOf(me.user)>=0;}
 function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function shuf(a,rnd){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -106,6 +109,9 @@ css.textContent+=
 "body.exam-mode #exam .ex-pass{top:102px;max-height:30vh;padding:8px 10px}"+
 "}";
 css.textContent+=
+".tk-row{text-align:right;margin-top:4px}.tk-btn{font:inherit;font-size:9px;line-height:1;padding:2px 6px;border:1px solid #e3a5ae;background:#fff;color:#c0243b;border-radius:6px;cursor:pointer;opacity:.7}.tk-btn:hover{opacity:1}"+
+".tk-box{margin-top:5px;border:1px dashed #e3a5ae;background:#fff8f8;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.55;color:#434e62;text-align:left}.tk-box b.k{color:#1c7a45}";
+css.textContent+=
 "@media(min-width:901px){"+
 "body.exam-mode{min-width:980px}"+
 "#exam .ex-grid{grid-template-columns:640px 250px;justify-content:center}"+
@@ -194,7 +200,7 @@ function buildEx(level,saved){
  if(ex){clearInterval(ex.timer);stopAudio();}
  var cfg=examCfg,now=Date.now(),preview=isAdmin();
  /* seed: ujian baru = acak baru; ujian yang dilanjutkan = seed lama; data lama tanpa seed & pratinjau admin = urutan asli */
- var seed=saved?(Number(saved.seed)||0):(preview?0:newSeed());
+ var seed=isTeach()?0:(saved?(Number(saved.seed)||0):(preview?0:newSeed()));
  var flat=X.flatten(seed?shuffledLevel(cfg.levels[level],seed):cfg.levels[level]),perm={};
  if(seed)flat.qs.forEach(function(it){perm[it.id]=optionPerm(it,seed);});
  ex={level:level,cfg:cfg,flat:flat,seed:seed,perm:perm,answers:{},flags:{},plays:{},idx:0,startedAt:now,endAt:now+cfg.settings.totalMinutes*60000,preview:preview,done:false,user:me?me.user:"",timer:null,audio:null,playing:false,result:null};
@@ -238,12 +244,33 @@ function renderUnit(){
   var a=ex.answers[it.id];
   return '<article class="question" id="exq-'+it.gi+'"><div class="q-meta">Question '+it.num+' · '+m.short+'</div>'+(it.q.q?'<div class="q-text">'+qHTML(it)+'</div>':'')+'<div class="options">'+
    permOf(it).map(function(j,k){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+'</span></label>';}).join("")+
-   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+'</div></article>';
+   '</div>'+(isTeach()?'<div class="tk-row"><button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑 key</button></div><div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'<div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+'</div></article>';
  }).join("");
  var last=ex.idx===ex.flat.units.length-1;
  h+='<div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn secondary" data-xact="prev"'+(ex.idx===0?" disabled":"")+'>← Previous</button>'+(last?'<button class="btn" data-xact="submit">Review &amp; submit</button>':'<button class="btn" data-xact="next">Next →</button>')+'</div>';
  $("ex-main").innerHTML=h;
  updatePlays();renderNav();numberLines();setTimeout(numberLines,250);
+}
+/* ---------- kunci jawaban akun mengajar ---------- */
+function tkHTML(it){
+ var r=ex.teach&&ex.teach.q&&ex.teach.q[it.id];if(!r)return "Answer key is not available for this question.";
+ var a=Number(r[0]),k=permOf(it).indexOf(a);
+ return '<b class="k">Answer: '+"ABCD"[k<0?a:k]+'.</b> '+fmt(esc(it.q.o[a]||""))+'<br>'+(r[1]?fmt(esc(r[1])):"<i>Explanation has not been added yet.</i>");
+}
+function tkShow(id){
+ var it=ex.flat.qs.filter(function(q){return q.id===id;})[0],box=document.querySelector('.tk-box[data-tk="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');
+ if(!it||!box)return;ex.tkOpen=ex.tkOpen||{};
+ if(ex.tkOpen[id]){delete ex.tkOpen[id];box.hidden=true;box.innerHTML="";return;}
+ ex.tkOpen[id]=1;box.innerHTML=tkHTML(it);box.hidden=false;
+}
+function tkToggle(id){
+ var E=ex;if(E.teach){tkShow(id);return;}
+ var got=function(j){E.teach=j.review;if(ex===E)tkShow(id);};
+ L.api("teachReview",{level:E.level}).then(got).catch(function(e){
+  if(!e||e.message!=="TEACH_LOCKED"){alert((e&&e.message)||"Could not load the answer key.");return;}
+  var pw=prompt("Teacher password:");if(pw===null||!pw)return;
+  L.api("teachUnlock",{hash:L.hashPassword("teach",pw),level:E.level}).then(got).catch(function(e2){alert((e2&&e2.message)||"Wrong password.");});
+ });
 }
 function renderNav(){
  var un=curUnit(),cur={};un.qs.forEach(function(q){cur[q.id]=1;});
@@ -388,6 +415,7 @@ function handle(e){
  }
  else if(a==="restart"){if(!confirm("Discard your saved progress and start over?"))return;if(me)X.clearRun(me.user,window._exLevel);discardEx();view="intro";$("exam-body").innerHTML=introHTML(window._exLevel);}
  else if(a==="retake"){discardEx();view="intro";$("exam-body").innerHTML=introHTML(window._exLevel);}
+ else if(a==="tkey"){if(isTeach()&&ex&&!ex.done)tkToggle(id);}
  else if(a==="play")playAudio();
  else if(a==="stop")stopAudio();
  else if(a==="retry-submit")submitExam(false);
