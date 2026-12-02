@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796249497267,
+  "updatedAt": 1796253371696,
   "keyless": true,
   "settings": {
     "totalMinutes": 120,
@@ -1067,10 +1067,11 @@
                   "title": "s1",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u1-q1",
                       "q": "The committee _____ the final decision yesterday.",
                       "o": [
                         "make",
@@ -1080,8 +1081,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u1-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1090,10 +1090,11 @@
                   "title": "s2",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u2-q1",
                       "q": "Neither the students nor the teacher _____ aware of the schedule change.",
                       "o": [
                         "were",
@@ -1103,8 +1104,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u2-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1113,10 +1113,11 @@
                   "title": "s3",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u3-q1",
                       "q": "The professor, along with several research assistants, ______ preparing the experiment.",
                       "o": [
                         "are",
@@ -1126,8 +1127,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u3-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1136,10 +1136,11 @@
                   "title": "s4",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u4-q1",
                       "q": "If the researchers ______ the data more carefully, they would have discovered the error.",
                       "o": [
                         "analyze",
@@ -1149,8 +1150,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u4-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1159,10 +1159,11 @@
                   "title": "s5",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u5-q1",
                       "q": "Had the company invested more money in technology, it _____ its productivity significantly.",
                       "o": [
                         "improves",
@@ -1172,8 +1173,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u5-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1182,10 +1182,11 @@
                   "title": "s6",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u6-q1",
                       "q": "The number of students participating in the international program _____ increased considerably.",
                       "o": [
                         "have",
@@ -1195,8 +1196,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u6-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1205,10 +1205,11 @@
                   "title": "s7",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u7-q1",
                       "q": "The manager asked the employees _____ the report before Friday.",
                       "o": [
                         "submit",
@@ -1218,8 +1219,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u7-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1228,10 +1228,11 @@
                   "title": "s8",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u8-q1",
                       "q": "No sooner _____ the lecture started than the electricity went out.",
                       "o": [
                         "has",
@@ -1241,8 +1242,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u8-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1251,10 +1251,11 @@
                   "title": "s9",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u9-q1",
                       "q": "The scholarship is awarded to students _____ demonstrate outstanding academic achievement.",
                       "o": [
                         "whose",
@@ -1264,8 +1265,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u9-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1274,10 +1274,11 @@
                   "title": "s10",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u10-q1",
                       "q": "_____ the limited availability of laboratory equipment, the researchers managed to complete the experiment.",
                       "o": [
                         "Although",
@@ -1287,8 +1288,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u10-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1297,10 +1297,11 @@
                   "title": "s11",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u11-q1",
                       "q": "Dr. Anderson, _____, has published several articles on environmental science.",
                       "o": [
                         "a well-known environmental scientist",
@@ -1310,8 +1311,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u11-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1320,10 +1320,11 @@
                   "title": "s12",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u12-q1",
                       "q": "The researcher was interested in _____ the historical development of the language _____ its modern applications.",
                       "o": [
                         "either – or",
@@ -1333,8 +1334,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u12-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1343,10 +1343,11 @@
                   "title": "s13",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u13-q1",
                       "q": "The lecturer explained _____ the experiment had produced inconsistent results.",
                       "o": [
                         "what",
@@ -1356,8 +1357,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u13-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1366,10 +1366,11 @@
                   "title": "s14",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u14-q1",
                       "q": "_____ the instructions carefully, the students began working on the assignment.",
                       "o": [
                         "Reading",
@@ -1379,8 +1380,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u14-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1389,10 +1389,11 @@
                   "title": "s15",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u15-q1",
                       "q": "_____ had the researchers collected the data than they began analyzing the results.",
                       "o": [
                         "No sooner",
@@ -1402,8 +1403,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u15-q1"
+                      "topic": ""
                     }
                   ]
                 },
@@ -1412,10 +1412,11 @@
                   "title": "s16",
                   "audioUrl": "",
                   "script": "",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "sa-u16-q1",
                       "q": "_____ the research findings available to the public before the final report was published?",
                       "o": [
                         "Were",
@@ -1425,8 +1426,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "",
-                      "id": "sa-u16-q1"
+                      "topic": ""
                     }
                   ]
                 }
@@ -1563,11 +1563,11 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The information __about__ the new course __are available__ on the university website __for all students__ this __semester__.",
+                      "q": "The information __about__ the new course __are available__ on the university website for __all__ students __this semester__.",
                       "o": [
                         "about",
                         "are available",
-                        "for all students",
+                        "all",
                         "this semester"
                       ],
                       "a": -1,
@@ -1632,12 +1632,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The food __was prepared__ by the students who __participate__ in the __cooking__ competition __last weekend__.",
+                      "q": "The food __was prepared__ by the students who __participate__ in the __cooking__ competition last __weekend__.",
                       "o": [
                         "was prepared",
                         "participate",
                         "cooking",
-                        "last weekend"
+                        "weekend"
                       ],
                       "a": -1,
                       "e": "",
@@ -1678,7 +1678,7 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "____Were__ the university ____to offers__ additional scholarships, more students ____would apply__ ____for the program__.",
+                      "q": "__Were__ the university __to offers__ additional scholarships, more students __would apply__ __for the program__.",
                       "o": [
                         "Were",
                         "to offers",
@@ -1701,11 +1701,11 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The new laboratory operates more efficiently ____than do the previous facilities__ ____used by the university__ ____for scientific research__ ____in the past__.",
+                      "q": "The new laboratory operates more efficiently __than do__ the previous facilities __used__ by the university __for__ scientific research __in the past__.",
                       "o": [
-                        "than do the previous facilities",
-                        "used by the university",
-                        "for scientific research",
+                        "than do",
+                        "used by",
+                        "for",
                         "in the past"
                       ],
                       "a": -1,
@@ -1724,12 +1724,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The professor speaks English more fluently ____than does his students__ ____who have studied abroad__ ____for several years__ ____at the university__.",
+                      "q": "The professor speaks English more fluently __than does__ his students __who have__ studied abroad__ __for several years__ __at__ the university.",
                       "o": [
-                        "than does his students",
-                        "who have studied abroad",
+                        "than does",
+                        "who have",
                         "for several years",
-                        "at the university"
+                        "at"
                       ],
                       "a": -1,
                       "e": "",
@@ -1747,12 +1747,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The new bridge __was carefully analyze__ by the engineers __before construction began__ __in the following year__ __to ensure its safety__.",
+                      "q": "The new bridge __was carefully analyze__ by the engineers __before__ construction began __in the following year__ __to ensure__ its safety.",
                       "o": [
                         "was carefully analyze",
-                        "before construction began",
+                        "before",
                         "in the following year",
-                        "to ensure its safety"
+                        "to ensure"
                       ],
                       "a": -1,
                       "e": "",
@@ -1770,11 +1770,11 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The laboratory equipment __must be maintained__ regularly because __they__ can become damaged __if exposed to extreme temperatures__ __for extended periods__.",
+                      "q": "The laboratory equipment __must be__ maintained regularly because __they__ can become damaged __if exposed__ to extreme temperatures__ __for extended periods__.",
                       "o": [
-                        "must be maintained",
+                        "must be",
                         "they",
-                        "if exposed to extreme temperatures",
+                        "if exposed",
                         "for extended periods"
                       ],
                       "a": -1,
