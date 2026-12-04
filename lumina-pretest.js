@@ -244,7 +244,7 @@ function renderUnit(){
   var a=ex.answers[it.id];
   return '<article class="question" id="exq-'+it.gi+'"><div class="q-meta">Question '+it.num+' · '+m.short+'</div>'+(it.q.q?'<div class="q-text">'+qHTML(it)+'</div>':'')+'<div class="options">'+
    permOf(it).map(function(j,k){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+'</span></label>';}).join("")+
-   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+(isTeach()?'<button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑</button>':"")+'</div>'+(isTeach()?'<div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'</article>';
+   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+(isTeach()?'<button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑 key</button>':"")+'</div>'+(isTeach()?'<div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'</article>';
  }).join("");
  var last=ex.idx===ex.flat.units.length-1;
  h+='<div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn secondary" data-xact="prev"'+(ex.idx===0?" disabled":"")+'>← Previous</button>'+(last?'<button class="btn" data-xact="submit">Review &amp; submit</button>':'<button class="btn" data-xact="next">Next →</button>')+'</div>';
@@ -286,7 +286,7 @@ function go(i){if(i<0||i>=ex.flat.units.length)return;ex.idx=i;persist();renderU
 
 /* ---------- audio ---------- */
 function stopAudio(){if(ex&&ex.audio){try{ex.audio.stop();}catch(e){}ex.audio=null;}ex&&(ex.playing=false);if(window.speechSynthesis)speechSynthesis.cancel();updatePlays();}
-function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max)return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
+function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max||isTeach()||(me&&me.type==="plus"))return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
 function updatePlays(){
  if(!ex||ex.done||!curUnit())return;
  var u=curUnit().unit,el=$("ex-plays"),b=$("ex-play");if(!el||!b)return;
