@@ -617,7 +617,7 @@ function profileBox(){
  const row=(k,v)=>`<div><span>${k}</span><b>${v?esc(v):"—"}</b></div>`;
  return `<div class="box" id="pf-box" style="margin-bottom:14px">
   <div class="pf-head"><div><h3>Profile &amp; account</h3><p class="sub" style="margin:0">${esc((L.TYPES[me.type]||{}).label||"")}${me.type==="tutor"?"":" · valid until <b>"+exp+"</b>"}</p></div>${dm?"":'<button class="btn small no-print" type="button" data-act="pf-edit">✏️ Edit</button>'}</div>
-  <div class="pf-view">${av}<div class="pf-list">${row("Full name",nm)}${row("Username",me.user)}${row("Email",p.email)}${row("WhatsApp",p.wa)}${row("Occupation",p.job)}${row("Semester",p.semester)}</div></div>
+  <div class="pf-view">${av}<div class="pf-list">${row("Full name",nm)}${row("Username",me.user)}${row("Email",p.email)}${row("WhatsApp",p.wa)}${row("Occupation",p.job)}${row(me.type==="tutor"?"Alamat":"Semester",p.semester)}</div></div>
   ${(!dm&&!L.profileOk(p))?'<div class="pf-note no-print">Your profile is not complete yet. Click <b>Edit</b> to add your name, email and WhatsApp number.</div>':""}</div>`;
 }
 function refreshProfileBox(){const el=$("pf-box");if(el)el.outerHTML=profileBox();}
@@ -645,7 +645,7 @@ function openProfileEdit(){
   <div class="pf-head"><h3>Edit profile</h3><button class="btn secondary small" type="button" data-pf="close">✕ Close</button></div>
   <form id="pf-form" class="admin-form">
    <div class="row"><img id="pf-prev" src="${p.photo||""}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:${p.photo?"block":"none"}"><label>Photo (max 1 MB, optional)<input id="pf-photo" type="file" accept="image/*"></label></div>
-   <div class="cards">${f("name","Full name",p.name||me.name,true)}${f("email","Email",p.email,true,"email")}${f("wa","WhatsApp number",p.wa,true,"tel")}${f("job","Occupation",p.job)}${f("sem","Semester",p.semester)}</div>
+   <div class="cards">${f("name","Full name",p.name||me.name,true)}${f("email","Email",p.email,true,"email")}${f("wa","WhatsApp number",p.wa,true,"tel")}${f("job","Occupation",p.job)}${me.type==="tutor"?f("sem","Alamat",p.semester).replace('<input id="pf-sem"','<input id="pf-sem" maxlength="150"'):f("sem","Semester",p.semester)}</div>
    <div><button class="btn" type="submit">Save profile</button></div>
   </form>
   <hr>
@@ -894,18 +894,32 @@ $("user-logout").addEventListener("click",()=>{
  if(loggingOut)return;
  loggingOut=true;
  const veil=$("logout-veil");
+ const vp=veil.querySelector("p");if(vp){if(!vp.dataset.def)vp.dataset.def=vp.textContent;vp.textContent=(me&&me.type==="tutor")?"Terima kasih telah berkunjung":vp.dataset.def;}
  veil.classList.remove("hidden");
  requestAnimationFrame(()=>veil.classList.add("show"));
  setTimeout(()=>{
   if(run){clearInterval(run.timer);run=null;}
   if(typeof closeProfileEdit==="function")closeProfileEdit();
-  L.setSession(null);me=null;applyRole();
+  try{localStorage.removeItem("luminaViewAs");}catch(e){}
+  L.setSession(null);me=null;applyRole();renderViewAs();
   document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
   showGate();
   veil.classList.remove("show");
   setTimeout(()=>{veil.classList.add("hidden");loggingOut=false;},300);
  },3000);
 });
+
+/* ---------- admin: lihat web sebagai jenis akun lain (tampilan saja; tidak ada progres terkirim karena sesi tetap admin) ---------- */
+function viewAsType(){try{const o=JSON.parse(localStorage.getItem("luminaViewAs")||"null");if(o&&L.TYPES[o.type]&&o.type!=="admin"&&Date.now()-(o.ts||0)<6*36e5)return o.type;}catch(e){}return "";}
+function applyViewAs(){const t=viewAsType();if(t&&me&&me.role==="admin"&&!me.viewAs)me=Object.assign({},me,{type:t,role:"student",viewAs:true});}
+function renderViewAs(){
+ let el=document.getElementById("va-pill");
+ if(!me||!me.viewAs){if(el)el.remove();return;}
+ if(!el){el=document.createElement("div");el.id="va-pill";el.style.cssText="position:fixed;right:10px;bottom:54px;z-index:6000;background:#20283a;color:#fff;border-radius:12px;padding:7px 10px;font:600 11px Inter,Arial,sans-serif;display:flex;gap:7px;align-items:center;box-shadow:0 6px 20px #0005";document.body.appendChild(el);}
+ el.innerHTML='<span>👁 Mode tampilan:</span><select id="va-sel" style="font:inherit;border-radius:6px;border:0;padding:3px 4px">'+L.TYPE_KEYS.map(k=>'<option value="'+k+'"'+(k===me.type?" selected":"")+'>'+esc((L.TYPES[k]||{}).label||k)+'</option>').join("")+'</select><button id="va-exit" type="button" style="border:0;border-radius:6px;background:#981f34;color:#fff;font:inherit;padding:4px 8px;cursor:pointer">Kembali ke Admin</button>';
+ $("va-sel").onchange=e=>{try{localStorage.setItem("luminaViewAs",JSON.stringify({type:e.target.value,ts:Date.now()}));}catch(x){}location.reload();};
+ $("va-exit").onclick=()=>{try{localStorage.removeItem("luminaViewAs");}catch(x){}location.reload();};
+}
 
 /* ---------- mulai ---------- */
 function boot(fresh){
@@ -925,7 +939,7 @@ function boot(fresh){
   if(delay)$("loader").classList.remove("hidden");
   return new Promise(r=>setTimeout(r,delay)).then(()=>{
    $("loader").classList.add("hidden");
-   applyRole();
+   applyViewAs();applyRole();renderViewAs();
    if(me.type==="dummy"){document.body.classList.add("dummy");L.applyDummyLock();}
    if(me.role==="student"&&me.type!=="dummy")L.ensureProg(me.user,me.createdAt);
    renderMaterials();

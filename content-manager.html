@@ -67,6 +67,15 @@ button{cursor:pointer}
 .bul.dot{width:13px;height:13px;border-radius:50%;border:0}
 .bul.num{width:24px;height:24px;border-radius:50%}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* tabel akun ringkas: satu baris per akun, tombol kecil sejajar */
+.acc-tbl td,.acc-tbl th{padding:5px 7px;font-size:12px;white-space:nowrap}
+.acc-tbl td{line-height:1.25}
+.acc-tbl .nm{font-size:10.5px;color:var(--muted)}
+.acc-tbl .acts{flex-wrap:nowrap;gap:4px}
+.acc-tbl .btn.small{padding:3px 7px;font-size:10.5px;border-radius:7px}
+.acc-tbl .tag{font-size:9.5px;padding:1px 6px}
+.acc-tbl .hint{font-size:10px;margin:1px 0 0}
+.va-list{display:grid;gap:7px;margin:10px 0 4px}.va-list button{text-align:left}
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px;background:#eef1f6;color:#536075;letter-spacing:.4px}
 .tag.admin{background:#fae9ed;color:var(--red)}.tag.tutor{background:#dbe8fb;color:#1d5fb8}tr.tr-tutor>td{background:#f1f6fe}.cls-card{border-left:5px solid #1d6fd0}.cls-card.off{opacity:.65}.tag.ok{background:#e6f5f0;color:var(--green)}.tag.bad{background:#fdecea;color:var(--danger)}
@@ -147,6 +156,7 @@ footer{text-align:center;color:#8993a4;font-size:11px;padding:20px}
   <div><div class="eyebrow">LUMINA LEARNING PLATFORM</div><h1>Content Manager</h1><p>Kelola materi, soal, pre-test, akun, dan rekap mahasiswa untuk web TOEFL Exercise.</p></div>
   <div class="hero-actions">
    <span class="who" id="who"></span>
+   <button class="btn ghost small" id="va-open" type="button" title="Lihat web sebagai jenis akun lain">👁 Lihat sebagai</button>
    <a class="btn ghost small" href="index.html" target="_blank" rel="noopener">Lihat web ↗</a>
    <button class="btn ghost small" id="logout" type="button">Keluar</button>
   </div>
@@ -588,12 +598,12 @@ function vAccounts(){
  const rows=ACC.map(a=>{
   const st=accSt(a,now),frz=st.frz;
   const stTag=`<span class="tag ${st.cls}" ${frz?'title="Dibekukan sejak '+fmtDate(a.frozenAt)+' karena tidak belajar 5 hari. Hanya admin yang bisa mengaktifkan kembali."':""}>${st.label}</span>`+(frz?"":(st.waiting?`<div class="hint" style="color:#a15c00">⏳ ${st.days} hari tidak aktif, menunggu pembekuan otomatis</div>`:(st.days!==null&&a.type==="mahasiswa"&&st.k==="active"?`<div class="hint">terakhir aktif ${fmtDate(a.lastActiveAt)}</div>`:"")));
-  return `<tr${a.type==="tutor"?' class="tr-tutor"':""}><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":(a.type==="tutor"?"tutor":"")}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
+  return `<tr${a.type==="tutor"?' class="tr-tutor"':""}><td><b>${esc(a.name)}</b><div class="nm">${esc(a.user)}</div></td><td><span class="tag ${a.role==="admin"?"admin":(a.type==="tutor"?"tutor":"")}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
  }).join("");
  $("#view").innerHTML=title("AKUN & LOGIN","Akun & login web","Jenis akun: Admin, Mahasiswa, Student Plus, Customer (masa berlaku 6 bulan, bisa dibuat selamanya), dan Dummy (hanya melihat). Akun tidak dihapus; akun yang berakhir tetap tercatat dan bisa diperpanjang.")+
  (accErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(accErr)} <button class="btn small" data-act="accReload">Coba lagi</button></div>`:"")+
  `<div class="note">☁️ Akun tersimpan di server (Google Sheet) dan dicek di server, jadi perubahan langsung berlaku tanpa mempublikasikan <code>lumina-data.json</code>.</div>
- <div class="box"><div class="boxhead"><h3>Daftar akun (${ACC.length})</h3><div class="row"><button class="btn secondary small" data-act="accReload">↻ Muat ulang</button><button class="btn secondary small" data-act="accImport">⬆ Impor akun lama</button></div></div><div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>JENIS</th><th>STATUS</th><th>BERLAKU S.D.</th><th>DIBUAT</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada data akun.</td></tr>'}</tbody></table></div></div>
+ <div class="box"><div class="boxhead"><h3>Daftar akun (${ACC.length})</h3><div class="row"><button class="btn secondary small" data-act="accReload">↻ Muat ulang</button><button class="btn secondary small" data-act="accImport">⬆ Impor akun lama</button></div></div><div style="overflow:auto"><table class="acc-tbl"><thead><tr><th>NAMA / USERNAME</th><th>JENIS</th><th>STATUS</th><th>BERLAKU S.D.</th><th>DIBUAT</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="empty">Belum ada data akun.</td></tr>'}</tbody></table></div></div>
  <div class="box"><h3>Tambah akun</h3><form class="form" id="acc-form" autocomplete="off">
   <div class="grid2"><label>Nama lengkap<input id="ac-name" required></label><label>Jenis akun<select id="ac-type">${opts("mahasiswa",true)}</select></label></div>
   <div class="grid2"><label>Username<input id="ac-user" required placeholder="huruf/angka, min. 3" autocomplete="off"></label><label>Password<input id="ac-pass" type="text" required minlength="6" placeholder="min. 6 karakter" autocomplete="off"></label></div>
@@ -1255,6 +1265,14 @@ $("#login-form").addEventListener("submit",e=>{
  }).finally(()=>{btn.disabled=false;});
 });
 $("#logout").addEventListener("click",()=>{L.setSession(null);showLogin();});
+/* admin: lihat web sebagai jenis akun lain (hanya tampilan; tidak mengubah akun, tidak mengirim progres) */
+$("#va-open").addEventListener("click",()=>{
+ const types=L.TYPE_KEYS;
+ modal(`<h3>👁 Lihat web sebagai…</h3><p class="hint">Membuka web di tab baru dengan tampilan jenis akun yang dipilih. Ini hanya pratinjau tampilan: Anda tetap login sebagai admin, dan tidak ada progres yang tersimpan. Tombol “Kembali ke Admin” muncul di pojok kanan bawah web.</p><div class="va-list">${types.map(k=>`<button type="button" class="btn secondary" data-va="${k}">${esc(TL(k))}</button>`).join("")}</div><div class="row"><button class="btn secondary" type="button" id="va-x">Tutup</button></div>`,m=>{
+  $("#va-x").onclick=closeModal;
+  m.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("luminaViewAs",JSON.stringify({type:b.dataset.va,ts:Date.now()}));}catch(e){}window.open("index.html","_blank");closeModal();});
+ });
+});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 window.addEventListener("focus",()=>{if(D&&tab==="materials"&&!matEdit&&!$("#app").classList.contains("hidden")&&$("#modal").classList.contains("hidden")&&!document.activeElement.closest?.("form"))vMaterials();});
 L.load().then(d=>{
