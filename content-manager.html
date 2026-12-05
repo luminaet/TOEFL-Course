@@ -925,8 +925,43 @@ function loadReg(){
  return Promise.all([L.api("regGetConfig"),L.api("regList")]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
 }
 function regUrl(){return new URL("daftar.html",location.href).href;}
+let regSub="mhs",TREG=null,TRL=[],trErr="",trBusy=false;
+function regChips(){return `<div class="chips"><button type="button" class="chip${regSub==="mhs"?" active":""}" data-act="regTabSet" data-id="mhs">🎓 Mahasiswa</button><button type="button" class="chip${regSub==="tutor"?" active":""}" data-act="regTabSet" data-id="tutor">👨‍🏫 Tutor</button></div>`;}
+const trUrl=()=>new URL("daftar-tutor.html",location.href).href;
+function loadTr(){
+ trBusy=true;
+ return Promise.all([L.api("trGetConfig"),L.api("trList")]).then(r=>{TREG=r[0].config;TRL=r[1].rows||[];trErr="";}).catch(e=>{trErr=e.message||"Gagal memuat.";}).then(()=>{trBusy=false;});
+}
+function vRegTutor(){
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Tutor mengisi formulir sendiri. Akun tutor dibuat NONAKTIF dan baru bisa dipakai setelah Anda menyetujuinya di daftar di bawah.")+regChips();
+ if(!TREG){
+  $("#view").innerHTML=head+(trErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(trErr)} <button class="btn small" data-act="trReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
+  if(!trBusy&&!trErr)loadTr().then(()=>{if(tab==="register"&&regSub==="tutor")vRegTutor();});
+  return;
+ }
+ const st=s=>s==="aktif"?'<span class="tag ok">Aktif</span>':(s==="menunggu"?'<span class="tag" style="background:#fff4e6;color:#8a5413">Menunggu</span>':'<span class="tag bad">Dihapus</span>');
+ const list=TRL.slice(0,100).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td><b>${esc(r.name)}</b><div class="hint">${esc(r.user)}</div></td><td>${esc(r.email)}<div class="hint">${esc(r.wa)}</div></td><td>${esc(r.alamat)}</td><td>${st(r.status)}</td><td>${r.status==="menunggu"?`<button class="btn small" data-act="trApprove" data-id="${esc(r.user)}">✓ Setujui</button>`:""}</td></tr>`).join("");
+ $("#view").innerHTML=head+
+ `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="tr-qr"></div>
+  <div style="flex:1;min-width:220px"><input id="tr-link" readonly value="${esc(trUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="trCopy">Salin tautan</button><button class="btn secondary small" data-act="trQrDl">⬇ Unduh QR</button></div>
+  <p class="hint">Tautan menuju <code>daftar-tutor.html</code> di folder yang sama dengan Content Manager. Pastikan file itu sudah diunggah.</p></div></div></div>
+ <div class="box"><h3>Template formulir tutor</h3><div class="form">
+  <label style="display:flex;gap:8px;align-items:center"><input id="tr-open" type="checkbox" style="width:auto" ${TREG.open?"checked":""}> Pendaftaran tutor dibuka</label>
+  <label>Judul<input id="tr-title" value="${esc(TREG.title)}" maxlength="100"></label>
+  <label>Pengantar<textarea id="tr-intro" rows="2" maxlength="400">${esc(TREG.intro)}</textarea></label>
+  <label>Pesan setelah berhasil daftar<textarea id="tr-done" rows="2" maxlength="400">${esc(TREG.done)}</textarea></label>
+  <div><button class="btn" data-act="trSave">Simpan template</button></div></div>
+  <p class="hint">Isian tetap: nama lengkap, username (dicek ketersediaannya), password pilihan sendiri, email, WhatsApp, dan alamat (opsional). Akun berjenis Tutor, masa berlaku 12 bulan, status nonaktif sampai disetujui.</p></div>
+ <div class="box"><div class="boxhead"><h3>Pendaftar tutor (${TRL.length})</h3><div class="row"><button class="btn secondary small" data-act="trReload">↻ Muat ulang</button></div></div>
+  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA / USERNAME</th><th>KONTAK</th><th>ALAMAT</th><th>STATUS</th><th></th></tr></thead><tbody>${list||'<tr><td colspan="6" class="empty">Belum ada pendaftar tutor.</td></tr>'}</tbody></table></div></div>`;
+ try{const cv=qrCanvas(trUrl(),"Lumina Platform",{t:"PENDAFTARAN TUTOR",c:"#1d6fd0"});cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#tr-qr").appendChild(cv);}catch(e){}
+ const v=$("#view");
+ v.oninput=v.onchange=e=>{const t=e.target;
+  if(t.id==="tr-open")TREG.open=t.checked;else if(t.id==="tr-title")TREG.title=t.value;else if(t.id==="tr-intro")TREG.intro=t.value;else if(t.id==="tr-done")TREG.done=t.value;};
+}
 function vRegister(){
- const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
+ if(regSub==="tutor")return vRegTutor();
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.")+regChips();
  if(!REG){
   $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
@@ -956,7 +991,7 @@ function vRegister(){
   <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dipilih mahasiswa sendiri (3–30 karakter, belum dipakai akun lain), password awal = NIM. NIM harus angka 6–20 digit dan hanya boleh mendaftar satu kali.</p></div>
  <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
   <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>USERNAME</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="7" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
- try{const cv=qrCanvas(regUrl(),"Daftar Lumina",{t:"PENDAFTARAN UMUM",c:"#536075"});cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
+ try{const cv=qrCanvas(regUrl(),"Lumina Platform",{t:"PENDAFTARAN UMUM",c:"#536075"});cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
  const v=$("#view");
  v.oninput=v.onchange=e=>{
   const t=e.target,box=t.closest&&t.closest("[data-i]");
@@ -1116,8 +1151,21 @@ qDel(id){
  },
  rcReload(){PRG=null;vRecap();},
  regReload(){REG=null;regErr="";vRegister();},
+ regTabSet(id){regSub=id==="tutor"?"tutor":"mhs";vRegister();},
+ trReload(){TREG=null;trErr="";vRegister();},
+ trCopy(){const u=trUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#tr-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
+ trQrDl(){const a=document.createElement("a");a.href=qrCanvas(trUrl(),"Lumina Platform",{t:"PENDAFTARAN TUTOR",c:"#1d6fd0"}).toDataURL("image/png");a.download="qr-pendaftaran-tutor-lumina.png";document.body.appendChild(a);a.click();a.remove();},
+ trSave(_id,btn){
+  if(btn)btn.disabled=true;
+  L.api("trSaveConfig",{cfg:TREG}).then(j=>{TREG=j.config;toast("Template tutor disimpan ✓");vRegister();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
+ },
+ trApprove(user,btn){
+  if(!confirm("Setujui dan aktifkan akun tutor \""+user+"\"?"))return;
+  if(btn)btn.disabled=true;
+  L.api("updateAccount",{user,active:true}).then(()=>loadTr()).then(()=>{toast("Akun tutor diaktifkan ✓");if(tab==="register"&&regSub==="tutor")vRegTutor();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
+ },
  regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
- regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina",{t:"PENDAFTARAN UMUM",c:"#536075"}).toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
+ regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Lumina Platform",{t:"PENDAFTARAN UMUM",c:"#536075"}).toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
  regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
  regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim"||f.key==="username")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
  regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},

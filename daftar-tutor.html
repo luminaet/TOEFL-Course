@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d6fd0">
+<title>Pendaftaran Tutor | Lumina Project</title>
+<style>
+:root{--red:#981f34;--red-dark:#751629;--ink:#20283a;--muted:#697589;--line:#e3e8f0;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;display:grid;place-items:start center;padding:24px 16px}
+.card{width:100%;max-width:480px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:22px 20px;box-shadow:0 10px 30px #26334b14}
+h1{font-size:20px;margin:0 0 6px}
+.intro{font-size:13px;line-height:1.6;color:#536075;margin:0 0 16px}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#344158}
+label .req{color:#c0243b}
+label .opt{font-weight:500;color:#8993a4;font-size:11.5px}
+input[type=text],input:not([type]){width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid #981f3433;border-color:var(--red)}
+input[readonly]{background:#f1f3f8;color:#536075;cursor:not-allowed}
+.uc{font-size:12px;font-weight:700;min-height:1em}.uc.ok{color:#1c7a45}.uc.no{color:#c0243b}.uc.wait{color:#8993a4;font-weight:500}
+.hint{font-size:11.5px;font-weight:500;color:#8993a4}
+button{border:0;border-radius:10px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--red);color:#fff;cursor:pointer}
+button:hover{background:var(--red-dark)}button:disabled{opacity:.6;cursor:wait}
+.err{background:#fdecea;color:#8f2234;border:1px solid #f3c5cc;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;display:none}
+.ok{display:grid;gap:12px;text-align:center}
+.ok .big{font-size:42px}
+.cred{background:#f7f8fb;border:1px dashed #cfd6e2;border-radius:12px;padding:12px;text-align:left;font-size:14px;line-height:1.8}
+.cred b{font-variant-numeric:tabular-nums}
+a.btn{display:block;text-decoration:none;text-align:center;border-radius:10px;padding:13px 16px;font-weight:800;background:var(--red);color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.loading{text-align:center;color:#6b7589;padding:20px 0}
+.cls{background:#eaf2fd;border:1px solid #b9d3f5;border-left:5px solid #1d6fd0;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.6;color:#1b4a8a}.cls b{color:#12396f}
+input[type=password],input[type=email],input[type=tel]{width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.hero-t{display:inline-block;background:#dbe8fb;color:#1d5fb8;font-size:11px;font-weight:800;letter-spacing:.8px;padding:3px 10px;border-radius:10px;margin-bottom:8px}
+:root{--red:#1d5fb8;--red-dark:#164a91}body{background:#f4f6fa}.card{border-top-color:#1d6fd0}
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="loading">Memuat formulir…</div></div>
+<script src="lumina-core.js"></script>
+<script>
+(function(){
+"use strict";
+var L=window.Lumina,card=document.getElementById("card"),cfg=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function capInitials(s){return s.replace(/(^|[\s\-.])([a-zà-ɏ])/g,function(m,a,b){return a+b.toUpperCase();});}
+function titleCase(s){return capInitials(s.replace(/\s+/g," ").trim().toLowerCase());}
+var UNRE=/^[a-z0-9._-]{3,30}$/,unT=0,unSeq=0,unOk=null;
+function $(id){return document.getElementById(id);}
+function field(id,label,req,extra,hint){
+ return '<label for="'+id+'"><span>'+label+(req?' <span class="req">*</span>':' <span class="opt">(opsional)</span>')+'</span><input id="'+id+'" '+extra+'>'+(hint?'<span class="hint">'+hint+'</span>':'')+'</label>';
+}
+function render(){
+ if(!cfg.open){card.innerHTML='<span class="hero-t">TUTOR</span><h1>'+esc(cfg.title)+'</h1><p class="intro">Pendaftaran tutor sedang ditutup. Silakan hubungi admin.</p>';return;}
+ card.innerHTML='<span class="hero-t">TUTOR</span><h1>'+esc(cfg.title)+'</h1><p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>'+
+  field("f-name","Nama lengkap",true,'autocapitalize="words" maxlength="80"')+
+  field("f-username","Username",true,'autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30"','3-30 karakter: huruf kecil, angka, titik, garis bawah, atau strip.')+'<span class="uc" id="uc" aria-live="polite" style="margin-top:-8px"></span>'+
+  field("f-pass","Password",true,'type="password" autocomplete="new-password" maxlength="60"','Minimal 6 karakter.')+
+  field("f-pass2","Ulangi password",true,'type="password" autocomplete="new-password" maxlength="60"')+
+  field("f-email","Email",true,'type="email" inputmode="email" maxlength="120"')+
+  field("f-wa","Nomor WhatsApp",true,'type="tel" inputmode="tel" maxlength="20"','Contoh: 081234567890')+
+  field("f-addr","Alamat",false,'maxlength="150"')+
+  '<div class="hp" aria-hidden="true"><label>Website<input id="hp" tabindex="-1" autocomplete="off"></label></div><button type="submit" id="go">Daftar</button></form>';
+ var name=$("f-name");
+ name.addEventListener("input",function(){var v=capInitials(name.value);if(v!==name.value){var p=name.selectionStart;name.value=v;try{name.setSelectionRange(p,p);}catch(e){}}});
+ name.addEventListener("blur",function(){name.value=titleCase(name.value);});
+ var un=$("f-username");
+ un.addEventListener("input",function(){var v=un.value.replace(/\s/g,"").toLowerCase();if(v!==un.value)un.value=v;unCheck(v);});
+ $("f").addEventListener("submit",submit);
+}
+function unShow(c,t){var e=$("uc");if(e){e.className="uc "+c;e.textContent=t;}}
+function unCheck(v){
+ clearTimeout(unT);unOk=null;
+ if(!v){unShow("","");return;}
+ if(!UNRE.test(v)){unShow("no",v.length<3?"Minimal 3 karakter.":"Hanya huruf kecil, angka, titik, garis bawah, dan strip (maks. 30).");return;}
+ unShow("wait","Memeriksa ketersediaan…");
+ var my=++unSeq;
+ unT=setTimeout(function(){
+  L.api("regCheckUser",{user:v}).then(function(j){
+   if(my!==unSeq)return;
+   unOk=!!j.available;
+   unShow(j.available?"ok":"no",j.available?"✓ Username tersedia":(j.error||"Username sudah dipakai."));
+  }).catch(function(){if(my!==unSeq)return;unOk=null;unShow("wait","Belum bisa memeriksa sekarang; akan diperiksa lagi saat Daftar.");});
+ },500);
+}
+function showErr(m){var e=$("err");e.textContent=m;e.style.display=m?"block":"none";if(m)e.scrollIntoView({block:"center",behavior:"smooth"});}
+function submit(ev){
+ ev.preventDefault();showErr("");
+ var name=titleCase($("f-name").value),user=$("f-username").value.trim().toLowerCase(),p1=$("f-pass").value,p2=$("f-pass2").value,
+  email=$("f-email").value.trim(),wa=$("f-wa").value.replace(/[^\d+]/g,""),addr=$("f-addr").value.replace(/\s+/g," ").trim();
+ $("f-name").value=name;
+ if(!name)return showErr("Nama lengkap wajib diisi.");
+ if(!UNRE.test(user))return showErr("Username 3–30 karakter: huruf kecil, angka, titik, garis bawah, atau strip (tanpa spasi).");
+ if(unOk===false)return showErr("Username sudah dipakai. Pilih username lain.");
+ if(p1.length<6)return showErr("Password minimal 6 karakter.");
+ if(p1!==p2)return showErr("Ulangi password tidak sama.");
+ if(!/^\S+@\S+\.\S+$/.test(email))return showErr("Email tidak valid.");
+ if(!/^\+?\d{8,15}$/.test(wa))return showErr("Nomor WhatsApp harus 8–15 digit.");
+ var btn=$("go");btn.disabled=true;btn.textContent="Mendaftarkan…";
+ L.api("tutorRegister",{f:{name:name,username:user,email:email,wa:wa,address:addr},hash:L.hashPassword(user,p1),hp:$("hp").value}).then(function(j){
+  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran terkirim</h1><div class="cred">Nama: <b>'+esc(j.name||name)+'</b><br>Username: <b>'+esc(j.user||user)+'</b><br>Status: <b>menunggu persetujuan admin</b></div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Ke halaman Lumina →</a></div>';
+ }).catch(function(e){btn.disabled=false;btn.textContent="Daftar";showErr(e.message||"Pendaftaran gagal. Coba lagi.");});
+}
+L.api("trGetConfig").then(function(j){cfg=j.config;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran Tutor</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
+})();
+</script>
+</body>
+</html>
