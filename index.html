@@ -47,9 +47,6 @@ h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0 3px;letter-spacing:.5px}
 .session-card .icon{width:30px;height:30px;border-radius:10px;background:#eaf1fd;display:grid;place-items:center;font-size:21px;margin-bottom:13px}
 .session-card.green .icon{background:#e6f5f0}.session-card.amber .icon{background:#fff3e3}.session-card.purple .icon{background:#f1ebfb}.session-card.red .icon{background:#fdecea}
 .session-card h3{font-size:14px;margin:0 0 7px}.session-card p{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 0 10px}
-.cards .session-card{display:flex;flex-direction:column}
-.cards .session-card p{flex:1} 
-.cards .session-card .btn{align-self:flex-start}
 .btn{border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:750;background:var(--red);color:white;text-decoration:none;display:inline-block}
 .btn:hover{filter:brightness(.94)}.btn.secondary{background:#eef1f6;color:#435067}.btn.small{padding:8px 11px}.btn:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -265,6 +262,7 @@ a.sk-title:hover{color:var(--red);text-decoration:underline}
    <button data-page="practice"><span class="ico">✏️</span>Skill Practice</button>
    <button data-page="pretest"><span class="ico">🎯</span>TOEFL Pre-Test</button>
    <button id="open-cms" type="button" data-role="admin"><span class="ico">⚙️</span>Content Manager</button>
+   <button id="open-tutor" type="button" data-role="tutor" class="hidden"><span class="ico">🎓</span>Tutor Panel</button>
   </nav>
   <div class="sidebar-note"><b>Study tip</b><br>Try to answer independently before checking the explanations. Consistent practice is more valuable than rushing.</div>
   <div id="user-chip" class="user-chip hidden"><span>👤 <b id="user-name"></b><span class="role-tag" id="user-role"></span></span><button class="btn secondary small" id="user-logout" type="button">Log out</button></div>
@@ -419,7 +417,7 @@ function showPage(id){
 function applyRole(){
  const role=me?me.role:"";
  document.body.classList.toggle("role-admin",role==="admin");document.body.classList.toggle("role-student",role==="student");
- document.querySelectorAll("[data-role]").forEach(el=>el.classList.toggle("hidden",el.dataset.role!==role));
+ document.querySelectorAll("[data-role]").forEach(el=>el.classList.toggle("hidden",el.dataset.role==="tutor"?!(me&&me.type==="tutor"):el.dataset.role!==role));
  $("user-chip").classList.toggle("hidden",!me);
  if(me){$("user-name").textContent=me.name||me.user;const t=$("user-role");t.textContent=((L.TYPES[me.type]||{label:"Student"}).label).toUpperCase();t.className="role-tag"+(role==="admin"?" admin":"");}
 }
@@ -618,7 +616,7 @@ function profileBox(){
  const av=p.photo?`<img class="pf-av" src="${p.photo}" alt="Profile photo">`:`<span class="pf-av pf-ph" aria-hidden="true">${esc(initials(nm))}</span>`;
  const row=(k,v)=>`<div><span>${k}</span><b>${v?esc(v):"—"}</b></div>`;
  return `<div class="box" id="pf-box" style="margin-bottom:14px">
-  <div class="pf-head"><div><h3>Profile &amp; account</h3><p class="sub" style="margin:0">${esc((L.TYPES[me.type]||{}).label||"")} · valid until <b>${exp}</b></p></div>${dm?"":'<button class="btn small no-print" type="button" data-act="pf-edit">✏️ Edit</button>'}</div>
+  <div class="pf-head"><div><h3>Profile &amp; account</h3><p class="sub" style="margin:0">${esc((L.TYPES[me.type]||{}).label||"")}${me.type==="tutor"?"":" · valid until <b>"+exp+"</b>"}</p></div>${dm?"":'<button class="btn small no-print" type="button" data-act="pf-edit">✏️ Edit</button>'}</div>
   <div class="pf-view">${av}<div class="pf-list">${row("Full name",nm)}${row("Username",me.user)}${row("Email",p.email)}${row("WhatsApp",p.wa)}${row("Occupation",p.job)}${row("Semester",p.semester)}</div></div>
   ${(!dm&&!L.profileOk(p))?'<div class="pf-note no-print">Your profile is not complete yet. Click <b>Edit</b> to add your name, email and WhatsApp number.</div>':""}</div>`;
 }
@@ -873,6 +871,7 @@ document.addEventListener("click",e=>{
  else if(a==="print")window.print();
 });
 document.getElementById("open-cms").addEventListener("click",()=>{location.href="content-manager.html";});
+document.getElementById("open-tutor").addEventListener("click",()=>{location.href="tutor.html";});
 
 /* ---------- login ---------- */
 let gateFails=0,gateLock=0;

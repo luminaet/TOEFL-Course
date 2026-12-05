@@ -69,7 +69,7 @@ button{cursor:pointer}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px;background:#eef1f6;color:#536075;letter-spacing:.4px}
-.tag.admin{background:#fae9ed;color:var(--red)}.tag.ok{background:#e6f5f0;color:var(--green)}.tag.bad{background:#fdecea;color:var(--danger)}
+.tag.admin{background:#fae9ed;color:var(--red)}.tag.tutor{background:#dbe8fb;color:#1d5fb8}tr.tr-tutor>td{background:#f1f6fe}.cls-card{border-left:5px solid #1d6fd0}.cls-card.off{opacity:.65}.tag.ok{background:#e6f5f0;color:var(--green)}.tag.bad{background:#fdecea;color:var(--danger)}
 .opts{display:grid;gap:3px;margin-top:6px;font-size:12px}
 .opts .ok{color:var(--green);font-weight:700}
 .boxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -173,7 +173,7 @@ const SEC_LABEL={general:"Umum",listening:"Listening",swo:"Structure",reading:"R
 const SEC_FULL={general:"Umum (TOEFL Materials)",listening:"Listening Comprehension",swo:"Structure & Written Expression",reading:"Reading Comprehension"};
 const MAT_CHIPS=["listening","swo","reading","general"];
 const LV={easy:"Mudah (Easy)",medium:"Sedang (Medium)",hard:"Sulit (Hard)"};
-const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["recap","📊","Rekap mahasiswa"],["report","📄","Laporan"],["register","📝","Form pendaftaran"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
+const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["classes","🎓","Tutor & kelas"],["recap","📊","Rekap mahasiswa"],["report","📄","Laporan"],["register","📝","Form pendaftaran"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
 const HL=["#fff3a3","#c9f2d9","#ffd3de","#cfe3ff","#ffdcb0"], TC=["#c0192f","#1d6fd0","#15803d","#b45309","#6d28d9"];
 const TAG_COLORS=["","#c0192f","#3979ce","#16866b","#bd7922","#7952b5"];
 const BUL_COLORS=["#c0192f","#e8590c","#bd7922","#2f9e44","#16866b","#3979ce","#7952b5","#d6336c","#495057"];
@@ -283,7 +283,7 @@ function go(t){
  try{history.replaceState(null,"","#"+t);}catch(e){}
 }
 function render(){
- ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,recap:vRecap,report:vReport,register:vRegister,settings:vSettings,backup:vBackup})[tab]();
+ ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,classes:vClasses,recap:vRecap,report:vReport,register:vRegister,settings:vSettings,backup:vBackup})[tab]();
  renderBanner();
 }
 const title=(k,h,p)=>`<div class="page-title"><div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p></div>`;
@@ -551,12 +551,14 @@ function loadAcc(){
 
 /* ---------- QR login (scan = langsung masuk, tanpa username/password) ---------- */
 function qrUrl(code){return new URL("index.html",location.href).origin+new URL("index.html",location.href).pathname+"?qr="+code;}
-function qrCanvas(url,label){
+function qrCanvas(url,label,ban){   /* ban = {t:"KELAS TUTOR",c:"#1d6fd0"}: pita berwarna di atas QR agar tidak tertukar */
  const q=qrcode(0,"M");q.addData(url);q.make();
- const n=q.getModuleCount(),cell=8,mar=4,w=(n+mar*2)*cell,cap=label?44:0,cv=document.createElement("canvas");
- cv.width=w;cv.height=w+cap;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#000";
- for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+mar)*cell,(r+mar)*cell,cell,cell);
- if(label){x.fillStyle="#20283a";x.font="bold 22px Arial,sans-serif";x.textAlign="center";x.fillText(label,w/2,w+cap-14);}
+ const n=q.getModuleCount(),cell=8,mar=4,w=(n+mar*2)*cell,cap=label?44:0,bh=ban?38:0,cv=document.createElement("canvas");
+ cv.width=w;cv.height=w+cap+bh;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#000";
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+mar)*cell,bh+(r+mar)*cell,cell,cell);
+ const fit=(t,px)=>{x.font="bold "+px+"px Arial,sans-serif";while(px>11&&x.measureText(t).width>w-16){px--;x.font="bold "+px+"px Arial,sans-serif";}};
+ if(ban){x.fillStyle=ban.c;x.fillRect(0,0,w,bh);x.fillStyle="#fff";x.textAlign="center";fit(ban.t,22);x.fillText(ban.t,w/2,bh/2+8);}
+ if(label){x.fillStyle="#20283a";x.textAlign="center";fit(label,22);x.fillText(label,w/2,w+bh+cap-14);}
  return cv;
 }
 function qrPanel(user){
@@ -565,7 +567,7 @@ function qrPanel(user){
   if(!$("#qr-body"))return;
   if(!code){box.innerHTML='<p class="hint" style="margin:0 0 8px">Belum ada QR. Siapa pun yang memindai QR ini langsung masuk sebagai akun ini.</p><button class="btn small" type="button" id="qr-make">＋ Buat QR login</button>';
    $("#qr-make").onclick=()=>act("qrSet",{user},draw);return;}
-  const url=qrUrl(code),cv=qrCanvas(url,user);cv.style.cssText="width:200px;max-width:100%;border:1px solid #e3e8f0;border-radius:10px;display:block;margin:6px 0";
+  const isT=(ACC.find(x=>x.user===user)||{}).type==="tutor",url=qrUrl(code),cv=qrCanvas(url,user,isT?{t:"LOGIN AKUN TUTOR",c:"#1d6fd0"}:null);cv.style.cssText="width:200px;max-width:100%;border:1px solid #e3e8f0;border-radius:10px;display:block;margin:6px 0";
   box.innerHTML='';box.appendChild(cv);
   const meta=document.createElement("div");meta.className="hint";meta.textContent="Dipakai "+(info.uses||0)+"×"+(info.lastUsedAt?" · terakhir "+fmtDate(info.lastUsedAt):"");box.appendChild(meta);
   const row=document.createElement("div");row.className="row";row.style.marginTop="8px";
@@ -585,8 +587,8 @@ function vAccounts(){
  const opts=(sel,adm)=>(adm?[["admin","Admin"]]:[]).concat(L.TYPE_KEYS.map(k=>[k,TL(k)])).map(o=>`<option value="${o[0]}" ${o[0]===sel?"selected":""}>${o[1]}</option>`).join("");
  const rows=ACC.map(a=>{
   const st=accSt(a,now),frz=st.frz;
-  const stTag=`<span class="tag ${st.cls}" ${frz?'title="Dibekukan otomatis karena tidak belajar 5 hari. Hanya admin yang bisa mengaktifkan kembali."':""}>${st.label}</span>`+(frz?`<div class="hint">sejak ${fmtDate(a.frozenAt)}</div>`:(st.waiting?`<div class="hint" style="color:#a15c00">⏳ ${st.days} hari tidak aktif, menunggu pembekuan otomatis</div>`:(st.days!==null&&a.type==="mahasiswa"&&st.k==="active"?`<div class="hint">terakhir aktif ${fmtDate(a.lastActiveAt)}</div>`:"")));
-  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":""}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
+  const stTag=`<span class="tag ${st.cls}" ${frz?'title="Dibekukan sejak '+fmtDate(a.frozenAt)+' karena tidak belajar 5 hari. Hanya admin yang bisa mengaktifkan kembali."':""}>${st.label}</span>`+(frz?"":(st.waiting?`<div class="hint" style="color:#a15c00">⏳ ${st.days} hari tidak aktif, menunggu pembekuan otomatis</div>`:(st.days!==null&&a.type==="mahasiswa"&&st.k==="active"?`<div class="hint">terakhir aktif ${fmtDate(a.lastActiveAt)}</div>`:"")));
+  return `<tr${a.type==="tutor"?' class="tr-tutor"':""}><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":(a.type==="tutor"?"tutor":"")}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
  }).join("");
  $("#view").innerHTML=title("AKUN & LOGIN","Akun & login web","Jenis akun: Admin, Mahasiswa, Student Plus, Customer (masa berlaku 6 bulan, bisa dibuat selamanya), dan Dummy (hanya melihat). Akun tidak dihapus; akun yang berakhir tetap tercatat dan bisa diperpanjang.")+
  (accErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(accErr)} <button class="btn small" data-act="accReload">Coba lagi</button></div>`:"")+
@@ -879,6 +881,32 @@ function repOpenModal(user){
  });
 }
 
+/* ---------- TUTOR & KELAS (admin) ---------- */
+let CLS=null,clsErr="",clsBusy=false;
+const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).href;
+const clsBan=()=>({t:"KELAS TUTOR",c:"#1d6fd0"});
+const clsLabel=c=>c.tutorName+" · "+c.name;
+function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc()]).then(r=>{CLS=r[0].classes;clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
+function vClasses(){
+ const head=title("TUTOR & KELAS","Tutor &amp; kelas","Setiap kelas milik satu tutor dan punya QR pendaftaran sendiri. Mahasiswa yang mendaftar lewat QR kelas otomatis masuk daftar kelas tutornya. Tutor juga bisa membuat kelas sendiri dari halaman tutor.");
+ if(CLS===null){$("#view").innerHTML=head+'<div class="note">Memuat…</div>';if(!clsBusy)loadCls().then(()=>{if(tab==="classes")vClasses();});return;}
+ const tutors=ACC.filter(a=>a.type==="tutor"),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
+ const cards=CLS.map(c=>`<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
+  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><div class="row"><span class="hint">${c.count} mahasiswa</span></div></div>
+  <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div class="cls-qr"></div>
+   <div style="flex:1;min-width:220px"><input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">
+    <div class="row" style="margin-top:8px"><button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":"" }small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
+    <div style="margin-top:10px"><b style="font-size:12px">Anggota</b>${c.members.length?`<div style="max-height:150px;overflow:auto;margin-top:4px">${c.members.map(m=>`<div class="row" style="justify-content:space-between;font-size:12.5px;padding:2px 0"><span>${esc(m.name)} <span class="hint">${esc(m.user)}</span></span><button class="btn secondary small" data-act="clsOut" data-id="${esc(m.user)}">Keluarkan</button></div>`).join("")}</div>`:'<div class="hint">Belum ada anggota.</div>'}</div>
+    <div class="row" style="margin-top:8px"><select id="ca-${esc(c.code)}" style="max-width:240px"><option value="">+ Masukkan mahasiswa lama…</option>${studs.map(a=>`<option value="${esc(a.user)}">${esc(a.name)} (${esc(a.user)})</option>`).join("")}</select><button class="btn secondary small" data-act="clsAdd" data-id="${esc(c.code)}">Masukkan</button></div>
+   </div></div></div>`).join("");
+ $("#view").innerHTML=head+
+ `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}">${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:200px"></label><button class="btn" data-act="clsMake">＋ Buat kelas &amp; QR</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+  <p class="hint">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
+ (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||'<div class="note">Belum ada kelas.</div>');
+ document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
+}
+const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(tab==="classes")vClasses();}).catch(e=>alert(e.message));
+
 /* ---------- PENGATURAN ---------- */
 /* ---------- FORM PENDAFTARAN ---------- */
 let REG=null,REGL=[],regErr="",regBusy=false;
@@ -888,22 +916,22 @@ function loadReg(){
 }
 function regUrl(){return new URL("daftar.html",location.href).href;}
 function vRegister(){
- const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dan password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
  if(!REG){
   $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
   return;
  }
- const core=k=>k==="name"||k==="nim";
+ const core=k=>k==="name"||k==="nim"||k==="username";
  const rows=REG.fields.map((f,i)=>`<div class="box" style="padding:12px;margin-bottom:10px" data-i="${i}">
   <div class="grid2"><label>Label<input data-k="label" value="${esc(f.label)}" maxlength="60"></label><label>Petunjuk (opsional)<input data-k="hint" value="${esc(f.hint||"")}" maxlength="120"></label></div>
   <div class="row" style="margin-top:8px;align-items:center;gap:12px;flex-wrap:wrap">
    <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="required" style="width:auto" ${f.required?"checked":""} ${core(f.key)?"disabled":""}> Wajib diisi</label>
-   ${core(f.key)?'<span class="hint">Nama &amp; NIM selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
+   ${core(f.key)?'<span class="hint">Nama, NIM &amp; Username selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
    <input data-k="value" value="${esc(f.value||"")}" placeholder="Isi tetap, mis. UIN Gusdur" maxlength="100" style="max-width:220px" ${f.locked?"":"disabled"}>`}
    <span style="margin-left:auto" class="row"><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:-1" ${i===0?"disabled":""}>↑</button><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:1" ${i===REG.fields.length-1?"disabled":""}>↓</button>${core(f.key)?"":`<button type="button" class="btn danger small" data-act="regDel" data-id="${i}">Hapus</button>`}</span>
   </div></div>`).join("");
- const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
+ const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.user)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
  $("#view").innerHTML=head+
  `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
   <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button></div>
@@ -915,10 +943,10 @@ function vRegister(){
   <label>Pesan setelah berhasil daftar<textarea id="rg-done" rows="2" maxlength="400">${esc(REG.done)}</textarea></label>
   <div id="rg-fields">${rows}</div>
   <div class="row"><button class="btn secondary small" data-act="regAdd">＋ Tambah isian</button><button class="btn" data-act="regSave">Simpan template</button></div></div>
-  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dan password awal = NIM. NIM harus angka 6–20 digit.</p></div>
+  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dipilih mahasiswa sendiri (3–30 karakter, belum dipakai akun lain), password awal = NIM. NIM harus angka 6–20 digit dan hanya boleh mendaftar satu kali.</p></div>
  <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
-  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="6" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
- try{const cv=qrCanvas(regUrl(),"Daftar Lumina");cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
+  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>USERNAME</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="7" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
+ try{const cv=qrCanvas(regUrl(),"Daftar Lumina",{t:"PENDAFTARAN UMUM",c:"#536075"});cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
  const v=$("#view");
  v.oninput=v.onchange=e=>{
   const t=e.target,box=t.closest&&t.closest("[data-i]");
@@ -939,7 +967,9 @@ function vSettings(){
   <label>Link folder Drive untuk backup data (lumina-data.json)<input id="st-bk" value="${esc(s.driveBackup||"")}" placeholder="https://drive.google.com/drive/folders/…"></label>
   <label>Link folder Drive untuk foto mahasiswa<input id="st-ph" value="${esc(s.drivePhotos||"")}" placeholder="https://drive.google.com/drive/folders/…"></label>
   <div><button class="btn" data-act="stSave">Simpan pengaturan</button></div></div></div>
- <div class="note">Pengaturan ikut terbawa di <code>lumina-data.json</code>, jadi publikasikan ulang setelah mengubahnya.</div>`;
+ <div class="note">Pengaturan ikut terbawa di <code>lumina-data.json</code>, jadi publikasikan ulang setelah mengubahnya.</div>
+<div class="box" id="tk-box"><h3>🔑 Password kunci mengajar</h3><div class="hint">Memuat…</div></div>`;
+ L.api("teachInfo").then(j=>{const b=$("#tk-box");if(!b)return;b.innerHTML=`<h3>🔑 Password kunci mengajar</h3><p class="hint">Akun <b>${j.users.map(esc).join("</b> dan <b>")}</b>: soal Pre-Test tidak diacak, dan ada tombol kecil merah untuk menampilkan kunci jawaban + penjelasan. Tombol itu hanya terbuka setelah memasukkan password ini (cukup sekali per login). Status: ${j.set?'<span class="tag ok">sudah dibuat</span>':'<span class="tag bad">belum dibuat</span>'}</p><div class="form"><label>${j.set?"Ganti password":"Buat password"} (min. 6 karakter)<input id="tk-pw" type="text" autocomplete="off" style="max-width:260px"></label><div><button class="btn" data-act="tkSave">Simpan password</button></div></div>`;}).catch(e=>{const b=$("#tk-box");if(b)b.innerHTML='<h3>🔑 Password kunci mengajar</h3><div class="hint" style="color:#8f2234">'+esc(e.message||"Gagal memuat.")+'</div>';});
 }
 
 /* ---------- BACKUP ---------- */
@@ -971,6 +1001,14 @@ function moveIn(arr,id,dir,filter){
  [arr[idx[pos]],arr[idx[j]]]=[arr[idx[j]],arr[idx[pos]]];
 }
 const A={
+ clsReload(){CLS=null;clsErr="";vClasses();},
+ clsMake(){const t=$("#cl-tutor").value,n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo("clsSave",{tutor:t,name:n},"Kelas dibuat ✓");},
+ clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo("clsSave",{code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
+ clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo("clsSave",{code:id,name:n.trim()},"Nama diubah ✓");},
+ clsCopy(id){const u=clsUrl(id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
+ clsDl(id){const c=CLS.find(x=>x.code===id);if(!c)return;const a=document.createElement("a");a.href=qrCanvas(clsUrl(id),clsLabel(c),clsBan()).toDataURL("image/png");a.download="qr-kelas-"+c.tutor+"-"+c.name.replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
+ clsAdd(id){const u=($("#ca-"+id)||{}).value;if(!u){alert("Pilih mahasiswa dulu.");return;}clsDo("clsAssign",{user:u,code:id},"Mahasiswa dimasukkan ✓");},
+ clsOut(id){if(confirm("Keluarkan "+id+" dari kelas ini?"))clsDo("clsAssign",{user:id,code:""},"Dikeluarkan dari kelas");},
  repReload(){REP=null;repErr="";vReport();},
  repAdd(){const c=repReadCfg();c.periods.push({name:"Periode "+(c.periods.length+1),meet:"",focus:"listening",from:1,to:0,start:"",end:""});REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
  repDel(id){const c=repReadCfg();if(c.periods.length<=1){alert("Minimal satu periode.");return;}c.periods.splice(Number(id),1);REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
@@ -979,7 +1017,6 @@ const A={
  repKeyDel(){if(!confirm("Hapus kunci API dari server?"))return;L.api("repSetKey",{key:""}).then(j=>{REPKEY=j.hasKey;toast("Kunci dihapus");vReport();}).catch(e=>alert(e.message));},
  repOpen(id){repOpenModal(id);},
  repFillAll(){let n=0;ACC.filter(a=>a.role==="student"&&a.type!=="dummy").forEach(a=>{const cur=getNote(a.user,repSel);if(cur&&cur.trim())return;setNote(a.user,repSel,repAutoNote(repData(a.user,repSel)));n++;});toast(n+" catatan diisi otomatis ✓ (yang sudah ada tidak diubah)");},
- repPrintAll(){const u=ACC.filter(a=>a.role==="student"&&a.type!=="dummy").map(a=>a.user);if(!u.length){alert("Belum ada akun mahasiswa.");return;}repPrint(u);},
  matSec(id){matSection=id;vMaterials();},
  matNew(){matEdit="new";matColor="";vMaterials();},
  matEdit(id){matEdit=id;matColor=null;vMaterials();},
@@ -1070,9 +1107,9 @@ qDel(id){
  rcReload(){PRG=null;vRecap();},
  regReload(){REG=null;regErr="";vRegister();},
  regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
- regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina").toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
+ regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina",{t:"PENDAFTARAN UMUM",c:"#536075"}).toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
  regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
- regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
+ regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim"||f.key==="username")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
  regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},
  regSave(_id,btn){
   const bad=REG.fields.find(f=>!String(f.label||"").trim());if(bad){alert("Label setiap isian tidak boleh kosong.");return;}
@@ -1117,15 +1154,23 @@ qDel(id){
   const prof=pf&&pf.name?`<div class="box"><h3>Profil</h3><div class="row">${photo}</div>
    <div class="sub">${esc(pf.name)}<br>${esc(pf.email)} · ${esc(pf.wa)}<br>Pekerjaan: ${esc(pf.job||"—")} · Semester: ${esc(pf.semester||"—")}</div></div>`:`<p class="hint">Belum ada data profil dari mahasiswa ini.</p>`;
   const sx=accSt(a,Date.now()),stt=sx.k,frz=(sx.frz&&!adm),stTag=frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${(STT[stt]||STT.active)[1]}">${(STT[stt]||STT.active)[0]}</span>`;
-  const stBox=adm?"":`<div class="row" style="align-items:center;gap:10px"><b style="font-size:12px">Status</b>${stTag}${frz?'<button class="btn small" type="button" id="am-re">▶ Aktifkan kembali</button>':""}</div>`;
+  const stBox=adm?"":`<div class="row" style="align-items:center;gap:10px"><b style="font-size:12px">Status</b>${stTag}${frz?'<button class="btn small" type="button" id="am-re">Reactivate</button>':""}</div>`;
   modal(`<h3>${esc(a.name)} <span class="hint">(${esc(a.user)})</span></h3><form class="form" id="am-form">${stBox}
    ${adm?'<p class="hint">Akun admin tidak diubah dari sini (ganti password lewat tombol “Ganti password”).</p>':`<div class="grid2"><label>Jenis akun<select id="am-type">${L.TYPE_KEYS.map(k=>`<option value="${k}" ${k===a.type?"selected":""}>${TL(k)}</option>`).join("")}</select></label><label>Berlaku sampai<input id="am-exp" type="date" value="${dstr}"><span class="hint">Diabaikan jika “Aktif selamanya” dicentang.</span></label></div>
    <label style="display:flex;gap:8px;align-items:center"><input id="am-fv" type="checkbox" style="width:auto" ${!a.expiresAt?"checked":""}> Aktif selamanya (tanpa masa berlaku)</label>
    <label style="display:flex;gap:8px;align-items:center"><input id="am-act" type="checkbox" style="width:auto" ${a.active!==false?"checked":""}> Akun aktif <span class="hint">(hapus centang = dinonaktifkan manual, bukan pembekuan otomatis)</span></label>`}
    ${adm?"":'<div class="box" id="qr-box"><h3>Login lewat QR</h3><div id="qr-body" class="hint">Memuat…</div></div>'}${prof}<div><b style="font-size:12px">Riwayat</b>${hist}</div>
+   ${adm?"":'<div class="box" style="border-color:#f3c5cc;background:#fff8f8"><h3 style="color:#8f2234">Hapus akun</h3><p class="hint">Menghapus akun ini secara permanen beserta profil, foto, dan kode QR-nya. Tidak bisa dibatalkan. Untuk berhenti sementara, cukup hapus centang “Akun aktif”.</p><button class="btn danger small" type="button" id="am-del">🗑 Hapus akun ini</button></div>'}
    <div class="row">${adm?"":'<button class="btn" type="submit">Simpan</button>'}<button class="btn secondary" type="button" id="am-c">Tutup</button></div></form>`,()=>{
    $("#am-c").onclick=closeModal;
    if(!adm)qrPanel(user);
+   if($("#am-del"))$("#am-del").onclick=()=>{
+    const t=prompt("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:");
+    if(t===null)return;
+    if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
+    const b=$("#am-del");b.disabled=true;
+    L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();}).catch(e=>{b.disabled=false;alert(e.message);});
+   };
    if($("#am-re"))$("#am-re").onclick=()=>{const pr=A.accReactivate(user,$("#am-re"));if(pr)pr.then(ok=>{if(ok)closeModal();});};
    if(!adm)$("#am-type").onchange=()=>{const t=$("#am-type").value;$("#am-fv").checked=(t==="dummy");$("#am-exp").value=t==="dummy"?"":new Date(L.defaultExpiry(t)).toISOString().slice(0,10);};
    $("#am-form").onsubmit=e=>{
@@ -1159,6 +1204,11 @@ qDel(id){
   if(commit("Pengaturan tersimpan"))vSettings();
  },
 
+ tkSave(_id,btn){
+  const pw=($("#tk-pw").value||"").trim();if(pw.length<6){alert("Password minimal 6 karakter.");return;}
+  if(btn)btn.disabled=true;
+  L.api("teachSet",{hash:L.hashPassword("teach",pw)}).then(()=>{toast("Password mengajar disimpan ✓");vSettings();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
+ },
  export(){L.download(D);renderBanner();toast("File diunduh — unggah ke hosting untuk mempublikasikan");},
  async pull(){
   const p=await L.fetchPublished();
