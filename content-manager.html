@@ -173,7 +173,7 @@ const SEC_LABEL={general:"Umum",listening:"Listening",swo:"Structure",reading:"R
 const SEC_FULL={general:"Umum (TOEFL Materials)",listening:"Listening Comprehension",swo:"Structure & Written Expression",reading:"Reading Comprehension"};
 const MAT_CHIPS=["listening","swo","reading","general"];
 const LV={easy:"Mudah (Easy)",medium:"Sedang (Medium)",hard:"Sulit (Hard)"};
-const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["recap","📊","Rekap mahasiswa"],["register","📝","Form pendaftaran"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
+const TABS=[["home","⌂","Ringkasan"],["materials","📚","Materi & skill"],["practice","✏️","Soal latihan per skill"],["pretest","🎯","Pre-Test"],["accounts","👥","Akun & login"],["recap","📊","Rekap mahasiswa"],["report","📄","Laporan"],["register","📝","Form pendaftaran"],["settings","🛠️","Pengaturan"],["backup","💾","Backup & publikasi"]];
 const HL=["#fff3a3","#c9f2d9","#ffd3de","#cfe3ff","#ffdcb0"], TC=["#c0192f","#1d6fd0","#15803d","#b45309","#6d28d9"];
 const TAG_COLORS=["","#c0192f","#3979ce","#16866b","#bd7922","#7952b5"];
 const BUL_COLORS=["#c0192f","#e8590c","#bd7922","#2f9e44","#16866b","#3979ce","#7952b5","#d6336c","#495057"];
@@ -283,7 +283,7 @@ function go(t){
  try{history.replaceState(null,"","#"+t);}catch(e){}
 }
 function render(){
- ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,recap:vRecap,register:vRegister,settings:vSettings,backup:vBackup})[tab]();
+ ({home:vHome,materials:vMaterials,practice:vPractice,pretest:vPretest,accounts:vAccounts,recap:vRecap,report:vReport,register:vRegister,settings:vSettings,backup:vBackup})[tab]();
  renderBanner();
 }
 const title=(k,h,p)=>`<div class="page-title"><div class="kicker">${k}</div><h2>${h}</h2><p>${p}</p></div>`;
@@ -528,7 +528,7 @@ function vPretest(){
 
 /* ---------- AKUN ---------- */
 const TL=k=>(L.TYPES[k]||{label:k}).label;
-const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["Dibekukan","bad"]};
+const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["❄️ Dibekukan","bad"]};
 /* Status akun: pakai status dari server (frozen/inactive/expired/active); dibekukan otomatis ditandai frozenAt di sheet. */
 function accSt(a,now){
  const k=(a.role!=="admin"&&a.frozenAt&&(a.status==="frozen"||!a.status))?"frozen":(a.status&&STT[a.status]?a.status:L.accStatus(a,now));
@@ -586,7 +586,7 @@ function vAccounts(){
  const rows=ACC.map(a=>{
   const st=accSt(a,now),frz=st.frz;
   const stTag=`<span class="tag ${st.cls}" ${frz?'title="Dibekukan otomatis karena tidak belajar 5 hari. Hanya admin yang bisa mengaktifkan kembali."':""}>${st.label}</span>`+(frz?`<div class="hint">sejak ${fmtDate(a.frozenAt)}</div>`:(st.waiting?`<div class="hint" style="color:#a15c00">⏳ ${st.days} hari tidak aktif, menunggu pembekuan otomatis</div>`:(st.days!==null&&a.type==="mahasiswa"&&st.k==="active"?`<div class="hint">terakhir aktif ${fmtDate(a.lastActiveAt)}</div>`:"")));
-  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":""}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">Reactivate</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
+  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td><span class="tag ${a.role==="admin"?"admin":""}">${esc(TL(a.type)).toUpperCase()}</span></td><td>${stTag}</td><td>${a.expiresAt?fmtDate(a.expiresAt):"Selamanya"}</td><td>${fmtDate(a.createdAt)}</td><td><div class="acts">${frz?`<button class="btn small" data-act="accReactivate" data-id="${esc(a.user)}">▶ Aktifkan kembali</button>`:""}<button class="btn secondary small" data-act="accManage" data-id="${esc(a.user)}">Kelola</button>${renewable(a)&&a.expiresAt?`<button class="btn small" data-act="accExtend" data-id="${esc(a.user)}">+6 bln</button>`:""}<button class="btn secondary small" data-act="accPw" data-id="${esc(a.user)}">Ganti password</button></div></td></tr>`;
  }).join("");
  $("#view").innerHTML=title("AKUN & LOGIN","Akun & login web","Jenis akun: Admin, Mahasiswa, Student Plus, Customer (masa berlaku 6 bulan, bisa dibuat selamanya), dan Dummy (hanya melihat). Akun tidak dihapus; akun yang berakhir tetap tercatat dan bisa diperpanjang.")+
  (accErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(accErr)} <button class="btn small" data-act="accReload">Coba lagi</button></div>`:"")+
@@ -721,6 +721,163 @@ function rcCsv(){
  a.href=u;a.download="rekap-mahasiswa.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
 }
 
+/* ---------- LAPORAN 1 HALAMAN ---------- */
+let REP=null,REPKEY=false,EXR=[],repErr="",repBusy=false,repSel=0,repUser="";
+const REP_FOCUS={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
+function loadRep(){
+ repBusy=true;
+ return Promise.all([L.api("repGetConfig"),L.api("listExamResults"),PRG===null?loadPrg():Promise.resolve(),loadAcc()]).then(r=>{REP=r[0].config;REPKEY=!!r[0].hasKey;EXR=r[1].rows||[];repErr="";}).catch(e=>{repErr=e.message||"Gagal memuat.";}).then(()=>{repBusy=false;});
+}
+const wibDay=ts=>new Date(ts+7*36e5).toISOString().slice(0,10);
+const dayTs=s=>Date.parse(s+"T00:00:00+07:00");
+const noteKey=(u,i)=>"luminaRepNote:"+u+":"+i;
+const getNote=(u,i)=>{try{return localStorage.getItem(noteKey(u,i));}catch(e){return null;}};
+const setNote=(u,i,v)=>{try{localStorage.setItem(noteKey(u,i),v);}catch(e){}};
+function repRange(p){const list=D.materialPages[p.focus]||[],to=p.to>0?Math.min(p.to,list.length):list.length;return list.slice(Math.max(0,p.from-1),to).map((x,i)=>({p:x,no:Math.max(1,p.from)+i})).filter(x=>D.practice[x.p.id]&&D.practice[x.p.id].questions.length);}   /* skill tanpa soal latihan belum bisa dinilai, jadi tidak dihitung */
+function repData(user,pi){
+ const p=REP.periods[pi],a=ACC.find(x=>x.user===user),r=collectProgress()[user],pr=r?r.prog:L.cleanProg(null),pass=D.settings.passScore;
+ const from=p.start?dayTs(p.start):0,to=p.end?dayTs(p.end)+864e5:Infinity;
+ const sk=repRange(p).map(x=>{const s=L.skillStats(pr,x.p.id,from,to),all=L.skillStats(pr,x.p.id),st=L.skillStatus(all,pass);return {no:x.no,label:x.p.label,att:s.attempts,best:all.best,avg:s.avg,st};});
+ const done=sk.filter(x=>x.st==="mastered").length,tried=sk.filter(x=>x.best!=null);
+ const avg=tried.length?Math.round(tried.reduce((t,x)=>t+x.best,0)/tried.length):null;
+ const days={};(pr.acts||[]).forEach(v=>{if(v.ts>=from&&v.ts<to)days[wibDay(v.ts)]=1;});pr.attempts.forEach(x=>{if((x.answered==null||x.answered>=1)&&x.ts>=from&&x.ts<to)days[wibDay(x.ts)]=1;});
+ const att=pr.attempts.filter(x=>x.kind==="skill"&&x.ts>=from&&x.ts<to&&sk.some(s=>findPage(x.skill)&&findPage(x.skill).label===s.label)).length;
+ const totalDays=p.start&&p.end?Math.round((dayTs(p.end)-dayTs(p.start))/864e5)+1:0;
+ const ex=EXR.filter(x=>x[1]===user).sort((m,n)=>m[0]-n[0]),first=ex[0],lastE=ex[ex.length-1];
+ const pt=lastE?{total:lastE[3],l:lastE[4],s:lastE[5],r:lastE[6],delta:ex.length>1&&first[3]!=null&&lastE[3]!=null?lastE[3]-first[3]:null,
+  dl:ex.length>1&&first[4]!=null&&lastE[4]!=null?lastE[4]-first[4]:null,ds:ex.length>1&&first[5]!=null&&lastE[5]!=null?lastE[5]-first[5]:null,dr:ex.length>1&&first[6]!=null&&lastE[6]!=null?lastE[6]-first[6]:null,base:first[3]}:null;
+ const rk=tried.slice().sort((m,n)=>n.best-m.best);
+ const strong=rk.filter(x=>x.best>=pass).slice(0,2),weak=rk.slice().reverse().filter(x=>x.best<pass).slice(0,2);
+ const nx=REP.periods[pi+1],next=nx?`${nx.name}${nx.meet?" ("+nx.meet+")":""} · ${REP_FOCUS[nx.focus]}, skill ${nx.from}–${nx.to>0?nx.to:"akhir"}`:"";
+ const first_=a?{name:a.name,user:a.user}:{name:user,user};
+ return {user,name:first_.name,p,pi,sk,done,total:sk.length,avg,activeDays:Object.keys(days).length,totalDays,att,pt,strong,weak,notStarted:sk.filter(x=>x.st==="none").map(x=>x.label),next,reached:sk.length>0&&done===sk.length,
+  last:L.lastActivity(pr),lastDate:fmtDate(L.lastActivity(pr)),since:pr.since};
+}
+/* draf catatan otomatis tanpa AI (gratis, tanpa batas): kalimat dipilih dari kondisi angka, variasinya ditentukan oleh username agar tidak seragam */
+function repAutoNote(d){
+ let h=0;const key=d.user+"|"+d.pi;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+ const pick=a=>a[(h=(h*1103515245+12345)>>>0)%a.length];
+ const pct=d.total?d.done/d.total:0,s=[];
+ if(!d.total)return "Belum ada skill yang ditetapkan untuk periode ini.";
+ if(d.reached)s.push(pick(["Mahasiswa berhasil menuntaskan seluruh skill target periode ini.","Seluruh skill target periode ini sudah tuntas dengan baik.","Target periode ini tercapai penuh."]));
+ else if(pct>=0.6)s.push(pick(["Mahasiswa sudah menuntaskan "+d.done+" dari "+d.total+" skill target dan tinggal sedikit lagi.","Progres baik: "+d.done+" dari "+d.total+" skill target sudah tuntas."]));
+ else if(d.done>0||d.att>0)s.push(pick(["Baru "+d.done+" dari "+d.total+" skill target yang tuntas, sehingga masih perlu dikejar.","Progres masih berjalan ("+d.done+" dari "+d.total+" skill tuntas) dan perlu dipercepat."]));
+ else s.push(pick(["Belum ada skill target yang dikerjakan pada periode ini.","Mahasiswa belum mulai mengerjakan latihan untuk periode ini."]));
+ const dy=d.activeDays,rate=d.totalDays?dy/d.totalDays:null;
+ if(dy===0)s.push("Belum terlihat aktivitas belajar di luar kelas.");
+ else if(rate!=null?rate>=0.5:dy>=8)s.push(pick(["Belajar di luar kelas cukup konsisten ("+dy+" hari aktif).","Mahasiswa rutin belajar mandiri ("+dy+" hari aktif)."]));
+ else if(rate!=null?rate>=0.2:dy>=4)s.push("Belajar di luar kelas mulai terbentuk ("+dy+" hari aktif), konsistensinya masih bisa ditingkatkan.");
+ else s.push("Belajar di luar kelas masih jarang ("+dy+" hari aktif).");
+ if(d.pt&&d.pt.delta!=null){if(d.pt.delta>0)s.push("Skor estimasi Pre-Test naik "+d.pt.delta+" poin dari awal (menjadi "+d.pt.total+").");else if(d.pt.delta<0)s.push("Skor estimasi Pre-Test turun "+Math.abs(d.pt.delta)+" poin dari awal, perlu ditinjau bersama.");else s.push("Skor estimasi Pre-Test belum berubah dari awal.");}
+ if(d.weak.length)s.push(pick(["Saran: ulangi "+d.weak[0].label+(d.weak[1]?" dan "+d.weak[1].label:"")+" sampai nilainya melewati batas lulus.","Fokus berikutnya: perkuat "+d.weak[0].label+" melalui latihan ulang."]));
+ else if(d.notStarted.length)s.push(pick(["Saran: mulai dari "+d.notStarted[0]+" dan selesaikan berurutan.","Langkah berikutnya: kerjakan "+d.notStarted[0]+(d.notStarted.length>1?" dan skill sisanya":"")+"."]));
+ else if(d.next)s.push("Siapkan diri untuk "+d.next.split(" · ")[0]+".");
+ return s.join(" ");
+}
+function repAiPayload(d){
+ const p=d.p;return {period:p.name,meet:p.meet,focusName:REP_FOCUS[p.focus],from:p.from,to:p.to>0?p.to:(D.materialPages[p.focus]||[]).length,done:d.done,total:d.total,reached:d.reached,avg:d.avg,activeDays:d.activeDays,totalDays:d.totalDays,attempts:d.att,
+  pt:d.pt?{total:d.pt.total,l:d.pt.l,s:d.pt.s,r:d.pt.r,delta:d.pt.delta}:null,strong:d.strong.map(x=>x.label),weak:d.weak.map(x=>x.label),notStarted:d.notStarted,next:d.next};
+}
+const REP_CSS=`@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:11px/1.45 "Helvetica Neue",Arial,sans-serif;color:#26334b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:12mm 13mm;position:relative;overflow:hidden;page-break-after:always}.pg:last-child{page-break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e0243f;padding-bottom:8px}h1{margin:0;font-size:19px}.k{font-size:9px;letter-spacing:1.5px;color:#e0243f;font-weight:800}
+.lg{width:46px;height:46px;object-fit:contain}.id{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.id div{background:#f4f6fa;border-radius:6px;padding:5px 8px}.id small{display:block;color:#7a8599;font-size:8.5px;text-transform:uppercase}
+h2{font-size:11px;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.8px;color:#536075}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{display:flex;gap:8px}.score div{flex:1;border:1px solid #dfe4ec;border-radius:8px;padding:6px;text-align:center}.score b{font-size:20px;display:block}.score small{display:block}.up{color:#1c7a45;font-size:9.5px;font-weight:700}.dn{color:#b3261e;font-size:9.5px;font-weight:700}.big{background:#fff4f5;border-color:#f0b4bc!important}
+.bar{height:9px;background:#e8ecf2;border-radius:5px;overflow:hidden;margin:3px 0 2px}.bar i{display:block;height:100%;background:#1c7a45}
+.sk{display:flex;flex-wrap:wrap;gap:4px}.sk span{flex:1 0 9%;min-width:9%;border-radius:5px;text-align:center;padding:5px 0;font-weight:700;font-size:10px;border:1px solid #dfe4ec}
+.d{background:#e6f5f0;color:#1c7a45;border-color:#83c9ad!important}.p{background:#fff4e6;color:#945b16;border-color:#f0cf9e!important}.n{color:#9aa4b5}
+table{width:100%;border-collapse:collapse}td,th{padding:3px 6px;border-bottom:1px solid #e8ecf2;text-align:left;font-size:10.5px}th{font-size:9px;color:#7a8599;text-transform:uppercase}td.r,th.r{text-align:right}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:700;font-size:10px}.ok{background:#e6f5f0;color:#1c7a45}.no{background:#fdecea;color:#b3261e}
+.note{border:1px dashed #b8c0cf;border-radius:8px;min-height:50px;padding:7px 9px;color:#434e62;white-space:pre-wrap}.leg{font-size:9px;color:#7a8599;margin-top:4px}
+footer{position:absolute;bottom:9mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-size:9px;color:#8993a4;border-top:1px solid #e8ecf2;padding-top:5px}`;
+function repPageHTML(d,note){
+ const p=d.p,a=ACC.find(x=>x.user===d.user)||{},prof=PFL[d.user]||null;
+ const STX={mastered:"Selesai",progress:"Sebagian",studying:"Dibuka",none:"Belum"},CL={mastered:"d",progress:"p",studying:"p",none:"n"};
+ const dl=v=>v==null?"":`<span class="${v>=0?"up":"dn"}">${v>=0?"▲ +":"▼ "}${v}</span>`;
+ const pct=d.total?Math.round(d.done/d.total*100):0,shown=d.sk.filter(x=>x.att||x.best!=null).slice(0,10);
+ const per=p.start&&p.end?`${fmtDate(dayTs(p.start))} – ${fmtDate(dayTs(p.end))}`:"";
+ const ptb=d.pt?`<div class="score"><div class="big"><small>TOTAL</small><b>${d.pt.total==null?"—":d.pt.total}</b>${d.pt.delta!=null?dl(d.pt.delta)+' <span class="up" style="color:#7a8599">dari awal ('+d.pt.base+')</span>':'<span class="up" style="color:#7a8599">nilai awal</span>'}</div><div><small>Listening</small><b>${d.pt.l==null?"—":d.pt.l}</b>${dl(d.pt.dl)}</div><div><small>Structure</small><b>${d.pt.s==null?"—":d.pt.s}</b>${dl(d.pt.ds)}</div><div><small>Reading</small><b>${d.pt.r==null?"—":d.pt.r}</b>${dl(d.pt.dr)}</div></div>`:'<div class="note" style="min-height:0">Belum ada hasil Pre-Test.</div>';
+ const lst=l=>l.length?l.map(x=>`<tr><td>${esc(x.label)}</td><td class="r">${x.best}%</td></tr>`).join(""):'<tr><td class="hint" style="color:#8993a4">—</td><td></td></tr>';
+ return `<div class="pg"><header><div style="display:flex;align-items:center;gap:12px">${REP.logo?`<img class="lg" src="${esc(REP.logo)}" alt="">`:""}<div><div class="k">LUMINA · LAPORAN KEMAJUAN BELAJAR</div><h1>${esc(p.name)} — ${esc(REP_FOCUS[p.focus])}${p.meet?" ("+esc(p.meet)+")":""}</h1></div></div><div style="text-align:right;color:#7a8599">${per?per+"<br>":""}Laporan ${d.pi+1} dari ${REP.periods.length}</div></header>
+ <div class="id"><div><small>Nama</small>${esc(d.name)}</div><div><small>Username</small>${esc(d.user)}</div><div><small>Semester</small>${prof&&prof.semester?esc(prof.semester):"—"}</div><div><small>Terakhir aktif</small>${d.last?esc(d.lastDate):"—"}</div></div>
+ <h2>Capaian target: ${esc(REP_FOCUS[p.focus])} Skill ${p.from}–${p.from+Math.max(d.total,1)-1}</h2>
+ <div style="display:flex;justify-content:space-between"><b style="font-size:13px">${d.done} dari ${d.total} skill selesai (${pct}%)</b><span class="tag ${d.reached?"ok":"no"}">${d.reached?"Tercapai":"Belum tercapai"}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="sk">${d.sk.map(x=>`<span class="${CL[x.st]}" title="${esc(x.label)}">${x.no}</span>`).join("")}</div><div class="leg">Hijau: selesai (nilai terbaik ≥ ${D.settings.passScore}%) · Oranye: sebagian · Abu-abu: belum dikerjakan</div>
+ <div class="row"><div><h2>Skor Pre-Test (estimasi 310–680)</h2>${ptb}</div><div><h2>Belajar di luar kelas</h2><table><tr><td>Hari aktif belajar</td><td class="r"><b>${d.activeDays}</b>${d.totalDays?" dari "+d.totalDays+" hari":""}</td></tr><tr><td>Rata-rata nilai terbaik</td><td class="r"><b>${pctTxt(d.avg)}</b></td></tr><tr><td>Percobaan latihan</td><td class="r"><b>${d.att}</b></td></tr><tr><td>Terakhir aktif</td><td class="r">${d.last?esc(d.lastDate):"—"}</td></tr></table></div></div>
+ <h2>Nilai latihan per skill</h2><table><tr><th>Skill</th><th class="r">Percobaan</th><th class="r">Terbaik</th><th class="r">Rata-rata</th><th>Status</th></tr>${shown.map(x=>`<tr><td>${x.no} · ${esc(x.label)}</td><td class="r">${x.att}</td><td class="r">${pctTxt(x.best)}</td><td class="r">${pctTxt(x.avg)}</td><td>${STX[x.st]}</td></tr>`).join("")||'<tr><td colspan="5" style="color:#8993a4">Belum ada latihan dikerjakan pada periode ini.</td></tr>'}${d.sk.filter(x=>x.att||x.best!=null).length>10?`<tr><td colspan="5" style="color:#8993a4">… dan ${d.sk.filter(x=>x.att||x.best!=null).length-10} skill lainnya</td></tr>`:""}</table>
+ <div class="row"><div><h2>Skill terkuat</h2><table>${lst(d.strong)}</table></div><div><h2>Perlu ditingkatkan</h2><table>${lst(d.weak)}</table></div></div>
+ <h2>Catatan tutor</h2><div class="note">${esc(note||"")}</div>
+ <h2>Target periode berikutnya</h2><div class="note" style="min-height:30px">${esc(d.next||"—")}</div>
+ <footer><span>Dicetak dari Lumina · ${fmtDate(Date.now())}</span><span>Tanda tangan tutor${REP.tutor?" ("+esc(REP.tutor)+")":""}: ____________________</span></footer></div>`;
+}
+function repPrint(users){
+ const pages=users.map(u=>repPageHTML(repData(u,repSel),getNote(u,repSel)||"")).join("");
+ let f=document.getElementById("rep-frame");if(f)f.remove();
+ f=document.createElement("iframe");f.id="rep-frame";f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+ const doc=f.contentDocument;doc.open();doc.write(`<!doctype html><meta charset="utf-8"><title>Laporan Lumina</title><style>${REP_CSS}</style>${pages}`);doc.close();
+ const imgs=[...doc.images];let n=imgs.length,fired=false;
+ const go=()=>{if(fired)return;fired=true;try{f.contentWindow.focus();f.contentWindow.print();}catch(e){alert("Tidak bisa membuka dialog cetak: "+e.message);}};
+ if(!n)return go();
+ const one=()=>{if(--n<=0)go();};imgs.forEach(im=>{if(im.complete)one();else{im.onload=one;im.onerror=one;}});setTimeout(go,4000);
+}
+function vReport(){
+ const head=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
+ if(!REP){
+  $("#view").innerHTML=head+(repErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(repErr)} <button class="btn small" data-act="repReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
+  if(!repBusy&&!repErr)loadRep().then(()=>{if(tab==="report")vReport();});
+  return;
+ }
+ if(repSel>=REP.periods.length)repSel=0;
+ const pr=REP.periods.map((p,i)=>`<div class="box" style="padding:12px;margin-bottom:10px" data-i="${i}">
+  <div class="grid2"><label>Nama periode<input data-k="name" value="${esc(p.name)}" maxlength="40"></label><label>Pertemuan (teks bebas)<input data-k="meet" value="${esc(p.meet)}" maxlength="40" placeholder="mis. Pertemuan 1–5"></label></div>
+  <div class="row" style="margin-top:8px;gap:10px;flex-wrap:wrap;align-items:flex-end">
+   <label>Bidang<select data-k="focus">${Object.keys(REP_FOCUS).map(k=>`<option value="${k}" ${p.focus===k?"selected":""}>${REP_FOCUS[k]}</option>`).join("")}</select></label>
+   <label>Skill dari<input data-k="from" type="number" min="1" max="99" value="${p.from}" style="max-width:80px"></label>
+   <label>sampai (0 = semua)<input data-k="to" type="number" min="0" max="99" value="${p.to}" style="max-width:80px"></label>
+   <label>Tanggal mulai (opsional)<input data-k="start" type="date" value="${esc(p.start)}"></label>
+   <label>Tanggal selesai (opsional)<input data-k="end" type="date" value="${esc(p.end)}"></label>
+   <button type="button" class="btn danger small" data-act="repDel" data-id="${i}">Hapus</button></div></div>`).join("");
+ const sts=ACC.filter(a=>a.role==="student"&&a.type!=="dummy");
+ const rows=sts.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${d.done}/${d.total}</td><td>${pctTxt(d.avg)}</td><td>${d.activeDays}</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
+ $("#view").innerHTML=head+
+ `<div class="box"><h3>Pengaturan periode &amp; laporan</h3><div class="form">
+  <div id="rp-periods">${pr}</div><div class="row"><button class="btn secondary small" data-act="repAdd">＋ Tambah periode</button></div>
+  <div class="grid2"><label>Logo (URL https)<input id="rp-logo" value="${esc(REP.logo)}" maxlength="500"></label><label>Nama tutor (tercetak di tanda tangan)<input id="rp-tutor" value="${esc(REP.tutor)}" maxlength="80"></label></div>
+  <div><button class="btn" data-act="repSave">Simpan pengaturan</button></div></div>
+  <p class="hint">Capaian skill dihitung dari seluruh waktu (skill selesai = nilai terbaik ≥ ${D.settings.passScore}%). Hari aktif dan percobaan dihitung dalam tanggal periode jika diisi, jika kosong dari seluruh waktu. Urutan skill mengikuti daftar skill di tab Materi &amp; skill.</p></div>
+ <div class="box"><h3>Catatan tutor oleh AI</h3><p class="sub">Status kunci API: <b>${REPKEY?"sudah diisi ✓":"belum diisi"}</b>. Kunci disimpan di server (Script Properties) dan tidak pernah ditampilkan lagi. Yang dikirim ke AI hanya angka capaian dan nama skill, tanpa nama atau NIM mahasiswa.</p>
+  <div class="row"><input id="rp-key" type="password" autocomplete="off" placeholder="sk-ant-…" style="max-width:320px"><button class="btn secondary small" data-act="repKey">${REPKEY?"Ganti kunci":"Simpan kunci"}</button>${REPKEY?'<button class="btn danger small" data-act="repKeyDel">Hapus kunci</button>':""}</div></div>
+ <div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label><button class="btn secondary small" data-act="repReload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
+  <div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>`;
+ $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};
+}
+function repReadCfg(){
+ const periods=[...document.querySelectorAll("#rp-periods [data-i]")].map(box=>{const o={};box.querySelectorAll("[data-k]").forEach(i=>{o[i.dataset.k]=i.value;});return o;});
+ return {logo:$("#rp-logo").value.trim(),tutor:$("#rp-tutor").value.trim(),periods};
+}
+function repOpenModal(user){
+ repUser=user;const d=repData(user,repSel),saved=getNote(user,repSel);
+ modal(`<h3>${esc(d.name)} <span class="hint">(${esc(d.user)}) · ${esc(d.p.name)}</span></h3>
+  <p class="sub">${d.done} dari ${d.total} skill selesai · rata-rata ${pctTxt(d.avg)} · ${d.activeDays} hari aktif · ${d.reached?"target tercapai":"target belum tercapai"}</p>
+  <label style="display:block;font-weight:700;font-size:12px">Catatan tutor <span class="hint">(bisa diedit; tersimpan otomatis di browser ini)</span><textarea id="rp-note" rows="5" maxlength="700" style="width:100%;margin-top:4px">${esc(saved||"")}</textarea></label>
+  <div id="rp-msg" class="hint" style="margin:6px 0"></div>
+  <div class="row"><button class="btn secondary" id="rp-auto">📝 Isi otomatis (gratis)</button><button class="btn secondary" id="rp-ai" ${REPKEY?"":"disabled title=\"Isi kunci API dulu\""}>✨ Buat draf dengan AI</button><button class="btn" id="rp-pr">🖨 Cetak</button><button class="btn secondary" id="rp-x">Tutup</button></div>`,()=>{
+  const ta=$("#rp-note"),msg=$("#rp-msg");
+  ta.oninput=()=>setNote(user,repSel,ta.value);
+  $("#rp-x").onclick=closeModal;
+  $("#rp-auto").onclick=()=>{if(ta.value.trim()&&!confirm("Catatan yang sudah ada akan diganti. Lanjutkan?"))return;ta.value=repAutoNote(repData(user,repSel));setNote(user,repSel,ta.value);msg.textContent="Draf otomatis siap. Silakan periksa dan edit sebelum dicetak.";};
+  $("#rp-pr").onclick=()=>{setNote(user,repSel,ta.value);repPrint([user]);};
+  $("#rp-ai").onclick=async e=>{
+   if(ta.value.trim()&&!confirm("Catatan yang sudah ada akan diganti dengan draf AI. Lanjutkan?"))return;
+   const b=e.target;b.disabled=true;msg.textContent="AI sedang menulis…";
+   try{const j=await L.api("repAiNote",{data:repAiPayload(repData(user,repSel))});ta.value=j.note;setNote(user,repSel,j.note);msg.textContent="Draf siap. Silakan periksa dan edit sebelum dicetak.";}
+   catch(err){msg.textContent="";alert(err.message||"Gagal membuat draf.");}
+   b.disabled=false;
+  };
+ });
+}
+
 /* ---------- PENGATURAN ---------- */
 /* ---------- FORM PENDAFTARAN ---------- */
 let REG=null,REGL=[],regErr="",regBusy=false;
@@ -730,22 +887,22 @@ function loadReg(){
 }
 function regUrl(){return new URL("daftar.html",location.href).href;}
 function vRegister(){
- const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dan password awal = NIM. Atur template di sini sebelum tautannya dibagikan.");
  if(!REG){
   $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
   return;
  }
- const core=k=>k==="name"||k==="nim"||k==="username";
+ const core=k=>k==="name"||k==="nim";
  const rows=REG.fields.map((f,i)=>`<div class="box" style="padding:12px;margin-bottom:10px" data-i="${i}">
   <div class="grid2"><label>Label<input data-k="label" value="${esc(f.label)}" maxlength="60"></label><label>Petunjuk (opsional)<input data-k="hint" value="${esc(f.hint||"")}" maxlength="120"></label></div>
   <div class="row" style="margin-top:8px;align-items:center;gap:12px;flex-wrap:wrap">
    <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="required" style="width:auto" ${f.required?"checked":""} ${core(f.key)?"disabled":""}> Wajib diisi</label>
-   ${core(f.key)?'<span class="hint">Nama, NIM &amp; Username selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
+   ${core(f.key)?'<span class="hint">Nama &amp; NIM selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
    <input data-k="value" value="${esc(f.value||"")}" placeholder="Isi tetap, mis. UIN Gusdur" maxlength="100" style="max-width:220px" ${f.locked?"":"disabled"}>`}
    <span style="margin-left:auto" class="row"><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:-1" ${i===0?"disabled":""}>↑</button><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:1" ${i===REG.fields.length-1?"disabled":""}>↓</button>${core(f.key)?"":`<button type="button" class="btn danger small" data-act="regDel" data-id="${i}">Hapus</button>`}</span>
   </div></div>`).join("");
- const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.user)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
+ const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
  $("#view").innerHTML=head+
  `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
   <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button></div>
@@ -757,9 +914,9 @@ function vRegister(){
   <label>Pesan setelah berhasil daftar<textarea id="rg-done" rows="2" maxlength="400">${esc(REG.done)}</textarea></label>
   <div id="rg-fields">${rows}</div>
   <div class="row"><button class="btn secondary small" data-act="regAdd">＋ Tambah isian</button><button class="btn" data-act="regSave">Simpan template</button></div></div>
-  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dipilih mahasiswa sendiri (3–30 karakter, belum dipakai akun lain), password awal = NIM. NIM harus angka 6–20 digit dan hanya boleh mendaftar satu kali.</p></div>
+  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dan password awal = NIM. NIM harus angka 6–20 digit.</p></div>
  <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
-  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>USERNAME</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="7" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
+  <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="6" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
  try{const cv=qrCanvas(regUrl(),"Daftar Lumina");cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
  const v=$("#view");
  v.oninput=v.onchange=e=>{
@@ -781,9 +938,7 @@ function vSettings(){
   <label>Link folder Drive untuk backup data (lumina-data.json)<input id="st-bk" value="${esc(s.driveBackup||"")}" placeholder="https://drive.google.com/drive/folders/…"></label>
   <label>Link folder Drive untuk foto mahasiswa<input id="st-ph" value="${esc(s.drivePhotos||"")}" placeholder="https://drive.google.com/drive/folders/…"></label>
   <div><button class="btn" data-act="stSave">Simpan pengaturan</button></div></div></div>
- <div class="note">Pengaturan ikut terbawa di <code>lumina-data.json</code>, jadi publikasikan ulang setelah mengubahnya.</div>
-<div class="box" id="tk-box"><h3>🔑 Password kunci mengajar</h3><div class="hint">Memuat…</div></div>`;
- L.api("teachInfo").then(j=>{const b=$("#tk-box");if(!b)return;b.innerHTML=`<h3>🔑 Password kunci mengajar</h3><p class="hint">Akun <b>${j.users.map(esc).join("</b> dan <b>")}</b>: soal Pre-Test tidak diacak, dan ada tombol kecil merah untuk menampilkan kunci jawaban + penjelasan. Tombol itu hanya terbuka setelah memasukkan password ini (cukup sekali per login). Status: ${j.set?'<span class="tag ok">sudah dibuat</span>':'<span class="tag bad">belum dibuat</span>'}</p><div class="form"><label>${j.set?"Ganti password":"Buat password"} (min. 6 karakter)<input id="tk-pw" type="text" autocomplete="off" style="max-width:260px"></label><div><button class="btn" data-act="tkSave">Simpan password</button></div></div>`;}).catch(e=>{const b=$("#tk-box");if(b)b.innerHTML='<h3>🔑 Password kunci mengajar</h3><div class="hint" style="color:#8f2234">'+esc(e.message||"Gagal memuat.")+'</div>';});
+ <div class="note">Pengaturan ikut terbawa di <code>lumina-data.json</code>, jadi publikasikan ulang setelah mengubahnya.</div>`;
 }
 
 /* ---------- BACKUP ---------- */
@@ -815,6 +970,15 @@ function moveIn(arr,id,dir,filter){
  [arr[idx[pos]],arr[idx[j]]]=[arr[idx[j]],arr[idx[pos]]];
 }
 const A={
+ repReload(){REP=null;repErr="";vReport();},
+ repAdd(){const c=repReadCfg();c.periods.push({name:"Periode "+(c.periods.length+1),meet:"",focus:"listening",from:1,to:0,start:"",end:""});REP.logo=c.logo;REP.tutor=c.tutor;REP.periods=c.periods;vReport();},
+ repDel(id){const c=repReadCfg();if(c.periods.length<=1){alert("Minimal satu periode.");return;}c.periods.splice(Number(id),1);REP.logo=c.logo;REP.tutor=c.tutor;REP.periods=c.periods;vReport();},
+ repSave(_id,btn){if(btn)btn.disabled=true;L.api("repSaveConfig",{cfg:repReadCfg()}).then(j=>{REP=j.config;toast("Pengaturan laporan disimpan ✓");vReport();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});},
+ repKey(_id,btn){const k=$("#rp-key").value.trim();if(!k){alert("Tempel kunci API terlebih dahulu.");return;}if(btn)btn.disabled=true;L.api("repSetKey",{key:k}).then(j=>{REPKEY=j.hasKey;toast("Kunci API disimpan ✓");vReport();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});},
+ repKeyDel(){if(!confirm("Hapus kunci API dari server?"))return;L.api("repSetKey",{key:""}).then(j=>{REPKEY=j.hasKey;toast("Kunci dihapus");vReport();}).catch(e=>alert(e.message));},
+ repOpen(id){repOpenModal(id);},
+ repFillAll(){let n=0;ACC.filter(a=>a.role==="student"&&a.type!=="dummy").forEach(a=>{const cur=getNote(a.user,repSel);if(cur&&cur.trim())return;setNote(a.user,repSel,repAutoNote(repData(a.user,repSel)));n++;});toast(n+" catatan diisi otomatis ✓ (yang sudah ada tidak diubah)");},
+ repPrintAll(){const u=ACC.filter(a=>a.role==="student"&&a.type!=="dummy").map(a=>a.user);if(!u.length){alert("Belum ada akun mahasiswa.");return;}repPrint(u);},
  matSec(id){matSection=id;vMaterials();},
  matNew(){matEdit="new";matColor="";vMaterials();},
  matEdit(id){matEdit=id;matColor=null;vMaterials();},
@@ -907,7 +1071,7 @@ qDel(id){
  regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
  regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Daftar Lumina").toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
  regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
- regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim"||f.key==="username")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
+ regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
  regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},
  regSave(_id,btn){
   const bad=REG.fields.find(f=>!String(f.label||"").trim());if(bad){alert("Label setiap isian tidak boleh kosong.");return;}
@@ -951,24 +1115,16 @@ qDel(id){
   const photo=pf&&pf.photoUrl?`<a class="btn secondary small" href="${esc(pf.photoUrl)}" target="_blank" rel="noopener">🖼 Buka foto di Drive ↗</a>`:(pf&&pf.photo?`<img src="${pf.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:"");
   const prof=pf&&pf.name?`<div class="box"><h3>Profil</h3><div class="row">${photo}</div>
    <div class="sub">${esc(pf.name)}<br>${esc(pf.email)} · ${esc(pf.wa)}<br>Pekerjaan: ${esc(pf.job||"—")} · Semester: ${esc(pf.semester||"—")}</div></div>`:`<p class="hint">Belum ada data profil dari mahasiswa ini.</p>`;
-  const sx=accSt(a,Date.now()),stt=sx.k,frz=(sx.frz&&!adm),stTag=frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${(STT[stt]||STT.active)[1]}">${(STT[stt]||STT.active)[0]}</span>`;
-  const stBox=adm?"":`<div class="row" style="align-items:center;gap:10px"><b style="font-size:12px">Status</b>${stTag}${frz?'<button class="btn small" type="button" id="am-re">Reactivate</button>':""}</div>`;
+  const sx=accSt(a,Date.now()),stt=sx.k,frz=(sx.frz&&!adm),stTag=frz?'<span class="tag bad">❄️ Dibekukan</span>':`<span class="tag ${(STT[stt]||STT.active)[1]}">${(STT[stt]||STT.active)[0]}</span>`;
+  const stBox=adm?"":`<div class="row" style="align-items:center;gap:10px"><b style="font-size:12px">Status</b>${stTag}${frz?'<button class="btn small" type="button" id="am-re">▶ Aktifkan kembali</button>':""}</div>`;
   modal(`<h3>${esc(a.name)} <span class="hint">(${esc(a.user)})</span></h3><form class="form" id="am-form">${stBox}
    ${adm?'<p class="hint">Akun admin tidak diubah dari sini (ganti password lewat tombol “Ganti password”).</p>':`<div class="grid2"><label>Jenis akun<select id="am-type">${L.TYPE_KEYS.map(k=>`<option value="${k}" ${k===a.type?"selected":""}>${TL(k)}</option>`).join("")}</select></label><label>Berlaku sampai<input id="am-exp" type="date" value="${dstr}"><span class="hint">Diabaikan jika “Aktif selamanya” dicentang.</span></label></div>
    <label style="display:flex;gap:8px;align-items:center"><input id="am-fv" type="checkbox" style="width:auto" ${!a.expiresAt?"checked":""}> Aktif selamanya (tanpa masa berlaku)</label>
    <label style="display:flex;gap:8px;align-items:center"><input id="am-act" type="checkbox" style="width:auto" ${a.active!==false?"checked":""}> Akun aktif <span class="hint">(hapus centang = dinonaktifkan manual, bukan pembekuan otomatis)</span></label>`}
    ${adm?"":'<div class="box" id="qr-box"><h3>Login lewat QR</h3><div id="qr-body" class="hint">Memuat…</div></div>'}${prof}<div><b style="font-size:12px">Riwayat</b>${hist}</div>
-   ${adm?"":'<div class="box" style="border-color:#f3c5cc;background:#fff8f8"><h3 style="color:#8f2234">Hapus akun</h3><p class="hint">Menghapus akun ini secara permanen beserta profil, foto, dan kode QR-nya. Tidak bisa dibatalkan. Untuk berhenti sementara, cukup hapus centang “Akun aktif”.</p><button class="btn danger small" type="button" id="am-del">🗑 Hapus akun ini</button></div>'}
    <div class="row">${adm?"":'<button class="btn" type="submit">Simpan</button>'}<button class="btn secondary" type="button" id="am-c">Tutup</button></div></form>`,()=>{
    $("#am-c").onclick=closeModal;
    if(!adm)qrPanel(user);
-   if($("#am-del"))$("#am-del").onclick=()=>{
-    const t=prompt("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:");
-    if(t===null)return;
-    if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
-    const b=$("#am-del");b.disabled=true;
-    L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();}).catch(e=>{b.disabled=false;alert(e.message);});
-   };
    if($("#am-re"))$("#am-re").onclick=()=>{const pr=A.accReactivate(user,$("#am-re"));if(pr)pr.then(ok=>{if(ok)closeModal();});};
    if(!adm)$("#am-type").onchange=()=>{const t=$("#am-type").value;$("#am-fv").checked=(t==="dummy");$("#am-exp").value=t==="dummy"?"":new Date(L.defaultExpiry(t)).toISOString().slice(0,10);};
    $("#am-form").onsubmit=e=>{
@@ -1002,11 +1158,6 @@ qDel(id){
   if(commit("Pengaturan tersimpan"))vSettings();
  },
 
- tkSave(_id,btn){
-  const pw=($("#tk-pw").value||"").trim();if(pw.length<6){alert("Password minimal 6 karakter.");return;}
-  if(btn)btn.disabled=true;
-  L.api("teachSet",{hash:L.hashPassword("teach",pw)}).then(()=>{toast("Password mengajar disimpan ✓");vSettings();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
- },
  export(){L.download(D);renderBanner();toast("File diunduh — unggah ke hosting untuk mempublikasikan");},
  async pull(){
   const p=await L.fetchPublished();
