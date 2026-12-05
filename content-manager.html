@@ -843,7 +843,7 @@ function vReport(){
  $("#view").innerHTML=head+
  `<div class="box"><h3>Pengaturan periode &amp; laporan</h3><div class="form">
   <div id="rp-periods">${pr}</div><div class="row"><button class="btn secondary small" data-act="repAdd">＋ Tambah periode</button></div>
-  <div class="grid2"><label>Model AI (Gemini)<input id="rp-model" value="${esc(REP.aiModel||"")}" maxlength="60" placeholder="gemini-2.5-flash-lite"></label><span class="hint" style="align-self:end">Jika muncul galat "model tidak dikenal", ganti dengan nama model Gemini yang tersedia di akun AI Studio Anda.</span></div>
+  <div class="grid2"><label>Model AI (Gemini)<input id="rp-model" value="${esc(REP.aiModel||"")}" maxlength="60" placeholder="gemini-3.5-flash-lite"></label><span class="hint" style="align-self:end">Jika muncul galat "model tidak dikenal", ganti dengan nama model Gemini yang tersedia di akun AI Studio Anda.</span></div>
   <div class="grid2"><label>Logo (URL https)<input id="rp-logo" value="${esc(REP.logo)}" maxlength="500"></label><label>Nama tutor (tercetak di tanda tangan)<input id="rp-tutor" value="${esc(REP.tutor)}" maxlength="80"></label></div>
   <div><button class="btn" data-act="repSave">Simpan pengaturan</button></div></div>
   <p class="hint">Capaian skill dihitung dari seluruh waktu (skill selesai = nilai terbaik ≥ ${D.settings.passScore}%). Hari aktif dan percobaan dihitung dalam tanggal periode jika diisi, jika kosong dari seluruh waktu. Urutan skill mengikuti daftar skill di tab Materi &amp; skill.</p></div>
