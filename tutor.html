@@ -163,7 +163,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 const L=window.Lumina, esc=L.esc, $=s=>document.querySelector(s), DAY=L.DAY;
 let D=null,ME=null,tab="classes",CLS=[],MEMS={},ACC=[],PFL={},PRG={},EXR=[],REP=null,REPKEY=false,repSel=0,repCls="",stCls="",repUser="";
-const TABS=[["classes","🎓","Kelas"],["students","👥","Mahasiswa saya"],["report","📄","Laporan"]];
+const TABS=[["classes","🎓","Kelas & QR"],["students","👥","Mahasiswa saya"],["report","📄","Laporan"]];
 const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"—";
 const pctTxt=v=>v==null?"—":v+"%";
 const findPage=id=>{for(const s of L.MAT_SECTIONS){const p=D.materialPages[s].find(x=>x.id===id);if(p)return p;}return null;};
@@ -334,11 +334,12 @@ function vStudents(){
  const rows=list.map(a=>{
   const pr=PRG[a.user]||L.cleanProg(null),last=L.lastActivity(pr),ia=L.inactivity(pr,D.settings,now),sm=L.summary(pr,D),frz=a.status==="frozen";
   const ex=EXR.filter(x=>x[1]===a.user).sort((p,q)=>p[0]-q[0]),pt=ex.length?ex[ex.length-1][3]:null;
-  return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${last?fmtDate(last):"—"}</td><td>${pr.attempts.length}</td><td>${sm.mastered}/${sm.total}</td><td>${pctTxt(sm.score)}</td><td>${pt==null?"—":pt}</td><td>${frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${ia.warn?"bad":"ok"}">${ia.warn?"Tidak aktif "+ia.days+" hari":"Aktif"}</span>`}</td></tr>`;
+  return `<tr><td><input type="checkbox" class="st-ck" value="${esc(a.user)}" aria-label="Pilih ${esc(a.name)}"></td><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${last?fmtDate(last):"—"}</td><td>${pr.attempts.length}</td><td>${sm.mastered}/${sm.total}</td><td>${pctTxt(sm.score)}</td><td>${pt==null?"—":pt}</td><td>${frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${ia.warn?"bad":"ok"}">${ia.warn?"Tidak aktif "+ia.days+" hari":"Aktif"}</span>`}</td></tr>`;
  }).join("");
  $("#view").innerHTML=title("MAHASISWA","Mahasiswa saya","Pantau aktivitas belajar mahasiswa di kelas Anda. Akun yang dibekukan hanya bisa diaktifkan kembali oleh admin.")+
- `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa (${list.length})</h3><div class="row">${clsSel("st-cls",stCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button></div></div><div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>KELAS</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>RATA-RATA</th><th>PRE-TEST</th><th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div></div>`;
+ `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa (${list.length})</h3><div class="row">${clsSel("st-cls",stCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button></div></div><div class="row" style="margin-bottom:8px;gap:8px"><span class="hint">Centang mahasiswa, lalu:</span><select id="mv-to" style="max-width:200px"><option value="">Pindahkan ke kelas…</option>${CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}</select><button class="btn small" data-act="stMove">Pindahkan</button><button class="btn danger small" data-act="stOut">Keluarkan dari kelas</button></div><div style="overflow:auto"><table><thead><tr><th><input type="checkbox" id="st-all" aria-label="Pilih semua"></th><th>NAMA</th><th>USERNAME</th><th>KELAS</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>RATA-RATA</th><th>PRE-TEST</th><th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="10" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div></div>`;
  $("#st-cls").onchange=e=>{stCls=e.target.value;vStudents();};
+ const ckAll=$("#st-all");if(ckAll)ckAll.onchange=e=>document.querySelectorAll(".st-ck").forEach(x=>{x.checked=e.target.checked;});
 }
 function vReport(){
  if(repSel>=REP.periods.length)repSel=0;
@@ -354,6 +355,11 @@ const A={
  clsMake(){const n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo({name:n},"Kelas dibuat ✓");},
  clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo({code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
  clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo({code:id,name:n.trim()},"Nama diubah ✓");},
+ stPick(){const u=[...document.querySelectorAll(".st-ck:checked")].map(x=>x.value);if(!u.length)alert("Centang mahasiswa dulu.");return u;},
+ stMove(){const u=A.stPick();if(!u.length)return;const to=$("#mv-to").value;if(!to){alert("Pilih kelas tujuan.");return;}
+  L.api("clsMove",{users:u,code:to}).then(()=>loadAll()).then(()=>{toast(u.length+" mahasiswa dipindahkan ✓");render();}).catch(e=>alert(e.message));},
+ stOut(){const u=A.stPick();if(!u.length)return;if(!confirm("Keluarkan "+u.length+" mahasiswa dari daftar kelas Anda?\nAkun mereka tidak dihapus; hanya tidak lagi tampil di daftar Anda."))return;
+  L.api("clsMove",{users:u,code:""}).then(()=>loadAll()).then(()=>{toast("Dikeluarkan dari kelas ✓");render();}).catch(e=>alert(e.message));},
  clsQr(id){const a=qrOnSet();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem(qrKey(),JSON.stringify(a));}catch(e){}vClasses();toast("QR dibuat ✓");},
  clsCopy(id){const u=clsUrl(id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
  clsDl(id){const c=CLS.find(x=>x.code===id);if(!c)return;const a=document.createElement("a");a.href=qrCanvas(clsUrl(id),clsLbl(c),clsBan).toDataURL("image/png");a.download="qr-kelas-"+c.name.replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
