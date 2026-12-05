@@ -19,11 +19,19 @@ button{cursor:pointer}
 .hero p{margin:0;font-size:12px;color:#ffe9ed}
 .hero-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 /* Keluar: pojok kanan atas, sejajar dengan tulisan LUMINA LEARNING PLATFORM */
+.hero{position:relative}
 .hero-inner{align-items:flex-start}
-.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hero-inner>div:first-child{min-width:0;flex:1 1 260px}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto;max-width:100%}
 .hero-right #logout{align-self:flex-end}
-@media(max-width:820px){.hero-right{width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:center}.hero-right .hero-actions{justify-content:flex-start}}
-.who{font-size:12px;color:#ffe9ed;margin-right:4px}
+.hero-actions .btn{white-space:nowrap}
+@media(max-width:820px){
+ .hero-right{width:100%;flex:0 0 100%;align-items:stretch;gap:0}
+ .hero-right #logout{position:absolute;top:6px;right:max(4vw,18px);align-self:auto;z-index:2}
+ .hero-right .hero-actions{width:100%;flex-wrap:wrap;gap:6px}
+ .hero-right .who{flex:0 0 100%;margin:0}
+ .hero-right .hero-actions .btn{flex:1 1 0;min-width:0;text-align:center;padding:7px 6px;font-size:11px}
+}.who{font-size:12px;color:#ffe9ed;margin-right:4px}
 .btn{border:0;border-radius:9px;padding:10px 15px;font-size:12.5px;font-weight:750;background:var(--red);color:#fff;text-decoration:none;display:inline-block}
 .btn:hover{filter:brightness(.94)}
 .btn.secondary{background:#eef1f6;color:#435067}
