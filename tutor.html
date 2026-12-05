@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1d6fd0">
-<title>Tutor Panel | Lumina Project</title>
+<title>Panel Tutor | Lumina Project</title>
 <style>
 
 :root{--red:#981f34;--red-dark:#751629;--ink:#20283a;--muted:#697589;--bg:#f4f6fa;--line:#e6eaf1;--blue:#3979ce;--green:#16866b;--amber:#bd7922;--purple:#7952b5;--danger:#b3261e}
@@ -145,14 +145,14 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <div id="boot" class="note" style="max-width:560px;margin:60px auto;text-align:center">Memuat…</div>
 <div id="app" class="hidden">
  <header class="hero"><div class="hero-inner">
-  <div><div class="eyebrow">LUMINA LEARNING PLATFORM</div><h1>Tutor Panel</h1><p>Kelola kelas, QR pendaftaran, pantau mahasiswa, dan buat laporan kemajuan.</p></div>
+  <div><div class="eyebrow">LUMINA LEARNING PLATFORM</div><h1>Panel Tutor</h1><p>Kelola kelas, QR pendaftaran, pantau mahasiswa, dan buat laporan kemajuan.</p></div>
   <div class="hero-actions"><span class="who" id="who"></span><a class="btn ghost small" href="index.html">← <span class="lg">Kembali ke </span>Lumina</a></div>
  </div></header>
  <div class="shell">
   <aside class="sidebar"><nav class="nav" id="tabs"></nav></aside>
   <main><section class="panel" id="view"></section></main>
  </div>
- <footer><strong>LUMINA PROJECT 2026</strong><p>Tutor Panel</p></footer>
+ <footer><strong>LUMINA PROJECT 2026</strong><p>Panel Tutor</p></footer>
 </div>
 <div id="modal" class="modal hidden"></div>
 <div id="toast"></div>
@@ -306,7 +306,10 @@ function repOpenModal(user){
 const students=()=>ACC.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).filter(a=>!repCls||MEMS[a.user]===repCls);
 const clsName=c=>(CLS.find(x=>x.code===c)||{}).name||"—";
 const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).href;
-const clsLbl=c=>ME.name+" · "+c.name;
+const clsLbl=c=>c.name;   /* di bawah QR hanya nama kelas */
+const qrKey=()=>"luminaQrOn:"+(ME?ME.user:"");
+const qrOnSet=()=>{try{const a=JSON.parse(localStorage.getItem(qrKey())||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
+const qrOn=c=>qrOnSet().indexOf(c)>=0;
 const clsBan={t:"KELAS TUTOR",c:"#1d6fd0"};
 function loadAll(){
  return Promise.all([L.api("tutorData"),L.api("repGetConfig")]).then(r=>{
@@ -317,13 +320,13 @@ function vClasses(){
  const cnt=c=>Object.keys(MEMS).filter(u=>MEMS[u]===c).length;
  const cards=CLS.map(c=>`<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
   <div class="boxhead"><h3>${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><span class="hint">${cnt(c.code)} mahasiswa</span></div>
-  <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div class="cls-qr"></div>
-   <div style="flex:1;min-width:220px"><input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">
-    <div class="row" style="margin-top:8px"><button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":""}small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
-    <p class="hint">Bagikan QR/tautan ini ke mahasiswa kelas ini. Yang mendaftar lewat QR otomatis masuk daftar kelas Anda. Menutup pendaftaran tidak menghapus anggota.</p></div></div></div>`).join("");
+  <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">${qrOn(c.code)?'<div class="cls-qr"></div>':""}
+   <div style="flex:1;min-width:220px">${qrOn(c.code)?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">`:`<button class="btn small" data-act="clsQr" data-id="${esc(c.code)}">▦ Buat QR</button>`}
+    <div class="row" style="margin-top:8px">${qrOn(c.code)?`<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button>`:""}<button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":""}small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
+    <p class="hint">${qrOn(c.code)?"Bagikan QR/tautan ini ke mahasiswa kelas ini. Yang mendaftar lewat QR otomatis masuk daftar kelas Anda.":"Klik <b>Buat QR</b> saat Anda siap membagikan pendaftaran kelas ini."} Menutup pendaftaran tidak menghapus anggota.</p></div></div></div>`).join("");
  $("#view").innerHTML=title("KELAS & QR","Kelas &amp; QR pendaftaran","Buat kelas Anda, lalu bagikan QR pendaftarannya. Mahasiswa yang mendaftar lewat QR kelas otomatis menjadi daftar mahasiswa Anda.")+
- `<div class="box"><h3>Buat kelas baru</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:220px"></label><button class="btn" data-act="clsMake">＋ Buat kelas &amp; QR</button></div></div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
- document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);try{const cv=qrCanvas(clsUrl(c.code),clsLbl(c),clsBan);cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
+ `<div class="box"><h3>Buat kelas baru</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:220px"></label><button class="btn" data-act="clsMake">＋ Buat kelas</button></div></div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
+ document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrOn(c.code))return;try{const cv=qrCanvas(clsUrl(c.code),clsLbl(c),clsBan);cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
 }
 const clsSel=(id,cur)=>`<label style="display:flex;gap:6px;align-items:center;font-size:12px">Kelas <select id="${id}"><option value="">Semua kelas</option>${CLS.map(c=>`<option value="${esc(c.code)}" ${c.code===cur?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>`;
 function vStudents(){
@@ -351,6 +354,7 @@ const A={
  clsMake(){const n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo({name:n},"Kelas dibuat ✓");},
  clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo({code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
  clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo({code:id,name:n.trim()},"Nama diubah ✓");},
+ clsQr(id){const a=qrOnSet();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem(qrKey(),JSON.stringify(a));}catch(e){}vClasses();toast("QR dibuat ✓");},
  clsCopy(id){const u=clsUrl(id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
  clsDl(id){const c=CLS.find(x=>x.code===id);if(!c)return;const a=document.createElement("a");a.href=qrCanvas(clsUrl(id),clsLbl(c),clsBan).toDataURL("image/png");a.download="qr-kelas-"+c.name.replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
  repOpen(id){repOpenModal(id);},
