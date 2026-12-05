@@ -843,18 +843,19 @@ function vReport(){
  $("#view").innerHTML=head+
  `<div class="box"><h3>Pengaturan periode &amp; laporan</h3><div class="form">
   <div id="rp-periods">${pr}</div><div class="row"><button class="btn secondary small" data-act="repAdd">＋ Tambah periode</button></div>
+  <div class="grid2"><label>Model AI (Gemini)<input id="rp-model" value="${esc(REP.aiModel||"")}" maxlength="60" placeholder="gemini-2.5-flash-lite"></label><span class="hint" style="align-self:end">Jika muncul galat "model tidak dikenal", ganti dengan nama model Gemini yang tersedia di akun AI Studio Anda.</span></div>
   <div class="grid2"><label>Logo (URL https)<input id="rp-logo" value="${esc(REP.logo)}" maxlength="500"></label><label>Nama tutor (tercetak di tanda tangan)<input id="rp-tutor" value="${esc(REP.tutor)}" maxlength="80"></label></div>
   <div><button class="btn" data-act="repSave">Simpan pengaturan</button></div></div>
   <p class="hint">Capaian skill dihitung dari seluruh waktu (skill selesai = nilai terbaik ≥ ${D.settings.passScore}%). Hari aktif dan percobaan dihitung dalam tanggal periode jika diisi, jika kosong dari seluruh waktu. Urutan skill mengikuti daftar skill di tab Materi &amp; skill.</p></div>
- <div class="box"><h3>Catatan tutor oleh AI</h3><p class="sub">Status kunci API: <b>${REPKEY?"sudah diisi ✓":"belum diisi"}</b>. Kunci disimpan di server (Script Properties) dan tidak pernah ditampilkan lagi. Yang dikirim ke AI hanya angka capaian dan nama skill, tanpa nama atau NIM mahasiswa.</p>
-  <div class="row"><input id="rp-key" type="password" autocomplete="off" placeholder="sk-ant-…" style="max-width:320px"><button class="btn secondary small" data-act="repKey">${REPKEY?"Ganti kunci":"Simpan kunci"}</button>${REPKEY?'<button class="btn danger small" data-act="repKeyDel">Hapus kunci</button>':""}</div></div>
+ <div class="box"><h3>Catatan tutor oleh AI</h3><p class="sub">Pakai kunci <b>Gemini</b> dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (tingkat gratis ada batas kuota harian). Kunci Claude (sk-…) juga diterima. Status kunci API: <b>${REPKEY?"sudah diisi ✓":"belum diisi"}</b>. Kunci disimpan di server (Script Properties) dan tidak pernah ditampilkan lagi. Yang dikirim ke AI hanya angka capaian dan nama skill, tanpa nama atau NIM mahasiswa.</p>
+  <div class="row"><input id="rp-key" type="password" autocomplete="off" placeholder="AIza… (kunci Gemini)" style="max-width:320px"><button class="btn secondary small" data-act="repKey">${REPKEY?"Ganti kunci":"Simpan kunci"}</button>${REPKEY?'<button class="btn danger small" data-act="repKeyDel">Hapus kunci</button>':""}</div></div>
  <div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label><button class="btn secondary small" data-act="repReload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
   <div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>`;
  $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};
 }
 function repReadCfg(){
  const periods=[...document.querySelectorAll("#rp-periods [data-i]")].map(box=>{const o={};box.querySelectorAll("[data-k]").forEach(i=>{o[i.dataset.k]=i.value;});return o;});
- return {logo:$("#rp-logo").value.trim(),tutor:$("#rp-tutor").value.trim(),periods};
+ return {aiModel:$("#rp-model").value.trim(),logo:$("#rp-logo").value.trim(),tutor:$("#rp-tutor").value.trim(),periods};
 }
 function repOpenModal(user){
  repUser=user;const d=repData(user,repSel),saved=getNote(user,repSel);
@@ -971,8 +972,8 @@ function moveIn(arr,id,dir,filter){
 }
 const A={
  repReload(){REP=null;repErr="";vReport();},
- repAdd(){const c=repReadCfg();c.periods.push({name:"Periode "+(c.periods.length+1),meet:"",focus:"listening",from:1,to:0,start:"",end:""});REP.logo=c.logo;REP.tutor=c.tutor;REP.periods=c.periods;vReport();},
- repDel(id){const c=repReadCfg();if(c.periods.length<=1){alert("Minimal satu periode.");return;}c.periods.splice(Number(id),1);REP.logo=c.logo;REP.tutor=c.tutor;REP.periods=c.periods;vReport();},
+ repAdd(){const c=repReadCfg();c.periods.push({name:"Periode "+(c.periods.length+1),meet:"",focus:"listening",from:1,to:0,start:"",end:""});REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
+ repDel(id){const c=repReadCfg();if(c.periods.length<=1){alert("Minimal satu periode.");return;}c.periods.splice(Number(id),1);REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
  repSave(_id,btn){if(btn)btn.disabled=true;L.api("repSaveConfig",{cfg:repReadCfg()}).then(j=>{REP=j.config;toast("Pengaturan laporan disimpan ✓");vReport();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});},
  repKey(_id,btn){const k=$("#rp-key").value.trim();if(!k){alert("Tempel kunci API terlebih dahulu.");return;}if(btn)btn.disabled=true;L.api("repSetKey",{key:k}).then(j=>{REPKEY=j.hasKey;toast("Kunci API disimpan ✓");vReport();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});},
  repKeyDel(){if(!confirm("Hapus kunci API dari server?"))return;L.api("repSetKey",{key:""}).then(j=>{REPKEY=j.hasKey;toast("Kunci dihapus");vReport();}).catch(e=>alert(e.message));},
