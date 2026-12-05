@@ -528,7 +528,7 @@ function vPretest(){
 
 /* ---------- AKUN ---------- */
 const TL=k=>(L.TYPES[k]||{label:k}).label;
-const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["❄️ Dibekukan","bad"]};
+const STT={active:["Aktif","ok"],expired:["Kedaluwarsa","bad"],inactive:["Nonaktif","bad"],frozen:["Dibekukan","bad"]};
 /* Status akun: pakai status dari server (frozen/inactive/expired/active); dibekukan otomatis ditandai frozenAt di sheet. */
 function accSt(a,now){
  const k=(a.role!=="admin"&&a.frozenAt&&(a.status==="frozen"||!a.status))?"frozen":(a.status&&STT[a.status]?a.status:L.accStatus(a,now));
