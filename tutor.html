@@ -163,13 +163,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 const L=window.Lumina, esc=L.esc, $=s=>document.querySelector(s), DAY=L.DAY;
 let D=null,ME=null,tab="classes",CLS=[],MEMS={},ACC=[],PFL={},PRG={},EXR=[],REP=null,REPKEY=false,repSel=0,repCls="",stCls="",repUser="";
-const TABS=[
- ["classes","🎓","Kelas & QR"],
- ["students","👥","Mahasiswa saya"],
- ["quiz","📝","Buat Soal"],
- ["report","📄","Laporan"],
- ["drive","☁️","Folder Drive"]
-];
+const TABS=[["classes","🎓","Kelas & QR"],["students","👥","Mahasiswa saya"],["report","📄","Laporan"]];
 const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"—";
 const pctTxt=v=>v==null?"—":v+"%";
 const findPage=id=>{for(const s of L.MAT_SECTIONS){const p=D.materialPages[s].find(x=>x.id===id);if(p)return p;}return null;};
