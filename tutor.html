@@ -337,7 +337,7 @@ let TQR="",qrShown=false;
 const tUrl=()=>new URL("daftar.html?t="+encodeURIComponent(TQR),location.href).href;
 const qrKey=()=>"luminaTqrOn:"+(ME?ME.user:"");
 const qrOn=()=>{try{return localStorage.getItem(qrKey())==="1";}catch(e){return false;}};
-const clsBan={t:"PENDAFTARAN TUTOR",c:"#1d6fd0"};
+const clsBan={t:"PENDAFTARAN PLATFORM",c:"#1d6fd0"};
 let LOADED=false,FULL=false,REPRAW=null;
 const cacheKey=()=>"luminaTutorCache:"+(ME?ME.user:"");
 function applyData(t,rep){
@@ -381,7 +381,7 @@ function vReport(){
  if(repSel>=REP.periods.length)repSel=0;
  const list=students();
  const rows=list.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${d.done}/${d.total}</td><td>${pctTxt(d.avg)}</td><td>${d.activeDays}</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
- $("#view").innerHTML=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
+ $("#view").innerHTML=title("LAPORAN","Progress Mahasiswa","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
  `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label>${clsSel("rp-cls",repCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
   <div style="overflow:auto"><table class="cmp rp"><thead><tr><th>NAMA</th><th>KELAS</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody></table></div></div>`;
  $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};$("#rp-cls").onchange=e=>{repCls=e.target.value;vReport();};
