@@ -19,7 +19,7 @@ const quizUrl = c => new URL("index.html?soal=" + encodeURIComponent(c), locatio
 const kd = k => KIND[k] || KIND.swo;
 const clone = o => JSON.parse(JSON.stringify(o));
 
-if(!TABS.some(t=>t[0]==="quiz"))TABS.splice(2,0,["quiz","📝","Buat Soal"]);
+if (!TABS.some(t => t[0] === "quiz")) TABS.splice(2, 0, ["quiz", "📝", "Buat Soal"]);
 
 function loadQz() {
  qzBusy = true;
@@ -211,6 +211,15 @@ QA.qzCopy = c => { const u = quizUrl(c); (navigator.clipboard ? navigator.clipbo
 const qrOf = c => { const z = find(c); return qrCanvas(quizUrl(c), z ? z.title : "Latihan", { t: "LATIHAN TUTOR", c: "#1d6fd0" }); };
 QA.qzQr = c => { const box = $("#zs-qr"); if (!box) return; try { const cv = qrOf(c); cv.style.cssText = "width:200px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block;margin:0 0 10px"; box.innerHTML = ""; box.appendChild(cv); } catch (e) { alert("Gagal membuat QR."); } };
 QA.qzQrDl = c => { const a = document.createElement("a"); a.href = qrOf(c).toDataURL("image/png"); a.download = "qr-latihan-" + c + ".png"; document.body.appendChild(a); a.click(); a.remove(); };
-
+const _render = window.render;
+window.render = function () {
+ if (tab === "quiz") {
+  buildTabs();
+  try { window.vQuiz(); }
+  catch (e) { $("#view").innerHTML = '<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ Galat: ' + esc(e.message) + '</div>'; console.error(e); }
+  return;
+ }
+ _render();
+};
 Object.assign(A, QA);
 })();
