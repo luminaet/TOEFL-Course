@@ -19,7 +19,7 @@ const quizUrl = c => new URL("index.html?soal=" + encodeURIComponent(c), locatio
 const kd = k => KIND[k] || KIND.swo;
 const clone = o => JSON.parse(JSON.stringify(o));
 
-TABS.splice(2, 0, ["quiz", "📝", "Buat Soal"]);
+if(!TABS.some(t=>t[0]==="quiz"))TABS.splice(2,0,["quiz","📝","Buat Soal"]);
 
 function loadQz() {
  qzBusy = true;
