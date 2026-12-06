@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan | Lumina Project</title>
+<style>
+:root{--red:#981f34;--red-dark:#751629;--ink:#20283a;--muted:#697589;--bg:#f4f6fa;--line:#e6eaf1;--green:#16866b;--danger:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;padding-bottom:70px}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.hero{background:linear-gradient(115deg,var(--red-dark),#b52b43 58%,#8c1b30);color:#fff;padding:12px 16px}
+.hero-in{max-width:820px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero small{display:block;font-size:9px;letter-spacing:2px;color:#ffdce2;font-weight:700}.hero h1{font-size:18px;margin:2px 0 0}
+.wrap{max-width:820px;margin:14px auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 5px 22px #26334b08}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:750;background:var(--red);color:#fff;text-decoration:none;display:inline-block}
+.btn.secondary{background:#eef1f6;color:#435067}.btn.small{padding:7px 11px;font-size:12px}.btn:disabled{opacity:.5}
+.hint{font-size:12px;color:var(--muted);line-height:1.55}.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px;background:#eef1f6;color:#536075}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.err{display:none;color:var(--danger);background:#fff3f4;border:1px solid #e7a2a9;border-radius:9px;padding:9px 11px;font-size:12px;margin:8px 0}
+.form{display:grid;gap:11px}.form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#536075}.form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:14px}
+.timer{position:sticky;top:0;z-index:20;background:#20283a;color:#fff;border-radius:0 0 12px 12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin:0 0 12px}
+.timer.low{background:var(--danger)}
+.pass{background:#f7f8fb;border-left:4px solid #c9d1de;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.7;margin:8px 0 12px}.pass p{margin:0 0 9px}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.q .t{font-size:14px;line-height:1.6;margin-bottom:6px}.q .n{font-weight:800;margin-right:4px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:5px 0;cursor:pointer;font-size:14px;line-height:1.45}
+.opt.on{border-color:var(--red);background:#fdf1f3}.opt input{margin-top:3px;accent-color:var(--red)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e6f5f0;border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.score{font-size:46px;font-weight:800;color:var(--red);line-height:1}
+footer{position:fixed;left:0;bottom:0;width:100%;height:42px;text-align:center;background:#2d254e;color:#fff;padding:5px 12px;z-index:40}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#aeb8cc;margin:1px 0 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in"><div><small>LUMINA LEARNING PLATFORM</small><h1>Latihan</h1></div><a class="btn secondary small" href="index.html" id="back">← Lumina</a></div></header>
+<div class="wrap" id="main"><div class="card hint">Memuat…</div></div>
+<footer><strong>LUMINA PROJECT 2026</strong><p>Latihan dari tutor</p></footer>
+<script src="lumina-core.js"></script>
+<script src="lumina-exam.js"></script>
+<script>
+const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
+const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
+const ID=new URLSearchParams(location.search).get("e")||"";
+let EX=null,PREVIEW=false,ans={},t0=0,tick=null,left=0,audioCtl=null,done=false,busy=false;
+const main=h=>{$("#main").innerHTML=h;scrollTo(0,0);};
+const stopAudio=()=>{if(audioCtl){audioCtl.stop();audioCtl=null;}if(window.speechSynthesis)speechSynthesis.cancel();};
+const fmtQ=t=>X.fmt(t).replace(/__(.+?)__/g,"<u>$1</u>");
+function loginView(msg){
+ main(`<div class="card"><h2>Masuk dulu</h2><p class="hint">Login dengan akun Lumina Anda untuk mengerjakan latihan ini.</p><form id="lf" class="form"><label>Username<input id="lu" autocomplete="username" required></label><label>Password<input id="lp" type="password" autocomplete="current-password" required></label><div id="le" class="err" style="${msg?"display:block":""}">${esc(msg||"")}</div><button class="btn" type="submit">Masuk</button></form></div>`);
+ $("#lf").onsubmit=e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;$("#le").style.display="none";
+  L.remoteLogin($("#lu").value,$("#lp").value).then(a=>{L.setSession(a);load();}).catch(x=>{$("#lp").value="";$("#le").textContent=x.message||"Gagal masuk.";$("#le").style.display="block";}).finally(()=>{b.disabled=false;});};
+}
+function fail(m){main(`<div class="card"><h2>Latihan tidak tersedia</h2><p class="hint">${esc(m)}</p><a class="btn" href="index.html">Ke Lumina</a></div>`);}
+function load(){
+ if(!ID){fail("Tautan latihan tidak lengkap.");return;}
+ if(!L.getSession()){loginView();return;}
+ L.api("exPublic",{id:ID}).then(r=>{EX=r.ex;PREVIEW=!!r.preview;intro();}).catch(x=>{
+  if(/Sesi|login/i.test(x.message||"")){L.setSession(null);loginView("Sesi berakhir. Silakan login ulang.");return;}
+  fail(x.message||"Gagal memuat latihan.");});
+}
+function qCount(){return EX.units.reduce((a,u)=>a+u.questions.length,0);}
+function intro(){
+ const lis=EX.section==="listening";
+ main(`<div class="card"><span class="tag">${esc(SEC_N[EX.section]||"")}</span><h2 style="margin-top:6px">${esc(EX.title)}</h2><div class="hint">Dari tutor: ${esc(EX.tutorName||"—")}</div>
+ <div class="meta"><span class="tag">${qCount()} soal</span><span class="tag">${EX.minutes?EX.minutes+" menit":"Tanpa batas waktu"}</span>${lis?`<span class="tag">Audio ${EX.plays?"diputar maks. "+EX.plays+"×":"bebas diputar"}</span>`:""}${PREVIEW?'<span class="tag" style="background:#fff4e6;color:#8a5413">Pratinjau tutor — hasil tidak disimpan</span>':""}</div>
+ ${EX.directions?`<p style="font-size:13.5px;line-height:1.65;white-space:pre-wrap">${esc(EX.directions)}</p>`:""}
+ <p class="hint">Kunci jawaban dan pembahasan tidak ditampilkan di sini; tutor akan membahasnya bersama Anda. Jawaban dikirim saat Anda menekan <b>Kirim jawaban</b>${EX.minutes?" atau saat waktu habis":""}.</p>
+ <button class="btn" id="go">Mulai mengerjakan</button></div>`);
+ $("#go").onclick=start;
+}
+const pkey=(u)=>"luminaXP:"+ID+":"+u;
+const playsUsed=u=>{try{return Number(localStorage.getItem(pkey(u)))||0;}catch(e){return 0;}};
+const playsInc=u=>{try{localStorage.setItem(pkey(u),String(playsUsed(u)+1));}catch(e){}};
+function start(){
+ ans={};done=false;t0=Date.now();left=EX.minutes?EX.minutes*60:0;
+ if(!PREVIEW){try{EX.units.forEach(u=>localStorage.removeItem(pkey(u.id)));}catch(e){}}
+ let no=0;
+ const units=EX.units.map(u=>`<div class="card"><h3>${esc(u.title||"")}</h3>
+  ${EX.section==="listening"?`<div class="audio"><button class="btn small" data-play="${esc(u.id)}">▶ Putar audio</button><button class="btn secondary small" data-stop="1">■ Stop</button><span class="hint" data-left="${esc(u.id)}"></span></div>`:""}
+  ${u.passage?`<div class="pass">${X.fmtPassage(u.passage)}</div>`:""}
+  ${u.questions.map(q=>{no++;return `<div class="q"><div class="t"><span class="n">${no}.</span>${q.q?fmtQ(q.q):""}</div>${q.o.map((o,i)=>`<label class="opt" data-q="${esc(q.id)}"><input type="radio" name="${esc(q.id)}" value="${i}"><span><b>${"ABCD"[i]}.</b> ${esc(o)}</span></label>`).join("")}</div>`;}).join("")}</div>`).join("");
+ main(`${EX.minutes?'<div class="timer" id="tm"><span>⏱ Sisa waktu</span><span id="tv">--:--</span></div>':""}${units}<div class="card"><div id="se" class="err"></div><button class="btn" id="sub">Kirim jawaban</button> <span class="hint" id="cnt"></span></div>`);
+ refreshLeft();updCnt();
+ if(EX.minutes){tick=setInterval(()=>{const r=Math.max(0,EX.minutes*60-Math.round((Date.now()-t0)/1000));$("#tv").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("#tm").classList.toggle("low",r<=60);if(r<=0){clearInterval(tick);submit(true);}},500);}
+ $("#sub").onclick=()=>submit(false);
+}
+function refreshLeft(){EX.units.forEach(u=>{const el=document.querySelector('[data-left="'+u.id+'"]');if(!el)return;const used=playsUsed(u.id);el.textContent=EX.plays?"Sisa putar: "+Math.max(0,EX.plays-used)+"×":"";const b=document.querySelector('[data-play="'+u.id+'"]');if(b)b.disabled=!!EX.plays&&used>=EX.plays&&!PREVIEW;});}
+function updCnt(){const n=Object.keys(ans).length,t=qCount(),c=$("#cnt");if(c)c.textContent=n+" dari "+t+" soal terjawab";}
+function play(uid){
+ const u=EX.units.find(x=>x.id===uid);if(!u)return;
+ if(EX.plays&&!PREVIEW&&playsUsed(uid)>=EX.plays)return;
+ stopAudio();if(!PREVIEW)playsInc(uid);refreshLeft();
+ const b=document.querySelector('[data-play="'+uid+'"]');
+ if(u.audioUrl){const a=new Audio(L.normalizeAudioUrl(u.audioUrl));audioCtl={stop(){a.pause();}};a.onerror=()=>alert("Audio tidak dapat dimuat. Hubungi tutor Anda.");a.play().catch(()=>a.onerror());}
+ else audioCtl=X.speakScript(u.script,X.DEF_VOICES);
+}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){play(p.dataset.play);return;}if(e.target.closest("[data-stop]"))stopAudio();});
+document.addEventListener("change",e=>{const r=e.target;if(!r.matches||!r.matches('input[type=radio]'))return;ans[r.name]=Number(r.value);
+ document.querySelectorAll('.opt[data-q="'+r.name+'"]').forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));updCnt();});
+async function submit(auto){
+ if(done||busy)return;const t=qCount(),n=Object.keys(ans).length;
+ if(!auto&&n<t&&!confirm((t-n)+" soal belum dijawab. Tetap kirim?"))return;
+ busy=true;stopAudio();const b=$("#sub");if(b)b.disabled=true;
+ try{
+  const r=await L.api("exSubmit",{id:ID,answers:ans,secs:Math.round((Date.now()-t0)/1000)});
+  done=true;clearInterval(tick);result(r.result,r.preview,auto);
+ }catch(x){
+  busy=false;if(b)b.disabled=false;
+  if(/Sesi|login/i.test(x.message||"")){const e=$("#se");if(e){e.textContent="Sesi berakhir. Buka tab baru, login ulang, lalu kirim lagi. Jawaban di halaman ini belum hilang.";e.style.display="block";}return;}
+  const e=$("#se");if(e){e.textContent=x.message||"Gagal mengirim. Coba lagi.";e.style.display="block";}
+ }
+ busy=false;
+}
+function result(r,prev,auto){
+ main(`<div class="card" style="text-align:center"><span class="tag">${esc(EX.title)}</span><p class="hint" style="margin:10px 0 4px">${auto?"Waktu habis. ":""}Skor Anda</p><div class="score">${r.correct}/${r.total}</div><p style="font-size:18px;font-weight:700;margin:6px 0">${r.pct}%</p>${r.blank?`<p class="hint">${r.blank} soal tidak dijawab.</p>`:""}
+ <p class="hint">Kunci dan pembahasan akan dibahas bersama tutor Anda.${prev?" <b>(Pratinjau: hasil tidak disimpan.)</b>":""}</p>
+ <div class="row" style="margin-top:12px"><button class="btn" id="again">Kerjakan lagi</button> <a class="btn secondary" href="index.html">Kembali ke Lumina</a></div></div>`);
+ $("#again").onclick=()=>{busy=false;intro();};
+}
+addEventListener("beforeunload",e=>{if(EX&&t0&&!done&&Object.keys(ans).length){e.preventDefault();e.returnValue="";}});
+load();
+</script>
+</body>
+</html>
