@@ -157,7 +157,7 @@ pre{background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-h
 .sidebar{top:96px}.shell{margin-top:24px}
 footer{left:0;right:0;width:auto;height:calc(var(--fh,40px) + var(--lift,0px));min-height:var(--fh,40px);box-sizing:border-box;overflow:hidden}
 footer strong{display:block}
-@media(max-width:820px){.sidebar{top:auto}footer{--fh:30px;padding:3px 10px}footer strong{font-size:10px;letter-spacing:1px}footer p{font-size:8px;margin:0}}
+@media(max-width:820px){.sidebar{top:auto}footer{--fh:30px;padding:3px 10px}footer strong{font-size:8px;letter-spacing:1px}footer p{font-size:7px;margin:0}}
 </style>
 </head>
 <body>
@@ -165,7 +165,7 @@ footer strong{display:block}
 <div id="app" class="hidden">
  <header class="hero"><div class="hero-inner">
   <div><div class="eyebrow">LUMINA LEARNING PLATFORM</div><h1>Panel Tutor</h1><p>Kelola kelas, QR pendaftaran, pantau mahasiswa, dan buat laporan kemajuan.</p></div>
-  <div class="hero-actions"><span class="who" id="who"></span><a class="btn ghost small" href="index.html"><span class="lg">Kembali ke </span>Dashboard</a></div>
+  <div class="hero-actions"><span class="who" id="who"></span><a class="btn ghost small" href="index.html">← <span class="lg">Kembali ke </span>Lumina</a></div>
  </div></header>
  <div class="shell">
   <aside class="sidebar"><nav class="nav" id="tabs"></nav></aside>
@@ -610,7 +610,7 @@ const onErr=err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"
 function boot(me){
  ME=me;let shown=false;
  $("#who").textContent="🎓 "+(me.name||me.user);
- const show=()=>{if(shown)return;shown=true;$("#app").classList.remove("hidden");render();const o=$("#bootov");o.classList.add("out");setTimeout(()=>o.remove(),450);};
+ const show=()=>{if(shown)return;shown=true;document.documentElement.style.background="#f4f6fa";$("#app").classList.remove("hidden");render();const o=$("#bootov");o.classList.add("out");setTimeout(()=>o.remove(),450);};
  const pubP=L.fetchPublished().then(p=>{D=p||L.normalize({});}).catch(()=>{D=L.normalize({});});
  const repP=L.api("repGetConfig"),liteP=L.api("tutorData",{lite:1}),fullP=L.api("tutorData");
  const cache=loadCache();
