@@ -311,9 +311,12 @@ const qrKey=()=>"luminaQrOn:"+(ME?ME.user:"");
 const qrOnSet=()=>{try{const a=JSON.parse(localStorage.getItem(qrKey())||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const qrOn=c=>qrOnSet().indexOf(c)>=0;
 const clsBan={t:"KELAS TUTOR",c:"#1d6fd0"};
-function loadAll(){
- return Promise.all([L.api("tutorData"),L.api("repGetConfig")]).then(r=>{
-  const t=r[0];CLS=t.classes;MEMS=t.members;ACC=t.accounts;PFL={};t.profiles.forEach(p=>{PFL[p.user]=p;});PRG=buildPrg(t.rows);EXR=t.results;REP=r[1].config;REPKEY=!!r[1].hasKey;
+let FULL=false;
+function loadAll(full){
+ const want=full||FULL;
+ return Promise.all([L.api("tutorData",want?{}:{light:true}),want&&!REP?L.api("repGetConfig"):Promise.resolve(null)]).then(r=>{
+  const t=r[0];CLS=t.classes;MEMS=t.members;ACC=t.accounts;PFL={};t.profiles.forEach(p=>{PFL[p.user]=p;});
+  if(want){PRG=buildPrg(t.rows);EXR=t.results;if(r[1]){REP=r[1].config;REPKEY=!!r[1].hasKey;}FULL=true;}
  });
 }
 function vClasses(){
@@ -379,18 +382,16 @@ function qrCanvas(url,label,ban){
  return cv;
 }
 function buildTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}" class="${t[0]===tab?"active":""}"><span>${t[1]}</span>${t[2]}</button>`).join("");}
-function render(){buildTabs();({classes:vClasses,students:vStudents,report:vReport})[tab]();}
-document.addEventListener("click",e=>{
- const t=e.target.closest("[data-tab]");if(t&&t.closest("#tabs")){tab=t.dataset.tab;render();return;}
- const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.id,b);
-});
+function render(){buildTabs();
+ if((tab==="students"||tab==="report")&&!FULL){$("#view").innerHTML='<div class="note">Memuat data mahasiswa…</div>';loadAll(true).then(render).catch(e=>alert(e.message));return;}
+ ({classes:vClasses,students:vStudents,report:vReport,quiz:()=>window.vQuiz()})[tab]();}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 function fail(m,link){$("#boot").innerHTML=esc(m)+(link?'<br><br><a class="btn" href="index.html">Ke halaman login</a>':"");}
 (function start(){
  if(!L.getSession()){location.href="index.html";return;}
  L.refreshSession().then(me=>{
   if(me.type!=="tutor"){fail(me.role==="admin"?"Admin memakai Content Manager untuk mengelola tutor dan kelas.":"Halaman ini khusus akun Tutor.",true);return;}
-  ME=me;return L.fetchPublished().then(p=>{D=p||L.normalize({});return loadAll();}).then(()=>{$("#boot").remove();$("#app").classList.remove("hidden");$("#who").textContent="🎓 "+(me.name||me.user);render();});
+ ME=me;return Promise.all([L.fetchPublished(),loadAll()]).then(r=>{D=r[0]||L.normalize({});$("#who").textContent="🎓 "+(me.name||me.user);hideVeil();render();});
  }).catch(err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"")){fail(err.message,true);}else{L.setSession(null);location.href="index.html";}});
 })();
 </script>
