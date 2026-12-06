@@ -164,6 +164,8 @@ table.cmp .btn.small{padding:3px 8px;font-size:10.5px}table.cmp .tag{font-size:1
 .btn.sm8{height:30px;padding:0 12px;font-size:10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}
 .btn.hdr{background:linear-gradient(120deg,#1d4f95,#1d6fd0);color:#fff}
 a.clslink{color:inherit;text-decoration:none;cursor:pointer}a.clslink:hover{text-decoration:underline;color:#1d6fd0}
+.btn.sm9{padding:5px 8px;font-size:9.6px;white-space:nowrap;border-radius:7px}
+.stbar{flex-wrap:nowrap;gap:6px}.stbar label{font-size:10.5px!important;gap:4px!important;white-space:nowrap}.stbar select{font-size:10.5px;padding:3px;max-width:34vw}
 </style>
 </head>
 <body>
@@ -371,7 +373,7 @@ function vStudents(){
    return `<tr><td><input type="checkbox" class="st-ck" value="${esc(a.user)}"></td><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${last?fmtDate(last):"—"}</td><td>${pr.attempts.length}</td><td>${sm.mastered}/${sm.total}</td><td>${pctTxt(sm.score)}</td><td>${pt==null?"—":pt}</td><td>${frz?'<span class="tag bad">Dibekukan</span> <button class="btn small" data-act="stRe" data-id="${esc(a.user)}">Reactivate</button>':`<span class="tag ok">Aktif</span>`}</td></tr>`;
  }).join("");
  $("#view").innerHTML=title("MAHASISWA","Mahasiswa saya","Pantau aktivitas belajar mahasiswa di kelas Anda. Mahasiswa yang dibekukan bisa Anda aktifkan kembali dengan tombol Reactivate.")+
- `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa (${list.length})</h3><div class="row">${clsSel("st-cls",stCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button></div></div>
+ `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa (${list.length})</h3><div class="row stbar">${clsSel("st-cls",stCls)}<button class="btn secondary small sm9" data-act="reload">↻ Muat ulang</button><button class="btn small sm9" data-act="clsList">List Kelas</button></div></div>
   ${list.length?`<div class="mbar"><b>Total: ${list.length}</b><label style="cursor:pointer;display:flex;align-items:center;gap:4px"><input type="checkbox" data-act="stAll"> Pilih semua</label><select id="mv-to"><option value="">Pindah ke kelas…</option>${CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}</select><button class="btn small" data-act="stMove">Pindahkan</button><button class="btn danger small" data-act="stOut">Keluarkan dari kelas</button></div>`:""}<div style="overflow:auto"><table class="cmp"><thead><tr><th></th><th>NAMA</th><th>USERNAME</th><th>KELAS</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>RATA-RATA</th><th>PRE-TEST</th><th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="10" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div></div>`;
  $("#st-cls").onchange=e=>{stCls=e.target.value;vStudents();};
 }
@@ -379,7 +381,7 @@ function vReport(){
  if(repSel>=REP.periods.length)repSel=0;
  const list=students();
  const rows=list.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${d.done}/${d.total}</td><td>${pctTxt(d.avg)}</td><td>${d.activeDays}</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
- $("#view").innerHTML=title("LAPORAN","Progress Mahasiswa","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
+ $("#view").innerHTML=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
  `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label>${clsSel("rp-cls",repCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
   <div style="overflow:auto"><table class="cmp rp"><thead><tr><th>NAMA</th><th>KELAS</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody></table></div></div>`;
  $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};$("#rp-cls").onchange=e=>{repCls=e.target.value;vReport();};
@@ -534,6 +536,7 @@ const A={
  clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo({code:id,name:n.trim()},"Nama diubah ✓");},
  async tqrMake(){try{if(!TQR){const r=await L.api("tqrGet");TQR=r.code;}try{localStorage.setItem(qrKey(),"1");}catch(e){}qrShown=true;vClasses();}catch(x){alert(x.message);}},
  tqrHide(){qrShown=false;vClasses();},
+ clsList(){tab="classes";render();scrollTo(0,0);},
  clsGo(id,b,ev){stCls=id;tab="students";render();scrollTo(0,0);},
  tqrCopy(){const u=tUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
  tqrDl(){const a=document.createElement("a");a.href=qrCanvas(tUrl(),ME.name||"Tutor",clsBan).toDataURL("image/png");a.download="qr-pendaftaran-"+String(ME.name||"tutor").replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
