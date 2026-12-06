@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<style>html,body{background:#1d4f95}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1d6fd0">
@@ -146,14 +147,20 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
 textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;min-height:220px;max-height:70vh;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
 pre{background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.55;overflow:auto;margin:6px 0;white-space:pre-wrap}
+#bootov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:14px;background:linear-gradient(120deg,#1d4f95,#1d6fd0);transition:opacity .4s ease;color:#fff;text-align:center;padding:20px}
+#bootov i{width:38px;height:38px;border-radius:50%;border:4px solid #ffffff44;border-top-color:#fff;animation:bspin .9s linear infinite}
+#bootov.out{opacity:0;pointer-events:none}#bootov.err i{display:none}
+#bootmsg{max-width:420px;font-size:14px;line-height:1.6}#bootmsg .card{background:#fff;color:#20283a;border-radius:14px;padding:18px}
+#app{animation:appin .45s ease both}@keyframes appin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,#eef1f6,#f7f8fb,#eef1f6);background-size:200% 100%;animation:skel 1.2s linear infinite;margin:10px 0}@keyframes skel{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
-<div id="boot" class="note" style="max-width:560px;margin:60px auto;text-align:center">Memuat…</div>
+<div id="bootov"><i></i><div id="bootmsg"></div></div>
 <div id="app" class="hidden">
  <header class="hero"><div class="hero-inner">
   <div><div class="eyebrow">LUMINA LEARNING PLATFORM</div><h1>Panel Tutor</h1><p>Kelola kelas, QR pendaftaran, pantau mahasiswa, dan buat laporan kemajuan.</p></div>
-  <div class="hero-actions"><span class="who" id="who"></span><a class="btn ghost small" href="index.html"><span class="lg">Kembali ke </span>Dashboard</a></div>
+  <div class="hero-actions"><span class="who" id="who"></span><a class="btn ghost small" href="index.html">← <span class="lg">Kembali ke </span>Lumina</a></div>
  </div></header>
  <div class="shell">
   <aside class="sidebar"><nav class="nav" id="tabs"></nav></aside>
@@ -319,11 +326,18 @@ const qrKey=()=>"luminaQrOn:"+(ME?ME.user:"");
 const qrOnSet=()=>{try{const a=JSON.parse(localStorage.getItem(qrKey())||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const qrOn=c=>qrOnSet().indexOf(c)>=0;
 const clsBan={t:"KELAS TUTOR",c:"#1d6fd0"};
-function loadAll(){
- return Promise.all([L.api("tutorData"),L.api("repGetConfig")]).then(r=>{
-  const t=r[0];CLS=t.classes;MEMS=t.members;ACC=t.accounts;PFL={};t.profiles.forEach(p=>{PFL[p.user]=p;});PRG=buildPrg(t.rows);EXR=t.results;REP=r[1].config;REPKEY=!!r[1].hasKey;
- });
+let LOADED=false,FULL=false,REPRAW=null;
+const cacheKey=()=>"luminaTutorCache:"+(ME?ME.user:"");
+function applyData(t,rep){
+ CLS=t.classes;MEMS=t.members;ACC=t.accounts;LOADED=true;
+ if(!t.lite){PFL={};(t.profiles||[]).forEach(p=>{PFL[p.user]=p;});PRG=buildPrg(t.rows);EXR=t.results;FULL=true;}
+ if(rep){REPRAW=rep;REP=rep.config;REPKEY=!!rep.hasKey;}
 }
+function saveCache(t){try{const s=JSON.stringify({t,rep:REPRAW});if(s.length<2.5e6)localStorage.setItem(cacheKey(),s);else localStorage.removeItem(cacheKey());}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem(cacheKey())||"null");return c&&c.t&&c.t.classes&&!c.t.lite&&c.rep?c:null;}catch(e){return null;}}
+function loadAll(){return Promise.all([L.api("tutorData"),L.api("repGetConfig")]).then(r=>{applyData(r[0],r[1]);saveCache(r[0]);});}
+const loadLite=()=>L.api("tutorData",{lite:1}).then(t=>{applyData(t,null);});
+const needFull=()=>{if(tab==="students"||tab==="report"){return !(FULL&&REP);}return !LOADED&&(tab==="classes");};
 function vClasses(){
  const cnt=c=>Object.keys(MEMS).filter(u=>MEMS[u]===c).length;
  const cards=CLS.map(c=>`<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
@@ -332,7 +346,7 @@ function vClasses(){
    <div style="flex:1;min-width:220px">${qrOn(c.code)?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">`:`<button class="btn small" data-act="clsQr" data-id="${esc(c.code)}">▦ Buat QR</button>`}
     <div class="row" style="margin-top:8px">${qrOn(c.code)?`<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button>`:""}<button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":""}small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
     <p class="hint">${qrOn(c.code)?"Bagikan QR/tautan ini ke mahasiswa kelas ini. Yang mendaftar lewat QR otomatis masuk daftar kelas Anda.":"Klik <b>Buat QR</b> saat Anda siap membagikan pendaftaran kelas ini."} Menutup pendaftaran tidak menghapus anggota.</p></div></div></div>`).join("");
- $("#view").innerHTML=title("KELAS & QR","Kelas &amp; QR Pendaftaran","Buat kelas Anda, lalu bagikan QR pendaftarannya. Mahasiswa yang mendaftar lewat QR kelas otomatis menjadi daftar mahasiswa Anda.")+
+ $("#view").innerHTML=title("KELAS & QR","Kelas &amp; QR pendaftaran","Buat kelas Anda, lalu bagikan QR pendaftarannya. Mahasiswa yang mendaftar lewat QR kelas otomatis menjadi daftar mahasiswa Anda.")+
  `<div class="box"><h3>Buat kelas baru</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:220px"></label><button class="btn" data-act="clsMake">＋ Buat kelas</button></div></div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
  document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrOn(c.code))return;try{const cv=qrCanvas(clsUrl(c.code),clsLbl(c),clsBan);cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
 }
@@ -541,8 +555,8 @@ const A={
   async dvOff(){if(!confirm("Lepas folder ini? File yang sudah ada di Drive Anda tidak dihapus."))return;try{await L.api("drvSave",{link:""});DRV=null;vDrive();}catch(x){alert(x.message);}},
   async dvSync(b){const t=b&&b.textContent;if(b){b.disabled=true;b.textContent="Menyinkronkan…";}try{const r=await L.api("drvSync");DRV=null;toast("Tersinkron ✓ ("+r.students+" mahasiswa)");vDrive();}catch(x){alert(x.message);if(b){b.disabled=false;b.textContent=t;}}}
 };
-const mvDo=(users,code,msg)=>L.api("tutorMove",{users,code}).then(()=>loadAll()).then(()=>{toast(msg);render();}).catch(e=>alert(e.message));
-const clsDo=(p,msg)=>L.api("clsSave",p).then(()=>loadAll()).then(()=>{toast(msg);render();}).catch(e=>alert(e.message));
+const mvDo=(users,code,msg)=>L.api("tutorMove",{users,code}).then(()=>loadLite()).then(()=>{toast(msg);render();}).catch(e=>alert(e.message));
+const clsDo=(p,msg)=>L.api("clsSave",p).then(()=>loadLite()).then(()=>{toast(msg);render();}).catch(e=>alert(e.message));
 function qrCanvas(url,label,ban){
  const q=qrcode(0,"M");q.addData(url);q.make();
  const n=q.getModuleCount(),cell=8,mar=4,w=(n+mar*2)*cell,cap=label?44:0,bh=ban?38:0,cv=document.createElement("canvas");
@@ -554,19 +568,42 @@ function qrCanvas(url,label,ban){
  return cv;
 }
 function buildTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}" class="${t[0]===tab?"active":""}"><span>${t[1]}</span>${t[2]}</button>`).join("");}
-function render(){stopTest();buildTabs();({classes:vClasses,students:vStudents,ex:vEx,report:vReport,drive:vDrive})[tab]();}
+function render(){stopTest();buildTabs();
+ if(needFull()){$("#view").innerHTML='<div class="skel" style="width:40%;height:22px"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:70%"></div>';return;}
+ ({classes:vClasses,students:vStudents,ex:vEx,report:vReport,drive:vDrive})[tab]();}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tab]");if(t&&t.closest("#tabs")){tab=t.dataset.tab;render();return;}
  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.id,b);
 });
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
-function fail(m,link){$("#boot").innerHTML=esc(m)+(link?'<br><br><a class="btn" href="index.html">Ke halaman login</a>':"");}
+function fail(m,link){const o=$("#bootov");o.classList.remove("out");o.classList.add("err");$("#bootmsg").innerHTML='<div class="card">'+esc(m)+(link?'<br><br><a class="btn" href="index.html">Ke halaman login</a>':"")+'</div>';}
+function softRender(){
+ if(!$("#modal").classList.contains("hidden")||exEd||!["classes","students","report"].includes(tab))return;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+ render();
+}
+const toLogin=()=>{L.setSession(null);location.href="index.html";};
+const onErr=err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"")){if(!LOADED)fail(err.message,true);else toast(err.message);}else toLogin();};
+function boot(me){
+ ME=me;let shown=false;
+ $("#who").textContent="🎓 "+(me.name||me.user);
+ const show=()=>{if(shown)return;shown=true;$("#app").classList.remove("hidden");render();const o=$("#bootov");o.classList.add("out");setTimeout(()=>o.remove(),450);};
+ const pubP=L.fetchPublished().then(p=>{D=p||L.normalize({});}).catch(()=>{D=L.normalize({});});
+ const repP=L.api("repGetConfig"),liteP=L.api("tutorData",{lite:1}),fullP=L.api("tutorData");
+ const cache=loadCache();
+ pubP.then(()=>{if(cache&&!LOADED){applyData(cache.t,cache.rep);}show();});   /* tampil segera: dari cache bila ada, kalau tidak kerangka kosong */
+ Promise.all([pubP,liteP,repP]).then(r=>{applyData(r[1],r[2]);softRender();}).catch(onErr);
+ fullP.then(t=>{applyData(t,null);saveCache(t);softRender();}).catch(onErr);
+ L.refreshSession().then(m=>{if(m.type!=="tutor")toLogin();else{ME=m;$("#who").textContent="🎓 "+(m.name||m.user);}}).catch(()=>{});
+}
 (function start(){
- if(!L.getSession()){location.href="index.html";return;}
+ const sess=L.getSession();
+ if(!sess){location.href="index.html";return;}
+ if(sess.type==="tutor"){boot(sess);return;}
  L.refreshSession().then(me=>{
   if(me.type!=="tutor"){fail(me.role==="admin"?"Admin memakai Content Manager untuk mengelola tutor dan kelas.":"Halaman ini khusus akun Tutor.",true);return;}
-  ME=me;return L.fetchPublished().then(p=>{D=p||L.normalize({});return loadAll();}).then(()=>{$("#boot").remove();$("#app").classList.remove("hidden");$("#who").textContent="🎓 "+(me.name||me.user);render();});
- }).catch(err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"")){fail(err.message,true);}else{L.setSession(null);location.href="index.html";}});
+  boot(me);
+ }).catch(err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"")){fail(err.message,true);}else toLogin();});
 })();
 </script>
 </body>
