@@ -17,7 +17,8 @@ label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#344158}
 label .req{color:#c0243b}
 label .opt{font-weight:500;color:#8993a4;font-size:11.5px}
 input[type=text],input:not([type]){width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
-input:focus{outline:2px solid #981f3433;border-color:var(--red)}
+select{width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #981f3433;border-color:var(--red)}
 input[readonly]{background:#f1f3f8;color:#536075;cursor:not-allowed}
 .uc{font-size:12px;font-weight:700;min-height:1em}.uc.ok{color:#1c7a45}.uc.no{color:#c0243b}.uc.wait{color:#8993a4;font-weight:500}
 .hint{font-size:11.5px;font-weight:500;color:#8993a4}
@@ -40,14 +41,14 @@ a.btn{display:block;text-decoration:none;text-align:center;border-radius:10px;pa
 <script>
 (function(){
 "use strict";
-var L=window.Lumina,card=document.getElementById("card"),cfg=null,cls=null,KODE=(new URLSearchParams(location.search).get("k")||"").trim().toLowerCase();
+var L=window.Lumina,card=document.getElementById("card"),cfg=null,cls=null,tut=null,QS=new URLSearchParams(location.search),KODE=(QS.get("k")||"").trim().toLowerCase(),TKODE=(QS.get("t")||"").trim().toLowerCase();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 /* huruf awal setiap kata menjadi besar (saat mengetik); dirapikan penuh saat selesai mengisi */
 function capInitials(s){return s.replace(/(^|[\s\-.])([a-zà-ɏ])/g,function(m,a,b){return a+b.toUpperCase();});}
 function titleCase(s){return capInitials(s.replace(/\s+/g," ").trim().toLowerCase());}
 function render(){
  if(!cfg.open){card.innerHTML='<h1>'+esc(cfg.title)+'</h1><p class="intro">Pendaftaran sedang ditutup. Silakan hubungi admin.</p>';return;}
- var h='<h1>'+esc(cfg.title)+'</h1>'+(cls?'<div class="cls">🎓 Kelas: <b>'+esc(cls.name)+'</b><br>Tutor: <b>'+esc(cls.tutorName)+'</b></div>':'')+'<p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>';
+ var h='<h1>'+esc(cfg.title)+'</h1>'+(cls?'<div class="cls">🎓 Kelas: <b>'+esc(cls.name)+'</b><br>Tutor: <b>'+esc(cls.tutorName)+'</b></div>':(tut?'<div class="cls">🎓 Tutor: <b>'+esc(tut.name)+'</b></div>':''))+'<p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>'+(tut?'<label for="f-class"><span>Kelas <span class="req">*</span></span><select id="f-class"><option value="">Pilih kelas…</option>'+tut.classes.map(function(c){return '<option value="'+esc(c.code)+'">'+esc(c.name)+'</option>';}).join('')+'</select></label>':'');
  cfg.fields.forEach(function(f){
   var id="f-"+f.key,lab=esc(f.label)+(f.required?' <span class="req">*</span>':' <span class="opt">(opsional)</span>');
   var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' inputmode="numeric" pattern="[0-9]*" maxlength="20"':(f.key==="username"?' autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"')));
@@ -93,16 +94,18 @@ function submit(ev){
   if(fl.required&&!v&&!missing)missing=fl.label+" wajib diisi.";
   f[fl.key]=v;
  });
+ var sel=document.getElementById('f-class'),kk=KODE;
+ if(tut){kk=sel?sel.value:'';if(!kk)return showErr('Pilih kelas Anda.');}
  if(missing)return showErr(missing);
  if(!/^\d{6,20}$/.test(f.nim||""))return showErr("NIM harus berupa angka 6–20 digit, tanpa spasi.");
  if(!UNRE.test(f.username||""))return showErr("Username 3–30 karakter: huruf, angka, titik, garis bawah, atau strip (tanpa spasi).");
  if(unOk===false)return showErr("Username sudah dipakai. Pilih username lain.");
  var btn=document.getElementById("go");btn.disabled=true;btn.textContent="Mendaftarkan…";
- L.api("register",{f:f,k:KODE,hp:document.getElementById("hp").value}).then(function(j){
+ L.api("register",{f:f,k:kk,t:TKODE,hp:document.getElementById("hp").value}).then(function(j){
   card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.username)+'</b><br>'+(j.cls?'Kelas: <b>'+esc(j.cls.name)+'</b> (Tutor: '+esc(j.cls.tutorName)+')<br>':'')+'Password awal: <b>'+esc(f.nim)+'</b> (sama dengan NIM)</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
  }).catch(function(e){btn.disabled=false;btn.textContent="Daftar";showErr(e.message||"Pendaftaran gagal. Coba lagi.");});
 }
-L.api("regGetConfig",KODE?{k:KODE}:{}).then(function(j){if(KODE&&(j.badClass||!j.cls)){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan kelas ini tidak valid atau pendaftaran kelas sudah ditutup. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}cfg=j.config;cls=j.cls||null;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
+L.api("regGetConfig",TKODE?{t:TKODE}:(KODE?{k:KODE}:{})).then(function(j){if(TKODE){if(j.badClass||!j.tutor){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan pendaftaran ini tidak valid atau tutor tidak aktif. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}if(!j.tutor.classes.length){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Belum ada kelas yang dibuka oleh tutor ini. Hubungi tutor Anda.</div>';return;}tut=j.tutor;}if(KODE&&!TKODE&&(j.badClass||!j.cls)){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan kelas ini tidak valid atau pendaftaran kelas sudah ditutup. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}cfg=j.config;cls=j.cls||null;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
 })();
 </script>
 </body>
