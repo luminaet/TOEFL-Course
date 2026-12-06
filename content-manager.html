@@ -31,29 +31,6 @@ button{cursor:pointer}
  .hero-right .hero-actions{width:100%;flex-wrap:nowrap;align-items:center;gap:6px}
  .hero-right .who{flex:1 1 auto;min-width:0;margin:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .hero-right .hero-actions .btn{flex:0 0 auto;padding:6px 8px;font-size:10.5px}}
-
- /* --- Tutor & Kelas: tata letak rapi & anti-tumpang tindih di HP --- */
-.cls-card .boxhead{align-items:flex-start}
-.cls-card .boxhead h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;line-height:1.35;min-width:0}
-.cls-sec-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
-.cls-sec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cls-search-btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;color:var(--ink);margin-top:6px}
-.cls-search-btn .ph{color:var(--muted)}
-.cls-picked-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.cls-picked-chip{display:inline-flex;align-items:center;gap:5px;background:#fae9ed;color:var(--red);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700}
-.cls-picked-chip button{border:0;background:none;color:inherit;font-weight:800;padding:0;line-height:1;cursor:pointer}
-
-@media(max-width:820px){
- .cls-card{padding:12px}
- .cls-card .boxhead{flex-direction:column;align-items:stretch;gap:6px}
- .cls-card .boxhead h3{font-size:14px}
- .cls-card .btn.small{padding:6px 9px;font-size:11px}
- .cls-sec-top{flex-direction:column;align-items:stretch;gap:6px}
- .cls-sec-acts{width:100%}
- .cls-sec-acts .btn{flex:1 1 auto;text-align:center}
- .modal{padding:12px}
- .modal-card,.modal-card.wide{padding:16px;max-height:88vh}
-}
 .who{font-size:12px;color:#ffe9ed;margin-right:4px}
 .btn{border:0;border-radius:9px;padding:10px 15px;font-size:12.5px;font-weight:750;background:var(--red);color:#fff;text-decoration:none;display:inline-block}
 .btn:hover{filter:brightness(.94)}
@@ -932,136 +909,41 @@ function repOpenModal(user){
 }
 
 /* ---------- TUTOR & KELAS (admin) ---------- */
-let clsStagedAdd={}; // menyimpan user yang dipilih dari pop-up per kode kelas: { [code]: Set/Array }
-
-function getStagedAdd(code){
- if(!Array.isArray(clsStagedAdd[code]))clsStagedAdd[code]=[];
- return clsStagedAdd[code];
-}
-
-function openAddStudentModal(code){
- const c=CLS.find(x=>x.code===code);
- if(!c)return;
- const studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
- const inClass={};
- CLS.forEach(cl=>cl.members.forEach(m=>{inClass[m.user]=cl.name;}));
- const others=studs.filter(x=>!c.members.some(m=>m.user===x.user));
- const current=new Set(getStagedAdd(code));
-
- if(!others.length){
-  alert("Semua mahasiswa sudah ada di kelas ini.");
-  return;
- }
-
- modal(`
-  <h3>Cari &amp; pilih mahasiswa — ${esc(c.name)}</h3>
-  <input id="cls-pop-q" type="search" placeholder="Ketik nama atau username…" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;margin-bottom:10px">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px">
-   <span class="hint" id="cls-pop-cnt">${current.size} dipilih</span>
-   <button type="button" class="btn secondary small" id="cls-pop-all">Pilih semua yang tampil</button>
-  </div>
-  <div class="chk-list" id="cls-pop-list" style="max-height:52vh">
-   ${others.map(x=>`
-    <label class="chk" data-t="${esc((x.name+" "+x.user).toLowerCase())}">
-     <input type="checkbox" value="${esc(x.user)}" ${current.has(x.user)?"checked":""}>
-     <span>${esc(x.name)} <span class="hint">${esc(x.user)}${inClass[x.user]?" · kelas "+esc(inClass[x.user]):""}</span></span>
-    </label>
-   `).join("")}
-  </div>
-  <div class="row" style="justify-content:flex-end;margin-top:12px">
-   <button type="button" class="btn secondary" id="cls-pop-cancel">Batal</button>
-   <button type="button" class="btn" id="cls-pop-apply">Terapkan pilihan</button>
-  </div>
- `, m=>{
-  const qIn=m.querySelector("#cls-pop-q");
-  const listEl=m.querySelector("#cls-pop-list");
-  const cntEl=m.querySelector("#cls-pop-cnt");
-  const updateCnt=()=>{
-   const n=listEl.querySelectorAll('input[type="checkbox"]:checked').length;
-   cntEl.textContent=n+" dipilih";
-  };
-  qIn.oninput=()=>{
-   const q=qIn.value.trim().toLowerCase();
-   listEl.querySelectorAll(".chk").forEach(l=>{
-    l.style.display=(!q||(l.dataset.t||"").indexOf(q)>=0)?"":"none";
-   });
-  };
-  listEl.onchange=updateCnt;
-  m.querySelector("#cls-pop-all").onclick=()=>{
-   const vis=[...listEl.querySelectorAll(".chk")].filter(l=>l.style.display!=="none").map(l=>l.querySelector('input[type="checkbox"]'));
-   const allChecked=vis.length>0&&vis.every(cb=>cb.checked);
-   vis.forEach(cb=>{cb.checked=!allChecked;});
-   updateCnt();
-  };
-  m.querySelector("#cls-pop-cancel").onclick=closeModal;
-  m.querySelector("#cls-pop-apply").onclick=()=>{
-   clsStagedAdd[code]=[...listEl.querySelectorAll('input[type="checkbox"]:checked')].map(cb=>cb.value);
-   closeModal();
-   vClasses();
-  };
-  setTimeout(()=>qIn.focus(),30);
- }, true);
-}
-
+let CLS=null,clsErr="",clsBusy=false;
+const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).href;
+const clsBan=()=>({t:"KELAS TUTOR",c:"#1d6fd0"});
+const clsLabel=c=>c.name;   /* di bawah QR hanya nama kelas */
+let qrOpen={};
+const qrMade=c=>{try{return (JSON.parse(localStorage.getItem("luminaQrMade")||"[]")||[]).indexOf(c)>=0;}catch(e){return false;}};
+const qrMark=c=>{try{const a=JSON.parse(localStorage.getItem("luminaQrMade")||"[]")||[];if(a.indexOf(c)<0){a.push(c);localStorage.setItem("luminaQrMade",JSON.stringify(a));}}catch(e){}};
+const picked=(kind,code)=>[...document.querySelectorAll('#view input[data-'+kind+'="'+code+'"]:checked')].map(x=>x.value);
+function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc()]).then(r=>{CLS=r[0].classes;clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
 function vClasses(){
  const head=title("TUTOR & KELAS","Tutor &amp; kelas","Setiap kelas milik satu tutor dan punya QR pendaftaran sendiri. Mahasiswa yang mendaftar lewat QR kelas otomatis masuk daftar kelas tutornya. Tutor juga bisa membuat kelas sendiri dari halaman tutor.");
  if(CLS===null){$("#view").innerHTML=head+'<div class="note">Memuat…</div>';if(!clsBusy)loadCls().then(()=>{if(tab==="classes")vClasses();});return;}
  const tutors=ACC.filter(a=>a.type==="tutor"),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
- const accMap={};studs.forEach(s=>{accMap[s.user]=s;});
-
+ const inClass={};CLS.forEach(c=>c.members.forEach(m=>{inClass[m.user]=c.name;}));
  const cards=CLS.map(c=>{
-  const open=!!qrOpen[c.code],made=qrMade(c.code);
-  const staged=getStagedAdd(c.code).filter(u=>accMap[u]&&!c.members.some(m=>m.user===u));
-  clsStagedAdd[c.code]=staged;
-
+  const open=!!qrOpen[c.code],made=qrMade(c.code),others=studs.filter(x=>!c.members.some(m=>m.user===x.user));
   return `<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
-   <div class="boxhead">
-    <h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> <span>${esc(c.name)}</span> <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3>
-    <span class="hint">${c.count} mahasiswa</span>
-   </div>
-   <div style="min-width:0">
-    ${open?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%;margin-bottom:8px" onclick="this.select()">`:""}
-    <div class="row" style="gap:6px">
-     ${open
-       ? `<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsQrHide" data-id="${esc(c.code)}">Sembunyikan QR</button>`
-       : `<button class="btn small" data-act="clsQrShow" data-id="${esc(c.code)}">▦ ${made?"Tampilkan QR":"Buat QR"}</button>`}
-     <button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button>
-     <button class="btn ${c.active?"danger ":""}small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button>
-    </div>
-    ${open?'<div class="cls-qr" style="margin-top:10px"></div>':""}
-
-    <div class="cls-sec-top">
-     <b style="font-size:12.5px">Total: ${c.members.length}</b>
-     ${c.members.length?`<div class="cls-sec-acts"><button class="btn secondary small" data-act="clsPickAll" data-id="${esc(c.code)}|mem">Pilih semua</button><button class="btn danger small" data-act="clsOutSel" data-id="${esc(c.code)}">Keluarkan</button></div>`:""}
-    </div>
-    ${c.members.length
-      ? `<div class="chk-list" style="max-height:160px;margin-top:6px">${c.members.map(m=>`<label class="chk"><input type="checkbox" data-mem="${esc(c.code)}" value="${esc(m.user)}"><span>${esc(m.name)} <span class="hint">${esc(m.user)}</span></span></label>`).join("")}</div>`
-      : '<div class="hint" style="margin-top:4px">Belum ada anggota.</div>'}
-
-    <div class="cls-sec-top">
-     <b style="font-size:12.5px">Masukkan mahasiswa lama</b>
-     <div class="cls-sec-acts"><button class="btn small" data-act="clsAddSel" data-id="${esc(c.code)}">Masukkan (${staged.length})</button></div>
-    </div>
-    <button type="button" class="cls-search-btn" data-act="clsOpenPop" data-id="${esc(c.code)}">
-     <span class="ph">Cari nama atau username…</span>
-     <span class="tag">${staged.length} dipilih</span>
-    </button>
-    ${staged.length?`<div class="cls-picked-tags">${staged.map(u=>{const x=accMap[u];return `<span class="cls-picked-chip">${esc(x?x.name:u)}<button type="button" data-act="clsUnstage" data-id="${esc(c.code)}|${esc(u)}" aria-label="Hapus">×</button></span>`;}).join("")}</div>`:""}
-   </div>
-  </div>`;
- }).join("");
-
+  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><div class="row"><span class="hint">${c.count} mahasiswa</span></div></div>
+  <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">${open?'<div class="cls-qr"></div>':""}
+   <div style="flex:1;min-width:220px">
+    ${open?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">`:""}
+    <div class="row" style="margin-top:${open?8:0}px">${open?`<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsQrHide" data-id="${esc(c.code)}">Sembunyikan QR</button>`:`<button class="btn small" data-act="clsQrShow" data-id="${esc(c.code)}">▦ ${made?"Tampilkan QR":"Buat QR"}</button>`}<button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":"" }small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
+    <div style="margin-top:10px"><div class="row" style="justify-content:space-between"><b style="font-size:12px">Anggota (${c.members.length})</b>${c.members.length?`<span class="row"><button class="btn secondary small" data-act="clsPickAll" data-id="${esc(c.code)}|mem">Pilih semua</button><button class="btn danger small" data-act="clsOutSel" data-id="${esc(c.code)}">Keluarkan yang dicentang</button></span>`:""}</div>${c.members.length?`<div class="chk-list" style="max-height:170px">${c.members.map(m=>`<label class="chk"><input type="checkbox" data-mem="${esc(c.code)}" value="${esc(m.user)}"><span>${esc(m.name)} <span class="hint">${esc(m.user)}</span></span></label>`).join("")}</div>`:'<div class="hint">Belum ada anggota.</div>'}</div>
+    <div style="margin-top:10px"><div class="row" style="justify-content:space-between"><b style="font-size:12px">Masukkan mahasiswa lama</b><span class="row"><button class="btn secondary small" data-act="clsPickAll" data-id="${esc(c.code)}|add">Pilih semua yang tampak</button><button class="btn small" data-act="clsAddSel" data-id="${esc(c.code)}">Masukkan yang dicentang</button></span></div>
+     <input class="chk-flt" data-flt="${esc(c.code)}" placeholder="Cari nama atau username…" style="margin:6px 0 4px;width:100%">
+     <div class="chk-list" data-addlist="${esc(c.code)}">${others.length?others.map(x=>`<label class="chk" data-t="${esc((x.name+" "+x.user).toLowerCase())}"><input type="checkbox" data-add="${esc(c.code)}" value="${esc(x.user)}"><span>${esc(x.name)} <span class="hint">${esc(x.user)}${inClass[x.user]?" · kelas "+esc(inClass[x.user]):""}</span></span></label>`).join(""):'<div class="hint">Semua mahasiswa sudah ada di kelas ini.</div>'}</div></div>
+   </div></div></div>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700;flex:1 1 180px">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}">${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700;flex:1 1 180px">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)"></label><button class="btn" data-act="clsMake">＋ Buat kelas</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+ `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}">${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:200px"></label><button class="btn" data-act="clsMake">＋ Buat kelas</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
   <p class="hint">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
  (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||'<div class="note">Belum ada kelas.</div>');
-
- document.querySelectorAll("#view .cls-card").forEach(card=>{
-  const c=CLS.find(x=>x.code===card.dataset.code);
-  if(!c||!qrOpen[c.code])return;
-  try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}
- });
+ $("#view").oninput=e=>{const f=e.target.dataset&&e.target.dataset.flt;if(f===undefined)return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('[data-addlist="'+f+'"] .chk').forEach(l=>{l.style.display=(!q||(l.dataset.t||"").indexOf(q)>=0)?"":"none";});};
+ document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrOpen[c.code])return;try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
 }
+const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(tab==="classes")vClasses();}).catch(e=>alert(e.message));
 
 /* ---------- PENGATURAN ---------- */
 /* ---------- FORM PENDAFTARAN ---------- */
@@ -1438,7 +1320,6 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]"); if(!b||b.disabled)return;
  const f=A[b.dataset.act]; if(f)f(b.dataset.id,b);
 });
-
 
 /* ---------- login & mulai ---------- */
 let fails=0, lockUntil=0;
