@@ -161,6 +161,9 @@ footer strong{display:block}
 table.cmp th,table.cmp td{padding:6px 8px;font-size:11.5px;white-space:nowrap;line-height:1.3}
 table.cmp td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}table.cmp.rp td:nth-child(1){max-width:150px;overflow:hidden;text-overflow:ellipsis}table.cmp.rp td:nth-child(2){max-width:110px}
 table.cmp .btn.small{padding:3px 8px;font-size:10.5px}table.cmp .tag{font-size:10px;padding:1px 7px}
+.btn.sm8{height:30px;padding:0 12px;font-size:10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}
+.btn.hdr{background:linear-gradient(120deg,#1d4f95,#1d6fd0);color:#fff}
+a.clslink{color:inherit;text-decoration:none;cursor:pointer}a.clslink:hover{text-decoration:underline;color:#1d6fd0}
 </style>
 </head>
 <body>
@@ -328,7 +331,7 @@ function repOpenModal(user){
 
 const students=()=>ACC.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).filter(a=>!repCls||MEMS[a.user]===repCls);
 const clsName=c=>(CLS.find(x=>x.code===c)||{}).name||"—";
-let TQR="";
+let TQR="",qrShown=false;
 const tUrl=()=>new URL("daftar.html?t="+encodeURIComponent(TQR),location.href).href;
 const qrKey=()=>"luminaTqrOn:"+(ME?ME.user:"");
 const qrOn=()=>{try{return localStorage.getItem(qrKey())==="1";}catch(e){return false;}};
@@ -348,14 +351,15 @@ const needFull=()=>{if(tab==="students"||tab==="report"){return !(FULL&&REP);}re
 function vClasses(){
  const cnt=c=>Object.keys(MEMS).filter(u=>MEMS[u]===c).length;
  const cards=CLS.map(c=>`<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
-  <div class="boxhead"><h3>${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><span class="hint">${cnt(c.code)} mahasiswa</span></div>
+  <div class="boxhead"><h3><a href="#" class="clslink" data-act="clsGo" data-id="${esc(c.code)}" title="Lihat daftar mahasiswa kelas ini">${esc(c.name)}</a> <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><a href="#" class="hint clslink" data-act="clsGo" data-id="${esc(c.code)}">${cnt(c.code)} mahasiswa ›</a></div>
   <div class="row"><button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":""}small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
   <p class="hint" style="margin-top:8px">${c.active?"Kelas ini tampil di pilihan kelas pada formulir pendaftaran.":"Kelas ditutup: tidak tampil di pilihan formulir."} Menutup pendaftaran tidak menghapus anggota.</p></div>`).join("");
- const nAct=CLS.filter(c=>c.active).length,on=qrOn()&&TQR;
- const qrBox=!CLS.length?"":`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">${on?`<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="tq-qr"></div><div style="flex:1;min-width:220px"><input readonly value="${esc(tUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="tqrCopy">Salin tautan</button><button class="btn secondary small" data-act="tqrDl">⬇ Unduh QR</button></div><p class="hint" style="margin-top:8px">Satu QR untuk semua kelas Anda. Mahasiswa memilih kelasnya di formulir dan otomatis masuk daftar <b>Mahasiswa saya</b> pada kelas itu. ${nAct?"Kelas yang tampil di pilihan: "+nAct+".":"<b>Belum ada kelas yang dibuka</b>, jadi formulir belum bisa dipakai."}</p></div></div>`:`<button class="btn" data-act="tqrMake">▦ Buat QR pendaftaran</button><span class="hint" style="margin-left:8px">Satu QR untuk semua kelas Anda; mahasiswa memilih kelasnya sendiri.</span>`}</div>`;
+ const made=qrOn(),on=made&&TQR&&qrShown;
+ const qrBtn=CLS.length?`<button class="btn hdr sm8" data-act="${on?"tqrHide":"tqrMake"}">▦ ${on?"Sembunyikan QR":(made?"Tampilkan QR":"Buat QR pendaftaran")}</button>`:"";
+ const qrBox=on?`<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div id="tq-qr"></div><div style="flex:1;min-width:220px"><input readonly value="${esc(tUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn hdr sm8" data-act="tqrCopy">Salin tautan</button><button class="btn secondary sm8" data-act="tqrDl">⬇ Unduh QR</button></div></div></div>`:"";
  $("#view").innerHTML=title("KELAS & QR","Kelas &amp; QR pendaftaran","Buat kelas Anda, lalu bagikan satu QR pendaftaran. Mahasiswa memilih kelasnya di formulir dan otomatis menjadi daftar mahasiswa kelas tersebut.")+
- `<div class="box"><h3>Buat kelas baru</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:220px"></label><button class="btn" data-act="clsMake">＋ Buat kelas</button></div>${qrBox}</div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
- if(qrOn()&&!TQR&&CLS.length){L.api("tqrGet").then(r=>{TQR=r.code;if(tab==="classes")vClasses();}).catch(e=>toast(e.message||"Gagal memuat QR"));return;}
+ `<div class="box"><h3>Buat kelas baru</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:200px"></label><button class="btn hdr sm8" data-act="clsMake">＋ Buat kelas</button>${qrBtn}</div>${qrBox}</div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
+ if(qrOn()&&!TQR&&CLS.length&&qrShown){L.api("tqrGet").then(r=>{TQR=r.code;if(tab==="classes")vClasses();}).catch(e=>toast(e.message||"Gagal memuat QR"));return;}
  if(on){try{const cv=qrCanvas(tUrl(),ME.name||"Tutor",clsBan);cv.style.cssText="width:180px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";$("#tq-qr").appendChild(cv);}catch(x){}}
 }
 const clsSel=(id,cur)=>`<label style="display:flex;gap:6px;align-items:center;font-size:12px">Kelas <select id="${id}"><option value="">Semua kelas</option>${CLS.map(c=>`<option value="${esc(c.code)}" ${c.code===cur?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>`;
@@ -528,7 +532,9 @@ const A={
  clsMake(){const n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo({name:n},"Kelas dibuat ✓");},
  clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo({code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
  clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo({code:id,name:n.trim()},"Nama diubah ✓");},
- async tqrMake(){try{const r=await L.api("tqrGet");TQR=r.code;try{localStorage.setItem(qrKey(),"1");}catch(e){}vClasses();toast("QR dibuat ✓");}catch(x){alert(x.message);}},
+ async tqrMake(){try{if(!TQR){const r=await L.api("tqrGet");TQR=r.code;}try{localStorage.setItem(qrKey(),"1");}catch(e){}qrShown=true;vClasses();}catch(x){alert(x.message);}},
+ tqrHide(){qrShown=false;vClasses();},
+ clsGo(id,b,ev){stCls=id;tab="students";render();scrollTo(0,0);},
  tqrCopy(){const u=tUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
  tqrDl(){const a=document.createElement("a");a.href=qrCanvas(tUrl(),ME.name||"Tutor",clsBan).toDataURL("image/png");a.download="qr-pendaftaran-"+String(ME.name||"tutor").replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
  repOpen(id){repOpenModal(id);},
@@ -582,7 +588,7 @@ function render(){stopTest();buildTabs();
  ({classes:vClasses,students:vStudents,ex:vEx,report:vReport,drive:vDrive})[tab]();}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tab]");if(t&&t.closest("#tabs")){tab=t.dataset.tab;render();return;}
- const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.id,b);
+ const b=e.target.closest("[data-act]");if(!b||b.disabled)return;if(b.tagName==="A")e.preventDefault();const f=A[b.dataset.act];if(f)f(b.dataset.id,b);
 });
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 function fail(m,link){const o=$("#bootov");o.classList.remove("out");o.classList.add("err");$("#bootmsg").innerHTML='<div class="card">'+esc(m)+(link?'<br><br><a class="btn" href="index.html">Ke halaman login</a>':"")+'</div>';}
