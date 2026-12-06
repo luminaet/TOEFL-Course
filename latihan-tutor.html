@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Harian | Lumina Learning Platform</title>
+<style>
+body{margin:0;background:#f4f6fa;color:#20283a;font-family:Inter,"Segoe UI",Arial,sans-serif;padding:16px}
+.wrap{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e6eaf1;border-radius:16px;padding:22px}
+.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #981f34;padding-bottom:12px;margin-bottom:16px}
+.timer{background:#fae9ed;color:#981f34;font-weight:800;padding:6px 12px;border-radius:9px}
+.qbox{border:1px solid #e6eaf1;border-radius:12px;padding:14px;margin-bottom:12px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border-radius:8px;cursor:pointer;margin-top:4px}
+.opt:hover{background:#f5f7fb}
+.btn{border:0;border-radius:9px;padding:11px 18px;font-weight:750;background:#981f34;color:#fff;cursor:pointer}
+.passage{background:#f7f8fb;padding:14px;border-radius:10px;line-height:1.7;margin-bottom:12px;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">Memuat soal latihan…</div>
+<script src="lumina-core.js"></script>
+<script src="lumina-exam.js"></script>
+<script>
+const L=window.Lumina, X=window.LuminaExam, esc=L.esc;
+const qid=new URLSearchParams(location.search).get("q")||"";
+let QUIZ=null, ANS={}, leftSec=0, tmr=null;
+
+function fmtTime(s){const m=Math.floor(s/60),d=s%60;return String(m).padStart(2,"0")+":"+String(d).padStart(2,"0");}
+
+function renderQuiz(){
+ let html=`<div class="head"><div><div style="font-size:11px;font-weight:800;color:#981f34">${esc(QUIZ.section.toUpperCase())}</div><h2 style="margin:2px 0">${esc(QUIZ.title)}</h2></div><div class="timer" id="tm">${fmtTime(leftSec)}</div></div>`;
+ if(QUIZ.directions)html+=`<p style="color:#596579;font-size:13px">${esc(QUIZ.directions)}</p>`;
+ let no=1;
+ QUIZ.units.forEach((u,ui)=>{
+  if(u.passage)html+=`<div class="passage">${esc(u.passage)}</div>`;
+  if(u.audioUrl)html+=`<audio controls src="${esc(u.audioUrl)}" style="width:100%;margin-bottom:10px"></audio>`;
+  else if(u.script)html+=`<button type="button" class="btn" style="background:#1d6fd0;margin-bottom:10px" onclick="X.speakScript(${JSON.stringify(u.script)})">🔊 Putar Audio</button>`;
+  u.questions.forEach(q=>{
+   const qText=esc(q.q).replace(/__([^_]+)__/g,"<u><b>$1</b></u>");
+   html+=`<div class="qbox"><div><b>${no++}.</b> ${qText}</div>`+
+    q.o.map((opt,idx)=>`<label class="opt"><input type="radio" name="${esc(q.id)}" value="${idx}" ${ANS[q.id]===idx?"checked":""} onchange="ANS['${esc(q.id)}']=${idx}"><span><b>${"ABCD"[idx]}.</b> ${esc(opt)}</span></label>`).join("")+
+    `</div>`;
+  });
+ });
+ html+=`<button class="btn" onclick="submitQuiz()">Kumpulkan Jawaban</button>`;
+ document.getElementById("app").innerHTML=html;
+}
+
+function submitQuiz(){
+ clearInterval(tmr);
+ L.api("tQuizSubmit",{qid:QUIZ.qid,answers:ANS}).then(r=>{
+  document.getElementById("app").innerHTML=`<h2>Latihan Selesai</h2><p style="font-size:16px">Skor Anda: <b>${r.score} / ${r.total}</b> (<b>${r.pct}%</b>)</p><p style="color:#697589;font-size:13px">Hasil telah dikirim ke tutor Anda. Kunci jawaban dan pembahasan dikelola oleh tutor.</p><a class="btn" href="index.html">Kembali ke Beranda</a>`;
+ }).catch(e=>alert(e.message));
+}
+
+(function init(){
+ if(!L.getSession()){alert("Silakan login terlebih dahulu di halaman utama.");location.href="index.html";return;}
+ if(!qid){document.getElementById("app").textContent="Kode latihan tidak ditemukan.";return;}
+ L.api("tQuizGetStudent",{qid}).then(j=>{
+  QUIZ=j.quiz;
+  leftSec=(QUIZ.minutes||15)*60;
+  renderQuiz();
+  tmr=setInterval(()=>{leftSec--;const el=document.getElementById("tm");if(el)el.textContent=fmtTime(Math.max(0,leftSec));if(leftSec<=0)submitQuiz();},1000);
+ }).catch(e=>{document.getElementById("app").textContent=e.message;});
+})();
+</script>
+</body>
+</html>
