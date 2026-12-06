@@ -1205,29 +1205,6 @@ const A={
  clsOutSel(id){const u=picked("mem",id);if(!u.length){alert("Centang anggota yang akan dikeluarkan.");return;}if(confirm("Keluarkan "+u.length+" mahasiswa dari kelas ini? (Akun tidak dihapus.)"))clsDo("clsAssignMany",{users:u,code:""},"Dikeluarkan dari kelas");},
  clsAdd(id){const u=($("#ca-"+id)||{}).value;if(!u){alert("Pilih mahasiswa dulu.");return;}clsDo("clsAssign",{user:u,code:id},"Mahasiswa dimasukkan ✓");},
  clsOut(id){if(confirm("Keluarkan "+id+" dari kelas ini?"))clsDo("clsAssign",{user:id,code:""},"Dikeluarkan dari kelas");},
- clsOpenPop(id){openAddStudentModal(id);},
-clsUnstage(id){
- const [code,user]=id.split("|");
- clsStagedAdd[code]=getStagedAdd(code).filter(u=>u!==user);
- vClasses();
-},
-clsPickAll(id){
- const [code,kind]=id.split("|");
- if(kind!=="mem")return;
- const bx=[...document.querySelectorAll('#view input[data-mem="'+code+'"]')];
- const all=bx.length>0&&bx.every(x=>x.checked);
- bx.forEach(x=>{x.checked=!all;});
-},
-clsAddSel(id){
- const u=getStagedAdd(id);
- if(!u.length){alert("Klik kolom cari nama untuk memilih mahasiswa dulu.");return;}
- clsDo("clsAssignMany",{users:u,code:id},u.length+" mahasiswa dimasukkan ✓").then(()=>{delete clsStagedAdd[id];});
-},
-clsOutSel(id){
- const u=picked("mem",id);
- if(!u.length){alert("Centang anggota yang akan dikeluarkan.");return;}
- if(confirm("Keluarkan "+u.length+" mahasiswa dari kelas ini? (Akun tidak dihapus.)"))clsDo("clsAssignMany",{users:u,code:""},"Dikeluarkan dari kelas");
-},
  repReload(){REP=null;repErr="";vReport();},
  repAdd(){const c=repReadCfg();c.periods.push({name:"Periode "+(c.periods.length+1),meet:"",focus:"listening",from:1,to:0,start:"",end:""});REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
  repDel(id){const c=repReadCfg();if(c.periods.length<=1){alert("Minimal satu periode.");return;}c.periods.splice(Number(id),1);REP.logo=c.logo;REP.tutor=c.tutor;REP.aiModel=c.aiModel;REP.periods=c.periods;vReport();},
