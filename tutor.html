@@ -163,7 +163,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 const L=window.Lumina, esc=L.esc, $=s=>document.querySelector(s), DAY=L.DAY;
 let D=null,ME=null,tab="classes",CLS=[],MEMS={},ACC=[],PFL={},PRG={},EXR=[],REP=null,REPKEY=false,repSel=0,repCls="",stCls="",repUser="";
-const TABS=[["classes","🎓","Kelas & QR"],["students","👥","Mahasiswa saya"],["quiz","📝","Buat Soal"],["report","📄","Laporan"],["drive","☁️","Folder Drive"]];
+const TABS=[
+ ["classes","🎓","Kelas & QR"],
+ ["students","👥","Mahasiswa saya"],
+ ["quiz","📝","Buat Soal"],
+ ["report","📄","Laporan"],
+ ["drive","☁️","Folder Drive"]
+];
 const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"—";
 const pctTxt=v=>v==null?"—":v+"%";
 const findPage=id=>{for(const s of L.MAT_SECTIONS){const p=D.materialPages[s].find(x=>x.id===id);if(p)return p;}return null;};
@@ -330,213 +336,26 @@ function vClasses(){
 }
 const clsSel=(id,cur)=>`<label style="display:flex;gap:6px;align-items:center;font-size:12px">Kelas <select id="${id}"><option value="">Semua kelas</option>${CLS.map(c=>`<option value="${esc(c.code)}" ${c.code===cur?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>`;
 function vStudents(){
- const clsOpts=CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("");
- const list=students();
- const rows=list.map(a=>`<tr>
-  <td><input type="checkbox" class="st-ck" value="${esc(a.user)}"></td>
-  <td><b>${esc(a.name)}</b><div class="hint">${esc(a.user)}</div></td>
-  <td><span class="tag tutor">${esc(clsName(MEMS[a.user]))}</span></td>
-  <td>${fmtDate(a.lastActiveAt)}</td>
- </tr>`).join("");
-
- $("#view").innerHTML=title("MAHASISWA","Daftar mahasiswa Anda","Centang mahasiswa untuk memindahkan ke kelas lain atau mengeluarkan dari daftar kelas Anda.")+
- `<div class="box">
-  <div class="row" style="justify-content:space-between;margin-bottom:10px;flex-wrap:wrap">
-   <div class="row">
-    <select id="st-flt-cls" onchange="stCls=this.value;vStudents()">
-     <option value="">Semua kelas (${ACC.length})</option>
-     ${CLS.map(c=>`<option value="${esc(c.code)}" ${stCls===c.code?"selected":""}>${esc(c.name)}</option>`).join("")}
-    </select>
-   </div>
-   <div class="row">
-    <select id="mv-to"><option value="">-- Pindah ke kelas --</option>${clsOpts}</select>
-    <button class="btn small" data-act="stMove">⇄ Pindahkan</button>
-    <button class="btn danger small" data-act="stOut">✕ Hapus dari kelas</button>
-   </div>
-  </div>
-  <div style="overflow:auto"><table>
-   <thead><tr><th style="width:32px"><input type="checkbox" onclick="document.querySelectorAll('.st-ck').forEach(c=>c.checked=this.checked)"></th><th>NAMA / USERNAME</th><th>KELAS</th><th>TERAKHIR AKTIF</th></tr></thead>
-   <tbody>${rows||'<tr><td colspan="4" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody>
-  </table></div>
- </div>`;
+ const now=Date.now(),old=repCls;repCls=stCls;const list=students();repCls=old;
+ const rows=list.map(a=>{
+  const pr=PRG[a.user]||L.cleanProg(null),last=L.lastActivity(pr),ia=L.inactivity(pr,D.settings,now),sm=L.summary(pr,D),frz=a.status==="frozen";
+  const ex=EXR.filter(x=>x[1]===a.user).sort((p,q)=>p[0]-q[0]),pt=ex.length?ex[ex.length-1][3]:null;
+  return `<tr><td><input type="checkbox" class="st-ck" value="${esc(a.user)}" aria-label="Pilih ${esc(a.name)}"></td><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${last?fmtDate(last):"—"}</td><td>${pr.attempts.length}</td><td>${sm.mastered}/${sm.total}</td><td>${pctTxt(sm.score)}</td><td>${pt==null?"—":pt}</td><td>${frz?'<span class="tag bad">Dibekukan</span>':`<span class="tag ${ia.warn?"bad":"ok"}">${ia.warn?"Tidak aktif "+ia.days+" hari":"Aktif"}</span>`}</td></tr>`;
+ }).join("");
+ $("#view").innerHTML=title("MAHASISWA","Mahasiswa saya","Pantau aktivitas belajar mahasiswa di kelas Anda. Akun yang dibekukan hanya bisa diaktifkan kembali oleh admin.")+
+ `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa (${list.length})</h3><div class="row">${clsSel("st-cls",stCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button></div></div><div class="row" style="margin-bottom:8px;gap:8px"><span class="hint">Centang mahasiswa, lalu:</span><select id="mv-to" style="max-width:200px"><option value="">Pindahkan ke kelas…</option>${CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}</select><button class="btn small" data-act="stMove">Pindahkan</button><button class="btn danger small" data-act="stOut">Keluarkan dari kelas</button></div><div style="overflow:auto"><table><thead><tr><th><input type="checkbox" id="st-all" aria-label="Pilih semua"></th><th>NAMA</th><th>USERNAME</th><th>KELAS</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>RATA-RATA</th><th>PRE-TEST</th><th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="10" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div></div>`;
+ $("#st-cls").onchange=e=>{stCls=e.target.value;vStudents();};
+ const ckAll=$("#st-all");if(ckAll)ckAll.onchange=e=>document.querySelectorAll(".st-ck").forEach(x=>{x.checked=e.target.checked;});
 }
 function vReport(){
-let TQUIZ=[], tqSec="listening", tqQrOpen={};
-const TQ_GUIDE={
- listening:`### Judul Unit / Percakapan
-Audio: https://link-audio-drive-atau-mp3   (opsional, kosongkan jika pakai suara sistem)
-Woman: Have you finished the report?
-Man: Almost. I need to check the data.
-Pause: 3
-Narrator: What does the man mean?
-Pause: 5
-Q: What does the man imply?
-A) It is finished.
-B) It needs a final check.
-C) It was lost.
-D) It is too long.
-Answer: B
-Explain: Pembahasan untuk kendali tutor (tidak tampil ke mahasiswa).`,
- swo:`Part A (Structure — melengkapi kalimat):
-Q: The committee _____ the final decision yesterday.
-A) make
-B) makes
-C) made
-D) making
-Answer: C
-Explain: 'Yesterday' menunjukkan kejadian lampau (Simple Past).
-
-Part B (Written Expression — tandai 4 bagian bergaris bawah dengan __kata__):
-Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.
-Answer: B
-Explain: Seharusnya adverb 'carefully' untuk menerangkan kata kerja 'collected'.`,
- reading:`### Judul Bacaan
-Passage: Paragraf pertama bacaan...
-
-Paragraf kedua bacaan (baris kosong = paragraf baru)...
-
-Q: What is the main idea of the passage?
-A) Pilihan A
-B) Pilihan B
-C) Pilihan C
-D) Pilihan D
-Answer: B
-Explain: Ide utama terdapat pada kalimat pertama paragraf pertama.`
-};
-
-function parseTutorQuiz(raw, sec){
- const blocks=String(raw||"").replace(/\r/g,"").split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean);
- const units=[];let curUnit={title:"Latihan",audioUrl:"",script:"",passage:"",questions:[]};
- blocks.forEach(b=>{
-  const lines=b.split("\n");
-  const qIdx=lines.findIndex(l=>/^\s*(?:Q(?:uestion)?|Soal)\s*[:.)\-]/i.test(l));
-  const preLines=qIdx>=0?lines.slice(0,qIdx):lines;
-  const qLines=qIdx>=0?lines.slice(qIdx):[];
-  if(preLines.length){
-   if(curUnit.questions.length){units.push(curUnit);curUnit={title:"Latihan",audioUrl:"",script:"",passage:"",questions:[]};}
-   preLines.forEach(l=>{
-    let m;
-    if((m=l.match(/^###\s*(.+)$/)))curUnit.title=m[1].trim();
-    else if((m=l.match(/^Audio\s*:\s*(.+)$/i)))curUnit.audioUrl=L.normalizeAudioUrl(m[1].trim());
-    else if((m=l.match(/^Passage\s*:\s*(.*)$/i)))curUnit.passage+=(curUnit.passage?"\n\n":"")+m[1].trim();
-    else if(sec==="reading"&&!qLines.length)curUnit.passage+=(curUnit.passage?"\n\n":"")+l.trim();
-    else if(sec==="listening")curUnit.script+=(curUnit.script?"\n":"")+l.trim();
-   });
-  }
-  if(qLines.length){
-   const it={id:L.uid("tq"),q:"",o:["","","",""],a:-1,e:"",topic:""};
-   qLines.forEach(l=>{
-    let m;
-    if((m=l.match(/^\s*(?:Q(?:uestion)?|Soal)\s*[:.)\-]\s*(.*)$/i)))it.q=m[1].trim();
-    else if((m=l.match(/^\s*([A-D])\s*[).:]\s*(.*)$/i)))it.o["ABCD".indexOf(m[1].toUpperCase())]=m[2].trim();
-    else if((m=l.match(/^\s*(?:Answer|Jawaban)\s*[:=]\s*([A-D])/i)))it.a="ABCD".indexOf(m[1].toUpperCase());
-    else if((m=l.match(/^\s*(?:Explain|Penjelasan)\s*[:=]\s*(.*)$/i)))it.e=m[1].trim();
-   });
-   if(sec==="swo"&&it.o.every(x=>!x)){
-    const matches=[...it.q.matchAll(/__([^_]+)__/g)];
-    if(matches.length===4)it.o=matches.map(m=>m[1]);
-   }
-   if(it.q&&it.o.every(Boolean)&&it.a>=0)curUnit.questions.push(it);
-  }
- });
- if(curUnit.questions.length)units.push(curUnit);
- return units;
+ if(repSel>=REP.periods.length)repSel=0;
+ const list=students();
+ const rows=list.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${d.done}/${d.total}</td><td>${pctTxt(d.avg)}</td><td>${d.activeDays}</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
+ $("#view").innerHTML=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
+ `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label>${clsSel("rp-cls",repCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
+  <div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>KELAS</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody></table></div></div>`;
+ $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};$("#rp-cls").onchange=e=>{repCls=e.target.value;vReport();};
 }
-
-function vQuiz(){
- const secChips=[["listening","🎧 Listening"],["swo","✍️ Structure & Written Expression"],["reading","📖 Reading"]].map(s=>
-  `<button class="chip ${tqSec===s[0]?"active":""}" onclick="tqSec='${s[0]}';vQuiz()">${s[1]}</button>`).join("");
- const quizUrl=qid=>new URL("latihan-tutor.html?q="+encodeURIComponent(qid),location.href).href;
-
- const savedList=TQUIZ.map(q=>{
-  const open=!!tqQrOpen[q.qid];
-  return `<div class="box cls-card">
-   <div class="boxhead">
-    <h3>${esc(q.title)} <span class="tag tutor">${esc(q.section.toUpperCase())}</span> <span class="tag ok">${q.questionCount} soal · ${q.minutes} menit</span></h3>
-    <span class="hint">Dibuat: ${fmtDate(q.createdAt)}</span>
-   </div>
-   <div class="row" style="margin-top:8px">
-    <button class="btn small" onclick="tqQrOpen['${esc(q.qid)}']=!tqQrOpen['${esc(q.qid)}'];vQuiz()">▦ ${open?"Tutup QR & Link":"Bagikan QR / Link"}</button>
-    <button class="btn secondary small" onclick="showTutorKeys('${esc(q.qid)}')">🔑 Kunci & Pembahasan</button>
-    <button class="btn secondary small" onclick="showTutorScores('${esc(q.qid)}')">📊 Nilai Mahasiswa</button>
-    <button class="btn danger small" onclick="delTutorQuiz('${esc(q.qid)}')">Hapus</button>
-   </div>
-   ${open?`<div class="row" style="margin-top:10px;align-items:flex-start"><div id="tqqr-${esc(q.qid)}"></div><div style="flex:1;min-width:200px"><input readonly value="${esc(quizUrl(q.qid))}" style="width:100%" onclick="this.select()"><p class="hint">Mahasiswa membuka link/QR ini dan mengerjakan di platform tanpa melihat kunci jawaban.</p></div></div>`:""}
-  </div>`;
- }).join("");
-
- $("#view").innerHTML=title("BUAT SOAL LATIHAN","Latihan Harian Mahasiswa","Buat paket soal kecil per bagian (Listening, Structure & Written Expression, atau Reading) lengkap dengan durasi dan kunci jawaban khusus kendali tutor.")+
- `<div class="box"><h3>Buat Naskah Soal Baru</h3>
-  <div class="chips">${secChips}</div>
-  <details class="note" open><summary style="cursor:pointer;font-weight:700">📘 Petunjuk & Format Penulisan Soal (${tqSec.toUpperCase()})</summary><pre style="font-size:11.5px;overflow:auto;margin-top:8px">${esc(TQ_GUIDE[tqSec])}</pre></details>
-  <div class="form">
-   <div class="grid2">
-    <label>Judul Latihan Harian<input id="tq-title" placeholder="mis. Latihan Harian 1 - Short Conversations"></label>
-    <label>Durasi Pengerjaan (menit)<input id="tq-min" type="number" min="1" max="180" value="15"></label>
-   </div>
-   <label>Petunjuk untuk Mahasiswa (opsional)<textarea id="tq-dir" rows="2" placeholder="mis. Kerjakan dengan teliti sebelum waktu habis."></textarea></label>
-   <label>Naskah Soal & Kunci Jawaban<textarea id="tq-raw" rows="10" style="font-family:monospace" placeholder="Tempel naskah soal sesuai format petunjuk di atas…"></textarea></label>
-   <div><button class="btn" onclick="saveTutorQuiz()">💾 Simpan Naskah & Buat Paket Soal</button></div>
-  </div>
- </div>
- <div class="box"><h3>Naskah Soal Tersimpan (${TQUIZ.length})</h3>${savedList||'<div class="empty">Belum ada naskah soal latihan yang dibuat.</div>'}</div>`;
-
- TQUIZ.forEach(q=>{
-  if(!tqQrOpen[q.qid])return;
-  const el=document.getElementById("tqqr-"+q.qid);
-  if(el)el.appendChild(qrCanvas(quizUrl(q.qid),q.title,{t:"LATIHAN HARIAN",c:"#1d6fd0"}));
- });
-}
-
-function saveTutorQuiz(){
- const title=$("#tq-title").value.trim();
- const minutes=Number($("#tq-min").value)||15;
- const directions=$("#tq-dir").value.trim();
- const units=parseTutorQuiz($("#tq-raw").value,tqSec);
- if(!units.length){alert("Format soal belum terbaca. Pastikan ada Q:, A) B) C) D), dan Answer:.");return;}
- L.api("tQuizSave",{section:tqSec,title,minutes,directions,units}).then(j=>{
-  toast("Naskah tersimpan ("+j.questionCount+" soal) ✓");
-  return L.api("tQuizList");
- }).then(r=>{TQUIZ=r.quizzes||[];vQuiz();}).catch(e=>alert(e.message));
-}
-
-function showTutorKeys(qid){
- const q=TQUIZ.find(x=>x.qid===qid);if(!q)return;
- let html=`<h3>🔑 Kunci & Pembahasan — ${esc(q.title)}</h3>`;
- (q.units||[]).forEach((u,ui)=>{
-  if(u.passage)html+=`<div class="note">${esc(u.passage)}</div>`;
-  if(u.script)html+=`<pre style="font-size:11.5px">${esc(u.script)}</pre>`;
-  (u.questions||[]).forEach((item,qi)=>{
-   const k=q.keys[item.id]||{};
-   html+=`<div class="box"><b>${qi+1}. ${esc(item.q)}</b><div class="opts">${item.o.map((o,idx)=>`<span class="${idx===k.a?"ok":""}">${"ABCD"[idx]}. ${esc(o)}${idx===k.a?" ✓":""}</span>`).join("")}</div>${k.e?`<div class="hint" style="margin-top:6px"><b>Pembahasan:</b> ${esc(k.e)}</div>`:""}</div>`;
-  });
- });
- html+=`<button class="btn secondary" onclick="closeModal()">Tutup</button>`;
- modal(html,null,true);
-}
-
-function showTutorScores(qid){
- L.api("tQuizResults",{qid}).then(r=>{
-  const rows=(r.results||[]).map(x=>`<tr><td>${esc(x.name)} (${esc(x.user)})</td><td><b>${x.score}/${x.total}</b> (${x.pct}%)</td><td>${esc(x.waktu)}</td></tr>`).join("");
-  modal(`<h3>📊 Nilai Mahasiswa</h3><div style="overflow:auto"><table><thead><tr><th>Mahasiswa</th><th>Skor</th><th>Waktu</th></tr></thead><tbody>${rows||'<tr><td colspan="3">Belum ada yang mengerjakan.</td></tr>'}</tbody></table></div><br><button class="btn secondary" onclick="closeModal()">Tutup</button>`,null,true);
- }).catch(e=>alert(e.message));
-}
-
-function delTutorQuiz(qid){
- if(!confirm("Hapus paket soal latihan ini?"))return;
- L.api("tQuizDelete",{qid}).then(()=>L.api("tQuizList")).then(r=>{TQUIZ=r.quizzes||[];toast("Dihapus ✓");vQuiz();}).catch(e=>alert(e.message));
-}
-
-function vDrive(){
- $("#view").innerHTML=title("GOOGLE DRIVE TUTOR","Penyimpanan Progres ke Google Drive Pribadi","Masukkan tautan folder Google Drive yang sudah Anda atur izinnya menjadi 'Siapa saja yang memiliki link → Editor'. Data progres mahasiswa di kelas Anda dapat langsung dicadangkan ke folder Drive Anda sendiri.")+
- `<div class="box"><div class="form">
-  <label>Link Folder Google Drive Anda<input id="td-url" placeholder="https://drive.google.com/drive/folders/1abc..."></label>
-  <div class="row">
-   <button class="btn" onclick="L.api('tutorSaveDrive',{driveUrl:$('#td-url').value}).then(j=>toast('Folder terhubung: '+j.folderName+' ✓')).catch(e=>alert(e.message))">💾 Simpan & Verifikasi Folder</button>
-   <button class="btn secondary" onclick="L.api('tutorSyncDrive').then(j=>toast('Tersimpan ke Drive: '+j.fileName+' ✓')).catch(e=>alert(e.message))">☁️ Kirim Rekap Progres ke Drive Sekarang</button>
-  </div>
- </div></div>`;
-}}
 const A={
  reload(){loadAll().then(()=>{toast("Data dimuat ulang");render();}).catch(e=>alert(e.message));},
  clsMake(){const n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo({name:n},"Kelas dibuat ✓");},
@@ -580,10 +399,6 @@ function fail(m,link){$("#boot").innerHTML=esc(m)+(link?'<br><br><a class="btn" 
   ME=me;return L.fetchPublished().then(p=>{D=p||L.normalize({});return loadAll();}).then(()=>{$("#boot").remove();$("#app").classList.remove("hidden");$("#who").textContent="🎓 "+(me.name||me.user);render();});
  }).catch(err=>{if(err&&err.api&&err.status!==403&&!/Sesi/.test(err.message||"")){fail(err.message,true);}else{L.setSession(null);location.href="index.html";}});
 })();
-function render(){
- buildTabs();
- ({classes:vClasses,students:vStudents,quiz:vQuiz,report:vReport,drive:vDrive})[tab]();
-}
 </script>
 </body>
 </html>
