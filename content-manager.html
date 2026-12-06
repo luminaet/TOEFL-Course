@@ -682,15 +682,15 @@ function collectProgress(){
  Object.keys(rc).forEach(u=>add(u,L.cleanProg(rc[u].progress),"file "+fmtDate(rc[u].exportedAt)));
  return out;
 }
-let TOP=null,topBusy=false;
+let TOP=null,topBusy=false,TOPLV="all";
 function loadTop(){topBusy=true;return Promise.all([L.api("listExamResults"),CLS===null?L.api("clsList").catch(()=>({classes:[]})):Promise.resolve({classes:CLS})]).then(r=>{TOP={rows:r[0].rows||[],cls:r[1].classes||[],err:""};}).catch(e=>{TOP={rows:[],cls:[],err:e.message||"Gagal memuat."};}).then(()=>{topBusy=false;});}
 function topBox(){
  if(TOP===null){if(!topBusy)loadTop().then(()=>{if(tab==="recap")vRecap();});return '<div class="box"><h3>🏆 Skor TOEFL tertinggi</h3><div class="hint">Memuat…</div></div>';}
- const best={};TOP.rows.forEach(r=>{const u=r[1],t=r[3];if(t==null)return;const b=best[u]||(best[u]={user:u,best:0,ts:0,n:0});b.n++;if(t>b.best||(t===b.best&&r[0]>b.ts)){b.best=t;b.ts=r[0];}});
+ const best={};TOP.rows.forEach(r=>{const u=r[1],t=r[3];if(t==null)return;if(TOPLV!=="all"&&String(r[2]).toLowerCase()!==TOPLV)return;const b=best[u]||(best[u]={user:u,best:0,ts:0,n:0});b.n++;if(t>b.best||(t===b.best&&r[0]>b.ts)){b.best=t;b.ts=r[0];}});
  const m2c={};TOP.cls.forEach(c=>(c.members||[]).forEach(m=>{m2c[m.user]=c;}));
  const nm={};ACC.forEach(a=>{nm[a.user]=a.name;});
  const list=Object.values(best).filter(b=>nm[b.user]!==undefined).sort((x,y)=>y.best-x.best||x.ts-y.ts).slice(0,10);
- return `<div class="box"><div class="boxhead"><h3>🏆 Skor TOEFL tertinggi (Pre-Test)</h3><button class="btn secondary small" data-act="topReload">↻ Muat ulang</button></div>${TOP.err?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(TOP.err)}</div>`:""}<div style="overflow:auto"><table><thead><tr><th>#</th><th>NAMA</th><th>KELAS · TUTOR</th><th>SKOR TERBAIK</th><th>PERCOBAAN</th><th>TANGGAL</th></tr></thead><tbody>${list.length?list.map((b,i)=>{const c=m2c[b.user];return `<tr><td><b>${i+1}</b></td><td>${esc(nm[b.user])} <span class="hint">${esc(b.user)}</span></td><td>${c?esc(c.name)+' <span class="hint">· '+esc(c.tutorName)+"</span>":'<span class="hint">—</span>'}</td><td><b>${b.best}</b></td><td>${b.n}</td><td>${fmtDate(b.ts)}</td></tr>`;}).join(""):'<tr><td colspan="6" class="empty">Belum ada hasil Pre-Test.</td></tr>'}</tbody></table></div><p class="hint">10 teratas dari seluruh mahasiswa, berdasarkan skor total terbaik (estimasi 310–680).</p></div>`;
+ return `<div class="box"><div class="boxhead"><h3>🏆 Skor TOEFL tertinggi (Pre-Test)</h3><button class="btn secondary small" data-act="topReload">↻ Muat ulang</button></div><div class="row" style="gap:6px;margin:4px 0 8px">${[["all","Semua"],["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(x=>`<button class="btn small ${TOPLV===x[0]?"":"secondary"}" data-act="topLv" data-id="${x[0]}" style="padding:4px 12px;font-size:11.5px">${x[1]}</button>`).join("")}</div>${TOP.err?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(TOP.err)}</div>`:""}<div style="overflow:auto"><table><thead><tr><th>#</th><th>NAMA</th><th>KELAS · TUTOR</th><th>SKOR TERBAIK</th><th>PERCOBAAN</th><th>TANGGAL</th></tr></thead><tbody>${list.length?list.map((b,i)=>{const c=m2c[b.user];return `<tr><td><b>${i+1}</b></td><td>${esc(nm[b.user])} <span class="hint">${esc(b.user)}</span></td><td>${c?esc(c.name)+' <span class="hint">· '+esc(c.tutorName)+"</span>":'<span class="hint">—</span>'}</td><td><b>${b.best}</b></td><td>${b.n}</td><td>${fmtDate(b.ts)}</td></tr>`;}).join(""):'<tr><td colspan="6" class="empty">Belum ada hasil Pre-Test${TOPLV==="all"?"":" level "+TOPLV}.</td></tr>'}</tbody></table></div><p class="hint">10 teratas dari seluruh mahasiswa${TOPLV==="all"?" (semua level)":" untuk level "+TOPLV}, berdasarkan skor total terbaik (estimasi 310–680).</p></div>`;
 }
 function vRecap(){
  if(PRG===null&&!prgBusy)loadPrg().then(()=>{if(tab==="recap")vRecap();});
@@ -1075,6 +1075,7 @@ function moveIn(arr,id,dir,filter){
 }
 const A={
  topReload(){TOP=null;vRecap();},
+ topLv(id){TOPLV=id;vRecap();},
  clsReload(){CLS=null;clsErr="";vClasses();},
  clsMake(){const t=$("#cl-tutor").value,n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo("clsSave",{tutor:t,name:n},"Kelas dibuat ✓");},
  clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo("clsSave",{code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
