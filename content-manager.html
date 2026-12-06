@@ -87,6 +87,13 @@ button{cursor:pointer}
 .opts .ok{color:var(--green);font-weight:700}
 .boxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .boxhead h3{margin:0}
+table.cmp th,table.cmp td{padding:5px 7px;font-size:11.5px;white-space:nowrap;line-height:1.25}
+table.cmp th{font-size:9.5px;letter-spacing:.5px}
+table.cmp .btn.small{padding:3px 8px;font-size:10.5px}table.cmp .tag{font-size:10px;padding:1px 7px}
+.chv{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.chv i{display:inline-block;width:8px;height:8px;border-right:2px solid #6b7690;border-bottom:2px solid #6b7690;transform:rotate(45deg);margin:-3px 2px 0 2px;transition:transform .2s}
+.box.shut .chv i{transform:rotate(-45deg);margin-top:0}
+.box.shut>.bd{display:none}
 .sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
@@ -695,8 +702,8 @@ function vRecap(){
   return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${fmtDate(last)}</td><td>${pr.attempts.length}</td><td>${sm.mastered}/${sm.total}</td><td>${pctTxt(sm.score)}</td><td><span class="tag ${ia.warn?"bad":"ok"}">${ia.warn?"Tidak aktif "+ia.days+" hari":"Aktif"}</span> <span class="hint">${esc(r.src)}</span></td><td><button class="btn secondary small" data-act="rcDetail" data-id="${esc(a.user)}">Detail</button></td></tr>`;
  }).join("");
  $("#view").innerHTML=title("REKAP","Rekap mahasiswa","Pantau aktivitas belajar dan portofolio per skill. Data utama diambil dari server (tab Progress di spreadsheet); browser ini dan file progres yang Anda impor ikut digabung.")+
- topBox()+`<div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><button class="btn secondary small" data-act="rcReload">↻ Muat ulang dari server</button><button class="btn secondary small" data-act="rcCsv">⬇ Unduh CSV</button></div></div>${prgErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(prgErr)}</div>`:(PRG===null?'<div class="note">Memuat data dari server…</div>':"")}${prgTrunc?'<div class="note">Hanya 30.000 aktivitas terbaru yang dimuat.</div>':""}
-  <div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>SKOR PERIODE</th><th>STATUS</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>
+ topBox()+`<div class="box${RPS.rec?" shut":""}"><div class="boxhead"><h3><button class="chv" data-act="boxTog" data-id="rec"><i></i>Daftar mahasiswa</button></h3><div class="row"><button class="btn secondary small" data-act="rcReload">↻ Muat ulang dari server</button><button class="btn secondary small" data-act="rcCsv">⬇ Unduh CSV</button></div></div>${prgErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(prgErr)}</div>`:(PRG===null?'<div class="note">Memuat data dari server…</div>':"")}${prgTrunc?'<div class="note">Hanya 30.000 aktivitas terbaru yang dimuat.</div>':""}
+  <div class="bd" style="overflow:auto"><table class="cmp"><thead><tr><th>NAMA</th><th>USERNAME</th><th>TERAKHIR AKTIF</th><th>PERCOBAAN</th><th>SKILL TUNTAS</th><th>SKOR PERIODE</th><th>STATUS</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>
  <div class="box"><h3>Impor laporan progres</h3><p class="sub">Pilih satu atau beberapa file <code>progress-username.json</code> yang diunduh mahasiswa dari halaman Akun Saya. Data digabung dengan yang sudah ada.</p>
   <div class="row"><label class="btn secondary file-label" style="cursor:pointer">Pilih file progres (.json)<input id="rc-imp" type="file" accept="application/json,.json" multiple hidden></label><button class="btn danger small" data-act="rcClear">Hapus semua data impor</button></div></div>
  <div class="note">Skor periode = rata-rata skor terbaik per skill yang sudah dikerjakan pada periode berjalan (${st.periodWeeks} minggu). Skill dianggap tuntas jika skor terbaik ≥ ${st.passScore}%. Mahasiswa dianggap tidak aktif jika selama ${st.inactiveDays} hari tidak ada aktivitas yang memenuhi syarat: membuka materi aktif ≥ ${Math.round((st.minMaterialSec||180)/60)} menit, mencoba minimal 1 soal, atau berada aktif di bagian lain ≥ ${Math.round((st.minViewSec||120)/60)} menit. Hanya membuka aplikasi tidak dihitung.</div>`;
@@ -847,6 +854,7 @@ function repPrint(users){
  if(!n)return go();
  const one=()=>{if(--n<=0)go();};imgs.forEach(im=>{if(im.complete)one();else{im.onload=one;im.onerror=one;}});setTimeout(go,4000);
 }
+const RPS={};
 function vReport(){
  const head=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
  if(!REP){
@@ -867,16 +875,16 @@ function vReport(){
  const sts=ACC.filter(a=>a.role==="student"&&a.type!=="dummy");
  const rows=sts.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(a.user)}</td><td>${d.done}/${d.total}</td><td>${pctTxt(d.avg)}</td><td>${d.activeDays}</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Pengaturan periode &amp; laporan</h3><div class="form">
+ `<div class="box${RPS.set?" shut":""}"><h3 style="margin:0"><button class="chv" data-act="boxTog" data-id="set"><i></i>Pengaturan periode &amp; laporan</button></h3><div class="bd"><div class="form" style="margin-top:8px">
   <div id="rp-periods">${pr}</div><div class="row"><button class="btn secondary small" data-act="repAdd">＋ Tambah periode</button></div>
   <div class="grid2"><label>Model AI (Gemini)<input id="rp-model" value="${esc(REP.aiModel||"")}" maxlength="60" placeholder="gemini-3.5-flash-lite"></label><span class="hint" style="align-self:end">Jika muncul galat "model tidak dikenal", ganti dengan nama model Gemini yang tersedia di akun AI Studio Anda.</span></div>
   <div class="grid2"><label>Logo (URL https)<input id="rp-logo" value="${esc(REP.logo)}" maxlength="500"></label><label>Nama tutor (tercetak di tanda tangan)<input id="rp-tutor" value="${esc(REP.tutor)}" maxlength="80"></label></div>
   <div><button class="btn" data-act="repSave">Simpan pengaturan</button></div></div>
-  <p class="hint">Capaian skill dihitung dari seluruh waktu (skill selesai = nilai terbaik ≥ ${D.settings.passScore}%). Hari aktif dan percobaan dihitung dalam tanggal periode jika diisi, jika kosong dari seluruh waktu. Urutan skill mengikuti daftar skill di tab Materi &amp; skill.</p></div>
- <div class="box"><h3>Catatan tutor oleh AI</h3><p class="sub">Pakai kunci <b>Gemini</b> dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (tingkat gratis ada batas kuota harian). Kunci Claude (sk-…) juga diterima. Status kunci API: <b>${REPKEY?"sudah diisi ✓":"belum diisi"}</b>. Kunci disimpan di server (Script Properties) dan tidak pernah ditampilkan lagi. Yang dikirim ke AI hanya angka capaian dan nama skill, tanpa nama atau NIM mahasiswa.</p>
-  <div class="row"><input id="rp-key" type="password" autocomplete="off" placeholder="AIza… (kunci Gemini)" style="max-width:320px"><button class="btn secondary small" data-act="repKey">${REPKEY?"Ganti kunci":"Simpan kunci"}</button>${REPKEY?'<button class="btn danger small" data-act="repKeyDel">Hapus kunci</button>':""}</div></div>
- <div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label><button class="btn secondary small" data-act="repReload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
-  <div style="overflow:auto"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>`;
+  <p class="hint">Capaian skill dihitung dari seluruh waktu (skill selesai = nilai terbaik ≥ ${D.settings.passScore}%). Hari aktif dan percobaan dihitung dalam tanggal periode jika diisi, jika kosong dari seluruh waktu. Urutan skill mengikuti daftar skill di tab Materi &amp; skill.</p></div></div>
+ <div class="box${RPS.ai?" shut":""}"><h3 style="margin:0"><button class="chv" data-act="boxTog" data-id="ai"><i></i>Catatan tutor oleh AI</button></h3><div class="bd"><p class="sub" style="margin-top:8px">Pakai kunci <b>Gemini</b> dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (tingkat gratis ada batas kuota harian). Kunci Claude (sk-…) juga diterima. Status kunci API: <b>${REPKEY?"sudah diisi ✓":"belum diisi"}</b>. Kunci disimpan di server (Script Properties) dan tidak pernah ditampilkan lagi. Yang dikirim ke AI hanya angka capaian dan nama skill, tanpa nama atau NIM mahasiswa.</p>
+  <div class="row"><input id="rp-key" type="password" autocomplete="off" placeholder="AIza… (kunci Gemini)" style="max-width:320px"><button class="btn secondary small" data-act="repKey">${REPKEY?"Ganti kunci":"Simpan kunci"}</button>${REPKEY?'<button class="btn danger small" data-act="repKeyDel">Hapus kunci</button>':""}</div></div></div>
+ <div class="box${RPS.list?" shut":""}"><div class="boxhead"><h3><button class="chv" data-act="boxTog" data-id="list"><i></i>Daftar mahasiswa</button></h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label><button class="btn secondary small" data-act="repReload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
+  <div class="bd" style="overflow:auto"><table class="cmp"><thead><tr><th>NAMA</th><th>USERNAME</th><th>SKILL SELESAI</th><th>RATA2 TERBAIK</th><th>HARI AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada akun mahasiswa.</td></tr>'}</tbody></table></div></div>`;
  $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};
 }
 function repReadCfg(){
@@ -1079,8 +1087,8 @@ const A={
   const c=CLS.find(x=>x.code===id);if(!c)return;
   const inC={};c.members.forEach(m=>{inC[m.user]=1;});
   const m2c={};CLS.forEach(k=>k.members.forEach(m=>{m2c[m.user]=k.name;}));
-  const pick=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy"&&!inC[a.user]).sort((x,y)=>String(x.name).localeCompare(String(y.name)));
-  modal(`<h3>Masukkan ke ${esc(c.name)}</h3><input class="cls-q" data-code="${esc(id)}" placeholder="Cari nama atau username…" style="width:100%;margin-bottom:8px"><label class="hint" style="cursor:pointer;display:flex;align-items:center;gap:6px"><input type="checkbox" data-act="clsPkAll" data-id="${esc(id)}"> Pilih semua yang tampil</label><div style="max-height:50vh;overflow:auto;margin:6px 0">${pick.length?pick.map(a=>`<label class="row" style="gap:8px;font-size:13px;padding:5px 0;cursor:pointer;flex-wrap:nowrap" data-s="${esc((a.name+" "+a.user).toLowerCase())}"><input type="checkbox" class="cls-pk" data-code="${esc(id)}" value="${esc(a.user)}"> <span>${esc(a.name)} <span class="hint">${esc(a.user)}${m2c[a.user]?" · kelas "+esc(m2c[a.user]):""}</span></span></label>`).join(""):'<div class="hint">Semua mahasiswa sudah masuk kelas ini.</div>'}</div><div class="hint" style="margin-bottom:8px">Mahasiswa yang sudah punya kelas lain akan dipindahkan.</div><div class="row"><button class="btn" data-act="clsAddSel" data-id="${esc(id)}">Masukkan yang dicentang</button><button class="btn secondary" data-act="clsPickX">Batal</button></div>`,m=>{const q=m.querySelector(".cls-q");if(q)q.focus();});
+  const pick=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy"&&!m2c[a.user]).sort((x,y)=>String(x.name).localeCompare(String(y.name)));
+  modal(`<h3>Masukkan ke ${esc(c.name)}</h3><input class="cls-q" data-code="${esc(id)}" placeholder="Cari nama atau username…" style="width:100%;margin-bottom:8px"><label class="hint" style="cursor:pointer;display:flex;align-items:center;gap:6px"><input type="checkbox" data-act="clsPkAll" data-id="${esc(id)}"> Pilih semua yang tampil</label><div style="max-height:50vh;overflow:auto;margin:6px 0">${pick.length?pick.map(a=>`<label class="row" style="gap:8px;font-size:13px;padding:5px 0;cursor:pointer;flex-wrap:nowrap" data-s="${esc((a.name+" "+a.user).toLowerCase())}"><input type="checkbox" class="cls-pk" data-code="${esc(id)}" value="${esc(a.user)}"> <span>${esc(a.name)} <span class="hint">${esc(a.user)}${m2c[a.user]?" · kelas "+esc(m2c[a.user]):""}</span></span></label>`).join(""):'<div class="hint">Semua mahasiswa sudah punya kelas.</div>'}</div><div class="row"><button class="btn" data-act="clsAddSel" data-id="${esc(id)}">Masukkan yang dicentang</button><button class="btn secondary" data-act="clsPickX">Batal</button></div>`,m=>{const q=m.querySelector(".cls-q");if(q)q.focus();});
  },
  clsPickX(){closeModal();},
  clsAll(id,b){document.querySelectorAll('#view input.cls-mk[data-code="'+id+'"]').forEach(x=>{x.checked=b.checked;});},
@@ -1183,6 +1191,7 @@ qDel(id){
   });
  },
  rcReload(){PRG=null;vRecap();},
+ boxTog(id,b){RPS[id]=!RPS[id];const bx=b.closest(".box");if(bx)bx.classList.toggle("shut",!!RPS[id]);},
  regReload(){REG=null;regErr="";vRegister();},
  regTabSet(id){regSub=id==="tutor"?"tutor":"mhs";vRegister();},
  trReload(){TREG=null;trErr="";vRegister();},
