@@ -64,5 +64,7 @@ function hook(){var L=window.Lumina;if(!L||!L.api||L.api.__lg)return;var o=L.api
  L.api=function(a,p){if((a==="gradeExam"||a==="exSubmit")&&p&&typeof p==="object")p.leaves=st.n;return o.apply(this,arguments);};L.api.__lg=1;}
 hook();window.addEventListener("load",hook);
 window.LuminaGuard={start:start,stop:stop,watch:watch,leaves:function(){return st.n;},reset:reset,active:function(){return st.on;},why:function(){return why;}};
-if(document.readyState!=="loading")setTimeout(function(){},0);
+/* otomatis: kalau halaman punya #run / #exam (index.html), cukup memuat file ini */
+var auto=false;function autoWatch(){if(auto)return;if(document.getElementById("run")||document.getElementById("exam")){auto=true;watch(["#run","#exam"]);}}
+if(document.readyState==="complete")setTimeout(autoWatch,0);else window.addEventListener("load",function(){setTimeout(autoWatch,0);});
 })();
