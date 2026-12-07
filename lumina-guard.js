@@ -44,10 +44,11 @@ function bind(){if(bound)return;bound=true;
  window.addEventListener("beforeprint",function(){leave("tab");});
  window.addEventListener("resize",function(){if(st.on)wm();});}
 function start(o){o=o||{};if(o.skip||st.on)return;var s=sess();
- if(s&&s.role==="admin")return;
+ var dbg=/[?&]lgdebug/.test(location.search);
+ if(s&&s.role==="admin"&&!dbg)return;
  css();bind();st.key=o.key||"x";st.name=String(o.name||(s&&s.name)||(s&&s.user)||"");st.max=Number(o.maxLeave)||0;st.onLimit=o.onLimit||null;
  try{st.n=Number(sessionStorage.getItem("lg:"+st.key))||0;}catch(e){st.n=0;}
- st.on=true;st.lock=Date.now();document.body.classList.add("lg-on");wm();}
+ st.on=true;st.lock=Date.now();document.body.classList.add("lg-on");wm();if(dbg)toast("Guard AKTIF — nama watermark: "+(st.name||"(kosong)"));}
 function stop(){st.on=false;document.body.classList.remove("lg-on");if(st.wm){st.wm.remove();st.wm=null;}if(st.msg)st.msg.style.display="none";}
 function reset(){st.n=0;save();}
 /* Pantau bagian halaman: aktif selama salah satu elemen terlihat (dipakai di index.html: #run, #exam) */
