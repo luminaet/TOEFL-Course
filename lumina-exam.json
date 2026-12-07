@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796253972546,
+  "updatedAt": 1796253371696,
   "keyless": true,
   "settings": {
     "totalMinutes": 120,
@@ -1724,11 +1724,11 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The professor speaks English more fluently __than does__ his students __who have__ studied abroad __for__ several years __at__ the university.",
+                      "q": "The professor speaks English more fluently __than does__ his students __who have__ studied abroad__ __for several years__ __at__ the university.",
                       "o": [
                         "than does",
                         "who have",
-                        "for",
+                        "for several years",
                         "at"
                       ],
                       "a": -1,
@@ -1770,7 +1770,7 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The laboratory equipment __must be__ maintained regularly because __they__ can become damaged __if exposed__ to extreme temperatures __for extended periods__.",
+                      "q": "The laboratory equipment __must be__ maintained regularly because __they__ can become damaged __if exposed__ to extreme temperatures__ __for extended periods__.",
                       "o": [
                         "must be",
                         "they",
@@ -1816,12 +1816,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "Both the professor __and__ the research assistants __was responsible__ for collecting the data __from__ the participants __during__ the experiment.",
+                      "q": "Both the professor __and the research assistants__ __was responsible__ for collecting the data __from the participants__ __during the experiment__.",
                       "o": [
-                        "and",
+                        "and the research assistants",
                         "was responsible",
-                        "from",
-                        "during"
+                        "from the participants",
+                        "during the experiment"
                       ],
                       "a": -1,
                       "e": "",
@@ -1839,11 +1839,11 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The students were __confusing__ by the complicated instructions __given by__ the instructor __before__ the experiment __began__.",
+                      "q": "The students were __confusing__ by the complicated instructions __given by__ the instructor __before the experiment__ __began__.",
                       "o": [
                         "confusing",
                         "given by",
-                        "before",
+                        "before the experiment",
                         "began"
                       ],
                       "a": -1,
@@ -1862,7 +1862,7 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The committee plans __to evaluate__ the proposal, __to revise__ the budget, and __preparing__ a final report __for__ the director.",
+                      "q": "The committee plans __to evaluate__ the proposal, __to revise__ the budget, and __preparing__ a final report __for the director__.",
                       "o": [
                         "to evaluate",
                         "to revise",
@@ -1885,12 +1885,12 @@
                   "note": "",
                   "questions": [
                     {
-                      "q": "The articles __published__ by the researchers__ __contains__ important findings __about__ climate change __in__ Southeast Asia.",
+                      "q": "The articles __published by the researchers__ __contains__ important findings __about climate change__ __in Southeast Asia__.",
                       "o": [
-                        "published",
+                        "published by the researchers",
                         "contains",
-                        "about",
-                        "in"
+                        "about climate change",
+                        "in Southeast Asia"
                       ],
                       "a": -1,
                       "e": "",
