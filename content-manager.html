@@ -227,7 +227,31 @@ function commit(msg,opts){
  toast(msg||"Tersimpan ✓");renderBanner();return true;
 }
 function modal(html,onMount,wide){const m=$("#modal");m.innerHTML=`<div class="modal-card${wide?" wide":""}">${html}</div>`;m.classList.remove("hidden");onMount&&onMount(m);}
-function closeModal(){$("#modal").classList.add("hidden");$("#modal").innerHTML="";}
+/* Tutup keyboard HP: lepas fokus dari input yang sedang aktif.
+   Pada Android, input readonly+blur memaksa keyboard virtual menutup. */
+function hideKb(){
+ const a=document.activeElement;
+ if(a&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){
+  const ro=a.readOnly;a.readOnly=true;a.blur();a.readOnly=ro;
+ }else if(a&&a.blur&&a!==document.body)a.blur();
+ if(document.body){document.body.setAttribute("tabindex","-1");document.body.focus({preventScroll:true});document.body.removeAttribute("tabindex");}
+}
+function closeModal(){hideKb();$("#modal").classList.add("hidden");$("#modal").innerHTML="";hideKb();}
+/* Kotak input sendiri (pengganti prompt() bawaan browser yang membuat keyboard HP tetap terbuka). */
+function askText(msg,onOk,ph){
+ const old=document.getElementById("txt-dlg");if(old)old.remove();
+ const o=document.createElement("div");o.id="txt-dlg";
+ o.style.cssText="position:fixed;inset:0;z-index:2147483001;background:#0008;display:grid;place-items:center;padding:16px;font-family:inherit";
+ o.innerHTML='<form autocomplete="off" style="background:#fff;color:#20283a;border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px #0006"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;white-space:pre-line"></p><input id="txt-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e2;border-radius:9px;font-size:16px;margin-bottom:16px"><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="txt-no" style="border:0;border-radius:9px;padding:9px 16px;font-weight:700;background:#eef1f6;color:#435067;cursor:pointer">Batal</button><button type="submit" id="txt-yes" style="border:0;border-radius:9px;padding:9px 16px;font-weight:700;background:#981f34;color:#fff;cursor:pointer">Hapus</button></div></form>';
+ o.querySelector("p").textContent=msg;
+ const inp=o.querySelector("#txt-in");inp.placeholder=ph||"";
+ const close=()=>{document.removeEventListener("keydown",kd);hideKb();o.remove();hideKb();};
+ const kd=e=>{if(e.key==="Escape")close();};
+ document.addEventListener("keydown",kd);
+ o.querySelector("#txt-no").onclick=close;
+ o.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value;close();setTimeout(()=>onOk(v),60);};
+ document.body.appendChild(o);inp.focus();
+}
 function askPassword(title,cb){
  modal(`<h3>${esc(title)}</h3><form class="form" id="pw-form"><label>Password baru (min. 6 karakter)<input id="pw-in" type="password" required minlength="6" autocomplete="new-password"></label><div class="row"><button class="btn" type="submit">Simpan</button><button class="btn secondary" type="button" id="pw-cancel">Batal</button></div></form>`,m=>{
   $("#pw-in").focus();$("#pw-cancel").onclick=closeModal;
@@ -1270,11 +1294,11 @@ qDel(id){
    $("#am-c").onclick=closeModal;
    if(!adm)qrPanel(user);
    if($("#am-del"))$("#am-del").onclick=()=>{
-    const t=prompt("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:");
-    if(t===null)return;
-    if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
-    const b=$("#am-del");b.disabled=true;
-    L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();}).catch(e=>{b.disabled=false;alert(e.message);});
+    askText("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:",t=>{
+     if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
+     const b=$("#am-del");if(b)b.disabled=true;
+     L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{hideKb();toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();setTimeout(hideKb,150);}).catch(e=>{if(b)b.disabled=false;hideKb();alert(e.message);});
+    },a.user);
    };
    if($("#am-re"))$("#am-re").onclick=()=>{const pr=A.accReactivate(user,$("#am-re"));if(pr)pr.then(ok=>{if(ok)closeModal();});};
    if(!adm)$("#am-type").onchange=()=>{const t=$("#am-type").value;$("#am-fv").checked=(t==="dummy");$("#am-exp").value=t==="dummy"?"":new Date(L.defaultExpiry(t)).toISOString().slice(0,10);};
