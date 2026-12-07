@@ -947,10 +947,10 @@ const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(ta
 
 /* ---------- PENGATURAN ---------- */
 /* ---------- FORM PENDAFTARAN ---------- */
-let REG=null,REGL=[],regErr="",regBusy=false,REGCODE="";
+let REG=null,REGL=[],regErr="",regBusy=false,REGCODE="",REGCODEERR="";
 function loadReg(){
  regBusy=true;
- return Promise.all([L.api("regGetConfig"),L.api("regList"),L.api("regCodeGet")]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];REGCODE=r[2].code||"";regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
+ return Promise.all([L.api("regGetConfig"),L.api("regList"),L.api("regCodeGet").catch(e=>({code:"",err:e.message||"gagal"}))]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];REGCODE=r[2].code||"";REGCODEERR=r[2].err||"";regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
 }
 function regUrl(){const u=new URL("daftar.html",location.href);if(REGCODE)u.searchParams.set("g",REGCODE);return u.href;}
 const regBan={t:"PENDAFTARAN PLATFORM",c:"#981f34"},regLbl="LUMINA PROJECT";
@@ -1007,7 +1007,7 @@ function vRegister(){
   </div></div>`).join("");
  const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.user)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
+ `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3>${REGCODEERR?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ Kode QR tidak bisa dimuat: ${esc(REGCODEERR)}<br>QR di bawah belum valid. Pastikan Code.gs terbaru sudah disalin lengkap dan di-deploy sebagai <b>versi baru</b> pada deployment yang sama.</div>`:""}<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
   <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button><button class="btn danger small" data-act="regCodeNew">♻ Ganti QR</button></div>
   <p class="hint">Tautan menuju <code>daftar.html</code> di folder yang sama dengan Content Manager. Setelah QR diganti, QR dan tautan lama langsung tidak berlaku (akun yang sudah dibuat tidak terpengaruh).</p></div></div></div>
  <div class="box"><h3>Template formulir</h3><div class="form">
