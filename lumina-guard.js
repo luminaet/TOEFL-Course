@@ -19,7 +19,11 @@ function wm(){var el=st.wm;if(!el){el=st.wm=document.createElement("div");el.id=
  /* satu baris vertikal penuh dari atas ke bawah: nama (huruf kapital) diulang sampai memenuhi tinggi layar */
  var u=String(st.name||"").toUpperCase().replace(/\s+/g," ").trim()+" ",sp=document.createElement("span");el.innerHTML="";el.appendChild(sp);
  var t=u,n=0,H=window.innerHeight+40;sp.textContent=t;
- while(sp.offsetHeight<H&&n++<400){t+=u;sp.textContent=t;}}
+ while(sp.offsetHeight<H&&n++<400){t+=u;sp.textContent=t;}place();}
+/* batasi watermark di antara header dan footer (tidak menimpa keduanya, ikut menyesuaikan saat scroll) */
+function box(q){var e=document.querySelector(q);if(!e)return null;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return (r.height>0&&cs.display!=="none"&&cs.visibility!=="hidden")?r:null;}
+function place(){var el=st.wm;if(!el)return;var h=box("header, .hero"),f=box("footer"),vh=window.innerHeight,top=h?Math.min(vh,Math.max(0,h.bottom)):0,bot=f?Math.min(vh,Math.max(0,vh-f.top)):0;el.style.top=Math.round(top)+"px";el.style.bottom=Math.round(bot)+"px";}
+var pq=0;function placeSoon(){if(pq)return;pq=requestAnimationFrame(function(){pq=0;if(st.on)place();});}
 function toast(t){if(!st.msg){st.msg=document.createElement("div");st.msg.id="lg-msg";document.body.appendChild(st.msg);}
  st.msg.textContent=t;st.msg.style.display="block";clearTimeout(st.msgT);st.msgT=setTimeout(function(){if(st.msg)st.msg.style.display="none";},4500);}
 function save(){try{sessionStorage.setItem("lg:"+st.key,String(st.n));}catch(e){}}
@@ -42,7 +46,7 @@ function bind(){if(bound)return;bound=true;
  document.addEventListener("visibilitychange",function(){if(document.hidden)leave("tab");});
  window.addEventListener("blur",function(){setTimeout(function(){if(st.on&&!document.hasFocus()&&!(document.activeElement&&document.activeElement.tagName==="IFRAME"))leave("tab");},50);});
  window.addEventListener("beforeprint",function(){leave("tab");});
- window.addEventListener("resize",function(){if(st.on)wm();});}
+ window.addEventListener("resize",function(){if(st.on)wm();});window.addEventListener("scroll",placeSoon,{passive:true,capture:true});}
 var why="belum dipanggil";
 function start(o){o=o||{};if(st.on)return;var s=sess();
  var dbg=/[?&#](lgdebug|guard=1)/.test(location.href);
