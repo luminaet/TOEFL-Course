@@ -227,31 +227,7 @@ function commit(msg,opts){
  toast(msg||"Tersimpan ✓");renderBanner();return true;
 }
 function modal(html,onMount,wide){const m=$("#modal");m.innerHTML=`<div class="modal-card${wide?" wide":""}">${html}</div>`;m.classList.remove("hidden");onMount&&onMount(m);}
-/* Tutup keyboard HP: lepas fokus dari input yang sedang aktif.
-   Pada Android, input readonly+blur memaksa keyboard virtual menutup. */
-function hideKb(){
- const a=document.activeElement;
- if(a&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){
-  const ro=a.readOnly;a.readOnly=true;a.blur();a.readOnly=ro;
- }else if(a&&a.blur&&a!==document.body)a.blur();
- if(document.body){document.body.setAttribute("tabindex","-1");document.body.focus({preventScroll:true});document.body.removeAttribute("tabindex");}
-}
-function closeModal(){hideKb();$("#modal").classList.add("hidden");$("#modal").innerHTML="";hideKb();}
-/* Kotak input sendiri (pengganti prompt() bawaan browser yang membuat keyboard HP tetap terbuka). */
-function askText(msg,onOk,ph){
- const old=document.getElementById("txt-dlg");if(old)old.remove();
- const o=document.createElement("div");o.id="txt-dlg";
- o.style.cssText="position:fixed;inset:0;z-index:2147483001;background:#0008;display:grid;place-items:center;padding:16px;font-family:inherit";
- o.innerHTML='<form autocomplete="off" style="background:#fff;color:#20283a;border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px #0006"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;white-space:pre-line"></p><input id="txt-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e2;border-radius:9px;font-size:16px;margin-bottom:16px"><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="txt-no" style="border:0;border-radius:9px;padding:9px 16px;font-weight:700;background:#eef1f6;color:#435067;cursor:pointer">Batal</button><button type="submit" id="txt-yes" style="border:0;border-radius:9px;padding:9px 16px;font-weight:700;background:#981f34;color:#fff;cursor:pointer">Hapus</button></div></form>';
- o.querySelector("p").textContent=msg;
- const inp=o.querySelector("#txt-in");inp.placeholder=ph||"";
- const close=()=>{document.removeEventListener("keydown",kd);hideKb();o.remove();hideKb();};
- const kd=e=>{if(e.key==="Escape")close();};
- document.addEventListener("keydown",kd);
- o.querySelector("#txt-no").onclick=close;
- o.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value;close();setTimeout(()=>onOk(v),60);};
- document.body.appendChild(o);inp.focus();
-}
+function closeModal(){$("#modal").classList.add("hidden");$("#modal").innerHTML="";}
 function askPassword(title,cb){
  modal(`<h3>${esc(title)}</h3><form class="form" id="pw-form"><label>Password baru (min. 6 karakter)<input id="pw-in" type="password" required minlength="6" autocomplete="new-password"></label><div class="row"><button class="btn" type="submit">Simpan</button><button class="btn secondary" type="button" id="pw-cancel">Batal</button></div></form>`,m=>{
   $("#pw-in").focus();$("#pw-cancel").onclick=closeModal;
@@ -971,14 +947,15 @@ const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(ta
 
 /* ---------- PENGATURAN ---------- */
 /* ---------- FORM PENDAFTARAN ---------- */
-let REG=null,REGL=[],regErr="",regBusy=false;
+let REG=null,REGL=[],regErr="",regBusy=false,REGCODE="";
 function loadReg(){
  regBusy=true;
- return Promise.all([L.api("regGetConfig"),L.api("regList")]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
+ return Promise.all([L.api("regGetConfig"),L.api("regList"),L.api("regCodeGet")]).then(r=>{REG=r[0].config;REGL=r[1].rows||[];REGCODE=r[2].code||"";regErr="";}).catch(e=>{regErr=e.message||"Gagal memuat.";}).then(()=>{regBusy=false;});
 }
-function regUrl(){return new URL("daftar.html",location.href).href;}
+function regUrl(){const u=new URL("daftar.html",location.href);if(REGCODE)u.searchParams.set("g",REGCODE);return u.href;}
+const regBan={t:"PENDAFTARAN PLATFORM",c:"#981f34"},regLbl="LUMINA PROJECT";
 let regSub="mhs",TREG=null,TRL=[],trErr="",trBusy=false;
-function regChips(){return `<div class="chips"><button type="button" class="chip${regSub==="mhs"?" active":""}" data-act="regTabSet" data-id="mhs">🎓 Mahasiswa</button><button type="button" class="chip${regSub==="tutor"?" active":""}" data-act="regTabSet" data-id="tutor">👨‍🏫 Tutor</button></div>`;}
+function regChips(){return `<div class="chips"><button type="button" class="chip${regSub==="mhs"?" active":""}" data-act="regTabSet" data-id="mhs">🛍️ Customer</button><button type="button" class="chip${regSub==="tutor"?" active":""}" data-act="regTabSet" data-id="tutor">👨‍🏫 Tutor</button></div>`;}
 const trUrl=()=>new URL("daftar-tutor.html",location.href).href;
 function loadTr(){
  trBusy=true;
@@ -1013,7 +990,7 @@ function vRegTutor(){
 }
 function vRegister(){
  if(regSub==="tutor")return vRegTutor();
- const head=title("PENDAFTARAN","Form pendaftaran akun","Mahasiswa mengisi formulir lalu akun dibuat otomatis. Username dipilih sendiri oleh mahasiswa (dicek ketersediaannya), password awal = NIM. Atur template di sini sebelum tautannya dibagikan.")+regChips();
+ const head=title("PENDAFTARAN","Form pendaftaran akun","Customer mengisi formulir lalu akun dibuat otomatis. Username dan password dibuat sendiri oleh pendaftar. Ganti QR kapan saja agar QR lama tidak bisa dipakai lagi.")+regChips();
  if(!REG){
   $("#view").innerHTML=head+(regErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(regErr)} <button class="btn small" data-act="regReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!regBusy&&!regErr)loadReg().then(()=>{if(tab==="register")vRegister();});
@@ -1024,15 +1001,15 @@ function vRegister(){
   <div class="grid2"><label>Label<input data-k="label" value="${esc(f.label)}" maxlength="60"></label><label>Petunjuk (opsional)<input data-k="hint" value="${esc(f.hint||"")}" maxlength="120"></label></div>
   <div class="row" style="margin-top:8px;align-items:center;gap:12px;flex-wrap:wrap">
    <label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="required" style="width:auto" ${f.required?"checked":""} ${core(f.key)?"disabled":""}> Wajib diisi</label>
-   ${core(f.key)?'<span class="hint">Nama, NIM &amp; Username selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
+   ${core(f.key)?'<span class="hint">Nama, Password &amp; Username selalu wajib</span>':`<label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" data-k="locked" style="width:auto" ${f.locked?"checked":""}> Kunci (tidak bisa diedit mahasiswa)</label>
    <input data-k="value" value="${esc(f.value||"")}" placeholder="Isi tetap, mis. UIN Gusdur" maxlength="100" style="max-width:220px" ${f.locked?"":"disabled"}>`}
    <span style="margin-left:auto" class="row"><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:-1" ${i===0?"disabled":""}>↑</button><button type="button" class="btn secondary small" data-act="regMove" data-id="${i}:1" ${i===REG.fields.length-1?"disabled":""}>↓</button>${core(f.key)?"":`<button type="button" class="btn danger small" data-act="regDel" data-id="${i}">Hapus</button>`}</span>
   </div></div>`).join("");
  const list=REGL.slice(0,50).map(r=>`<tr><td>${fmtDate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.user)}</td><td>${esc(r.nim)}</td><td>${esc(r.campus)}</td><td>${esc(r.major)}</td><td>${esc(r.semester)}</td></tr>`).join("");
  $("#view").innerHTML=head+
  `<div class="box"><h3>Tautan &amp; QR untuk dibagikan</h3><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap"><div id="reg-qr"></div>
-  <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button></div>
-  <p class="hint">Tautan menuju <code>daftar.html</code> di folder yang sama dengan Content Manager. Pastikan file itu sudah diunggah.</p></div></div></div>
+  <div style="flex:1;min-width:220px"><input id="reg-link" readonly value="${esc(regUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn small" data-act="regCopy">Salin tautan</button><button class="btn secondary small" data-act="regQrDl">⬇ Unduh QR</button><button class="btn danger small" data-act="regCodeNew">♻ Ganti QR</button></div>
+  <p class="hint">Tautan menuju <code>daftar.html</code> di folder yang sama dengan Content Manager. Setelah QR diganti, QR dan tautan lama langsung tidak berlaku (akun yang sudah dibuat tidak terpengaruh).</p></div></div></div>
  <div class="box"><h3>Template formulir</h3><div class="form">
   <label style="display:flex;gap:8px;align-items:center"><input id="rg-open" type="checkbox" style="width:auto" ${REG.open?"checked":""}> Pendaftaran dibuka</label>
   <label>Judul<input id="rg-title" value="${esc(REG.title)}" maxlength="100"></label>
@@ -1040,10 +1017,10 @@ function vRegister(){
   <label>Pesan setelah berhasil daftar<textarea id="rg-done" rows="2" maxlength="400">${esc(REG.done)}</textarea></label>
   <div id="rg-fields">${rows}</div>
   <div class="row"><button class="btn secondary small" data-act="regAdd">＋ Tambah isian</button><button class="btn" data-act="regSave">Simpan template</button></div></div>
-  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dipilih mahasiswa sendiri (3–30 karakter, belum dipakai akun lain), password awal = NIM. NIM harus angka 6–20 digit dan hanya boleh mendaftar satu kali.</p></div>
+  <p class="hint">Template tersimpan di server dan langsung berlaku tanpa mengunggah file. Akun yang dibuat: jenis Student, masa berlaku 6 bulan, username dan password dibuat pendaftar sendiri (username 3–30 karakter dan belum dipakai; password 6–40 karakter tanpa spasi). Password tidak disimpan di daftar pendaftar.</p></div>
  <div class="box"><div class="boxhead"><h3>Pendaftar terbaru (${REGL.length})</h3><div class="row"><button class="btn secondary small" data-act="regReload">↻ Muat ulang</button></div></div>
   <div style="overflow:auto"><table><thead><tr><th>WAKTU</th><th>NAMA</th><th>USERNAME</th><th>NIM</th><th>KAMPUS</th><th>JURUSAN</th><th>SEMESTER</th></tr></thead><tbody>${list||'<tr><td colspan="7" class="empty">Belum ada pendaftar.</td></tr>'}</tbody></table></div></div>`;
- try{const cv=qrCanvas(regUrl(),"Lumina Platform",{t:"PENDAFTARAN UMUM",c:"#536075"});cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
+ try{const cv=qrCanvas(regUrl(),regLbl,regBan);cv.style.cssText="width:150px;border:1px solid #e3e8f0;border-radius:10px;display:block";$("#reg-qr").appendChild(cv);}catch(e){}
  const v=$("#view");
  v.oninput=v.onchange=e=>{
   const t=e.target,box=t.closest&&t.closest("[data-i]");
@@ -1072,7 +1049,8 @@ function vSettings(){
 /* ---------- BACKUP ---------- */
 function vBackup(){
  $("#view").innerHTML=title("BACKUP & PUBLIKASI","Backup & publikasi","Data tersimpan sebagai draf di browser ini. Unduh file data untuk mempublikasikan ke mahasiswa atau untuk cadangan.")+
- `<div class="box"><h3>1. Publikasikan ke mahasiswa</h3><p class="hint" style="font-size:13px">Unduh <code>lumina-data.json</code>, lalu unggah ke folder yang sama dengan <code>index.html</code> (timpa file lama). Mahasiswa selalu membaca file ini, sehingga semua skill, soal, pre-test, dan akun terbaru langsung tampil setelah file diunggah.</p><button class="btn" data-act="export">⬇ Unduh lumina-data.json</button></div>
+ `<div class="box"><h3>☁ Cadangkan spreadsheet sekarang</h3><p class="hint" style="font-size:13px">Membuat salinan seluruh Google Sheet (akun, hasil ujian, progres, latihan) ke folder <code>backup</code> di Drive admin. Backup otomatis berjalan tiap 2 minggu; salinan terbaru yang disimpan maksimal 10.</p><button class="btn" data-act="bkServer">Cadangkan sekarang</button> <span class="hint" id="bk-msg"></span></div>
+ <div class="box"><h3>1. Publikasikan ke mahasiswa</h3><p class="hint" style="font-size:13px">Unduh <code>lumina-data.json</code>, lalu unggah ke folder yang sama dengan <code>index.html</code> (timpa file lama). Mahasiswa selalu membaca file ini, sehingga semua skill, soal, pre-test, dan akun terbaru langsung tampil setelah file diunggah.</p><button class="btn" data-act="export">⬇ Unduh lumina-data.json</button></div>
  <div class="box"><h3>2. Pulihkan dari file</h3><p class="hint" style="font-size:13px">Ganti seluruh data draf di browser ini dengan isi file backup.</p><label class="btn secondary file-label" style="cursor:pointer">Pilih file backup (.json)<input id="imp" type="file" accept="application/json,.json" hidden></label></div>
  <div class="box"><h3>3. Ambil versi yang sudah dipublikasikan</h3><p class="hint" style="font-size:13px">Berguna jika Anda mengedit dari perangkat lain. Mengganti draf di browser ini dengan <code>lumina-data.json</code> yang ada di server.</p><button class="btn secondary" data-act="pull">Ambil dari server</button></div>
  <div class="box"><h3>4. Kembalikan konten contoh</h3><p class="hint" style="font-size:13px">Mengembalikan daftar skill, catatan materi, soal latihan, pre-test, dan tautan ke contoh awal. Akun dan pengaturan tidak berubah.</p><button class="btn danger" data-act="reset">Kembalikan ke contoh awal</button></div>
@@ -1231,8 +1209,10 @@ qDel(id){
   if(btn)btn.disabled=true;
   L.api("updateAccount",{user,active:true}).then(()=>loadTr()).then(()=>{toast("Akun tutor diaktifkan ✓");if(tab==="register"&&regSub==="tutor")vRegTutor();}).catch(e=>{if(btn)btn.disabled=false;alert(e.message);});
  },
+ bkServer(_id,b){if(b)b.disabled=true;const m=$("#bk-msg");if(m)m.textContent="Membuat salinan…";L.api("backup").then(j=>{if(m)m.textContent="Selesai: "+(j.name||"");toast("Backup dibuat ✓");}).catch(e=>{if(m)m.textContent="Gagal: "+(e.message||"");}).then(()=>{if(b)b.disabled=false;});},
+ regCodeNew(){if(!confirm("Ganti QR pendaftaran? QR dan tautan lama langsung tidak berlaku, dan QR yang sudah dicetak harus diganti."))return;L.api("regCodeNew").then(j=>{REGCODE=j.code||"";toast("QR baru dibuat ✓");vRegister();}).catch(e=>alert(e.message));},
  regCopy(){const u=regUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>{const i=$("#reg-link");i.select();toast("Tekan Ctrl+C untuk menyalin");});},
- regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),"Lumina Platform",{t:"PENDAFTARAN UMUM",c:"#536075"}).toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
+ regQrDl(){const a=document.createElement("a");a.href=qrCanvas(regUrl(),regLbl,regBan).toDataURL("image/png");a.download="qr-pendaftaran-lumina.png";document.body.appendChild(a);a.click();a.remove();},
  regMove(id){const [i,d]=id.split(":").map(Number),j=i+d;if(j<0||j>=REG.fields.length)return;const a=REG.fields;[a[i],a[j]]=[a[j],a[i]];vRegister();},
  regDel(i){const f=REG.fields[+i];if(!f||f.key==="name"||f.key==="nim"||f.key==="username")return;if(!confirm("Hapus isian \""+f.label+"\" dari formulir?"))return;REG.fields.splice(+i,1);vRegister();},
  regAdd(){if(REG.fields.length>=20){alert("Maksimal 20 isian.");return;}REG.fields.push({key:"x"+Math.random().toString(36).slice(2,8),label:"Isian baru",required:false,locked:false,value:"",hint:""});vRegister();},
@@ -1290,11 +1270,11 @@ qDel(id){
    $("#am-c").onclick=closeModal;
    if(!adm)qrPanel(user);
    if($("#am-del"))$("#am-del").onclick=()=>{
-    askText("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:",t=>{
-     if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
-     const b=$("#am-del");if(b)b.disabled=true;
-     L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{hideKb();toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();setTimeout(hideKb,150);}).catch(e=>{if(b)b.disabled=false;hideKb();alert(e.message);});
-    },a.user);
+    const t=prompt("Hapus permanen akun \""+a.name+"\"?\nKetik username persis ("+a.user+") untuk mengonfirmasi:");
+    if(t===null)return;
+    if(t.trim()!==a.user){alert("Username yang diketik tidak cocok. Akun tidak dihapus.");return;}
+    const b=$("#am-del");b.disabled=true;
+    L.api("deleteAccount",{user}).then(()=>{delete PFL[user];closeModal();return loadAcc();}).then(()=>{toast("Akun "+user+" dihapus ✓");if(tab==="accounts")vAccounts();}).catch(e=>{b.disabled=false;alert(e.message);});
    };
    if($("#am-re"))$("#am-re").onclick=()=>{const pr=A.accReactivate(user,$("#am-re"));if(pr)pr.then(ok=>{if(ok)closeModal();});};
    if(!adm)$("#am-type").onchange=()=>{const t=$("#am-type").value;$("#am-fv").checked=(t==="dummy");$("#am-exp").value=t==="dummy"?"":new Date(L.defaultExpiry(t)).toISOString().slice(0,10);};

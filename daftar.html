@@ -41,7 +41,7 @@ a.btn{display:block;text-decoration:none;text-align:center;border-radius:10px;pa
 <script>
 (function(){
 "use strict";
-var L=window.Lumina,card=document.getElementById("card"),cfg=null,cls=null,tut=null,QS=new URLSearchParams(location.search),KODE=(QS.get("k")||"").trim().toLowerCase(),TKODE=(QS.get("t")||"").trim().toLowerCase();
+var L=window.Lumina,card=document.getElementById("card"),cfg=null,cls=null,tut=null,QS=new URLSearchParams(location.search),KODE=(QS.get("k")||"").trim().toLowerCase(),TKODE=(QS.get("t")||"").trim().toLowerCase(),GKODE=(QS.get("g")||"").trim().toLowerCase();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 /* huruf awal setiap kata menjadi besar (saat mengetik); dirapikan penuh saat selesai mengisi */
 function capInitials(s){return s.replace(/(^|[\s\-.])([a-zà-ɏ])/g,function(m,a,b){return a+b.toUpperCase();});}
@@ -51,8 +51,8 @@ function render(){
  var h='<h1>'+esc(cfg.title)+'</h1>'+(cls?'<div class="cls">🎓 Kelas: <b>'+esc(cls.name)+'</b><br>Tutor: <b>'+esc(cls.tutorName)+'</b></div>':(tut?'<div class="cls">🎓 Tutor: <b>'+esc(tut.name)+'</b></div>':''))+'<p class="intro">'+esc(cfg.intro)+'</p><div class="err" id="err" role="alert"></div><form id="f" autocomplete="off" novalidate>'+(tut?'<label for="f-class"><span>Kelas <span class="req">*</span></span><select id="f-class"><option value="">Pilih kelas…</option>'+tut.classes.map(function(c){return '<option value="'+esc(c.code)+'">'+esc(c.name)+'</option>';}).join('')+'</select></label>':'');
  cfg.fields.forEach(function(f){
   var id="f-"+f.key,lab=esc(f.label)+(f.required?' <span class="req">*</span>':' <span class="opt">(opsional)</span>');
-  var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' inputmode="numeric" pattern="[0-9]*" maxlength="20"':(f.key==="username"?' autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"')));
-  h+='<label for="'+id+'"><span>'+lab+'</span><input id="'+id+'" data-k="'+esc(f.key)+'"'+attr+'>'+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+(f.key==="username"?'<span class="uc" id="uc" aria-live="polite"></span>':'')+'</label>';
+  var attr=f.locked?' readonly tabindex="-1" value="'+esc(f.value)+'"':(f.key==="nim"?' type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="6" maxlength="40"':(f.key==="username"?' autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30"':(f.key==="name"?' autocapitalize="words" maxlength="100"':' maxlength="100"')));
+  h+='<label for="'+id+'"><span>'+lab+'</span><input id="'+id+'" data-k="'+esc(f.key)+'"'+attr+'>'+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+(f.key==="username"?'<span class="uc" id="uc" aria-live="polite"></span>':'')+(f.key==="nim"?'<span class="hint"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600;cursor:pointer"><input type="checkbox" id="pw-show" style="width:auto"> Tampilkan password</label></span>':'')+'</label>';
  });
  h+='<div class="hp" aria-hidden="true"><label>Website<input id="hp" tabindex="-1" autocomplete="off"></label></div><button type="submit" id="go">Daftar</button></form>';
  card.innerHTML=h;
@@ -61,8 +61,8 @@ function render(){
   name.addEventListener("input",function(){var v=capInitials(name.value);if(v!==name.value){var p=name.selectionStart;name.value=v;try{name.setSelectionRange(p,p);}catch(e){}}});
   name.addEventListener("blur",function(){name.value=titleCase(name.value);});
  }
- var nim=document.getElementById("f-nim");
- if(nim)nim.addEventListener("input",function(){var v=nim.value.replace(/\D/g,"");if(v!==nim.value)nim.value=v;});
+ var pws=document.getElementById("pw-show"),pwi=document.getElementById("f-nim");
+ if(pws&&pwi)pws.addEventListener("change",function(){pwi.type=pws.checked?"text":"password";});
  var un=document.getElementById("f-username");
  if(un)un.addEventListener("input",function(){var v=un.value.replace(/\s/g,"");if(v!==un.value)un.value=v;unCheck(v);});
  document.getElementById("f").addEventListener("submit",submit);
@@ -89,7 +89,7 @@ function submit(ev){
  ev.preventDefault();showErr("");
  var f={},missing="";
  cfg.fields.forEach(function(fl){
-  var el=document.getElementById("f-"+fl.key),v=(el.value||"").replace(/\s+/g," ").trim();
+  var el=document.getElementById("f-"+fl.key),v=fl.key==="nim"?(el.value||""):(el.value||"").replace(/\s+/g," ").trim();
   if(fl.key==="name"){v=titleCase(v);el.value=v;}
   if(fl.required&&!v&&!missing)missing=fl.label+" wajib diisi.";
   f[fl.key]=v;
@@ -97,15 +97,16 @@ function submit(ev){
  var sel=document.getElementById('f-class'),kk=KODE;
  if(tut){kk=sel?sel.value:'';if(!kk)return showErr('Pilih kelas Anda.');}
  if(missing)return showErr(missing);
- if(!/^\d{6,20}$/.test(f.nim||""))return showErr("NIM harus berupa angka 6–20 digit, tanpa spasi.");
+ if((f.nim||"").length<6||(f.nim||"").length>40)return showErr("Password minimal 6 karakter (maksimal 40).");
+ if(/\s/.test(f.nim||""))return showErr("Password tidak boleh mengandung spasi.");
  if(!UNRE.test(f.username||""))return showErr("Username 3–30 karakter: huruf, angka, titik, garis bawah, atau strip (tanpa spasi).");
  if(unOk===false)return showErr("Username sudah dipakai. Pilih username lain.");
  var btn=document.getElementById("go");btn.disabled=true;btn.textContent="Mendaftarkan…";
- L.api("register",{f:f,k:kk,t:TKODE,hp:document.getElementById("hp").value}).then(function(j){
-  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.username)+'</b><br>'+(j.cls?'Kelas: <b>'+esc(j.cls.name)+'</b> (Tutor: '+esc(j.cls.tutorName)+')<br>':'')+'Password awal: <b>'+esc(f.nim)+'</b> (sama dengan NIM)</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
+ L.api("register",{f:f,k:kk,t:TKODE,g:GKODE,hp:document.getElementById("hp").value}).then(function(j){
+  card.innerHTML='<div class="ok"><div class="big">✅</div><h1>Pendaftaran berhasil</h1><div class="cred">Nama: <b>'+esc(j.name||f.name)+'</b><br>Username: <b>'+esc(j.user||f.username)+'</b><br>'+(j.cls?'Kelas: <b>'+esc(j.cls.name)+'</b> (Tutor: '+esc(j.cls.tutorName)+')<br>':'')+'Password: sesuai yang Anda buat (simpan baik-baik).</div><p class="intro" style="margin:0">'+esc(j.done||cfg.done)+'</p><a class="btn" href="index.html">Masuk ke Lumina →</a></div>';
  }).catch(function(e){btn.disabled=false;btn.textContent="Daftar";showErr(e.message||"Pendaftaran gagal. Coba lagi.");});
 }
-L.api("regGetConfig",TKODE?{t:TKODE}:(KODE?{k:KODE}:{})).then(function(j){if(TKODE){if(j.badClass||!j.tutor){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan pendaftaran ini tidak valid atau tutor tidak aktif. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}if(!j.tutor.classes.length){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Belum ada kelas yang dibuka oleh tutor ini. Hubungi tutor Anda.</div>';return;}tut=j.tutor;}if(KODE&&!TKODE&&(j.badClass||!j.cls)){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan kelas ini tidak valid atau pendaftaran kelas sudah ditutup. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}cfg=j.config;cls=j.cls||null;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
+L.api("regGetConfig",TKODE?{t:TKODE}:(KODE?{k:KODE}:{g:GKODE})).then(function(j){if(j.badCode){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">QR pendaftaran ini sudah tidak berlaku. Minta QR terbaru kepada admin atau tutor Anda.</div>';return;}if(TKODE){if(j.badClass||!j.tutor){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan pendaftaran ini tidak valid atau tutor tidak aktif. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}if(!j.tutor.classes.length){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Belum ada kelas yang dibuka oleh tutor ini. Hubungi tutor Anda.</div>';return;}tut=j.tutor;}if(KODE&&!TKODE&&(j.badClass||!j.cls)){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">Tautan kelas ini tidak valid atau pendaftaran kelas sudah ditutup. Hubungi tutor Anda untuk tautan terbaru.</div>';return;}cfg=j.config;cls=j.cls||null;render();}).catch(function(e){card.innerHTML='<h1>Pendaftaran</h1><div class="err" style="display:block">'+esc(e.message||"Formulir tidak dapat dimuat.")+'</div>';});
 })();
 </script>
 </body>
