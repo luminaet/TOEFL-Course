@@ -43,9 +43,12 @@ function bind(){if(bound)return;bound=true;
  window.addEventListener("blur",function(){setTimeout(function(){if(st.on&&!document.hasFocus()&&!(document.activeElement&&document.activeElement.tagName==="IFRAME"))leave("tab");},50);});
  window.addEventListener("beforeprint",function(){leave("tab");});
  window.addEventListener("resize",function(){if(st.on)wm();});}
-function start(o){o=o||{};if(o.skip||st.on)return;var s=sess();
- var dbg=/[?&]lgdebug/.test(location.search);
- if(s&&s.role==="admin"&&!dbg)return;
+var why="belum dipanggil";
+function start(o){o=o||{};if(st.on)return;var s=sess();
+ var dbg=/[?&#](lgdebug|guard=1)/.test(location.href);
+ if(o.skip&&!dbg){why="dilewati (pratinjau)";return;}
+ if(s&&s.role==="admin"&&!dbg){why="akun admin dikecualikan (tambahkan ?lgdebug di alamat untuk mencoba)";return;}
+ why="aktif";
  css();bind();st.key=o.key||"x";st.name=String(o.name||(s&&s.name)||(s&&s.user)||"");st.max=Number(o.maxLeave)||0;st.onLimit=o.onLimit||null;
  try{st.n=Number(sessionStorage.getItem("lg:"+st.key))||0;}catch(e){st.n=0;}
  st.on=true;st.lock=Date.now();document.body.classList.add("lg-on");wm();if(dbg)toast("Guard AKTIF — nama watermark: "+(st.name||"(kosong)"));}
@@ -60,6 +63,6 @@ function watch(sels,o){o=o||{};var els=sels.map(function(q){return document.quer
 function hook(){var L=window.Lumina;if(!L||!L.api||L.api.__lg)return;var o=L.api;
  L.api=function(a,p){if((a==="gradeExam"||a==="exSubmit")&&p&&typeof p==="object")p.leaves=st.n;return o.apply(this,arguments);};L.api.__lg=1;}
 hook();window.addEventListener("load",hook);
-window.LuminaGuard={start:start,stop:stop,watch:watch,leaves:function(){return st.n;},reset:reset,active:function(){return st.on;}};
+window.LuminaGuard={start:start,stop:stop,watch:watch,leaves:function(){return st.n;},reset:reset,active:function(){return st.on;},why:function(){return why;}};
 if(document.readyState!=="loading")setTimeout(function(){},0);
 })();
