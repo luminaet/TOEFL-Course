@@ -563,13 +563,16 @@ function vPracticeManage(){
 
 /* ---------- PRE-TEST ---------- */
 function vPretest(){
- const chips=L.LEVELS.map(l=>`<button class="chip ${l===ptLevel?"active":""}" data-act="ptLvl" data-id="${l}">${LV[l]} (${D.pretest[l].questions.length})</button>`).join("");
- let h=title("PRE-TEST","Pre-Test TOEFL","Tiga tingkat latihan: Mudah, Sedang, Sulit. Mahasiswa memilih tingkat di menu Pre-Test; urutan soal diacak.")+`<div class="chips">${chips}</div>`;
- if(!qEdit)h+=`<div class="box"><h3>Durasi — ${LV[ptLevel]}</h3><div class="row"><input id="pt-min" type="number" min="1" max="240" value="${D.pretest[ptLevel].minutes}" style="width:110px;border:1px solid var(--line);border-radius:9px;padding:9px 10px"> <span class="hint">menit (tersimpan otomatis)</span></div></div>`;
- h+=qBlock(D.pretest[ptLevel].questions);
- $("#view").innerHTML=h;
- const pm=$("#pt-min");if(pm)pm.onchange=()=>{D.pretest[ptLevel].minutes=Math.min(240,Math.max(1,Math.round(Number(pm.value))||15));commit("Durasi tersimpan");};
+ /* Editor Pre-Test lengkap (3 level × 3 sesi × part, pengaturan, suara, publikasi) = halaman Exam Manager,
+    ditampilkan di sini. Login admin dipakai bersama (sessionStorage satu tab). */
+ $("#view").innerHTML=title("PRE-TEST","Pre-Test TOEFL","Easy, Medium, Hard — tiap level punya sesi Listening (Part A, B, C), Structure & Written Expression (Part A, B), dan Reading. Setiap part punya kolom naskah dan petunjuk format sendiri.")+
+  `<div class="row" style="margin-bottom:10px"><a class="btn secondary small" href="exam-manager.html" target="_blank" rel="noopener">Buka di halaman penuh ↗</a><span class="hint">Jika kotak di bawah kosong atau minta login ulang, muat ulang halaman ini.</span></div>
+   <iframe id="pt-frame" src="exam-manager.html?embed=1&v=${Date.now()}" title="Exam Manager" style="width:100%;height:900px;border:0;display:block;background:transparent"></iframe>`;
 }
+if(!window.__ptHeight){window.__ptHeight=1;addEventListener("message",e=>{
+ if(e.origin!==location.origin||!e.data||typeof e.data.luminaExamH!=="number")return;
+ const f=document.getElementById("pt-frame");if(f)f.style.height=Math.max(500,Math.ceil(e.data.luminaExamH)+8)+"px";
+});}
 
 /* ---------- AKUN ---------- */
 const TL=k=>(L.TYPES[k]||{label:k}).label;

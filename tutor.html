@@ -390,73 +390,181 @@ function vReport(){
 let EXL=null,exErr="",exEd=null,DRV=null,drvErr="",audioCtl=null;
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
 const SAMPLES={
- listening:"### Contoh unit\nWoman: Have you finished the report?\nMan: Almost. I still need to check the figures.\nPause: 2\nNarrator: What does the man mean?\nPause: 4\nQ: What does the man imply about the report?\nA) It has been submitted.\nB) It needs a final check.\nC) It was lost.\nD) It is too long.\nAnswer: B\nTopic: Short conversation\nExplain: Ia masih perlu memeriksa angka.",
- swo:"Q: The committee _____ the decision yesterday.\nA) make\nB) makes\nC) made\nD) making\nAnswer: C\nTopic: Verb tense\nExplain: 'yesterday' butuh past tense.\n\nQ: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.\nAnswer: B\nTopic: Adverbs\nExplain: Seharusnya carefully (adverb).",
- reading:"### Judul bacaan\nPassage: Paragraf pertama...\n\nParagraf kedua...\n\nQ: What is the main idea of the passage?\nA) ...\nB) ...\nC) ...\nD) ...\nAnswer: B\nTopic: Main idea\nExplain: ..."
+ short:"### Contoh unit\nWoman: Have you finished the report?\nMan: Almost. I still need to check the figures.\nPause: 2\nNarrator: What does the man mean?\nPause: 4\nQ: What does the man imply about the report?\nA) It has been submitted.\nB) It needs a final check.\nC) It was lost.\nD) It is too long.\nAnswer: B\nTopic: Short conversation\nExplain: Ia masih perlu memeriksa angka.",
+ conversation:"### Study group\nNarrator: Listen to a conversation between two students.\nWoman: Are you coming to the study group tonight?\nMan: I wish I could, but I have a shift until nine.\nWoman: We could meet again on Saturday.\nMan: Saturday would be perfect.\nPause: 3\nQ: What are the speakers mainly discussing?\nA) A work schedule\nB) A study group meeting\nC) A library rule\nD) A class assignment\nAnswer: B\nTopic: Main idea\n\nQ: Why can't the man come tonight?\nA) He is ill.\nB) He has to work.\nC) He lost his notes.\nD) He has another class.\nAnswer: B\nTopic: Detail",
+ talk:"### Urban trees\nNarrator: Listen to part of a talk in a biology class.\nWoman: Today we will look at how urban trees reduce heat in cities. Leaves provide shade, and they also release water vapor that cools the air.\nPause: 3\nQ: What is the main topic of the talk?\nA) Rainwater management\nB) How trees cool cities\nC) The history of parks\nD) Building materials\nAnswer: B\nTopic: Main idea\n\nQ: According to the speaker, what do leaves release?\nA) Oxygen only\nB) Heat\nC) Water vapor\nD) Dust\nAnswer: C\nTopic: Detail",
+ structure:"Q: The committee _____ the decision yesterday.\nA) make\nB) makes\nC) made\nD) making\nAnswer: C\nTopic: Verb tense\nExplain: 'yesterday' butuh past tense.",
+ error:"Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.\nAnswer: B\nTopic: Adverbs\nExplain: Seharusnya carefully (adverb).",
+ passage:"### Judul bacaan\nPassage: Paragraf pertama...\n\nParagraf kedua...\n\nQ: What is the main idea of the passage?\nA) ...\nB) ...\nC) ...\nD) ...\nAnswer: B\nTopic: Main idea\nExplain: ..."
 };
-const FORMAT={
-  listening:`### Judul unit (tidak tampil ke mahasiswa)
- Audio: https://link-audio.mp3        ← OPSIONAL. Jika diisi, file audio dipakai.
- Woman: Have you finished the report?  ← Jika Audio kosong, baris Narrator/Woman/Man
- Man: Almost. I need to check the data.   dibacakan oleh suara sistem.
- Pause: 3                              ← JEDA 3 detik (boleh desimal, mis. Pause: 1.5)
- Narrator: What does the man mean?
- Pause: 5                              ← waktu menjawab 5 detik sebelum unit berikutnya
- Q: What does the man imply?
- A) It is finished.
- B) It needs a final check.
- C) It was lost.
- D) It is too long.
- Answer: B
- Topic: Short conversation
- Explain: (opsional, tidak ditampilkan ke mahasiswa)
- ScriptNote: (opsional) catatan script untuk Anda, tidak tampil ke mahasiswa — tulis di bawah script, di luar blok soal`,
-  listeningNoQ:`### Judul unit (tidak tampil ke mahasiswa)
- Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
- Woman: Have you finished the report?
- Man: Almost. I need to check the data.
- Pause: 2
- Narrator: What does the man imply about the report?
- Pause: 5
- A) It has already been submitted.
- B) It needs a final check.
- C) It was lost.
- D) It is too long.
- Answer: B
- Topic: Short conversation
- 
- (Untuk unit dengan beberapa soal, taruh semua script dulu, lalu tulis
-  A) B) C) D) Answer: untuk soal 1, lanjut A) B) C) D) Answer: untuk soal 2, dst.)`,
-  swo:`Part A (Structure) — satu soal per blok, pisahkan dengan baris kosong:
- Q: The committee _____ the decision yesterday.
- A) make
- B) makes
- C) made
- D) making
- Answer: C
- Topic: Verb tense
- 
- Part B (Written Expression) — tandai 4 bagian bergaris bawah dengan __kata__, pilihan A–D dibuat otomatis:
- Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.
- Answer: B
- Topic: Adverbs`,
-  reading:`### Judul bacaan
- Passage: Paragraf pertama...
- 
- Paragraf kedua (baris kosong = paragraf baru)...
- 
- (Tebal: **kata** · Miring: *kata* — mis. untuk soal sinonim: The word *intercepted* ...)
- Q: What is the main idea of the passage?
- A) ...
- B) ...
- C) ...
- D) ...
- Answer: B
- Topic: Main idea
- 
- Q: Soal kedua untuk bacaan yang sama...
- (dst. — biasanya 10 soal per bacaan, 5 bacaan)`
- };
+const PF={
+ short:{
+  q:`PART A — SHORT CONVERSATION (satu percakapan pendek = satu pertanyaan)
+### Judul unit (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika diisi, file audio dipakai.
+Woman: Have you finished the report?  ← Jika Audio kosong, baris Narrator/Woman/Man
+Man: Almost. I need to check the data.   dibacakan oleh suara sistem.
+Pause: 3                              ← JEDA 3 detik (boleh desimal, mis. Pause: 1.5)
+Narrator: What does the man mean?
+Pause: 5                              ← waktu menjawab 5 detik sebelum unit berikutnya
+Q: What does the man imply?
+A) It is finished.
+B) It needs a final check.
+C) It was lost.
+D) It is too long.
+Answer: B
+Topic: Short conversation
+Explain: (opsional, tidak ditampilkan ke mahasiswa)
+ScriptNote: (opsional) catatan script, tidak tampil ke mahasiswa — tulis di bawah script, di luar blok soal`,
+  noq:`PART A — SHORT CONVERSATION (mode Medium/Hard: tanpa baris Q:)
+### Judul unit (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
+Woman: Have you finished the report?
+Man: Almost. I need to check the data.
+Pause: 2
+Narrator: What does the man imply about the report?
+Pause: 5
+A) It has already been submitted.
+B) It needs a final check.
+C) It was lost.
+D) It is too long.
+Answer: B
+Topic: Short conversation`},
+ conversation:{
+  q:`PART B — LONGER CONVERSATION (satu percakapan, beberapa pertanyaan)
+Taruh SELURUH script dulu, lalu tulis tiap soal sebagai blok Q: … A) … Answer:
+### Judul percakapan (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
+Narrator: Questions 31 to 34. Listen to a conversation between two students.
+Woman: Are you coming to the study group tonight?
+Man: I wish I could, but I have a shift until nine.
+Woman: We could meet again on Saturday.
+Man: Saturday would be perfect.
+Pause: 3
+Q: What are the speakers mainly discussing?
+A) A work schedule
+B) A study group meeting
+C) A library rule
+D) A class assignment
+Answer: B
+Topic: Main idea
+Explain: (opsional)
+
+Q: Why can't the man come tonight?
+A) He is ill.
+B) He has to work.
+C) He lost his notes.
+D) He has another class.
+Answer: B
+Topic: Detail`,
+  noq:`PART B — LONGER CONVERSATION (mode Medium/Hard: tanpa baris Q:)
+Taruh seluruh script dulu, lalu A) B) C) D) Answer: untuk soal 1,
+lanjut A) B) C) D) Answer: untuk soal 2, dst. Soal baru dimulai setiap A) muncul lagi.
+### Judul percakapan
+Audio: https://link-audio.mp3        ← OPSIONAL
+Woman: Are you coming to the study group tonight?
+Man: I wish I could, but I have a shift until nine.
+Pause: 3
+Narrator: What are the speakers mainly discussing?
+Pause: 5
+A) A work schedule
+B) A study group meeting
+C) A library rule
+D) A class assignment
+Answer: B
+Topic: Main idea
+Narrator: Why can't the man come tonight?
+Pause: 5
+A) He is ill.
+B) He has to work.
+C) He lost his notes.
+D) He has another class.
+Answer: B
+Topic: Detail`},
+ talk:{
+  q:`PART C — TALK (pidato/ceramah/pengumuman, beberapa pertanyaan)
+Satu pembicara; pakai Narrator untuk pembuka (atau Man:/Woman: sebagai pembicara)
+### Judul talk (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
+Narrator: Questions 39 to 42. Listen to part of a talk in a biology class.
+Woman: Today we will look at how urban trees reduce heat in cities. Leaves provide shade, and they also release water vapor that cools the air.
+Pause: 3
+Q: What is the main topic of the talk?
+A) Rainwater management
+B) How trees cool cities
+C) The history of parks
+D) Building materials
+Answer: B
+Topic: Main idea
+Explain: (opsional)
+
+Q: According to the speaker, what do leaves release?
+A) Oxygen only
+B) Heat
+C) Water vapor
+D) Dust
+Answer: C
+Topic: Detail`,
+  noq:`PART C — TALK (mode Medium/Hard: tanpa baris Q:)
+Taruh seluruh script dulu, lalu A) B) C) D) Answer: untuk tiap soal.
+### Judul talk
+Audio: https://link-audio.mp3        ← OPSIONAL
+Narrator: Listen to part of a talk in a biology class.
+Woman: Today we will look at how urban trees reduce heat in cities. Leaves provide shade, and they also release water vapor that cools the air.
+Pause: 3
+Narrator: What is the main topic of the talk?
+Pause: 5
+A) Rainwater management
+B) How trees cool cities
+C) The history of parks
+D) Building materials
+Answer: B
+Topic: Main idea
+Narrator: According to the speaker, what do leaves release?
+Pause: 5
+A) Oxygen only
+B) Heat
+C) Water vapor
+D) Dust
+Answer: C
+Topic: Detail`},
+ structure:{q:`PART A (STRUCTURE) — satu soal per blok, pisahkan dengan baris kosong
+Q: The committee _____ the decision yesterday.
+A) make
+B) makes
+C) made
+D) making
+Answer: C
+Topic: Verb tense
+Explain: (opsional, tidak tampil ke mahasiswa)`},
+ error:{q:`PART B (WRITTEN EXPRESSION) — tandai 4 bagian bergaris bawah dengan __kata__
+Pilihan A–D dibuat otomatis dari 4 bagian bertanda itu (urut A, B, C, D).
+Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.
+Answer: B
+Topic: Adverbs
+Explain: (opsional) Seharusnya "carefully".`},
+ passage:{q:`READING — satu bacaan, biasanya 10 soal per bacaan (5 bacaan)
+### Judul bacaan
+Passage: Paragraf pertama...
+
+Paragraf kedua (baris kosong = paragraf baru)...
+
+(Tebal: **kata** · Miring: *kata* — mis. untuk soal sinonim: The word *intercepted* ...)
+Q: What is the main idea of the passage?
+A) ...
+B) ...
+C) ...
+D) ...
+Answer: B
+Topic: Main idea
+Explain: (opsional)
+
+Q: Soal kedua untuk bacaan yang sama...
+(dst.)`}
+};
+const pfText=(t,noQ)=>{const f=PF[t]||PF.passage;return(noQ&&f.noq)?f.noq:f.q;};
+const PT_OPT={listening:[["short","Part A — Short conversation"],["conversation","Part B — Longer conversation"],["talk","Part C — Talk"]],swo:[["structure","Part A — Structure"],["error","Part B — Written Expression"]],reading:[["passage","Reading — bacaan"]]};
+const guessPt=(sec,units)=>{units=units||[];if(sec==="reading")return"passage";if(sec==="swo")return units.some(u=>u.questions.some(q=>/__.+?__/.test(q.q||"")))?"error":"structure";const m=units.reduce((n,u)=>Math.max(n,u.questions.length),0);return m>1?"conversation":"short";};
 const stopTest=()=>{if(audioCtl){audioCtl.stop();audioCtl=null;}if(window.speechSynthesis)speechSynthesis.cancel();};
 const exUrl=id=>new URL("latihan.html?e="+encodeURIComponent(id),location.href).href;
 const exBan={t:"LATIHAN TUTOR",c:"#16866b"};
@@ -474,26 +582,28 @@ function vEx(){
 function readEd(){
  const g=id=>document.getElementById(id);if(!g("ex-title"))return;
  exEd.title=g("ex-title").value;exEd.minutes=Math.max(0,Math.min(180,Math.round(Number(g("ex-min").value))||0));
- exEd.directions=g("ex-dir").value;exEd.text=g("ex-txt").value;
+ exEd.directions=g("ex-dir").value;if(g("ex-pt"))exEd.ptype=g("ex-pt").value;exEd.text=g("ex-txt").value;
  if(g("ex-plays")){const p=Math.round(Number(g("ex-plays").value));exEd.plays=isNaN(p)?2:Math.max(0,Math.min(10,p));}
  if(g("ex-noq"))exEd.noQ=g("ex-noq").checked;
 }
 function vExEdit(){
- const e=exEd,lis=e.section==="listening",fmtKey=lis&&e.noQ?"listeningNoQ":e.section;
+ const e=exEd,lis=e.section==="listening",ptOpts=PT_OPT[e.section],pt=ptOpts.some(o=>o[0]===e.ptype)?e.ptype:ptOpts[0][0];
  $("#view").innerHTML=title("BUAT SOAL",e.id?"Ubah latihan":"Latihan baru","Tulis soal dengan format di bawah. Kunci jawaban dan penjelasan hanya terlihat oleh Anda.")+
  `<div class="box"><div class="form">
   <div class="grid2"><label>Judul latihan<input id="ex-title" maxlength="80" value="${esc(e.title)}" placeholder="mis. Listening Harian 3"></label>
   <label>Bagian soal<select id="ex-sec">${Object.keys(SEC_N).map(k=>`<option value="${k}" ${k===e.section?"selected":""}>${SEC_N[k]}</option>`).join("")}</select></label></div>
+  <label>Jenis part (menentukan contoh &amp; petunjuk format)<select id="ex-pt">${ptOpts.map(o=>`<option value="${o[0]}" ${o[0]===pt?"selected":""}>${o[1]}</option>`).join("")}</select></label>
   <div class="grid2"><label>Durasi pengerjaan (menit, 0 = tanpa batas)<input id="ex-min" type="number" min="0" max="180" value="${e.minutes}"></label>
   ${lis?`<label>Batas putar audio per unit (0 = tanpa batas)<input id="ex-plays" type="number" min="0" max="10" value="${e.plays}"></label>`:"<div></div>"}</div>
   ${lis?`<label style="flex-direction:row;display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="ex-noq" ${e.noQ?"checked":""}> Tanpa baris Q: (pertanyaan hanya dibacakan Narrator, mahasiswa melihat pilihan A–D saja)</label>`:""}
   <label>Petunjuk untuk mahasiswa (tampil sebelum mulai)<textarea id="ex-dir" rows="3">${esc(e.directions)}</textarea></label></div></div>
- <details class="box" open><summary style="cursor:pointer;font-weight:700">Petunjuk format penulisan soal — ${esc(SEC_N[e.section])}</summary><pre>${esc(FORMAT[fmtKey])}</pre>
+ <details class="box" open><summary style="cursor:pointer;font-weight:700">Petunjuk format penulisan soal — ${esc((ptOpts.find(o=>o[0]===pt)||[0,SEC_N[e.section]])[1])}</summary><pre>${esc(pfText(pt,lis&&e.noQ))}</pre>
   <p class="hint">Gunakan <code>### Judul</code> untuk memisahkan unit (satu percakapan/pidato/bacaan dengan beberapa soal). Tanpa <code>###</code>, setiap blok soal dianggap satu unit. Soal diberi nomor otomatis. Tebal: <code>**kata**</code>, miring: <code>*kata*</code>.${lis?" Pembicara yang dikenali: <b>Narrator</b>, <b>Woman</b>, <b>Man</b>. Jika baris <code>Audio:</code> diisi, file audio dipakai; jika kosong, script dibacakan suara sistem.":""}</p></details>
  <div class="box"><h3>Naskah soal</h3><div class="row" style="margin-bottom:6px"><button type="button" class="btn secondary small" data-act="exB"><b>B</b> Tebal</button><button type="button" class="btn secondary small" data-act="exI"><i>I</i> Miring</button>${lis?'<button type="button" class="btn secondary small" data-act="exPause">⏸ Sisipkan jeda…</button>':""}<button type="button" class="btn secondary small" data-act="exSample">Isi contoh format</button></div>
   <div class="form"><textarea class="code" id="ex-txt" spellcheck="false" placeholder="Tulis atau tempel soal di sini…">${esc(e.text)}</textarea></div>
   <div class="row" style="margin-top:10px"><button class="btn" data-act="exSave">Simpan latihan</button><button class="btn secondary" data-act="exCheck">Cek soal</button>${lis?'<button class="btn secondary" data-act="exTest">▶ Tes unit pertama</button><button class="btn secondary small" data-act="exStop">■ Stop</button>':""}<button class="btn secondary" data-act="exCancel">Batal</button></div></div>`;
- $("#ex-sec").onchange=ev=>{const old=exEd.section;readEd();if(!exEd.directions.trim()||exEd.directions.trim()===(X.SEC_DIR[old]||"").trim())exEd.directions=X.SEC_DIR[ev.target.value];exEd.section=ev.target.value;vExEdit();};
+ $("#ex-sec").onchange=ev=>{const old=exEd.section;readEd();if(!exEd.directions.trim()||exEd.directions.trim()===(X.SEC_DIR[old]||"").trim())exEd.directions=X.SEC_DIR[ev.target.value];exEd.section=ev.target.value;exEd.ptype=PT_OPT[exEd.section][0][0];vExEdit();};
+ const ptS=$("#ex-pt");if(ptS)ptS.onchange=()=>{readEd();vExEdit();};
  const nq=$("#ex-noq");if(nq)nq.onchange=()=>{readEd();vExEdit();};
  const t=$("#ex-txt");t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight+4,Math.round(innerHeight*0.7))+"px";});t.dispatchEvent(new Event("input"));
 }
@@ -549,10 +659,10 @@ const A={
   async stRe(id){if(!confirm("Aktifkan kembali akun ini? Masa aktif tidak berubah."))return;try{await L.api("tutorUnfreeze",{user:id});await loadLite();toast("Akun diaktifkan kembali ✓");render();}catch(x){alert(x.message);}},
   closeM(){closeModal();},
   exReload(){EXL=null;exErr="";vEx();},
-  exNew(){exEd={id:"",title:"",section:"listening",minutes:10,plays:2,noQ:false,directions:X.SEC_DIR.listening,text:""};vEx();},
-  async exEdit(id){try{const g=await L.api("exGet",{id}),e=g.ex;exEd={id:e.id,title:e.title,section:e.section,minutes:e.minutes,plays:e.plays==null?2:e.plays,noQ:!!e.noQ,directions:e.directions||X.SEC_DIR[e.section],text:X.serializeUnits(e.units)};vEx();}catch(x){alert(x.message);}},
+  exNew(){exEd={id:"",title:"",section:"listening",ptype:"short",minutes:10,plays:2,noQ:false,directions:X.SEC_DIR.listening,text:""};vEx();},
+  async exEdit(id){try{const g=await L.api("exGet",{id}),e=g.ex;exEd={id:e.id,title:e.title,section:e.section,ptype:guessPt(e.section,e.units),minutes:e.minutes,plays:e.plays==null?2:e.plays,noQ:!!e.noQ,directions:e.directions||X.SEC_DIR[e.section],text:X.serializeUnits(e.units)};vEx();}catch(x){alert(x.message);}},
   exCancel(){if(exEd){readEd();if(exEd.text.trim()&&!confirm("Keluar tanpa menyimpan?"))return;}exEd=null;vEx();},
-  exSample(){readEd();if(exEd.text.trim()&&!confirm("Isi naskah akan diganti contoh. Lanjutkan?"))return;exEd.text=SAMPLES[exEd.section];vExEdit();},
+  exSample(){readEd();if(exEd.text.trim()&&!confirm("Isi naskah akan diganti contoh. Lanjutkan?"))return;exEd.text=SAMPLES[exEd.ptype]||SAMPLES.short;vExEdit();},
   exB(){wrapSel("**");},exI(){wrapSel("*");},
   exPause(){const v=prompt("Jeda berapa detik? (0.5 – 120)","3");if(v===null)return;const n=Math.min(120,Math.max(0.5,parseFloat(String(v).replace(",","."))||0));if(!n){alert("Masukkan angka detik, mis. 3");return;}const t=$("#ex-txt"),p=t.selectionStart,ls=t.value.lastIndexOf("\n",p-1)+1,ins="Pause: "+n+"\n";t.value=t.value.slice(0,ls)+ins+t.value.slice(ls);t.focus();t.setSelectionRange(ls+ins.length,ls+ins.length);},
   exCheck(){const r=exParse(),n=r.units.reduce((a,u)=>a+u.questions.length,0);if(r.errors.length)alert("Ada yang perlu diperbaiki:\n\n"+r.errors.join("\n"));else toast("Soal valid: "+r.units.length+" unit, "+n+" soal ✓");},

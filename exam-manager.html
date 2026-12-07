@@ -44,6 +44,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
 .boot i{width:40px;height:40px;border-radius:50%;border:4px solid #98a1b133;border-top-color:var(--red);animation:bspin .9s linear infinite}
 @keyframes bspin{to{transform:rotate(360deg)}}
 #login:not(.hidden)~#boot,#app:not(.hidden)~#boot{display:none}
+html.embed .hero,html.embed #logout{display:none!important}html.embed body{padding-bottom:0;background:transparent}html.embed .wrap{margin:0 auto;padding:0;max-width:none}html.embed .panel{border-radius:12px}
 </style>
 </head>
 <body>
@@ -57,15 +58,20 @@ details summary{cursor:pointer;font-weight:700;font-size:13px}
 </div>
 <div id="modal" class="modal hidden"></div><div id="toast"></div>
 
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
 <script src="lumina-core.js"></script>
 <script src="lumina-exam.js"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
-let D=null,tab="soal",lvl="easy",sec="listening",audioCtl=null;
+let D=null,tab="soal",lvl="easy",sec="listening",pIdx=0,audioCtl=null;
+const EMBED=/[?&]embed=1/.test(location.search);
+const VH=()=>EMBED&&window.parent!==window?Math.max(420,parent.innerHeight):innerHeight;
 const LV={easy:"Easy",medium:"Medium",hard:"Hard"};
 const TABS=[["soal","📝 Soal per level"],["settings","⚙️ Pengaturan & intro"],["voices","🔊 Suara listening"],["publish","💾 Publikasi & backup"]];
-const FORMAT={
- listening:`### Judul unit (hanya untuk admin, tidak tampil ke mahasiswa)
+const PF={
+ short:{
+  q:`PART A — SHORT CONVERSATION (satu percakapan pendek = satu pertanyaan)
+### Judul unit (tidak tampil ke mahasiswa)
 Audio: https://link-audio.mp3        ← OPSIONAL. Jika diisi, file audio dipakai.
 Woman: Have you finished the report?  ← Jika Audio kosong, baris Narrator/Woman/Man
 Man: Almost. I need to check the data.   dibacakan oleh suara sistem.
@@ -80,8 +86,9 @@ D) It is too long.
 Answer: B
 Topic: Short conversation
 Explain: (opsional, tidak ditampilkan ke mahasiswa)
-ScriptNote: (opsional) penjelasan script, hanya untuk Student Plus — tulis di bawah script, di luar blok soal`,
- listeningNoQ:`### Judul unit (hanya untuk admin)
+ScriptNote: (opsional) catatan script, tidak tampil ke mahasiswa — tulis di bawah script, di luar blok soal`,
+  noq:`PART A — SHORT CONVERSATION (mode Medium/Hard: tanpa baris Q:)
+### Judul unit (tidak tampil ke mahasiswa)
 Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
 Woman: Have you finished the report?
 Man: Almost. I need to check the data.
@@ -93,11 +100,106 @@ B) It needs a final check.
 C) It was lost.
 D) It is too long.
 Answer: B
-Topic: Short conversation
+Topic: Short conversation`},
+ conversation:{
+  q:`PART B — LONGER CONVERSATION (satu percakapan, beberapa pertanyaan)
+Taruh SELURUH script dulu, lalu tulis tiap soal sebagai blok Q: … A) … Answer:
+### Judul percakapan (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
+Narrator: Questions 31 to 34. Listen to a conversation between two students.
+Woman: Are you coming to the study group tonight?
+Man: I wish I could, but I have a shift until nine.
+Woman: We could meet again on Saturday.
+Man: Saturday would be perfect.
+Pause: 3
+Q: What are the speakers mainly discussing?
+A) A work schedule
+B) A study group meeting
+C) A library rule
+D) A class assignment
+Answer: B
+Topic: Main idea
+Explain: (opsional)
 
-(Untuk unit dengan beberapa soal, taruh semua script dulu, lalu tulis
- A) B) C) D) Answer: untuk soal 1, lanjut A) B) C) D) Answer: untuk soal 2, dst.)`,
- swo:`Part A (Structure) — satu soal per blok, pisahkan dengan baris kosong:
+Q: Why can't the man come tonight?
+A) He is ill.
+B) He has to work.
+C) He lost his notes.
+D) He has another class.
+Answer: B
+Topic: Detail`,
+  noq:`PART B — LONGER CONVERSATION (mode Medium/Hard: tanpa baris Q:)
+Taruh seluruh script dulu, lalu A) B) C) D) Answer: untuk soal 1,
+lanjut A) B) C) D) Answer: untuk soal 2, dst. Soal baru dimulai setiap A) muncul lagi.
+### Judul percakapan
+Audio: https://link-audio.mp3        ← OPSIONAL
+Woman: Are you coming to the study group tonight?
+Man: I wish I could, but I have a shift until nine.
+Pause: 3
+Narrator: What are the speakers mainly discussing?
+Pause: 5
+A) A work schedule
+B) A study group meeting
+C) A library rule
+D) A class assignment
+Answer: B
+Topic: Main idea
+Narrator: Why can't the man come tonight?
+Pause: 5
+A) He is ill.
+B) He has to work.
+C) He lost his notes.
+D) He has another class.
+Answer: B
+Topic: Detail`},
+ talk:{
+  q:`PART C — TALK (pidato/ceramah/pengumuman, beberapa pertanyaan)
+Satu pembicara; pakai Narrator untuk pembuka (atau Man:/Woman: sebagai pembicara)
+### Judul talk (tidak tampil ke mahasiswa)
+Audio: https://link-audio.mp3        ← OPSIONAL. Jika kosong, script dibacakan suara sistem.
+Narrator: Questions 39 to 42. Listen to part of a talk in a biology class.
+Woman: Today we will look at how urban trees reduce heat in cities. Leaves provide shade, and they also release water vapor that cools the air.
+Pause: 3
+Q: What is the main topic of the talk?
+A) Rainwater management
+B) How trees cool cities
+C) The history of parks
+D) Building materials
+Answer: B
+Topic: Main idea
+Explain: (opsional)
+
+Q: According to the speaker, what do leaves release?
+A) Oxygen only
+B) Heat
+C) Water vapor
+D) Dust
+Answer: C
+Topic: Detail`,
+  noq:`PART C — TALK (mode Medium/Hard: tanpa baris Q:)
+Taruh seluruh script dulu, lalu A) B) C) D) Answer: untuk tiap soal.
+### Judul talk
+Audio: https://link-audio.mp3        ← OPSIONAL
+Narrator: Listen to part of a talk in a biology class.
+Woman: Today we will look at how urban trees reduce heat in cities. Leaves provide shade, and they also release water vapor that cools the air.
+Pause: 3
+Narrator: What is the main topic of the talk?
+Pause: 5
+A) Rainwater management
+B) How trees cool cities
+C) The history of parks
+D) Building materials
+Answer: B
+Topic: Main idea
+Narrator: According to the speaker, what do leaves release?
+Pause: 5
+A) Oxygen only
+B) Heat
+C) Water vapor
+D) Dust
+Answer: C
+Topic: Detail`},
+ structure:{q:`PART A (STRUCTURE) — satu soal per blok, pisahkan dengan baris kosong
 Q: The committee _____ the decision yesterday.
 A) make
 B) makes
@@ -105,12 +207,15 @@ C) made
 D) making
 Answer: C
 Topic: Verb tense
-
-Part B (Written Expression) — tandai 4 bagian bergaris bawah dengan __kata__, pilihan A–D dibuat otomatis:
+Explain: (opsional, tidak tampil ke mahasiswa)`},
+ error:{q:`PART B (WRITTEN EXPRESSION) — tandai 4 bagian bergaris bawah dengan __kata__
+Pilihan A–D dibuat otomatis dari 4 bagian bertanda itu (urut A, B, C, D).
 Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.
 Answer: B
-Topic: Adverbs`,
- reading:`### Judul bacaan
+Topic: Adverbs
+Explain: (opsional) Seharusnya "carefully".`},
+ passage:{q:`READING — satu bacaan, biasanya 10 soal per bacaan (5 bacaan)
+### Judul bacaan
 Passage: Paragraf pertama...
 
 Paragraf kedua (baris kosong = paragraf baru)...
@@ -123,10 +228,12 @@ C) ...
 D) ...
 Answer: B
 Topic: Main idea
+Explain: (opsional)
 
 Q: Soal kedua untuk bacaan yang sama...
-(dst. — biasanya 10 soal per bacaan, 5 bacaan)`
+(dst.)`}
 };
+const pfText=(t,noQ)=>{const f=PF[t]||PF.passage;return(noQ&&f.noq)?f.noq:f.q;};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000);};
 function commit(m){if(!X.saveDraft(D)){alert("Gagal menyimpan: penyimpanan browser penuh/diblokir.");return false;}toast(m||"Tersimpan ✓");banner();return true;}
 function banner(){$("#banner").innerHTML=D.updatedAt>X.getExportedAt()?`<div class="banner"><span>📤 Ada perubahan yang <b>belum dipublikasikan</b>. Unduh <b>lumina-exam.json</b> dan unggah ke folder yang sama dengan index.html.</span><button class="btn small" data-act="export">Unduh lumina-exam.json</button></div>`:"";}
@@ -142,7 +249,9 @@ function vSoal(){
  const lv=D.levels[lvl],flat=X.flatten(lv),S=lv.sections[sec];
  const lchips=X.LEVELS.map(l=>`<button class="chip ${l===lvl?"active":""}" data-act="lvl" data-id="${l}">${LV[l]} (${X.flatten(D.levels[l]).qs.length})</button>`).join("");
  const schips=X.SECS.map(s=>`<button class="chip ${s===sec?"active":""}" data-act="sec" data-id="${s}">${X.META[s].ico} ${X.META[s].short} (${flat.count[s]}/${X.META[s].std})</button>`).join("");
- const parts=S.parts.map((p,i)=>{
+ if(pIdx>=S.parts.length)pIdx=0;
+ const pchips=S.parts.map((p,i)=>{const n=p.units.reduce((a,u)=>a+u.questions.length,0);return `<button class="chip ${i===pIdx?"active":""}" data-act="pick" data-id="${i}">${esc(p.title.split(" — ")[0])}${p.title.includes(" — ")?" · "+esc(p.title.split(" — ")[1]):""} (${n}${p.target?"/"+p.target:""})</button>`;}).join("");
+ const parts=S.parts.map((p,i)=>{if(i!==pIdx)return "";
   const n=p.units.reduce((a,u)=>a+u.questions.length,0),ok=!p.target||n>=p.target;
   const audioN=p.units.filter(u=>u.audioUrl).length,ttsN=p.units.filter(u=>!u.audioUrl&&u.script).length;
   return `<div class="box"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">${esc(p.title)} <span class="tag ${ok?"ok":"bad"}">${n}${p.target?" / "+p.target:""} soal</span> <span class="tag">${p.units.length} unit</span>${sec==="listening"?` <span class="tag">${audioN} file audio · ${ttsN} suara sistem</span>`:""}</h3>
@@ -150,20 +259,20 @@ function vSoal(){
   <div class="form"><div class="grid2"><label>Judul part<input id="pt-${i}" value="${esc(p.title)}"></label><label>Target jumlah soal (panduan)<input id="pg-${i}" type="number" min="0" max="200" value="${p.target}"></label></div>
   <label>Petunjuk (directions) untuk part ini<textarea id="pd-${i}" rows="3">${esc(p.directions)}</textarea></label>
   <div class="row"><button type="button" class="btn secondary small" data-act="fmtB" data-id="${i}"><b>B</b> Tebal</button><button type="button" class="btn secondary small" data-act="fmtI" data-id="${i}"><i>I</i> Miring</button>${sec==="listening"?`<button type="button" class="btn secondary small" data-act="addPause" data-id="${i}">⏸ Sisipkan jeda…</button>`:""}<span class="hint">Blok kata di kotak soal lalu klik tombol, atau ketik <code>**tebal**</code> / <code>*miring*</code>. Berlaku di bacaan, soal, dan pilihan.</span></div>
-  <label>Daftar soal (format teks — lihat contoh format di atas)<textarea class="code" id="pu-${i}" spellcheck="false">${esc(X.serializeUnits(p.units))}</textarea></label>
+  <details class="box" open style="margin:0"><summary>Petunjuk menulis soal — ${esc(p.title)}</summary><pre>${esc(pfText(p.type,noQ()))}</pre>${noQ()&&sec==="listening"?`<p class="hint"><b>Mode Medium/Hard:</b> baris <code>Q:</code> tidak diperlukan; pertanyaan dibacakan Narrator di script dan mahasiswa hanya melihat pilihan A–D. Menulis <code>Q:</code> tetap boleh bila ingin pertanyaan tampil di layar.</p>`:""}</details>
+  <label>Naskah soal untuk part ini (kolom khusus ${esc(p.title)})<textarea class="code" id="pu-${i}" spellcheck="false">${esc(X.serializeUnits(p.units))}</textarea></label>
   <div class="row"><button class="btn" data-act="partSave" data-id="${i}">Simpan part</button>${sec==="listening"?`<button class="btn secondary" data-act="testAudio" data-id="${i}">▶ Tes unit pertama</button><button class="btn secondary small" data-act="testStop">■ Stop</button>`:""}</div></div></div>`;
  }).join("");
  $("#view").innerHTML=`<div class="chips">${lchips}</div><div class="chips">${schips}</div>
  <div class="box"><h3>${X.META[sec].name}</h3><div class="form"><label>Petunjuk sesi (tampil di halaman pengantar)<textarea id="sd" rows="3">${esc(S.directions)}</textarea></label>
  <label>Waktu yang disarankan untuk sesi ini (menit — hanya informasi; timer sebenarnya satu untuk seluruh tes)<input id="sm" type="number" min="1" max="240" value="${S.minutes}" style="max-width:140px"></label>
  <div><button class="btn" data-act="secSave">Simpan sesi</button></div></div></div>
- <details class="box" open><summary>Format penulisan soal — ${X.META[sec].short}</summary><pre>${esc(noQ()?FORMAT.listeningNoQ:FORMAT[sec])}</pre>${noQ()?`<p class="hint"><b>Mode Medium/Hard:</b> baris <code>Q:</code> tidak diperlukan. Pertanyaan cukup dibacakan Narrator di script; mahasiswa hanya melihat pilihan A–D. Soal baru dimulai setiap kali pilihan <code>A)</code> muncul lagi. Menulis <code>Q:</code> tetap boleh bila Anda ingin pertanyaan tampil di layar.</p>`:""}
- <p class="hint">Gunakan <code>### Judul</code> untuk memisahkan unit (satu percakapan/pidato/bacaan dengan beberapa soal). Tanpa <code>###</code>, setiap blok soal dianggap satu unit. Urutan penulisan = urutan tampil. Soal diberi nomor otomatis per sesi.${sec==="listening"?" Pembicara yang dikenali: <b>Narrator</b>, <b>Woman</b>, <b>Man</b>.":""}</p></details>
- ${parts}<div class="row"><button class="btn secondary" data-act="partAdd">＋ Tambah part</button></div>`;
+ <p class="hint" style="margin:0 0 10px">Setiap part punya kolom naskah sendiri. Gunakan <code>### Judul</code> untuk memisahkan unit (satu percakapan/pidato/bacaan dengan beberapa soal). Tanpa <code>###</code>, tiap blok soal dianggap satu unit. Urutan penulisan = urutan tampil. Soal diberi nomor otomatis per sesi.${sec==="listening"?" Pembicara yang dikenali: <b>Narrator</b>, <b>Woman</b>, <b>Man</b>.":""}</p>
+ <div class="chips" style="margin-top:4px">${pchips}<button class="chip" data-act="partAdd">＋ Part</button></div>${parts}`;
  growAll();scrollTo(scrollX,_y);
 }
 const noQ=()=>sec==="listening"&&lvl!=="easy";
-function autoGrow(t){const y=scrollY,x=scrollX,ts=t.scrollTop;t.style.height="auto";t.style.height=Math.min(t.scrollHeight+4,Math.round(innerHeight*0.75))+"px";t.scrollTop=ts;scrollTo(x,y);}
+function autoGrow(t){const y=scrollY,x=scrollX,ts=t.scrollTop;t.style.height="auto";t.style.height=Math.min(t.scrollHeight+4,Math.round(VH()*0.75))+"px";t.scrollTop=ts;scrollTo(x,y);}
 function growAll(){const y=scrollY,x=scrollX;document.querySelectorAll("textarea.code").forEach(autoGrow);scrollTo(x,y);}
 function readPart(i){
  const p=D.levels[lvl].sections[sec].parts[i];
@@ -171,7 +280,7 @@ function readPart(i){
  return {p,r};
 }
 const A={
- lvl(id){lvl=id;vSoal();},sec(id){sec=id;vSoal();},
+ lvl(id){lvl=id;pIdx=0;vSoal();},sec(id){sec=id;pIdx=0;vSoal();},pick(id){pIdx=+id;vSoal();},
  secSave(){const S=D.levels[lvl].sections[sec];S.directions=$("#sd").value.trim();S.minutes=Math.min(240,Math.max(1,Math.round(Number($("#sm").value))||X.META[sec].minutes));commit("Sesi tersimpan");},
  partSave(i){
   const {p,r}=readPart(i);
@@ -179,12 +288,12 @@ const A={
   p.title=$("#pt-"+i).value.trim()||p.title;p.target=Math.max(0,Math.round(Number($("#pg-"+i).value))||0);p.directions=$("#pd-"+i).value.trim();p.units=r.units;
   if(commit("Part tersimpan: "+r.units.length+" unit"))vSoal();
  },
- partDel(i){const S=D.levels[lvl].sections[sec],p=S.parts[i];if(!confirm("Hapus part \""+p.title+"\" beserta semua soalnya?"))return;S.parts.splice(i,1);if(!S.parts.length)S.parts=X.emptyParts(sec).slice(0,1);commit("Part dihapus");vSoal();},
+ partDel(i){const S=D.levels[lvl].sections[sec],p=S.parts[i];if(!confirm("Hapus part \""+p.title+"\" beserta semua soalnya?"))return;S.parts.splice(i,1);pIdx=0;if(!S.parts.length)S.parts=X.emptyParts(sec).slice(0,1);commit("Part dihapus");vSoal();},
  partAdd(){
   modal(`<h3>Tambah part</h3><form class="form" id="pa"><label>Judul part<input id="pa-t" required placeholder="mis. Part D — Extra"></label>${sec==="swo"?`<label>Jenis<select id="pa-ty"><option value="structure">Structure (melengkapi kalimat)</option><option value="error">Written Expression (bagian bergaris bawah)</option></select></label>`:""}<div class="row"><button class="btn" type="submit">Tambah</button><button class="btn secondary" type="button" id="pa-c">Batal</button></div></form>`,()=>{
    $("#pa-c").onclick=closeModal;
-   $("#pa").onsubmit=e=>{e.preventDefault();const ty=sec==="swo"?$("#pa-ty").value:(sec==="reading"?"passage":"short");
-    D.levels[lvl].sections[sec].parts.push({id:X.uid("p").replace(/[^\w-]/g,""),type:ty,title:$("#pa-t").value.trim(),directions:"",target:0,units:[]});closeModal();commit("Part ditambahkan");vSoal();};
+   $("#pa").onsubmit=e=>{e.preventDefault();const ty=sec==="swo"?$("#pa-ty").value:(sec==="reading"?"passage":"conversation");
+    D.levels[lvl].sections[sec].parts.push({id:X.uid("p").replace(/[^\w-]/g,""),type:ty,title:$("#pa-t").value.trim(),directions:"",target:0,units:[]});closeModal();pIdx=D.levels[lvl].sections[sec].parts.length-1;commit("Part ditambahkan");vSoal();};
   });
  },
  testAudio(i){
@@ -258,6 +367,7 @@ function vPublish(){
  $("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!j.levels)throw 0;if(j.keyless){alert("File ini adalah versi publik (tanpa kunci jawaban) dan tidak bisa dipakai memulihkan draf.\nGunakan file cadangan draf berkunci.");e.target.value="";return;}if(!confirm("Ganti draf di browser ini dengan isi file?"))return;D=X.normalize(j);commit("Dipulihkan");render();}catch(x){alert("File tidak valid.");}e.target.value="";};
 }
 
+if(EMBED&&window.parent!==window){const rep=()=>{try{parent.postMessage({luminaExamH:document.documentElement.scrollHeight},location.origin);}catch(e){}};new ResizeObserver(rep).observe(document.body);addEventListener("load",rep);}
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("textarea.code"))autoGrow(e.target);});
 addEventListener("resize",growAll);
 document.addEventListener("click",e=>{
