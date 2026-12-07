@@ -17,7 +17,7 @@ var DRIVE_DEFAULT="https://drive.google.com/drive/folders/1oLm05X1naBQ-AUZkULfDe
 var TYPES={admin:{label:"Admin",months:0},mahasiswa:{label:"Student",months:6},plus:{label:"Student Plus",months:6},tutor:{label:"Tutor",months:12},customer:{label:"Customer",months:6},dummy:{label:"Akun Dummy",months:0}};
 var TYPE_KEYS=["mahasiswa","plus","tutor","customer","dummy"];
 var PROF_PREFIX="luminaProfile:";
-var API_URL="https://script.google.com/macros/s/AKfycbwi00HITY3aNwMPTp5cjg898T8S74s-rIcPnK3L_BrluQ_yioILk24_3hdAYbEF6VVQJQ/exec",TOKEN_KEY="luminaToken",memToken="";
+var API_URL="https://script.google.com/macros/s/AKfycbynG2mQ2d24GW4zk52e8cMeIt5nNt-1xBUC0Mo5SCYSkDhtTPCOfdwZPUGfPsAGQDZNzg/exec"
 function getToken(){try{return sessionStorage.getItem(TOKEN_KEY)||memToken;}catch(e){return memToken;}}
 function setToken(t){memToken=t||"";try{if(t)sessionStorage.setItem(TOKEN_KEY,t);else sessionStorage.removeItem(TOKEN_KEY);}catch(e){}}
 function api(action,payload){
