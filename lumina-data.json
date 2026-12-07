@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1796514366972,
+  "updatedAt": 1796629432213,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -3680,6 +3680,566 @@
           "a": 1,
           "e": "Comparatives use 'than'.",
           "topic": "Comparison",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc27rw4k",
+          "q": "The committee _____ the final decision yesterday.",
+          "o": [
+            "make",
+            "makes",
+            "made",
+            "making"
+          ],
+          "a": 2,
+          "e": "C benar: \"yesterday\" menunjukkan waktu lampau, sehingga dipakai simple past \"made\". A salah: \"make\" adalah bentuk present, bertentangan dengan \"yesterday\". B salah: \"makes\" adalah present tunggal, bukan lampau. D salah: \"making\" tidak bisa menjadi kata kerja utama tanpa auxiliary (was/were).",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2u05rz",
+          "q": "Neither the students nor the teacher _____ aware of the schedule change.",
+          "o": [
+            "were",
+            "are",
+            "have",
+            "was"
+          ],
+          "a": 3,
+          "e": "D benar: pada \"neither ... nor\", kata kerja mengikuti subjek terdekat, yaitu \"the teacher\" (tunggal). A salah: \"were\" jamak. B salah: \"are\" jamak. C salah: \"have\" jamak, dan \"aware\" (adjective) memerlukan linking verb \"be\".",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2brr6m",
+          "q": "The professor, along with several research assistants, ______ preparing the experiment.",
+          "o": [
+            "are",
+            "were",
+            "is",
+            "have"
+          ],
+          "a": 2,
+          "e": "C benar: subjek utamanya \"The professor\" (tunggal). Frasa \"along with ...\" tidak mengubah jumlah subjek. A salah: \"are\" jamak. B salah: \"were\" jamak. D salah: \"have\" jamak, dan \"have preparing\" bukan bentuk yang benar.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2v8q98",
+          "q": "If the researchers ______ the data more carefully, they would have discovered the error.",
+          "o": [
+            "analyze",
+            "analyzed",
+            "had analyzed",
+            "would analyze"
+          ],
+          "a": 2,
+          "e": "C benar: subjek utamanya \"The professor\" (tunggal). Frasa \"along with ...\" tidak mengubah jumlah subjek. A salah: \"are\" jamak. B salah: \"were\" jamak. D salah: \"have\" jamak, dan \"have preparing\" bukan bentuk yang benar.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2j4lns",
+          "q": "Had the company invested more money in technology, it _____ its productivity significantly.",
+          "o": [
+            "improves",
+            "improved",
+            "would improve",
+            "would have improved"
+          ],
+          "a": 3,
+          "e": "C benar: third conditional (pengandaian masa lampau): if + past perfect, would have + V3. A salah: simple present dipakai pada first conditional. B salah: simple past dipakai pada second conditional. D salah: \"would\" umumnya tidak dipakai dalam klausa \"if\" pengandaian.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2p02bx",
+          "q": "The number of students participating in the international program _____ increased considerably.",
+          "o": [
+            "have",
+            "has",
+            "are",
+            "were"
+          ],
+          "a": 1,
+          "e": "B benar: \"The number of ...\" diperlakukan tunggal, sehingga memakai \"has\" + V3. A salah: \"have\" jamak. Kata \"students\" bukan subjek utama. C salah: \"are\" jamak. D salah: \"were\" jamak.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc24si6e",
+          "q": "The manager asked the employees _____ the report before Friday.",
+          "o": [
+            "submit",
+            "submitted",
+            "to submit",
+            "submitting"
+          ],
+          "a": 2,
+          "e": "C benar: polanya ask + object + to-infinitive. A salah: bare infinitive tidak mengikuti \"ask someone\". B salah: \"submitted\" tidak dapat menyatakan permintaan dalam pola ini. D salah: \"ask someone doing\" bukan pola yang benar.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2qjsov",
+          "q": "No sooner _____ the lecture started than the electricity went out.",
+          "o": [
+            "has",
+            "had",
+            "did",
+            "was"
+          ],
+          "a": 1,
+          "e": "B benar: pola inversi No sooner + had + subject + V3 + than + simple past. A salah: present perfect tidak sejalan dengan \"went out\". C salah: \"did\" harus diikuti V1, bukan \"started\". D salah: \"was started\" akan menjadi pasif dan tidak sesuai dengan pola ini.",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2uzxhs",
+          "q": "The scholarship is awarded to students _____ demonstrate outstanding academic achievement.",
+          "o": [
+            "whose",
+            "whom",
+            "which",
+            "who"
+          ],
+          "a": 3,
+          "e": "D benar: \"who\" merujuk pada orang dan berfungsi sebagai subjek \"demonstrate\". A salah: \"whose\" menyatakan kepemilikan dan harus diikuti kata benda. B salah: \"whom\" berfungsi sebagai objek. C salah: \"which\" merujuk pada benda atau hewan. ### s10",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc21mhbv",
+          "q": "_____ the limited availability of laboratory equipment, the researchers managed to complete the experiment.",
+          "o": [
+            "Although",
+            "Despite",
+            "Because",
+            "Since"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2z9tkp",
+          "q": "Dr. Anderson, _____, has published several articles on environmental science.",
+          "o": [
+            "a well-known environmental scientist",
+            "who is a well-known environmental scientist",
+            "is a well-known environmental scientist",
+            "being a well-known environmental scientist"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2067nx",
+          "q": "The researcher was interested in _____ the historical development of the language _____ its modern applications.",
+          "o": [
+            "either – or",
+            "neither – nor",
+            "not only – but also",
+            "whether – or"
+          ],
+          "a": 2,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2567zf",
+          "q": "The lecturer explained _____ the experiment had produced inconsistent results.",
+          "o": [
+            "what",
+            "that",
+            "which",
+            "whose"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2df72t",
+          "q": "_____ the instructions carefully, the students began working on the assignment.",
+          "o": [
+            "Reading",
+            "Having read",
+            "Read",
+            "To read"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2urggs",
+          "q": "_____ had the researchers collected the data than they began analyzing the results.",
+          "o": [
+            "No sooner",
+            "Not only",
+            "Never",
+            "Rarely"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcxzfc2np862",
+          "q": "_____ the research findings available to the public before the final report was published?",
+          "o": [
+            "Were",
+            "Did",
+            "Have",
+            "Do"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjrv6q8",
+          "q": "The __researcher__ collected the data __careful__, so the results __were__ __reliable__.",
+          "o": [
+            "researcher",
+            "careful",
+            "were",
+            "reliable"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "Adverbs",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvj8jrv3",
+          "q": "Each of the __students__ __have__ to submit __an__ essay __by__ Friday.",
+          "o": [
+            "students",
+            "have",
+            "an",
+            "by"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "Subject-Verb Agreement",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjt8ulv",
+          "q": "The students __who__ study in this classroom __is preparing__ for their final __examination__ __next week__.",
+          "o": [
+            "who",
+            "is preparing",
+            "for their final examination",
+            "next week"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjjg1if",
+          "q": "My brother __enjoys__ __to read__ English novels __during his__ free time __at home__.",
+          "o": [
+            "enjoys",
+            "to read",
+            "during his",
+            "at home"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvj8ezv4",
+          "q": "The library __opens__ at eight o'clock __every morning__ and __close__ at five in the afternoon __on weekdays__.",
+          "o": [
+            "opens",
+            "every morning",
+            "close",
+            "on weekdays"
+          ],
+          "a": 2,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjvcuvh",
+          "q": "The information __about__ the new course __are available__ on the university website __for all students__ this __semester__.",
+          "o": [
+            "about",
+            "are available",
+            "for all students",
+            "this semester"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjt8ach",
+          "q": "The teacher __explained__ the lesson __carefully__ so that the students __could understood__ it __easily__.",
+          "o": [
+            "explained",
+            "carefully",
+            "could understood",
+            "easily"
+          ],
+          "a": 2,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjv2gwj",
+          "q": "The books __which belong__ to the professor __was placed__ on the table __near__ the __window__ yesterday.",
+          "o": [
+            "which belong",
+            "was placed",
+            "near",
+            "window"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjn6pvu",
+          "q": "The food __was prepared__ by the students who __participate__ in the __cooking__ competition __last weekend__.",
+          "o": [
+            "was prepared",
+            "participate",
+            "cooking",
+            "last weekend"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjqfm4n",
+          "q": "The development of new technology __have changed__ the way students __learn English__ __in__ the classroom __today__.",
+          "o": [
+            "have changed",
+            "learn English",
+            "in",
+            "today"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjewb59",
+          "q": "____Were__ the university ____to offers__ additional scholarships, more students ____would apply__ ____for the program__.",
+          "o": [
+            "Were",
+            "to offers",
+            "would apply",
+            "for the program"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjhf19s",
+          "q": "The new laboratory operates more efficiently ____than do the previous facilities__ ____used by the university__ ____for scientific research__ ____in the past__.",
+          "o": [
+            "than do the previous facilities",
+            "used by the university",
+            "for scientific research",
+            "in the past"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjg4vjb",
+          "q": "The professor speaks English more fluently ____than does his students__ ____who have studied abroad__ ____for several years__ ____at the university__.",
+          "o": [
+            "than does his students",
+            "who have studied abroad",
+            "for several years",
+            "at the university"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjuqsle",
+          "q": "The new bridge __was carefully analyze__ by the engineers __before construction began__ __in the following year__ __to ensure its safety__.",
+          "o": [
+            "was carefully analyze",
+            "before construction began",
+            "in the following year",
+            "to ensure its safety"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjgkcgc",
+          "q": "The laboratory equipment __must be maintained__ regularly because __they__ can become damaged __if exposed to extreme temperatures__ __for extended periods__.",
+          "o": [
+            "must be maintained",
+            "they",
+            "if exposed to extreme temperatures",
+            "for extended periods"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjvjcbo",
+          "q": "__Despite__ the weather was cold, the students __continued__ their research __in the laboratory__ __until midnight__.",
+          "o": [
+            "Despite",
+            "continued",
+            "in the laboratory",
+            "until midnight"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjo1pwl",
+          "q": "Both the professor __and the research assistants__ __was responsible__ for collecting the data __from the participants__ __during the experiment__.",
+          "o": [
+            "and the research assistants",
+            "was responsible",
+            "from the participants",
+            "during the experiment"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjc3i7n",
+          "q": "The students were __confusing__ by the complicated instructions __given by__ the instructor __before the experiment__ __began__.",
+          "o": [
+            "confusing",
+            "given by",
+            "before the experiment",
+            "began"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjer8n1",
+          "q": "The committee plans __to evaluate__ the proposal, __to revise__ the budget, and __preparing__ a final report __for the director__.",
+          "o": [
+            "to evaluate",
+            "to revise",
+            "preparing",
+            "for the director"
+          ],
+          "a": 2,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjoj5lm",
+          "q": "The articles __published by the researchers__ __contains__ important findings __about climate change__ __in Southeast Asia__.",
+          "o": [
+            "published by the researchers",
+            "contains",
+            "about climate change",
+            "in Southeast Asia"
+          ],
+          "a": 1,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvj20gs9",
+          "q": "The scientist __which__ developed the new technology __received an award__ __from the university__ __last year__.",
+          "o": [
+            "which",
+            "received an award",
+            "from the university",
+            "last year"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjsyni1",
+          "q": "__While walking through the laboratory__, the equipment __was inspected__ __by the technician__ __carefully__.",
+          "o": [
+            "While walking through the laboratory",
+            "was inspected",
+            "by the technician",
+            "carefully"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjgj3g3",
+          "q": "The lecturer asked the students __whether had they completed__ __the assignment__ __before the deadline__ __that morning__.",
+          "o": [
+            "whether had they completed",
+            "the assignment",
+            "before the deadline",
+            "that morning"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
+          "ctx": ""
+        },
+        {
+          "id": "q-mxcy0cvjo9sb2",
+          "q": "Rarely __the researchers have encountered__ such unusual results __during__ their experiments__ __in recent years__.",
+          "o": [
+            "the researchers have",
+            "during",
+            "their experiments",
+            "in recent years"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "",
           "ctx": ""
         }
       ]
