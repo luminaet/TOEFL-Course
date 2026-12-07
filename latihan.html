@@ -41,6 +41,7 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <footer><strong>LUMINA PROJECT 2026</strong><p>Latihan dari tutor</p></footer>
 <script src="lumina-core.js"></script>
 <script src="lumina-exam.js"></script>
+<script src="lumina-guard.js"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
@@ -87,6 +88,7 @@ function start(){
  refreshLeft();updCnt();
  if(EX.minutes){tick=setInterval(()=>{const r=Math.max(0,EX.minutes*60-Math.round((Date.now()-t0)/1000));$("#tv").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("#tm").classList.toggle("low",r<=60);if(r<=0){clearInterval(tick);submit(true);}},500);}
  $("#sub").onclick=()=>submit(false);
+ if(window.LuminaGuard){LuminaGuard.start({key:"ex:"+ID,name:(L.getSession()||{}).name,skip:PREVIEW});LuminaGuard.reset();}
 }
 function refreshLeft(){EX.units.forEach(u=>{const el=document.querySelector('[data-left="'+u.id+'"]');if(!el)return;const used=playsUsed(u.id);el.textContent=EX.plays?"Sisa putar: "+Math.max(0,EX.plays-used)+"×":"";const b=document.querySelector('[data-play="'+u.id+'"]');if(b)b.disabled=!!EX.plays&&used>=EX.plays&&!PREVIEW;});}
 function updCnt(){const n=Object.keys(ans).length,t=qCount(),c=$("#cnt");if(c)c.textContent=n+" dari "+t+" soal terjawab";}
@@ -107,7 +109,7 @@ async function submit(auto){
  busy=true;stopAudio();const b=$("#sub");if(b)b.disabled=true;
  try{
   const r=await L.api("exSubmit",{id:ID,answers:ans,secs:Math.round((Date.now()-t0)/1000)});
-  done=true;clearInterval(tick);result(r.result,r.preview,auto);
+  done=true;clearInterval(tick);if(window.LuminaGuard)LuminaGuard.stop();result(r.result,r.preview,auto);
  }catch(x){
   busy=false;if(b)b.disabled=false;
   if(/Sesi|login/i.test(x.message||"")){const e=$("#se");if(e){e.textContent="Sesi berakhir. Buka tab baru, login ulang, lalu kirim lagi. Jawaban di halaman ini belum hilang.";e.style.display="block";}return;}

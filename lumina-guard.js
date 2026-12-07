@@ -1,0 +1,62 @@
+/* Lumina Guard — pencegah kecurangan ringan untuk halaman soal.
+   Menyulitkan salin/cetak/klik kanan, memberi watermark nama, dan mencatat berapa kali mahasiswa
+   meninggalkan halaman. TIDAK bisa mencegah screenshot atau foto layar; watermark membantu melacak kebocoran.
+   Pakai: LuminaGuard.start({key,name,skip,maxLeave,onLimit}) / LuminaGuard.stop() / LuminaGuard.watch(["#run","#exam"]) */
+(function(){
+"use strict";
+var WM_COLOR="rgba(110,118,135,.14)",WM_PT=10,WM_GAP=150;   /* warna/transparansi, ukuran (pt), jarak antar nama (px) */
+var st={on:false,n:0,key:"",name:"",max:0,onLimit:null,lock:0,wm:null,msg:null,msgT:0};
+function $(i){return document.getElementById(i);}
+function sess(){try{return window.Lumina&&Lumina.getSession&&Lumina.getSession();}catch(e){return null;}}
+function css(){if($("lg-css"))return;var s=document.createElement("style");s.id="lg-css";
+ s.textContent="body.lg-on{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.lg-on input,body.lg-on textarea{-webkit-user-select:text;user-select:text}"+
+ "@media print{body.lg-on{display:none!important}}"+
+ "#lg-wm{position:fixed;top:0;bottom:0;right:2px;width:15px;overflow:hidden;pointer-events:none;z-index:2147483000;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}"+
+ "#lg-wm span{writing-mode:vertical-rl;font:600 "+WM_PT+"pt Arial,sans-serif;color:"+WM_COLOR+";white-space:nowrap;line-height:1;user-select:none}"+
+ "#lg-msg{position:fixed;left:50%;top:10px;transform:translateX(-50%);max-width:92vw;background:#b3261e;color:#fff;font:700 12.5px/1.4 Arial,sans-serif;padding:9px 14px;border-radius:10px;z-index:2147483001;box-shadow:0 6px 22px #0004;pointer-events:none;text-align:center}";
+ document.head.appendChild(s);}
+function wm(){var el=st.wm;if(!el){el=st.wm=document.createElement("div");el.id="lg-wm";el.setAttribute("aria-hidden","true");document.body.appendChild(el);}
+ var n=Math.max(2,Math.round(window.innerHeight/WM_GAP)),h="";for(var i=0;i<n;i++)h+="<span></span>";el.innerHTML=h;
+ [].forEach.call(el.children,function(s){s.textContent=st.name;});}
+function toast(t){if(!st.msg){st.msg=document.createElement("div");st.msg.id="lg-msg";document.body.appendChild(st.msg);}
+ st.msg.textContent=t;st.msg.style.display="block";clearTimeout(st.msgT);st.msgT=setTimeout(function(){if(st.msg)st.msg.style.display="none";},4500);}
+function save(){try{sessionStorage.setItem("lg:"+st.key,String(st.n));}catch(e){}}
+function leave(why){if(!st.on)return;var t=Date.now();if(t-st.lock<900)return;st.lock=t;st.n++;save();
+ if(why==="ss")toast("Tangkapan layar terdeteksi. Aktivitas ini dicatat dan dapat dilihat tutor.");
+ else toast("Anda meninggalkan halaman soal ("+st.n+"×). Aktivitas ini dicatat dan dapat dilihat tutor.");
+ if(st.max&&st.n>=st.max&&st.onLimit){var f=st.onLimit;st.onLimit=null;try{f(st.n);}catch(e){}}}
+function inField(e){var t=e.target;return t&&(t.tagName==="INPUT"&&/^(text|search|email|password|tel|url|number)$/i.test(t.type||"text")||t.tagName==="TEXTAREA");}
+function stop_(e){e.preventDefault();e.stopPropagation();return false;}
+function onKey(e){if(!st.on)return;var k=String(e.key||"").toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(k==="printscreen"||(e.metaKey&&e.shiftKey&&/^[345]$/.test(k))){try{navigator.clipboard&&navigator.clipboard.writeText(" ");}catch(x){}leave("ss");return;}
+ if(e.type!=="keydown")return;
+ if(k==="f12"||(c&&e.shiftKey&&/^[ijc]$/.test(k))){return stop_(e);}
+ if(c&&/^[cxapsu]$/.test(k)&&!inField(e))return stop_(e);}
+function onBlock(e){if(!st.on)return;if(e.type==="selectstart"&&inField(e))return;return stop_(e);}
+var bound=false;
+function bind(){if(bound)return;bound=true;
+ ["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(t){document.addEventListener(t,onBlock,true);});
+ document.addEventListener("keydown",onKey,true);document.addEventListener("keyup",onKey,true);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)leave("tab");});
+ window.addEventListener("blur",function(){setTimeout(function(){if(st.on&&!document.hasFocus()&&!(document.activeElement&&document.activeElement.tagName==="IFRAME"))leave("tab");},50);});
+ window.addEventListener("beforeprint",function(){leave("tab");});
+ window.addEventListener("resize",function(){if(st.on)wm();});}
+function start(o){o=o||{};if(o.skip||st.on)return;var s=sess();
+ if(s&&s.role==="admin")return;
+ css();bind();st.key=o.key||"x";st.name=String(o.name||(s&&s.name)||(s&&s.user)||"");st.max=Number(o.maxLeave)||0;st.onLimit=o.onLimit||null;
+ try{st.n=Number(sessionStorage.getItem("lg:"+st.key))||0;}catch(e){st.n=0;}
+ st.on=true;st.lock=Date.now();document.body.classList.add("lg-on");wm();}
+function stop(){st.on=false;document.body.classList.remove("lg-on");if(st.wm){st.wm.remove();st.wm=null;}if(st.msg)st.msg.style.display="none";}
+function reset(){st.n=0;save();}
+/* Pantau bagian halaman: aktif selama salah satu elemen terlihat (dipakai di index.html: #run, #exam) */
+function watch(sels,o){o=o||{};var els=sels.map(function(q){return document.querySelector(q);}).filter(Boolean);
+ function vis(){return els.some(function(e){return !e.classList.contains("hidden")&&e.offsetParent!==null;});}
+ function sync(){var v=vis();if(v&&!st.on){var s=sess();start({key:(o.key||"page")+":"+(s&&s.user||""),name:s&&s.name});}else if(!v&&st.on)stop();}
+ var mo=new MutationObserver(sync);els.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:["class","style"]});});sync();}
+/* kirim jumlah pindah tab ke server bersama pengiriman jawaban */
+function hook(){var L=window.Lumina;if(!L||!L.api||L.api.__lg)return;var o=L.api;
+ L.api=function(a,p){if((a==="gradeExam"||a==="exSubmit")&&p&&typeof p==="object")p.leaves=st.n;return o.apply(this,arguments);};L.api.__lg=1;}
+hook();window.addEventListener("load",hook);
+window.LuminaGuard={start:start,stop:stop,watch:watch,leaves:function(){return st.n;},reset:reset,active:function(){return st.on;}};
+if(document.readyState!=="loading")setTimeout(function(){},0);
+})();
