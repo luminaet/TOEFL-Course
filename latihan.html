@@ -40,12 +40,14 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <div class="wrap" id="main"><div class="card hint">Memuat…</div></div>
 <footer><strong>LUMINA PROJECT 2026</strong><p>Latihan dari tutor</p></footer>
 <script src="lumina-core.js"></script>
-<script src="lumina-exam.js"></script>
+<script src="lumina-exam.js?v=20261207"></script>
 <script src="lumina-guard.js"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
 const ID=new URLSearchParams(location.search).get("e")||"";
+let VOICES=null; /* suara Narrator/Woman/Man = pengaturan admin (lumina-exam.json) */
+try{X.fetchPublished().then(p=>{if(p&&p.settings&&p.settings.voices)VOICES=p.settings.voices;}).catch(()=>{});}catch(e){}
 let EX=null,PREVIEW=false,ans={},t0=0,tick=null,left=0,audioCtl=null,done=false,busy=false;
 const main=h=>{$("#main").innerHTML=h;scrollTo(0,0);};
 const stopAudio=()=>{if(audioCtl){audioCtl.stop();audioCtl=null;}if(window.speechSynthesis)speechSynthesis.cancel();};
@@ -98,7 +100,7 @@ function play(uid){
  stopAudio();if(!PREVIEW)playsInc(uid);refreshLeft();
  const b=document.querySelector('[data-play="'+uid+'"]');
  if(u.audioUrl){const a=new Audio(L.normalizeAudioUrl(u.audioUrl));audioCtl={stop(){a.pause();}};a.onerror=()=>alert("Audio tidak dapat dimuat. Hubungi tutor Anda.");a.play().catch(()=>a.onerror());}
- else audioCtl=X.speakScript(u.script,X.DEF_VOICES);
+ else audioCtl=X.speakScript(u.script,VOICES||X.DEF_VOICES);
 }
 document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){play(p.dataset.play);return;}if(e.target.closest("[data-stop]"))stopAudio();});
 document.addEventListener("change",e=>{const r=e.target;if(!r.matches||!r.matches('input[type=radio]'))return;ans[r.name]=Number(r.value);
