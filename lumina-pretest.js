@@ -441,3 +441,4 @@ body.addEventListener("change",function(e){
 /* peringatan sebelum menutup tab saat ujian berjalan */
 window.addEventListener("beforeunload",function(e){if(ex&&!ex.done&&!ex.preview){e.preventDefault();e.returnValue="";}});
 })();
+<script src="lumina-guard.js"></script>
