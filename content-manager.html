@@ -883,7 +883,7 @@ function repPrint(users){
 }
 const RPS={};
 function vReport(){
- const head=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
+ const head=title("LAPORAN","Progress Mahasiswa","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
  if(!REP){
   $("#view").innerHTML=head+(repErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(repErr)} <button class="btn small" data-act="repReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!repBusy&&!repErr)loadRep().then(()=>{if(tab==="report")vReport();});
