@@ -12,9 +12,11 @@ css.textContent =
 ".lc-err{background:#fff1f2;color:#9f1239;border-radius:9px;padding:9px 11px;font-size:13px;margin:10px 0}" +
 ".lc-row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}" +
 ".lc-b{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;background:#1d5fb8;color:#fff}.lc-b.s{background:#eef1f6;color:#33415c}" +
-".lc-pv{position:fixed;left:10px;bottom:10px;z-index:2147482000;width:84px;height:63px;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:.9;pointer-events:none}" +
-".lc-pv video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}" +
-".lc-pv i{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e11d48;animation:lcb 1.4s infinite}@keyframes lcb{50%{opacity:.25}}";
+".lc-pv{position:fixed;left:10px;bottom:10px;z-index:2147482000;width:132px;border-radius:10px;overflow:hidden;background:#0f172a;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;display:none;font-size:11px}" +
+".lc-pv.on{display:block;animation:lcin .3s}@keyframes lcin{from{opacity:0}to{opacity:1}}" +
+".lc-pv video{width:100%;height:99px;object-fit:cover;transform:scaleX(-1);display:block;background:#000}" +
+".lc-pv .t{padding:5px 8px;line-height:1.35}.lc-pv.bg video{display:none}.lc-pv.bg .t{padding:9px 10px}" +
+".lc-pv i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#e11d48;animation:lcb 1.4s infinite}.lc-pv.bg i{display:none}@keyframes lcb{50%{opacity:.25}}";
 document.head.appendChild(css);
 
 function mobile() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform)); }
@@ -80,6 +82,19 @@ function loop() {
   var base = (S.sec || 45) * 1000, wait = base * (0.7 + Math.random() * 0.6);   // selang diacak ±30% agar tidak bisa ditebak
   S.timer = setTimeout(function () { snap(); loop(); }, wait);
 }
+/* pop-up kamera: tampil sebentar (bawaan 20 dtk), lalu tulisan "bekerja di balik layar", lalu hilang sampai kemunculan berikutnya */
+function pvCycle() {
+  if (!S || !S.pvBox) return;
+  var s = S, b = s.pvBox, t = b.querySelector(".t");
+  b.classList.remove("bg"); t.textContent = "Kamera aktif"; b.classList.add("on");
+  s.pvT1 = setTimeout(function () {
+    if (S !== s) return; b.classList.add("bg"); t.textContent = "Kamera bekerja di balik layar";
+    s.pvT2 = setTimeout(function () {
+      if (S !== s) return; b.classList.remove("on", "bg");
+      s.pvT3 = setTimeout(function () { if (S === s) pvCycle(); }, Math.max(1000, s.pvEvery - s.pvSec - 3000));
+    }, 3000);
+  }, s.pvSec);
+}
 function watchTracks() {
   [["cam", S.cs, "Kamera"], ["scr", S.ss, "Layar"]].forEach(function (x) {
     if (!x[1]) return;
@@ -112,7 +127,7 @@ function onVis() {
 }
 function cleanup() {
   if (!S) return; var s = S; s.stopping = true; S = null;
-  clearTimeout(s.timer); document.removeEventListener("visibilitychange", onVis);
+  clearTimeout(s.timer); clearTimeout(s.pvT1); clearTimeout(s.pvT2); clearTimeout(s.pvT3); document.removeEventListener("visibilitychange", onVis);
   [s.cs, s.ss].forEach(function (st) { if (st) st.getTracks().forEach(function (t) { t.stop(); }); });
   [s.cv, s.sv].forEach(function (v) { if (v && v.parentNode) v.remove(); });
   if (s.pvBox) s.pvBox.remove(); if (s.ov) s.ov.remove();
@@ -135,8 +150,9 @@ function start(opts) {
       }).then(function (j) {
         S = { sid: j.sid, sec: j.sec, level: opts.level, cs: cs, ss: ss, onLeave: opts.onLeave };
         S.cv = mkVideo(cs, false); S.sv = ss ? mkVideo(ss, false) : null;
-        var box = el('<div class="lc-pv"><i></i></div>'); S.pvBox = box; S.pv = mkVideo(cs, true); box.insertBefore(S.pv, box.firstChild);
+        var box = el('<div class="lc-pv"><i></i><div class="t">Kamera aktif</div></div>'); S.pvBox = box; S.pv = mkVideo(cs, true); box.insertBefore(S.pv, box.firstChild);
         document.body.appendChild(box);
+        S.pvEvery = Math.max(1, Number(j.pvEvery) || 30) * 60000; S.pvSec = Math.max(3, Number(j.pvSec) || 20) * 1000; pvCycle();
         watchTracks(); document.addEventListener("visibilitychange", onVis);
         setTimeout(snap, 3500); loop();
         return true;

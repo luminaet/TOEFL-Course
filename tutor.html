@@ -418,7 +418,7 @@ function bcMsg(){
   o=[head("MATERI"),"",rem?"Jangan lupa mempelajari materi berikut:":"Halo semua, silakan pelajari materi berikut:","📖 *"+pg.p.label+"*","    "+REP_FOCUS[pg.sec],tg,dl,"","Cara membuka:","1. Masuk ke "+platUrl()+" dengan username dan password Anda","2. Buka materi lewat tautan ini:",u,...note,"",...foot];
  }else if(t==="akun"){
   const l=bcStudents();
-  o=["🔐 *AKUN PLATFORM"+(cn?" — "+cn:"")+"*","","Berikut username untuk masuk ke platform:",...l.map((a,i)=>(i+1)+". "+a.name+" — *"+a.user+"*"),"","Masuk di: "+platUrl(),"Password: yang Anda buat sendiri saat mendaftar. Jika lupa, hubungi tutor. Jangan bagikan password ke siapa pun.",...note,"",...foot];
+  o=["🔐 *AKUN PLATFORM"+(cn?" — "+cn:"")+"*","","Berikut username untuk masuk ke platform:",...l.map((a,i)=>(i+1)+". "+a.name+" — *"+a.user+"*"),"","Masuk di: "+platUrl(),"Password: NIM",...note,"",...foot];
  }else if(t==="laporan"){
   const p=REP&&REP.periods[repSel];
   o=["📊 *LAPORAN PROGRESS MINGGUAN"+(cn?" — "+cn:"")+"*","",p?"Periode: "+p.name+" · "+REP_FOCUS[p.focus]:null,"Laporan progress (PDF) terlampir. Silakan cek skill yang sudah tuntas, rata-rata skor, dan catatan dari tutor.","Yang belum tercapai, ayo dikejar minggu ini 💪",...note,"",...foot];
@@ -455,11 +455,16 @@ function vBroadcast(){
  <div class="box"><h3>2. Pengamanan Pre-Test</h3><p class="sub">Bila aktif, mahasiswa di kelas Anda harus mengizinkan kamera saat Pre-Test, dan tes dihentikan otomatis bila mereka berpindah tab/jendela. Foto pengawasan disimpan di folder Drive Anda (subfolder <b>Pengawasan Pre-Test</b>) dan bisa dilihat di Mahasiswa saya → 📷.</p>
   ${BC.drive.ok?`<p class="hint">Folder Drive terhubung: <b>${esc(BC.drive.name)}</b></p>`:`<div class="note" style="background:#fff8e6;color:#7a5200">Folder Drive belum terhubung. Hubungkan dulu di menu <b>Drive</b> (bagikan folder ke ${esc(BC.shareTo||"akun admin Lumina")} sebagai Editor).</div>`}
   <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:650"><input type="checkbox" id="bc-cam" ${BC.cam?"checked":""} ${BC.drive.ok?"":"disabled"}> Aktifkan pengawasan Pre-Test untuk kelas saya</label>
+  <div class="form" style="margin:6px 0 10px">
+   <label>Foto kamera setiap (detik)<input id="bc-camsec" type="number" min="30" max="600" value="${BC.camSec||120}" ${BC.drive.ok?"":"disabled"}></label>
+   <label>Pop-up kamera muncul setiap (menit)<input id="bc-pvevery" type="number" min="5" max="120" value="${BC.pvEvery||30}" ${BC.drive.ok?"":"disabled"}></label>
+   <label>Lama pop-up tampil (detik)<input id="bc-pvsec" type="number" min="5" max="60" value="${BC.pvSec||20}" ${BC.drive.ok?"":"disabled"}></label></div>
+  <p class="hint">Contoh: pop-up setiap 30 menit selama 20 detik = muncul sekitar 4 kali dalam tes 120 menit; di luar itu kamera bekerja di balik layar. Foto tidak perlu terlalu sering; 120 detik sudah cukup. Mahasiswa tidak diberi tahu selang fotonya.</p>
   <div class="row"><button class="btn" data-act="bcSaveCam" ${BC.drive.ok?"":"disabled"}>Simpan pengaturan</button></div></div>
  <div class="box"><h3>3. Buat pemberitahuan</h3>
   <div class="chips">${BC_TYPES.map(t=>`<button class="chip ${t[0]===bcType?"active":""}" data-act="bcType" data-id="${t[0]}">${t[1]}</button>`).join("")}</div>
   <div class="form">${clsSel("bc-cls",bcCls).replace('<option value="">Semua kelas</option>',"")}${fields}</div>
-  ${bcType==="laporan"?`<div class="row" style="margin:10px 0"><button class="btn secondary" data-act="bcPdf">🖨 Buat PDF laporan kelas</button><span class="hint">Pilih "Simpan sebagai PDF" di dialog cetak, lalu lampirkan file itu di grup.</span></div>`:""}
+  ${bcType==="laporan"?`<div class="row" style="margin:10px 0"><button class="btn secondary" data-act="bcPdf">🖨 Buat PDF laporan kelas</button><span class="hint">Pilih "Simpan sebagai PDF" di dialog cetak, lalu lampirkan file itu di grup.</span></div>`:""}${bcType==="akun"?`<div class="row" style="margin:10px 0"><button class="btn secondary" data-act="bcPdf">🖨 Buat PDF daftar Nama &amp; Username</button><span class="hint">Berisi nama dan username saja. Simpan sebagai PDF, lalu lampirkan di grup.</span></div>`:""}
   <div class="form" style="margin-top:12px"><label>Pratinjau pesan (boleh diedit)<textarea id="bc-txt" rows="14">${esc(txt)}</textarea></label></div>
   ${link?"":`<div class="note" style="margin-top:10px;background:#fff8e6;color:#7a5200">Tautan grup kelas ini belum diisi (langkah 1).</div>`}
   <div class="row" style="margin-top:10px"><button class="btn" data-act="bcOpen" ${link?"":"disabled"}>📋 Salin &amp; buka grup WhatsApp</button><button class="btn secondary" data-act="bcCopy">Salin teks saja</button><button class="btn secondary small" data-act="bcWa">Kirim lewat WhatsApp (pilih chat)</button></div>
@@ -479,6 +484,15 @@ function bcBind(){
  on("bc-dl","input",e=>{bcF.deadline=e.target.value;upd();});
  on("bc-note","input",e=>{bcF.note=e.target.value;upd();});
  on("bc-txt","input",e=>{bcTxt=e.target.value;});
+}
+function bcAkunPdf(){
+ const l=bcStudents();if(!l.length){alert("Belum ada mahasiswa di kelas ini.");return;}
+ const cn=(CLS.find(c=>c.code===bcCls)||{}).name||"",tn=(ME&&ME.name)||"";
+ const rows=l.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name)}</td><td><b>${esc(a.user)}</b></td></tr>`).join("");
+ let f=document.getElementById("rep-frame");if(f)f.remove();
+ f=document.createElement("iframe");f.id="rep-frame";f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+ const d=f.contentDocument;d.open();d.write(`<!doctype html><meta charset="utf-8"><title>Daftar Akun ${esc(cn)}</title><style>body{font-family:Arial,sans-serif;color:#1c2536;padding:28px}h1{font-size:20px;margin:0 0 4px}p{margin:4px 0;font-size:13px;color:#475569}table{border-collapse:collapse;width:100%;margin-top:16px;font-size:14px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}td:first-child,th:first-child{width:40px;text-align:center}</style><h1>Daftar Akun Platform — ${esc(cn)}</h1><p>Masuk di: ${esc(platUrl())}</p><p>Password: yang Anda buat sendiri saat mendaftar. Jika lupa, hubungi tutor.</p><table><thead><tr><th>No</th><th>Nama</th><th>Username</th></tr></thead><tbody>${rows}</tbody></table><p style="margin-top:18px">Tutor: ${esc(tn)}</p>`);d.close();
+ setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){alert("Tidak bisa membuka dialog cetak: "+e.message);}},300);
 }
 async function bcCopy(){const t=($("#bc-txt")||{}).value||"";try{await navigator.clipboard.writeText(t);}catch(e){const x=$("#bc-txt");x.select();document.execCommand("copy");}toast("Teks disalin ✓");}
 /*BCEND*/
@@ -739,11 +753,11 @@ const A={
   bcType(id){bcType=id;bcPrefill();vBroadcast();},
   bcReload(){BC=null;bcErr="";vBroadcast();},
   async bcSaveWa(){const wa={};document.querySelectorAll(".bc-wa").forEach(i=>{wa[i.dataset.c]=i.value.trim();});try{const r=await L.api("bcSave",{wa});BC.wa=r.wa;toast("Tautan grup tersimpan ✓");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
-  async bcSaveCam(){try{const r=await L.api("bcSave",{cam:$("#bc-cam").checked});BC.cam=r.cam;toast(r.cam?"Pengawasan Pre-Test aktif ✓":"Pengawasan dimatikan");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
+  async bcSaveCam(){try{const r=await L.api("bcSave",{cam:$("#bc-cam").checked,camSec:$("#bc-camsec").value,pvEvery:$("#bc-pvevery").value,pvSec:$("#bc-pvsec").value});BC.cam=r.cam;BC.camSec=r.camSec;BC.pvEvery=r.pvEvery;BC.pvSec=r.pvSec;toast(r.cam?"Pengawasan Pre-Test aktif ✓":"Pengawasan dimatikan");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
   async bcCopy(){await bcCopy();},
   async bcOpen(){await bcCopy();const l=BC.wa[bcCls];if(l)window.open(l,"_blank","noopener");},
   bcWa(){const t=($("#bc-txt")||{}).value||"";if(t.length>1800){alert("Pesan terlalu panjang untuk tombol ini. Gunakan Salin & buka grup.");return;}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");},
-  bcPdf(){const u=bcStudents().map(a=>a.user);if(!u.length){alert("Belum ada mahasiswa di kelas ini.");return;}repPrint(u);},
+  bcPdf(){if(bcType==="akun"){bcAkunPdf();return;}const u=bcStudents().map(a=>a.user);if(!u.length){alert("Belum ada mahasiswa di kelas ini.");return;}repPrint(u);},
   bcGo(){bcCls=stCls||bcCls||(CLS[0]||{}).code||"";if(!bcCls&&CLS[0])bcCls=CLS[0].code;tab="bc";bcPrefill();render();},
   camView(){if(window.LuminaCamView)LuminaCamView.open();else alert("lumina-camview.js belum terpasang.");},
   reload(){loadAll().then(()=>{toast("Data dimuat ulang");render();}).catch(e=>alert(e.message));},
