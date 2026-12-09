@@ -148,11 +148,12 @@ window.addEventListener("resize",function(){if(ex&&!ex.done)numberLines();});
 function curUnit(){return ex.flat.units[ex.idx];}
 function answeredCount(sc){return ex.flat.qs.filter(function(q){return (!sc||q.section===sc)&&ex.answers[q.id]!=null;}).length;}
 function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{seed:ex.seed,answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:ex.idx,startedAt:ex.startedAt,endAt:ex.endAt});}
-function discardEx(){if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
+function discardEx(){if(window.LuminaCam)LuminaCam.stop("dibatalkan");if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
 
 /* ---------- beranda Pre-Test ---------- */
 R.pretest=function(){
  if(ex&&(!me||ex.user!==me.user))discardEx();
+ loadCamPolicy();
  $("pretest-body").innerHTML='<div class="empty">Loading…</div>';
  X.loadViewer(isAdmin()).then(function(cfg){examCfg=cfg;checkExpired();renderHome();});
 };
@@ -189,6 +190,7 @@ function introHTML(lv){
   '<p>This test measures your ability to understand English as it is used in academic settings. It follows the format of the TOEFL ITP and has three sections. Work through the sections in any order using the question navigator; the timer covers the whole test.</p>'+
   '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>SECTION</th><th class="n">QUESTIONS (THIS TEST)</th><th class="n">STANDARD</th><th class="n">SUGGESTED TIME</th></tr></thead><tbody>'+rows+'<tr class="sec"><td>Total</td><td class="n">'+flat.qs.length+'</td><td class="n">140</td><td class="n">'+st.totalMinutes+' min</td></tr></tbody></table></div>'+
   '<h3>Time</h3><p>You have <b>'+st.totalMinutes+' minutes</b> in total. The countdown starts when you press Start and continues even if you open another page. When it reaches zero, your answers are submitted automatically.</p>'+
+  (needCam()&&camOn?'<h3>Proctoring</h3><p>This test is proctored. While you take it, your camera will be active and your activity will be recorded for your tutor to review. You will be asked for permission when you press Start; the test cannot begin without it. <b>Do not switch tabs, windows or apps during the test</b> \u2014 the test ends automatically and your answers so far are submitted.</p>':"")+
   '<h3>Listening audio</h3><p>Each audio can be played '+plays+'. Make sure your speakers or headphones work before you start.</p>'+
   '<h3>Scoring</h3><ul><li>Every question has one correct answer. There is <b>no penalty</b> for wrong answers, so answer every question.</li><li>Each section is converted to a scaled score of <b>31–68</b>; the total estimated score is the average of the three scaled scores × 10 (range <b>310–680</b>).</li><li>This is an estimate for practice and is not an official ETS score.</li><li>When you submit you will see your scores and a summary. The answer key is <b>not</b> shown.</li></ul>'+
   '<h3>Navigation</h3><ul><li>Use <b>Previous / Next</b> or click a number in the navigator. <span style="color:var(--green);font-weight:700">Green</span> = answered; a red dot = flagged for review.</li><li>You may change an answer until you submit.</li></ul>'+
@@ -320,6 +322,7 @@ function submitExam(auto){
  finishExam(ex,res);
 }
 function finishExam(E,res){
+ if(window.LuminaCam)LuminaCam.stop("tes selesai");
  if(!E.preview&&E.user){
   X.saveResult(E.user,res);X.clearRun(E.user,E.level);
   var answeredN=0;["listening","swo","reading"].forEach(function(s){var x=res.sections&&res.sections[s];if(x)answeredN+=x.total-x.blank;});
@@ -394,6 +397,25 @@ function reviewHTML(){
 
 /* ---------- klik & perubahan ---------- */
 var body=$("exam-body"),pre=$("pretest-body");
+/* pengawasan kamera + layar: hanya Pre-Test, hanya akun mahasiswa (bukan admin/pratinjau, akun mengajar, demo, tutor) */
+function needCam(){return !!me&&!isAdmin()&&!isTeach()&&me.type!=="dummy"&&me.type!=="tutor"&&me.role==="student";}
+function leftTest(){
+ if(!ex||ex.done||ex.submitting)return;
+ ex.leftTab=true;submitExam(true);
+ var m=function(){document.removeEventListener("visibilitychange",m);alert("Tes dihentikan karena Anda berpindah tab/jendela. Jawaban yang sudah terisi telah dikirim.");};
+ if(document.hidden)document.addEventListener("visibilitychange",m);else m();
+}
+var camOn=false;   /* diisi server: tutor kelas mahasiswa mengaktifkan pengawasan atau tidak */
+function loadCamPolicy(){if(!needCam()){camOn=false;return;}L.api("camPolicy").then(function(j){camOn=!!j.on;}).catch(function(){});}
+function withCam(level,run){
+ if(!needCam()||(window.LuminaCam&&LuminaCam.active())){run();return;}
+ L.api("camPolicy").then(function(j){
+  camOn=!!j.on;
+  if(!j.on){run();return;}
+  if(!window.LuminaCam){alert("Pengawasan Pre-Test belum terpasang (lumina-cam.js tidak dimuat). Hubungi tutor.");return;}
+  LuminaCam.start({level:level,onLeave:leftTest}).then(function(ok){if(ok)run();});
+ }).catch(function(e){alert("Tidak dapat memeriksa pengaturan tes: "+((e&&e.message)||"coba lagi")+".");});
+}
 function handle(e){
  var b=e.target.closest("[data-xact]");if(!b||b.disabled)return;
  var a=b.dataset.xact,id=b.dataset.id;
@@ -405,13 +427,18 @@ function handle(e){
  }
  else if(a==="home"){showPage("pretest");}
  else if(a==="begin"){
-  var lv=window._exLevel;view="run";buildEx(lv,null);if(!ex.preview)persist();startTimer();showPage("exam");renderShell();
+  var lv=window._exLevel;
+  withCam(lv,function(){view="run";buildEx(lv,null);if(!ex.preview)persist();startTimer();showPage("exam");renderShell();});
  }
  else if(a==="resume"){
-  var lv2=window._exLevel;view="run";
-  if(!(ex&&ex.level===lv2&&!ex.done)){var s=me&&X.loadRun(me.user,lv2);buildEx(lv2,s||null);}
-  if(ex.endAt<=Date.now()){submitExam(true);showPage("exam");return;}
-  startTimer();showPage("exam");renderShell();
+  var lv2=window._exLevel,sv0=(me&&!(ex&&ex.level===lv2&&!ex.done))?X.loadRun(me.user,lv2):null,late=sv0&&sv0.endAt&&sv0.endAt<=Date.now();
+  var goResume=function(){
+   view="run";
+   if(!(ex&&ex.level===lv2&&!ex.done)){var s=me&&X.loadRun(me.user,lv2);buildEx(lv2,s||null);}
+   if(ex.endAt<=Date.now()){submitExam(true);showPage("exam");return;}
+   startTimer();showPage("exam");renderShell();
+  };
+  if(late)goResume();else withCam(lv2,goResume);
  }
  else if(a==="restart"){if(!confirm("Discard your saved progress and start over?"))return;if(me)X.clearRun(me.user,window._exLevel);discardEx();view="intro";$("exam-body").innerHTML=introHTML(window._exLevel);}
  else if(a==="retake"){discardEx();view="intro";$("exam-body").innerHTML=introHTML(window._exLevel);}
