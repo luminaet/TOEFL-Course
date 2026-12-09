@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796631807162,
+  "updatedAt": 1796822023251,
   "keyless": true,
   "settings": {
     "totalMinutes": 120,
@@ -44,10 +44,11 @@
                   "title": "Report",
                   "audioUrl": "",
                   "script": "Woman: Have you finished the report for Professor Allen?\nMan: Almost. I still need to check the figures in the last section.\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u1-q1",
                       "q": "What does the man mean?",
                       "o": [
                         "It has already been submitted.",
@@ -57,8 +58,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u1-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -67,10 +67,11 @@
                   "title": "Library",
                   "audioUrl": "",
                   "script": "Man: Do you know where I can find the journals for my research?\nWoman: They moved them to the second floor of the library last week.\nNarrator: What does the woman say about the journals?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u2-q1",
                       "q": "What does the woman say about the journals?",
                       "o": [
                         "On the first floor",
@@ -80,8 +81,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u2-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -90,10 +90,11 @@
                   "title": "Unit 3",
                   "audioUrl": "",
                   "script": "Woman: Are you going to the library this afternoon?'\nMan: I can't. I have to finish my homework first.\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u3-q1",
                       "q": "What does the man mean?",
                       "o": [
                         "He will go to the library tomorrow.",
@@ -103,8 +104,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u3-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -113,10 +113,11 @@
                   "title": "Suggestion",
                   "audioUrl": "",
                   "script": "Man: It's very hot in this room.\nWoman: Why don't you turn on the air conditioner?\nNarrator: What does the woman suggest?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u4-q1",
                       "q": "What does the woman suggest?",
                       "o": [
                         "Opening the window.",
@@ -126,8 +127,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u4-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -136,10 +136,11 @@
                   "title": "Agreement",
                   "audioUrl": "",
                   "script": "Woman: I think this movie is really interesting.\nMan: I agree. I enjoyed every minute of it.\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u5-q1",
                       "q": "What does the man mean?",
                       "o": [
                         "He didn't like the movie.",
@@ -149,8 +150,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u5-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -159,10 +159,11 @@
                   "title": "Inference",
                   "audioUrl": "",
                   "script": "Man: Did you bring your umbrella?\nWoman: No, I didn't. But look at those dark clouds!\nNarrator: What will probably happen?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u6-q1",
                       "q": "What will probably happen?",
                       "o": [
                         "It will rain soon.",
@@ -172,8 +173,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u6-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -182,10 +182,11 @@
                   "title": "Time",
                   "audioUrl": "",
                   "script": "Woman: What time does the class begin?\nMan: It starts at nine, but we need to be there fifteen minutes earlier.\nNarrator: When should they arrive?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u7-q1",
                       "q": "When should they arrive?",
                       "o": [
                         "At 8:15.",
@@ -195,8 +196,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u7-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -205,10 +205,11 @@
                   "title": "Location",
                   "audioUrl": "",
                   "script": "Man: Excuse me, where can I find the English books?\nWoman: They're on the second floor, next to the computer room.\nNarrator: Where are the English books?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u8-q1",
                       "q": "Where are the English books?",
                       "o": [
                         "On the first floor.",
@@ -218,8 +219,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u8-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -228,10 +228,11 @@
                   "title": "Negative Expression",
                   "audioUrl": "",
                   "script": "Woman: Did you enjoy the concert last night?\nMan: I didn't enjoy it at all. The music was too loud.\nNarrator: What does the man say about the concert?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u9-q1",
                       "q": "What does the man say about the concert?",
                       "o": [
                         "He thought it was too noisy.",
@@ -241,8 +242,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u9-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -251,10 +251,11 @@
                   "title": "Reason / Cause",
                   "audioUrl": "",
                   "script": "Man: Why didn't you come to the meeting yesterday?\nWoman: I had a terrible headache, so I stayed home.\nNarrator: Why didn't the woman attend the meeting?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u10-q1",
                       "q": "Why didn't the woman attend the meeting?",
                       "o": [
                         "She forgot about it.",
@@ -264,8 +265,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u10-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -274,10 +274,11 @@
                   "title": "Future Plan",
                   "audioUrl": "",
                   "script": "Woman: What are you going to do this weekend?\nMan: I'm planning to visit my grandparents in the village.\nNarrator: What will the man probably do this weekend?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u11-q1",
                       "q": "What will the man probably do this weekend?",
                       "o": [
                         "Study at the library.",
@@ -287,8 +288,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u11-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -297,10 +297,11 @@
                   "title": "Comparison",
                   "audioUrl": "",
                   "script": "Man: Is your new apartment bigger than your old one?\nWoman: Yes, it's much larger, and it has two bedrooms.\nNarrator: What can we learn about the woman's new apartment?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u12-q1",
                       "q": "What can we learn about the woman's new apartment?",
                       "o": [
                         "It is smaller than her old apartment.",
@@ -310,8 +311,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u12-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -320,10 +320,11 @@
                   "title": "Price / Cost",
                   "audioUrl": "",
                   "script": "Woman: How much did you pay for that notebook?\nMan: It was five dollars, but I got a one-dollar discount.\nNarrator: How much did the man pay?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u13-q1",
                       "q": "How much did the man pay?",
                       "o": [
                         "One dollar.",
@@ -333,8 +334,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u13-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -343,10 +343,11 @@
                   "title": "Indirect Response",
                   "audioUrl": "",
                   "script": "Man: Would you mind closing the door?\nWoman: Not at all.\nNarrator: What will the woman probably do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u14-q1",
                       "q": "What will the woman probably do?",
                       "o": [
                         "Close the door.",
@@ -356,8 +357,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u14-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -366,10 +366,11 @@
                   "title": "Occupation",
                   "audioUrl": "",
                   "script": "Woman: I heard your sister works at the hospital. What does she do there?\nMan: She takes care of patients and helps doctors.\nNarrator: What is the man's sister's occupation?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u15-q1",
                       "q": "What is the man's sister's occupation?",
                       "o": [
                         "A teacher.",
@@ -379,8 +380,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u15-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -389,10 +389,11 @@
                   "title": "Problem and Solution",
                   "audioUrl": "",
                   "script": "Man: My laptop won't turn on. I think the battery is empty.\nWoman: Why don't you charge it first?\nNarrator: What does the woman recommend?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u16-q1",
                       "q": "What does the woman recommend?",
                       "o": [
                         "Buying a new laptop.",
@@ -402,8 +403,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u16-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -412,10 +412,11 @@
                   "title": "Problem and Solution",
                   "audioUrl": "",
                   "script": "Man: My laptop won't turn on. I think the battery is empty.\nWoman: Why don't you charge it first?\nNarrator: What does the woman recommend?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u17-q1",
                       "q": "What will the man probably do next?",
                       "o": [
                         "Read the remaining chapters.",
@@ -425,8 +426,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u17-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -435,10 +435,11 @@
                   "title": "Topic / Main Idea",
                   "audioUrl": "",
                   "script": "Man: What are you reading?\nWoman: It's a book about the history of Indonesia.\nNarrator: What is the woman reading about?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u18-q1",
                       "q": "What is the woman reading about?",
                       "o": [
                         "Indonesian food.",
@@ -448,8 +449,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u18-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -458,10 +458,11 @@
                   "title": "Implied Meaning",
                   "audioUrl": "",
                   "script": "Woman: Can you help me carry these boxes?\nMan: Sure, but let me finish my lunch first.\nNarrator: What does the man imply?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u19-q1",
                       "q": "What does the man imply?",
                       "o": [
                         "He refuses to help the woman.",
@@ -471,8 +472,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u19-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -481,10 +481,11 @@
                   "title": "Frequency",
                   "audioUrl": "",
                   "script": "Man: How often do you go jogging?\nWoman: I usually do it three times a week.\nNarrator: How frequently does the woman go jogging?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u20-q1",
                       "q": "How frequently does the woman go jogging?",
                       "o": [
                         "Every day.",
@@ -494,8 +495,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u20-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -504,10 +504,11 @@
                   "title": "Sequence of Events",
                   "audioUrl": "",
                   "script": "Woman: Did you have breakfast before coming to campus?\nMan: No, I went straight to the bus stop because I woke up late.\nNarrator: What did the man do first this morning?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u21-q1",
                       "q": "What did the man do first this morning?",
                       "o": [
                         "He ate breakfast.",
@@ -517,8 +518,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u21-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -527,10 +527,11 @@
                   "title": "Advice",
                   "audioUrl": "",
                   "script": "Man: I have an important presentation tomorrow, but I'm very nervous.\nWoman: You should practice in front of a mirror tonight.\nNarrator: What does the woman advise the man to do?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u22-q1",
                       "q": "What does the woman advise the man to do?",
                       "o": [
                         "Cancel his presentation.",
@@ -540,8 +541,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u22-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -550,10 +550,11 @@
                   "title": "Negative Agreement",
                   "audioUrl": "",
                   "script": "Woman: I don't like waking up early.\nMan: Neither do I. I prefer sleeping late.\nNarrator: What does the man mean?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u23-q1",
                       "q": "What does the man mean?",
                       "o": [
                         "He enjoys waking up early.",
@@ -563,8 +564,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u23-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -573,10 +573,11 @@
                   "title": "Distance",
                   "audioUrl": "",
                   "script": "Man: Is the post office far from here?\nWoman: Not really. It's only a five-minute walk.\nNarrator: What does the woman say about the post office?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u24-q1",
                       "q": "What does the woman say about the post office?",
                       "o": [
                         "It is very far away.",
@@ -586,8 +587,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u24-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -596,10 +596,11 @@
                   "title": "Purpose",
                   "audioUrl": "",
                   "script": "Woman: Why are you going to the bookstore?\nMan: I need to buy a dictionary for my English class.\nNarrator: Why is the man going to the bookstore?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u25-q1",
                       "q": "Why is the man going to the bookstore?",
                       "o": [
                         "To buy a dictionary.",
@@ -609,8 +610,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u25-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 },
@@ -619,10 +619,11 @@
                   "title": "Conclusion / Inference",
                   "audioUrl": "",
                   "script": "Man: Have you seen Anna today?\nWoman: Yes, she was carrying a large suitcase and waiting for a taxi\nNarrator: What can be concluded about Anna?",
-                  "passage": "",
                   "note": "",
+                  "passage": "",
                   "questions": [
                     {
+                      "id": "la-u26-q1",
                       "q": "What can be concluded about Anna?",
                       "o": [
                         "She is going shopping.",
@@ -632,8 +633,7 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": "Short conversation",
-                      "id": "la-u26-q1"
+                      "topic": "Short conversation"
                     }
                   ]
                 }
@@ -1444,11 +1444,10 @@
                   "title": "e1",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u1-q1",
                       "q": "The __researcher__ collected the data __careful__, so the results __were__ __reliable__.",
                       "o": [
                         "researcher",
@@ -1458,7 +1457,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u1-q1"
                     }
                   ]
                 },
@@ -1467,11 +1467,10 @@
                   "title": "e2",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u2-q1",
                       "q": "Each of the __students__ __have__ to submit __an__ essay __by__ Friday.",
                       "o": [
                         "students",
@@ -1481,7 +1480,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u2-q1"
                     }
                   ]
                 },
@@ -1490,11 +1490,10 @@
                   "title": "e3",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u3-q1",
                       "q": "The students __who__ study in this classroom __is preparing__ for their final __examination__ __next week__.",
                       "o": [
                         "who",
@@ -1504,7 +1503,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u3-q1"
                     }
                   ]
                 },
@@ -1513,21 +1513,21 @@
                   "title": "e4",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u4-q1",
-                      "q": "My brother __enjoys__ __to read__ English novels __during his__ free time __at home__.",
+                      "q": "My brother __enjoys__ __to read__ English novels __during__ his free time __at home__.",
                       "o": [
                         "enjoys",
                         "to read",
-                        "during his",
+                        "during",
                         "at home"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u4-q1"
                     }
                   ]
                 },
@@ -1536,11 +1536,10 @@
                   "title": "e5",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u5-q1",
                       "q": "The library __opens__ at eight o'clock __every morning__ and __close__ at five in the afternoon __on weekdays__.",
                       "o": [
                         "opens",
@@ -1550,7 +1549,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u5-q1"
                     }
                   ]
                 },
@@ -1559,21 +1559,21 @@
                   "title": "e6",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u6-q1",
-                      "q": "The information __about__ the new course __are available__ on the university website for __all__ students __this semester__.",
+                      "q": "The information __about__ the new course __are__ available on the university website for __all__ students __this semester__.",
                       "o": [
                         "about",
-                        "are available",
+                        "are",
                         "all",
                         "this semester"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u6-q1"
                     }
                   ]
                 },
@@ -1582,11 +1582,10 @@
                   "title": "e7",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u7-q1",
                       "q": "The teacher __explained__ the lesson __carefully__ so that the students __could understood__ it __easily__.",
                       "o": [
                         "explained",
@@ -1596,7 +1595,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u7-q1"
                     }
                   ]
                 },
@@ -1605,11 +1605,10 @@
                   "title": "e8",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u8-q1",
                       "q": "The books __which belong__ to the professor __was placed__ on the table __near__ the __window__ yesterday.",
                       "o": [
                         "which belong",
@@ -1619,7 +1618,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u8-q1"
                     }
                   ]
                 },
@@ -1628,11 +1628,10 @@
                   "title": "e9",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u9-q1",
                       "q": "The food __was prepared__ by the students who __participate__ in the __cooking__ competition last __weekend__.",
                       "o": [
                         "was prepared",
@@ -1642,7 +1641,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u9-q1"
                     }
                   ]
                 },
@@ -1651,21 +1651,21 @@
                   "title": "e10",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u10-q1",
-                      "q": "The development of new technology __have changed__ the way students __learn English__ __in__ the classroom __today__.",
+                      "q": "The development of new technology __have changed__ the way students __learn__ English __in__ the classroom __today__.",
                       "o": [
                         "have changed",
-                        "learn English",
+                        "learn",
                         "in",
                         "today"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u10-q1"
                     }
                   ]
                 },
@@ -1674,12 +1674,11 @@
                   "title": "e11",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u11-q1",
-                      "q": "__Were__ the university __to offers__ additional scholarships, more students __would apply__ __for the program__.",
+                      "q": "__Were__ the university __to offers__ additional scholarships, more students __would apply__ __for__ the program.",
                       "o": [
                         "Were",
                         "to offers",
@@ -1688,7 +1687,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u11-q1"
                     }
                   ]
                 },
@@ -1697,11 +1697,10 @@
                   "title": "e12",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u12-q1",
                       "q": "The new laboratory operates more efficiently __than do__ the previous facilities __used__ by the university __for__ scientific research __in the past__.",
                       "o": [
                         "than do",
@@ -1711,7 +1710,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u12-q1"
                     }
                   ]
                 },
@@ -1720,11 +1720,10 @@
                   "title": "e13",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u13-q1",
                       "q": "The professor speaks English more fluently __than does__ his students __who have__ studied abroad __for__ several years __at__ the university.",
                       "o": [
                         "than does",
@@ -1734,7 +1733,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u13-q1"
                     }
                   ]
                 },
@@ -1743,21 +1743,21 @@
                   "title": "e14",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u14-q1",
-                      "q": "The new bridge __was carefully analyze__ by the engineers __before__ construction began __in the following year__ __to ensure__ its safety.",
+                      "q": "The new bridge __was carefully analyze__ by the engineers __before__ construction began __in__ the following year __to ensure__ its safety.",
                       "o": [
                         "was carefully analyze",
                         "before",
-                        "in the following year",
+                        "in",
                         "to ensure"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u14-q1"
                     }
                   ]
                 },
@@ -1766,11 +1766,10 @@
                   "title": "e15",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u15-q1",
                       "q": "The laboratory equipment __must be__ maintained regularly because __they__ can become damaged __if exposed__ to extreme temperatures __for extended periods__.",
                       "o": [
                         "must be",
@@ -1780,7 +1779,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u15-q1"
                     }
                   ]
                 },
@@ -1789,21 +1789,21 @@
                   "title": "e16",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u16-q1",
-                      "q": "__Despite__ the weather was cold, the students __continued__ their research __in the laboratory__ __until midnight__.",
+                      "q": "__Despite__ the weather was cold, the students __continued__ their research __in__ the laboratory __until midnight__.",
                       "o": [
                         "Despite",
                         "continued",
-                        "in the laboratory",
+                        "in",
                         "until midnight"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u16-q1"
                     }
                   ]
                 },
@@ -1812,11 +1812,10 @@
                   "title": "e17",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u17-q1",
                       "q": "Both the professor __and__ the research assistants __was responsible__ for collecting the data __from__ the participants __during__ the experiment.",
                       "o": [
                         "and",
@@ -1826,7 +1825,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u17-q1"
                     }
                   ]
                 },
@@ -1835,21 +1835,21 @@
                   "title": "e18",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u18-q1",
-                      "q": "The students were __confusing__ by the complicated instructions __given by__ the instructor __before__ the experiment __began__.",
+                      "q": "The students were __confusing__ by the complicated instructions __given__ by the instructor __before__ the experiment __began__.",
                       "o": [
                         "confusing",
-                        "given by",
+                        "given",
                         "before",
                         "began"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u18-q1"
                     }
                   ]
                 },
@@ -1858,11 +1858,10 @@
                   "title": "e19",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u19-q1",
                       "q": "The committee plans __to evaluate__ the proposal, __to revise__ the budget, and __preparing__ a final report __for__ the director.",
                       "o": [
                         "to evaluate",
@@ -1872,7 +1871,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u19-q1"
                     }
                   ]
                 },
@@ -1881,11 +1881,10 @@
                   "title": "e20",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u20-q1",
                       "q": "The articles __published__ by the researchers__ __contains__ important findings __about__ climate change __in__ Southeast Asia.",
                       "o": [
                         "published",
@@ -1895,7 +1894,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u20-q1"
                     }
                   ]
                 },
@@ -1904,11 +1904,10 @@
                   "title": "e21",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u21-q1",
                       "q": "The scientist __which__ developed the new technology __received an award__ __from the university__ __last year__.",
                       "o": [
                         "which",
@@ -1918,7 +1917,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u21-q1"
                     }
                   ]
                 },
@@ -1927,21 +1927,21 @@
                   "title": "e22",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u22-q1",
-                      "q": "__While walking through the laboratory__, the equipment __was inspected__ __by the technician__ __carefully__.",
+                      "q": "__While walking__ through the laboratory, the equipment __was inspected__ __by__ the technician __carefully__.",
                       "o": [
-                        "While walking through the laboratory",
+                        "While walking",
                         "was inspected",
-                        "by the technician",
+                        "by",
                         "carefully"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u22-q1"
                     }
                   ]
                 },
@@ -1950,21 +1950,21 @@
                   "title": "e23",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u23-q1",
-                      "q": "The lecturer asked the students __whether had they completed__ __the assignment__ __before the deadline__ __that morning__.",
+                      "q": "The lecturer asked the students __whether had__ they completed __the assignment__ __before__ the deadline __that morning__.",
                       "o": [
-                        "whether had they completed",
+                        "whether had",
                         "the assignment",
-                        "before the deadline",
+                        "before",
                         "that morning"
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u23-q1"
                     }
                   ]
                 },
@@ -1973,12 +1973,11 @@
                   "title": "e24",
                   "audioUrl": "",
                   "script": "",
-                  "note": "",
                   "passage": "",
+                  "note": "",
                   "questions": [
                     {
-                      "id": "sb-u24-q1",
-                      "q": "Rarely __the researchers have encountered__ such unusual results __during__ their experiments__ __in recent years__.",
+                      "q": "Rarely __the researchers have__ encountered such unusual results __during__ __their__ experiments __in recent years__.",
                       "o": [
                         "the researchers have",
                         "during",
@@ -1987,7 +1986,8 @@
                       ],
                       "a": -1,
                       "e": "",
-                      "topic": ""
+                      "topic": "",
+                      "id": "sb-u24-q1"
                     }
                   ]
                 }
