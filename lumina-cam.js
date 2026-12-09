@@ -24,17 +24,18 @@ function canScreen() { return false; }   // rekam layar dibatalkan; diganti: pin
 function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-function consent(err, scr, info) {
+function consent(err, pol, info) {
   return new Promise(function (res) {
+    var cam = pol.camera, intro = cam ? (pol.photo ? "<b>kamera Anda aktif dan aktivitas tersimpan</b> untuk diperiksa oleh tutor." : "<b>kamera Anda akan menyala</b>.") : "";
     var o = el('<div class="lc-ov"><div class="lc-box"><h3>Pengawasan Pre-Test</h3>' +
-      '<p>Pre-Test ini diawasi. Selama tes berlangsung, <b>kamera Anda aktif dan aktivitas tersimpan</b> untuk diperiksa oleh tutor.</p>' +
-      '<ul><li>Pastikan wajah Anda terlihat jelas dan Anda mengerjakan sendiri.</li>' +
-      '<li><b>Jangan berpindah tab, jendela, atau aplikasi</b> selama tes. Jika berpindah, tes akan dihentikan otomatis dan jawaban yang sudah terisi dikirim.</li>' +
-      '<li>Jangan menutup kamera sebelum tes selesai.</li>' +
+      '<p>Pre-Test ini diawasi.' + (cam ? ' Selama tes berlangsung, ' + intro : '') + '</p><ul>' +
+      (cam ? '<li>Pastikan wajah Anda terlihat jelas dan Anda mengerjakan sendiri.</li>' : '') +
+      (pol.lock ? '<li><b>Jangan berpindah tab, jendela, atau aplikasi</b> selama tes. Jika berpindah, tes akan dihentikan otomatis dan jawaban yang sudah terisi dikirim.</li>' : '') +
+      (cam ? '<li>Jangan menutup kamera sebelum tes selesai.</li>' : '') +
       '</ul>' +
       (err ? '<div class="lc-err">' + esc(err) + '</div>' : '') +
-      (info ? '' : '<p>Tanpa izin kamera, tes tidak dapat dimulai.</p>') +
-      '<div class="lc-row"><button class="lc-b s" data-no>' + (info ? 'Tutup' : 'Batal') + '</button>' + (info ? '' : '<button class="lc-b" data-ok>Setuju &amp; Mulai</button>') + '</div></div></div>');
+      (info || !cam ? '' : '<p>Tanpa izin kamera, tes tidak dapat dimulai.</p>') +
+      '<div class="lc-row"><button class="lc-b s" data-no>' + (info ? 'Tutup' : 'Batal') + '</button>' + (info ? '' : '<button class="lc-b" data-ok>' + (cam ? 'Setuju &amp; Mulai' : 'Mengerti &amp; Mulai') + '</button>') + '</div></div></div>');
     if (info) { o.querySelector("h3").textContent = "Belum dapat memulai"; o.querySelectorAll("p,ul").forEach(function (x) { x.remove(); }); }
     o.querySelector("[data-no]").onclick = function () { o.remove(); res(false); };
     var okb = o.querySelector("[data-ok]"); if (okb) okb.onclick = function () { o.remove(); res(true); };
@@ -66,14 +67,14 @@ function shot(video, maxW, q) {
   try { return c.toDataURL("image/jpeg", q); } catch (e) { return null; }
 }
 function send(kind, img) {
-  if (!S || !img) return;
+  if (!S || !S.sid || !S.photo || !img) return;
   L.api("camSave", { sid: S.sid, level: S.level, kind: kind, img: img }).catch(function () {
     setTimeout(function () { if (S) L.api("camSave", { sid: S.sid, level: S.level, kind: kind, img: img }).catch(function () {}); }, 4000);
   });
 }
-function event(note) { if (S) L.api("camEvent", { sid: S.sid, level: S.level, note: note }).catch(function () {}); }
+function event(note) { if (S && S.sid) L.api("camEvent", { sid: S.sid, level: S.level, note: note }).catch(function () {}); }
 function snap() {
-  if (!S) return;
+  if (!S || !S.photo) return;
   if (S.cv) send("cam", shot(S.cv, 320, 0.5));
   if (S.sv) setTimeout(function () { send("scr", shot(S.sv, 800, 0.5)); }, 700);
 }
@@ -119,7 +120,7 @@ function block(which, label) {
   document.body.appendChild(o);
 }
 function onVis() {
-  if (!S || !document.hidden) return;
+  if (!S || !S.lock || !S.sid || !document.hidden) return;
   var s = S, cb = s.onLeave;
   L.api("camLeave", { sid: s.sid, level: s.level, note: "Berpindah tab/jendela, tes dihentikan" }).catch(function () {});
   cleanup();
@@ -136,31 +137,35 @@ function cleanup() {
 function start(opts) {
   opts = opts || {};
   if (S) return Promise.resolve(true);
-  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
-    return consent("Browser ini tidak mendukung kamera, atau halaman tidak dibuka lewat https. Gunakan Chrome/Safari terbaru.", false).then(function () { return false; });
+  var pol = opts.policy || { camera: true, photo: true, lock: true };
+  pol = { camera: !!pol.camera, photo: !!pol.photo, lock: !!pol.lock, camSec: pol.camSec, pvEvery: pol.pvEvery, pvSec: pol.pvSec };
+  if (pol.camera && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+    return consent("Browser ini tidak mendukung kamera, atau halaman tidak dibuka lewat https. Gunakan Chrome/Safari terbaru.", { camera: false, lock: false }, true).then(function () { return false; });
   }
-  var scr = canScreen();
   function attempt(err) {
-    return consent(err, scr).then(function (ok) {
+    return consent(err, pol).then(function (ok) {
       if (!ok) return false;
-      var cs = null, ss = null;
-      return getCam().then(function (c) { cs = c; return scr ? getScr() : null; }).then(function (s) {
-        ss = s;
-        return L.api("camStart", { level: opts.level, screen: !!scr, mobile: mobile() });
+      var cs = null;
+      return (pol.camera ? getCam() : Promise.resolve(null)).then(function (c) {
+        cs = c;
+        return (pol.photo || pol.lock) ? L.api("camStart", { level: opts.level, mobile: mobile() }) : { sid: null, sec: pol.camSec, pvEvery: pol.pvEvery, pvSec: pol.pvSec };
       }).then(function (j) {
-        S = { sid: j.sid, sec: j.sec, level: opts.level, cs: cs, ss: ss, onLeave: opts.onLeave };
-        S.cv = mkVideo(cs, false); S.sv = ss ? mkVideo(ss, false) : null;
-        var box = el('<div class="lc-pv"><i></i><div class="t">Kamera aktif</div></div>'); S.pvBox = box; S.pv = mkVideo(cs, true); box.insertBefore(S.pv, box.firstChild);
-        document.body.appendChild(box);
-        S.pvEvery = Math.max(1, Number(j.pvEvery) || 30) * 60000; S.pvSec = Math.max(3, Number(j.pvSec) || 20) * 1000; pvCycle();
-        watchTracks(); document.addEventListener("visibilitychange", onVis);
-        setTimeout(snap, 3500); loop();
+        S = { sid: j.sid, sec: j.sec, level: opts.level, cs: cs, ss: null, onLeave: opts.onLeave, photo: pol.photo && !!cs, lock: pol.lock };
+        if (cs) {
+          S.cv = mkVideo(cs, false); S.sv = null;
+          var box = el('<div class="lc-pv"><i></i><div class="t">Kamera aktif</div></div>'); S.pvBox = box; S.pv = mkVideo(cs, true); box.insertBefore(S.pv, box.firstChild);
+          document.body.appendChild(box);
+          S.pvEvery = Math.max(1, Number(j.pvEvery) || 30) * 60000; S.pvSec = Math.max(3, Number(j.pvSec) || 20) * 1000; pvCycle();
+          watchTracks();
+          if (S.photo) { setTimeout(snap, 3500); loop(); }
+        }
+        if (pol.lock) document.addEventListener("visibilitychange", onVis);
         return true;
       }).catch(function (e) {
-        [cs, ss].forEach(function (st) { if (st) st.getTracks().forEach(function (t) { t.stop(); }); });
+        if (cs) cs.getTracks().forEach(function (t) { t.stop(); });
         var n = e && e.name, m = (e && e.message) || "";
-        if (/^LOCK:/.test(m)) { return consent(m.slice(5), false, true).then(function () { return false; }); }
-        if (n === "NotAllowedError" || n === "SecurityError") m = "Izin ditolak. Izinkan kamera" + (scr ? " dan berbagi layar" : "") + " lalu coba lagi.";
+        if (/^LOCK:/.test(m)) { return consent(m.slice(5), { camera: false, lock: false }, true).then(function () { return false; }); }
+        if (n === "NotAllowedError" || n === "SecurityError") m = "Izin ditolak. Izinkan kamera lalu coba lagi.";
         else if (n === "NotFoundError") m = "Kamera tidak ditemukan di perangkat ini.";
         else if (n === "NotReadableError") m = "Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.";
         else if (!m) m = "Gagal memulai pengawasan.";
@@ -172,7 +177,7 @@ function start(opts) {
 }
 function stop(note) {
   if (!S) return;
-  var s = S; L.api("camEnd", { sid: s.sid, level: s.level, note: note || "selesai" }).catch(function () {});
+  var s = S; if (s.sid) L.api("camEnd", { sid: s.sid, level: s.level, note: note || "selesai" }).catch(function () {});
   cleanup();
 }
 window.LuminaCam = { start: start, stop: stop, active: function () { return !!S; } };

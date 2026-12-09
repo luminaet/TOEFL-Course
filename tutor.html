@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<style>html,body{background:#1d4f95}</style>
+<style>html,body{background:#1d4f95}.bc-opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border:1px solid #e5e9f0;border-radius:11px;cursor:pointer}.bc-opt input{margin-top:3px;width:18px;height:18px;flex:none}.bc-opt small{color:#64748b;font-weight:400;line-height:1.45}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1d6fd0">
@@ -410,7 +411,8 @@ function bcMsg(){
  }else if(t==="pretest"){
   const lv=BC_LV[f.lv||"easy"];
   o=[head("PRE-TEST "+lv.toUpperCase()),"",rem?"Jangan lupa mengerjakan Pre-Test:":"Halo semua, silakan kerjakan Pre-Test berikut:","🎯 *Pre-Test "+lv+"* (Listening, Structure & Written Expression, Reading)",tg,dl,"","Cara mengerjakan:","1. Buka "+platUrl(),"2. Masuk, pilih menu *Pre-Test*, lalu pilih level *"+lv+"*","3. Tekan *START TEST* dan kerjakan sampai selesai"];
-  if(BC&&BC.cam)o.push("","⚠️ Gunakan perangkat dengan kamera yang berfungsi. Jangan berpindah tab, jendela, atau aplikasi selama tes.");
+  if(BC&&(BC.cam||BC.view))o.push("","⚠️ Gunakan perangkat dengan kamera yang berfungsi.");
+  if(BC&&BC.lock)o.push((BC.cam||BC.view)?"":"","⚠️ Jangan berpindah tab, jendela, atau aplikasi selama tes.");
   o.push(...note,"",...foot);
  }else if(t==="materi"){
   const pg=bcPage(f.mat);if(!pg)return "";
@@ -452,15 +454,16 @@ function vBroadcast(){
  $("#view").innerHTML=head+
  `<div class="box"><h3>1. Tautan grup WhatsApp kelas</h3><p class="sub">Salin tautan undangan grup (WhatsApp → info grup → Undang via tautan), tempel di sini. Tautan dipakai untuk membuka grup saat Anda mengirim pemberitahuan.</p>
   ${CLS.length?`<div class="form">${wa}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="bcSaveWa">Simpan tautan</button></div>`:'<div class="note">Buat kelas dulu di menu Kelas &amp; QR.</div>'}</div>
- <div class="box"><h3>2. Pengamanan Pre-Test</h3><p class="sub">Bila aktif, mahasiswa di kelas Anda harus mengizinkan kamera saat Pre-Test, dan tes dihentikan otomatis bila mereka berpindah tab/jendela. Foto pengawasan disimpan di folder Drive Anda (subfolder <b>Pengawasan Pre-Test</b>) dan bisa dilihat di Mahasiswa saya → 📷.</p>
-  ${BC.drive.ok?`<p class="hint">Folder Drive terhubung: <b>${esc(BC.drive.name)}</b></p>`:`<div class="note" style="background:#fff8e6;color:#7a5200">Folder Drive belum terhubung. Hubungkan dulu di menu <b>Drive</b> (bagikan folder ke ${esc(BC.shareTo||"akun admin Lumina")} sebagai Editor).</div>`}
-  <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:650"><input type="checkbox" id="bc-cam" ${BC.cam?"checked":""} ${BC.drive.ok?"":"disabled"}> Aktifkan pengawasan Pre-Test untuk kelas saya</label>
-  <div class="form" style="margin:6px 0 10px">
-   <label>Foto kamera setiap (detik)<input id="bc-camsec" type="number" min="30" max="600" value="${BC.camSec||120}" ${BC.drive.ok?"":"disabled"}></label>
-   <label>Pop-up kamera muncul setiap (menit)<input id="bc-pvevery" type="number" min="5" max="120" value="${BC.pvEvery||30}" ${BC.drive.ok?"":"disabled"}></label>
-   <label>Lama pop-up tampil (detik)<input id="bc-pvsec" type="number" min="5" max="60" value="${BC.pvSec||20}" ${BC.drive.ok?"":"disabled"}></label></div>
-  <p class="hint">Contoh: pop-up setiap 30 menit selama 20 detik = muncul sekitar 4 kali dalam tes 120 menit; di luar itu kamera bekerja di balik layar. Foto tidak perlu terlalu sering; 120 detik sudah cukup. Mahasiswa tidak diberi tahu selang fotonya.</p>
-  <div class="row"><button class="btn" data-act="bcSaveCam" ${BC.drive.ok?"":"disabled"}>Simpan pengaturan</button></div></div>
+ <div class="box"><h3>2. Pengamanan Pre-Test</h3><p class="sub">Pilih pengamanan untuk Pre-Test mahasiswa di kelas Anda. Kosongkan semua bila tidak ingin mengawasi.</p>
+  <label class="bc-opt"><input type="checkbox" id="bc-cam" ${BC.cam?"checked":""} ${BC.drive.ok?"":"disabled"}><span><b>Aktifkan kamera</b><br><small>Kamera wajib menyala dan foto diambil berkala, disimpan di folder Drive Anda (subfolder <i>Pengawasan Pre-Test</i>). Bisa dilihat di Mahasiswa saya → 📷. ${BC.drive.ok?`Drive terhubung: <b>${esc(BC.drive.name)}</b>.`:`<b style="color:#9a6700">Butuh folder Drive terhubung (menu Drive; bagikan ke ${esc(BC.shareTo||"akun admin Lumina")} sebagai Editor).</b>`}</small></span></label>
+  <label class="bc-opt"><input type="checkbox" id="bc-lock" ${BC.lock?"checked":""}><span><b>Amankan layar</b><br><small>Bila mahasiswa berpindah tab, jendela, atau aplikasi, tes dihentikan otomatis dan jawaban yang sudah terisi dikirim.</small></span></label>
+  <label class="bc-opt"><input type="checkbox" id="bc-view" ${BC.view?"checked":""}><span><b>Hanya nyala kamera</b><br><small>Kamera menyala dan pop-up tampilan kamera muncul, tanpa foto dan tanpa penyimpanan apa pun. Tidak bisa dipilih bersama "Aktifkan kamera".</small></span></label>
+  <div class="form" style="margin:10px 0">
+   <label>Foto kamera setiap (detik)<input id="bc-camsec" type="number" min="30" max="600" value="${BC.camSec||120}"></label>
+   <label>Pop-up kamera muncul setiap (menit)<input id="bc-pvevery" type="number" min="5" max="120" value="${BC.pvEvery||30}"></label>
+   <label>Lama pop-up tampil (detik)<input id="bc-pvsec" type="number" min="5" max="7200" value="${BC.pvSec||20}"></label></div>
+  <p class="hint">Pop-up setiap 30 menit selama 20 detik = muncul sekitar 4 kali dalam tes 120 menit; di luar itu kamera bekerja di balik layar. Foto cukup 120 detik sekali. Lama tampil boleh sampai 7200 detik (2 jam); bila lama tampil sama atau lebih panjang dari selang munculnya, pop-up tampil hampir terus-menerus. Mahasiswa tidak diberi tahu selang fotonya.</p>
+  <div class="row"><button class="btn" data-act="bcSaveCam">Simpan pengaturan</button></div></div>
  <div class="box"><h3>3. Buat pemberitahuan</h3>
   <div class="chips">${BC_TYPES.map(t=>`<button class="chip ${t[0]===bcType?"active":""}" data-act="bcType" data-id="${t[0]}">${t[1]}</button>`).join("")}</div>
   <div class="form">${clsSel("bc-cls",bcCls).replace('<option value="">Semua kelas</option>',"")}${fields}</div>
@@ -484,6 +487,8 @@ function bcBind(){
  on("bc-dl","input",e=>{bcF.deadline=e.target.value;upd();});
  on("bc-note","input",e=>{bcF.note=e.target.value;upd();});
  on("bc-txt","input",e=>{bcTxt=e.target.value;});
+ on("bc-cam","change",e=>{if(e.target.checked){const v=$("#bc-view");if(v)v.checked=false;}});
+ on("bc-view","change",e=>{if(e.target.checked){const v=$("#bc-cam");if(v)v.checked=false;}});
 }
 function bcAkunPdf(){
  const l=bcStudents();if(!l.length){alert("Belum ada mahasiswa di kelas ini.");return;}
@@ -753,7 +758,7 @@ const A={
   bcType(id){bcType=id;bcPrefill();vBroadcast();},
   bcReload(){BC=null;bcErr="";vBroadcast();},
   async bcSaveWa(){const wa={};document.querySelectorAll(".bc-wa").forEach(i=>{wa[i.dataset.c]=i.value.trim();});try{const r=await L.api("bcSave",{wa});BC.wa=r.wa;toast("Tautan grup tersimpan ✓");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
-  async bcSaveCam(){try{const r=await L.api("bcSave",{cam:$("#bc-cam").checked,camSec:$("#bc-camsec").value,pvEvery:$("#bc-pvevery").value,pvSec:$("#bc-pvsec").value});BC.cam=r.cam;BC.camSec=r.camSec;BC.pvEvery=r.pvEvery;BC.pvSec=r.pvSec;toast(r.cam?"Pengawasan Pre-Test aktif ✓":"Pengawasan dimatikan");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
+  async bcSaveCam(){try{const r=await L.api("bcSave",{cam:$("#bc-cam").checked,lock:$("#bc-lock").checked,view:$("#bc-view").checked,camSec:$("#bc-camsec").value,pvEvery:$("#bc-pvevery").value,pvSec:$("#bc-pvsec").value});BC.cam=r.cam;BC.lock=r.lock;BC.view=r.view;BC.camSec=r.camSec;BC.pvEvery=r.pvEvery;BC.pvSec=r.pvSec;toast((r.cam||r.lock||r.view)?"Pengamanan Pre-Test tersimpan ✓":"Pengamanan dimatikan");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
   async bcCopy(){await bcCopy();},
   async bcOpen(){await bcCopy();const l=BC.wa[bcCls];if(l)window.open(l,"_blank","noopener");},
   bcWa(){const t=($("#bc-txt")||{}).value||"";if(t.length>1800){alert("Pesan terlalu panjang untuk tombol ini. Gunakan Salin & buka grup.");return;}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");},
