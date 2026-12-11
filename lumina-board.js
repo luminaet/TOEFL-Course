@@ -5,7 +5,7 @@
 "use strict";
 var BOARD_USERS=["Kampret"];
 var COLORS=["#111827","#dc2626","#2563eb","#16a34a","#d97706","#7c3aed"];
-var S={open:false,min:false,tool:"sel",color:COLORS[1],w:1.5,pt:11,objs:[],sel:null,ws:null,undo:[],redo:[],nid:1,push:{y:12},btn:null,panel:null,svg:null,drag:null,ta:null};
+var S={open:false,min:false,tool:"sel",color:COLORS[1],w:0.8,pt:11,objs:[],sel:null,ws:null,undo:[],redo:[],nid:1,push:{y:12},btn:null,panel:null,svg:null,drag:null,ta:null};
 var NS="http://www.w3.org/2000/svg";
 var mob=function(){return window.innerWidth<700;};
 function me(){try{var s=window.Lumina&&Lumina.getSession&&Lumina.getSession();return s&&s.user||"";}catch(e){return "";}}
@@ -47,22 +47,24 @@ var FF="system-ui,sans-serif";
 function px(o){return Math.round((o.pt||11)*4/3*10)/10;}
 function fontOf(o,s){return (s.i||o.i?"italic ":"")+(s.b||o.b?"bold ":"")+px(o)+"px "+FF;}
 /* tata letak teks: per kata (agar tiap kata bisa diberi warna/tebal/miring sendiri) */
-function layout(o){var fs=px(o),lh=Math.round(fs*1.4),maxw=Math.max(40,o.w-8),lines=[],idx=0;
+var PX=3,PY=2;
+function layout(o){var fs=px(o),lh=Math.round(fs*1.22),maxw=Math.max(40,o.w-2*PX),lines=[],idx=0,mw=0;
   String(o.text).split("\n").forEach(function(par){var toks=par.split(/\s+/).filter(Boolean),ln=[],cx=0;
     toks.forEach(function(tk){var s=(o.ws&&o.ws[idx])||{};cv.font=fontOf(o,s);var w=cv.measureText(tk).width;cv.font=fontOf(o,{});var sp=cv.measureText(" ").width;
-      if(ln.length&&cx+w>maxw){lines.push(ln);ln=[];cx=0;}ln.push({i:idx,s:tk,x:cx,w:w,st:s});cx+=w+sp;idx++;});
+      if(ln.length&&cx+w>maxw){lines.push(ln);ln=[];cx=0;}ln.push({i:idx,s:tk,x:cx,w:w,st:s});mw=Math.max(mw,cx+w);cx+=w+sp;idx++;});
     lines.push(ln);});
-  return {lines:lines,lh:lh,fs:fs,h:lines.length*lh+8};}
+  return {lines:lines,lh:lh,fs:fs,h:lines.length*lh+2*PY,bw:Math.min(o.w,Math.ceil(mw)+2*PX)};}
 function textH(o){return layout(o).h;}
-function wordAt(o,p){var L=layout(o),ly=p.y-o.y-4;if(ly<0)return -1;var li=Math.floor(ly/L.lh);if(li>=L.lines.length)return -1;var lx=p.x-o.x-4,ws=L.lines[li];
+function wordAt(o,p){var L=layout(o),ly=p.y-o.y-PY;if(ly<0)return -1;var li=Math.floor(ly/L.lh);if(li>=L.lines.length)return -1;var lx=p.x-o.x-PX,ws=L.lines[li];
   for(var k=0;k<ws.length;k++)if(lx>=ws[k].x-3&&lx<=ws[k].x+ws[k].w+4)return ws[k].i;return -1;}
 function nWords(o){return String(o.text).split(/\s+/).filter(Boolean).length;}
 function bbox(o){
   if(isSeg(o))return {x:Math.min(o.x1,o.x2),y:Math.min(o.y1,o.y2),w:Math.abs(o.x2-o.x1),h:Math.abs(o.y2-o.y1)};
   if(o.t==="pen"||o.t==="hl"){var xs=o.pts.map(function(p){return p[0];}),ys=o.pts.map(function(p){return p[1];});var x=Math.min.apply(0,xs),y=Math.min.apply(0,ys);return {x:x,y:y,w:Math.max.apply(0,xs)-x,h:Math.max.apply(0,ys)-y};}
-  if(o.t==="text")return {x:o.x,y:o.y,w:o.w,h:textH(o)};
+  if(o.t==="text"){var LL=layout(o);return {x:o.x,y:o.y,w:LL.bw,h:LL.h};}
   return {x:o.x,y:o.y,w:o.w,h:o.h};}
 function dseg(p,a,b,c,d){var dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p.x-a)*dx+(p.y-b)*dy)/l)):0;var X=a+t*dx,Y=b+t*dy;return Math.hypot(p.x-X,p.y-Y);}
+function hlW(w){return w<=1?6:w<=2.5?11:17;}
 function braceR(o){var L=Math.hypot(o.x2-o.x1,o.y2-o.y1);return Math.max(2,Math.min(9,L/4));}
 function hit(o,p,tol){
   if(o.t==="line")return dseg(p,o.x1,o.y1,o.x2,o.y2)<=tol+o.w/2;
@@ -89,14 +91,15 @@ function draw(){
       el("line",{x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-dasharray":dash,"marker-end":o.arrow?"url(#lbm"+o.id+")":""},g);}
     else if(o.t==="brace"){var L=Math.hypot(o.x2-o.x1,o.y2-o.y1),ang=Math.atan2(o.y2-o.y1,o.x2-o.x1)*180/Math.PI;
       el("path",{d:bracePath(L),fill:"none",stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-linejoin":"round",transform:"translate("+o.x1+" "+o.y1+") rotate("+ang+") scale(1 "+(o.flip?-1:1)+")"},g);}
-    else if(o.t==="rect")el("rect",{x:o.x,y:o.y,width:o.w,height:o.h,fill:"none",stroke:c,"stroke-width":o.w2||1.5,"stroke-dasharray":dash,rx:3},g);
-    else if(o.t==="ell")el("ellipse",{cx:o.x+o.w/2,cy:o.y+o.h/2,rx:o.w/2,ry:o.h/2,fill:"none",stroke:c,"stroke-width":o.w2||1.5,"stroke-dasharray":dash},g);
+    else if(o.t==="rect")el("rect",{x:o.x,y:o.y,width:o.w,height:o.h,fill:"none",stroke:c,"stroke-width":o.w2||0.8,"stroke-dasharray":dash,rx:3},g);
+    else if(o.t==="ell")el("ellipse",{cx:o.x+o.w/2,cy:o.y+o.h/2,rx:o.w/2,ry:o.h/2,fill:"none",stroke:c,"stroke-width":o.w2||0.8,"stroke-dasharray":dash},g);
     else if(o.t==="text"){var L2=layout(o);
-      if(o.box)el("rect",{x:o.x,y:o.y,width:o.w,height:L2.h,fill:"#f8fafc",stroke:"#cbd5e1",rx:4},g);
-      L2.lines.forEach(function(ln,li){var by=o.y+4+(li+1)*L2.lh-Math.round(L2.lh*0.28);
+      if(o.box)el("rect",{x:o.x,y:o.y,width:L2.bw,height:L2.h,fill:"#f8fafc",stroke:"#cbd5e1","stroke-width":0.7,rx:3},g);
+      L2.lines.forEach(function(ln,li){var by=o.y+PY+(li+1)*L2.lh-Math.round(L2.lh*0.25);
         ln.forEach(function(w){var sel=S.ws&&S.ws.id===o.id&&w.i>=Math.min(S.ws.a,S.ws.b)&&w.i<=Math.max(S.ws.a,S.ws.b);
-          if(sel)el("rect",{x:o.x+4+w.x-2,y:o.y+4+li*L2.lh,width:w.w+4,height:L2.lh,fill:"#fde68a",rx:3},g);
-          var t=el("text",{x:o.x+4+w.x,y:by,fill:w.st.c||c,"font-size":L2.fs,"font-family":FF,"font-weight":(w.st.b||o.b)?"bold":"normal","font-style":(w.st.i||o.i)?"italic":"normal"},g);t.textContent=w.s;t.style.userSelect="none";});});}
+          if(sel)el("rect",{x:o.x+PX+w.x-1,y:o.y+PY+li*L2.lh,width:w.w+2,height:L2.lh,fill:"#bfdbfe",rx:2},g);
+          if(w.st.h)el("rect",{x:o.x+PX+w.x-1,y:o.y+PY+li*L2.lh+1,width:w.w+2,height:L2.lh-2,fill:w.st.h,opacity:0.4,rx:2},g);
+          var t=el("text",{x:o.x+PX+w.x,y:by,fill:w.st.c||c,"font-size":L2.fs,"font-family":FF,"font-weight":(w.st.b||o.b)?"bold":"normal","font-style":(w.st.i||o.i)?"italic":"normal"},g);t.textContent=w.s;t.style.userSelect="none";});});}
   });
   var s=find(S.sel);if(s){var b=bbox(s),pad=4,hr=mob()?10:7;
     if(isSeg(s)){[[s.x1,s.y1],[s.x2,s.y2]].forEach(function(h){el("circle",{cx:h[0],cy:h[1],r:hr,fill:"#fff",stroke:"#2563eb","stroke-width":2},svg);});}
@@ -116,10 +119,10 @@ function down(e){
   if(S.ta)commitText();
   var p=pt(e);S.svg.setPointerCapture&&S.svg.setPointerCapture(e.pointerId);e.preventDefault();
   var t=S.tool,pre0=JSON.stringify({o:S.objs,n:S.nid});
-  if(t==="pen"||t==="hl"){var o={id:S.nid++,t:t,color:S.color,w:t==="hl"?Math.max(12,S.w*6):S.w,pts:[[p.x,p.y]]};S.objs.push(o);S.drag={k:"draw",o:o,pre:pre0};S.ws=null;draw();return;}
+  if(t==="pen"||t==="hl"){var o={id:S.nid++,t:t,color:S.color,w:t==="hl"?hlW(S.w):S.w,pts:[[p.x,p.y]]};S.objs.push(o);S.drag={k:"draw",o:o,pre:pre0};S.ws=null;draw();return;}
   if(t==="line"||t==="brace"){var l={id:S.nid++,t:t,color:S.color,w:S.w,x1:p.x,y1:p.y,x2:p.x,y2:p.y,dash:0,arrow:0,flip:0};S.objs.push(l);S.drag={k:"new",o:l,pre:pre0};S.sel=l.id;S.ws=null;draw();return;}
   if(t==="rect"||t==="ell"){var r={id:S.nid++,t:t,color:S.color,w2:S.w,x:p.x,y:p.y,w:1,h:1,dash:0,ox:p.x,oy:p.y};S.objs.push(r);S.drag={k:"newshape",o:r,pre:pre0};S.sel=r.id;S.ws=null;draw();return;}
-  if(t==="text"){var h0=topAt(p);if(h0&&h0.t==="text"){S.sel=h0.id;draw();editText(h0);return;}openText(p);return;}
+  if(t==="text"){var h0=topAt(p);if(h0&&h0.t==="text")t="sel";else{S.sel=null;S.ws=null;openText(p);return;}}
   if(t==="era"){S.drag={k:"era",changed:false,pre:pre0};eraseAt(p);return;}
   var h=hdl(p);
   if(h==="mv"){S.drag={k:"move",o:find(S.sel),last:p,pre:pre0,moved:false};return;}
@@ -168,7 +171,7 @@ function editText(o){openText(null,o);}
 function commitText(){var ta=S.ta;if(!ta)return;S.ta=null;var v=ta.value.trim(),o=ta._o;if(ta.parentNode)ta.parentNode.removeChild(ta);if(ta._cancel||(!v&&!o))return;
   if(o){if(v===o.text)return;snap();if(!v)S.objs=S.objs.filter(function(x){return x!==o;});else{var same=String(v).split(/\s+/).filter(Boolean).length===nWords(o);o.text=v;if(!same)o.ws={};}S.sel=v?o.id:null;S.ws=null;}
   else{snap();var n={id:S.nid++,t:"text",color:S.color,x:ta._p.x,y:ta._p.y,w:Math.max(90,parseInt(ta.style.width)||200),text:v,pt:S.pt,ws:{}};S.objs.push(n);S.sel=n.id;}
-  S.tool="sel";draw();sync();}
+  S.tool="text";draw();sync();}
 
 /* ---------- aksi ---------- */
 function rot90(o){var cx=(o.x1+o.x2)/2,cy=(o.y1+o.y2)/2;[["x1","y1"],["x2","y2"]].forEach(function(k){var dx=o[k[0]]-cx,dy=o[k[1]]-cy;o[k[0]]=cx-dy;o[k[1]]=cy+dx;});}
@@ -178,6 +181,7 @@ function act(a){var s=find(S.sel);
   if(a==="close"){S.open=false;render();return;}
   if(a==="min"){S.min=!S.min;render();return;}
   if(a==="bold"||a==="ital")return textStyle(a==="bold"?"b":"i");
+  if(a==="hlw")return hlWords();
   if(!s)return;
   if(a==="del"){snap();S.objs=S.objs.filter(function(o){return o!==s;});S.sel=null;S.ws=null;}
   else if(a==="dup"){snap();var c=JSON.parse(JSON.stringify(s));c.id=S.nid++;shift(c,14,14);S.objs.push(c);S.sel=c.id;S.ws=null;}
@@ -194,20 +198,23 @@ function textStyle(k){var s=find(S.sel);if(!s||s.t!=="text")return;var r=wsRange
     s.ws=s.ws||{};for(i=r.a;i<=r.b;i++){s.ws[i]=s.ws[i]||{};s.ws[i][k]=all?0:1;}if(all&&s[k]){/* sebagian dari teks tebal: biarkan */}}
   else s[k]=s[k]?0:1;
   draw();sync();}
+function hlWords(){var r=wsRange();if(!r)return;var s=r.o,c=(S.color==="#111827")?"#facc15":S.color,all=true,i;
+  for(i=r.a;i<=r.b;i++)if(!(s.ws&&s.ws[i]&&s.ws[i].h))all=false;snap();s.ws=s.ws||{};
+  for(i=r.a;i<=r.b;i++){s.ws[i]=s.ws[i]||{};s.ws[i].h=all?0:c;}draw();sync();}
 function setColor(c){S.color=c;var s=find(S.sel);
   if(s){var r=s.t==="text"?wsRange():null;snap();
     if(r){s.ws=s.ws||{};for(var i=r.a;i<=r.b;i++){s.ws[i]=s.ws[i]||{};s.ws[i].c=c;}}else s.color=c;draw();}
   sync();}
-function setW(v){S.w=v;var s=find(S.sel);if(s&&s.t!=="text"){snap();if(s.t==="rect"||s.t==="ell")s.w2=v;else if(s.t==="hl")s.w=Math.max(12,v*6);else s.w=v;draw();}}
+function setW(v){S.w=v;var s=find(S.sel);if(s&&s.t!=="text"){snap();if(s.t==="rect"||s.t==="ell")s.w2=v;else if(s.t==="hl")s.w=hlW(v);else s.w=v;draw();}}
 function setPt(v){S.pt=v;var s=find(S.sel);if(s&&s.t==="text"){snap();s.pt=v;draw();}}
 
 /* ---------- + (masukkan ke papan) ---------- */
 function toBoard(text){text=String(text||"").replace(/\s+\n/g,"\n").replace(/[ \t]+/g," ").trim();if(!text)return;
-  S.open=true;S.min=false;render();
+  if(!S.open)S.tool="text";S.open=true;S.min=false;render();
   var W=S.svg.clientWidth||320,w=Math.max(120,Math.min(W-24,mob()?W-24:320));
   var o={id:S.nid++,t:"text",color:"#111827",x:12,y:S.push.y,w:w,text:text,pt:11,ws:{},box:1};
   var h=textH(o),H=S.svg.clientHeight||300;if(o.y+h>H-10)o.y=12+((S.objs.length*14)%Math.max(20,H/3));
-  snap();S.objs.push(o);S.push.y=o.y+h+10;if(S.push.y>H-30)S.push.y=12;S.sel=o.id;S.ws=null;S.tool="sel";draw();sync();}
+  snap();S.objs.push(o);S.push.y=o.y+h+10;if(S.push.y>H-30)S.push.y=12;S.sel=o.id;S.ws=null;draw();sync();}
 function cleanText(n){var c=n.cloneNode(true);[].forEach.call(c.querySelectorAll(".lb-add,.ln,button,audio,script"),function(x){x.parentNode.removeChild(x);});
   var t=c.innerText!=null?c.innerText:c.textContent;return t||c.textContent;}
 /* hanya TEKS SOAL pada soal Structure (bukan opsi A–D, bukan Reading/Listening) */
@@ -228,7 +235,7 @@ function attach(){
 /* ---------- panel ---------- */
 var TOOLS=[["sel","✋","Pilih / geser"],["pen","✏️","Pena"],["hl","🖍️","Stabilo"],["era","🧽","Penghapus"],["line","╱","Garis (tarik ujungnya)"],["brace","{","Kurung kurawal (tarik ujungnya)"],["rect","▭","Kotak"],["ell","◯","Lingkaran"],["text","T","Ketik teks"]];
 function build(){
-  var b=document.createElement("button");b.className="lb-btn";b.type="button";b.id="lb-btn";b.textContent="✏️ Papan";b.style.display="none";b.onclick=function(){S.open=!S.open;S.min=false;render();};document.body.appendChild(b);S.btn=b;
+  var b=document.createElement("button");b.className="lb-btn";b.type="button";b.id="lb-btn";b.textContent="✏️ Papan";b.style.display="none";b.onclick=function(){S.open=!S.open;S.min=false;if(S.open)S.tool="text";render();};document.body.appendChild(b);S.btn=b;
   var p=document.createElement("div");p.className="lb-panel";p.id="lb-panel";
   p.innerHTML='<div class="lb-hd" id="lb-hd"><span>✏️ Papan</span><button data-a="min" title="Kecilkan">▁</button><button data-a="close" title="Tutup">✕</button></div>'+
    '<div class="lb-tb" id="lb-tb"></div><div class="lb-body" id="lb-body"><svg id="lb-svg"></svg><div class="lb-rz" id="lb-rz"></div></div>';
@@ -237,8 +244,8 @@ function build(){
   var tb=p.querySelector("#lb-tb"),h="";
   TOOLS.forEach(function(t){h+='<button data-t="'+t[0]+'" title="'+t[2]+'">'+t[1]+'</button>';});
   h+='<span class="lb-sep"></span>';COLORS.forEach(function(c){h+='<button class="lb-sw" data-c="'+c+'" style="background:'+c+'"></button>';});
-  h+='<select id="lb-w" title="Tebal garis"><option value="1.5" selected>tipis</option><option value="3">sedang</option><option value="5">tebal</option></select>'+
-   '<span class="lb-sep"></span><button data-a="bold" title="Tebal (kata terblok / seluruh teks)"><b>B</b></button><button data-a="ital" title="Miring"><i>I</i></button>'+
+  h+='<select id="lb-w" title="Tebal garis"><option value="0.8" selected>tipis</option><option value="2">sedang</option><option value="4">tebal</option></select>'+
+   '<span class="lb-sep"></span><button data-a="bold" title="Tebal (kata terblok / seluruh teks)"><b>B</b></button><button data-a="ital" title="Miring"><i>I</i></button><button data-a="hlw" title="Stabilo kata yang diblok">🖍</button>'+
    '<select id="lb-pt" title="Ukuran teks (pt)">'+[8,9,10,11,12,13,14].map(function(n){return '<option value="'+n+'"'+(n===11?' selected':'')+'>'+n+'</option>';}).join("")+'</select>'+
    '<span class="lb-sep"></span><button data-a="undo" title="Undo">↶</button><button data-a="redo" title="Redo">↷</button><span class="lb-sep"></span>'+
    '<button data-a="rot" title="Putar 90° (garis / kurawal)">⟳</button><button data-a="flip" title="Balik sisi kurawal">⇅</button><button data-a="dup" title="Gandakan">⧉</button><button data-a="front" title="Ke depan">⬆</button><button data-a="back" title="Ke belakang">⬇</button><button data-a="dash" title="Putus-putus">┅</button><button data-a="arrow" title="Panah">➝</button><button data-a="del" title="Hapus yang dipilih">🗑</button><button data-a="clear" title="Kosongkan papan">🧹</button>';
@@ -271,7 +278,8 @@ function sync(){var p=S.panel;if(!p)return;
     else if(a==="arrow")b.disabled=!s||s.t!=="line";
     else if(a==="rot")b.disabled=!s||!isSeg(s);
     else if(a==="flip")b.disabled=!s||s.t!=="brace";
-    else if(a==="bold"||a==="ital")b.disabled=!isT;});
+    else if(a==="bold"||a==="ital")b.disabled=!isT;
+    else if(a==="hlw")b.disabled=!wsRange();});
   var pt_=p.querySelector("#lb-pt");if(pt_)pt_.value=String(isT?(s.pt||11):S.pt);}
 function render(){
   if(!S.panel)return;var ok=allowed()&&inExam();
@@ -282,7 +290,7 @@ function render(){
   if(S.min){S.panel.style.height="auto";}else if(S.panel.style.height==="auto")S.panel.style.height="400px";
   try{document.body.style.paddingBottom=(on&&mob()&&!S.min)?"52vh":"";}catch(e){}
   if(on){draw();sync();}}
-function reset(){S.objs=[];S.undo=[];S.redo=[];S.sel=null;S.ws=null;S.push.y=12;S.tool="sel";if(S.ta){S.ta.parentNode&&S.ta.parentNode.removeChild(S.ta);S.ta=null;}if(S.svg)draw();sync();}
+function reset(){S.objs=[];S.undo=[];S.redo=[];S.sel=null;S.ws=null;S.push.y=12;S.tool="text";if(S.ta){S.ta.parentNode&&S.ta.parentNode.removeChild(S.ta);S.ta=null;}if(S.svg)draw();sync();}
 
 function tick(){if(!S.panel&&allowed())build();if(S.panel){attach();render();}}
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(tick,150);}
