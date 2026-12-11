@@ -42,7 +42,7 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <script src="lumina-core.js"></script>
 <script src="lumina-exam.js?v=20261207"></script>
 <script src="lumina-guard.js"></script>
-<script src="lumina-board.js?v=20261211"></script>
+<script src="lumina-board.js?v=20261212"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
@@ -91,6 +91,7 @@ function start(){
  refreshLeft();updCnt();
  if(EX.minutes){tick=setInterval(()=>{const r=Math.max(0,EX.minutes*60-Math.round((Date.now()-t0)/1000));$("#tv").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("#tm").classList.toggle("low",r<=60);if(r<=0){clearInterval(tick);submit(true);}},500);}
  $("#sub").onclick=()=>submit(false);
+ try{document.body.dataset.lbSec=EX.section||"";}catch(e){}
  if(window.LuminaGuard){LuminaGuard.start({key:"ex:"+ID,name:(L.getSession()||{}).name,skip:PREVIEW});LuminaGuard.reset();}
 }
 function refreshLeft(){EX.units.forEach(u=>{const el=document.querySelector('[data-left="'+u.id+'"]');if(!el)return;const used=playsUsed(u.id);el.textContent=EX.plays?"Sisa putar: "+Math.max(0,EX.plays-used)+"×":"";const b=document.querySelector('[data-play="'+u.id+'"]');if(b)b.disabled=!!EX.plays&&used>=EX.plays&&!PREVIEW;});}
