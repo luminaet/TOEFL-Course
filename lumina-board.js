@@ -147,7 +147,13 @@ function down(e){
   S.sel=o2?o2.id:null;draw();sync();
   if(o2)S.drag={k:"move",o:o2,last:p,start:p,pre:pre0,moved:false};
 }
-function move(e){var d=S.drag;if(!d){if(S.tool==="era"){S.cur=pt(e);draw();}return;}var p=pt(e);e.preventDefault();if(S.tool==="era")S.cur=p;
+function applyCursor(p){if(!S.svg)return;var t=S.tool,c="default";
+  if(t==="text")c="text";else if(t==="pen"||t==="hl"||t==="line"||t==="brace"||t==="rect"||t==="ell")c="crosshair";
+  else if(t==="era")c=S.cur?"none":"crosshair";
+  else if(p){var o=topAt(p);if(o){c=(o.t==="text")?"text":"move";}}
+  if(t==="text"&&p){var h=topAt(p);if(h&&h.t==="text")c="text";}
+  S.svg.style.cursor=c;}
+function move(e){var d=S.drag;if(!d){var p0=pt(e);applyCursor(p0);if(S.tool==="era"){S.cur=p0;draw();S.svg.style.cursor="none";}return;}var p=pt(e);e.preventDefault();if(S.tool==="era")S.cur=p;
   if(d.k==="draw"){d.o.pts.push([p.x,p.y]);draw();}
   else if(d.k==="new"){d.o.x2=p.x;d.o.y2=p.y;draw();}
   else if(d.k==="newshape"){var o=d.o;o.x=Math.min(o.ox,p.x);o.y=Math.min(o.oy,p.y);o.w=Math.abs(p.x-o.ox);o.h=Math.abs(p.y-o.oy);draw();}
@@ -307,6 +313,7 @@ function build(){
 function sync(){var p=S.panel;if(!p)return;
   [].forEach.call(p.querySelectorAll("[data-t]"),function(b){b.classList.toggle("a",b.dataset.t===S.tool);});
   [].forEach.call(p.querySelectorAll("[data-c]"),function(b){b.classList.toggle("a",b.dataset.c===S.color);});
+  applyCursor(null);
   var s=find(S.sel),isT=s&&s.t==="text";
   [].forEach.call(p.querySelectorAll("[data-a]"),function(b){var a=b.dataset.a;
     if(a==="undo")b.disabled=!S.undo.length;else if(a==="redo")b.disabled=!S.redo.length;
@@ -341,7 +348,7 @@ function render(){
   S.wide.style.display=wide?"block":"none";S.wide.style.pointerEvents=S.svg.style.pointerEvents=(wide&&S.mode==="click")?"none":"";
   S.panel.classList.toggle("wide",wide);
   if(S.mode==="box"&&(S.ox||S.oy)){S.ox=0;S.oy=0;}
-  if(on&&!S.wasOn&&!mob()){S.panel.style.left="10px";S.panel.style.top=Math.max(8,window.innerHeight-S.panel.offsetHeight-10)+"px";}
+  if(on&&!S.wasOn&&!mob()){S.panel.style.left="10px";S.panel.style.top="10px";}
   S.wasOn=on;
   tb.style.display=S.min?"none":"";body.style.display=S.min?"none":"";
   if(S.min){S.panel.style.height="auto";}else if(S.panel.style.height==="auto"&&!wide)S.panel.style.height="400px";
