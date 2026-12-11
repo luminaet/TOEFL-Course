@@ -129,7 +129,7 @@ function down(e){
   if(o2&&o2.t==="text"&&S.sel===o2.id){var wi=wordAt(o2,p);if(wi>=0){S.ws={id:o2.id,a:wi,b:wi};S.drag={k:"word",o:o2,anchor:wi};draw();sync();return;}}
   if(!o2||!S.ws||S.ws.id!==(o2&&o2.id))S.ws=null;
   S.sel=o2?o2.id:null;draw();sync();
-  if(o2)S.drag={k:"move",o:o2,last:p,pre:pre0,moved:false};
+  if(o2)S.drag={k:"move",o:o2,last:p,start:p,pre:pre0,moved:false};
 }
 function eraseAt(p){var n=S.objs.length;S.objs=S.objs.filter(function(o){return !hit(o,p,mob()?12:8);});if(S.objs.length!==n){S.drag.changed=true;if(!find(S.sel)){S.sel=null;S.ws=null;}draw();}}
 function move(e){var d=S.drag;if(!d)return;var p=pt(e);e.preventDefault();
@@ -148,6 +148,7 @@ function shift(o,dx,dy){if(isSeg(o)){o.x1+=dx;o.x2+=dx;o.y1+=dy;o.y2+=dy;}else i
 function up(e){var d=S.drag;if(!d)return;S.drag=null;
   var keep=true;
   if(d.k==="word"){draw();sync();return;}
+  if(d.k==="move"&&!d.moved&&d.start&&d.o.t==="text"){var wi=wordAt(d.o,d.start);if(wi>=0){S.ws={id:d.o.id,a:wi,b:wi};}draw();sync();return;}
   if(d.k==="new"&&Math.hypot(d.o.x2-d.o.x1,d.o.y2-d.o.y1)<6){S.objs=S.objs.filter(function(o){return o!==d.o;});S.sel=null;keep=false;}
   if(d.k==="newshape"&&(d.o.w<8||d.o.h<8)){S.objs=S.objs.filter(function(o){return o!==d.o;});S.sel=null;keep=false;}
   if(d.k==="newshape"&&keep){delete d.o.ox;delete d.o.oy;}
