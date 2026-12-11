@@ -148,7 +148,7 @@ window.addEventListener("resize",function(){if(ex&&!ex.done)numberLines();});
 function curUnit(){return ex.flat.units[ex.idx];}
 function answeredCount(sc){return ex.flat.qs.filter(function(q){return (!sc||q.section===sc)&&ex.answers[q.id]!=null;}).length;}
 function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{seed:ex.seed,answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:ex.idx,startedAt:ex.startedAt,endAt:ex.endAt});}
-function discardEx(){if(window.LuminaCam)LuminaCam.stop("dibatalkan");if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
+function discardEx(){try{window.LuminaBoard&&LuminaBoard.reset();}catch(e){}if(window.LuminaCam)LuminaCam.stop("dibatalkan");if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
 
 /* ---------- beranda Pre-Test ---------- */
 R.pretest=function(){
@@ -321,7 +321,7 @@ function submitExam(auto){
  res.level=ex.level;res.ts=Date.now();res.auto=!!auto;res.usedSec=Math.min(ex.cfg.settings.totalMinutes*60,Math.round((Date.now()-ex.startedAt)/1000));
  finishExam(ex,res);
 }
-function finishExam(E,res){
+function finishExam(E,res){try{window.LuminaBoard&&LuminaBoard.reset();}catch(e){}
  if(window.LuminaCam)LuminaCam.stop("tes selesai");
  if(!E.preview&&E.user){
   X.saveResult(E.user,res);X.clearRun(E.user,E.level);

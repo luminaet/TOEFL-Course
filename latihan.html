@@ -42,6 +42,7 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <script src="lumina-core.js"></script>
 <script src="lumina-exam.js?v=20261207"></script>
 <script src="lumina-guard.js"></script>
+<script src="lumina-board.js?v=20261211"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
@@ -119,7 +120,7 @@ async function submit(auto){
  }
  busy=false;
 }
-function result(r,prev,auto){
+function result(r,prev,auto){try{window.LuminaBoard&&LuminaBoard.reset();}catch(e){}
  main(`<div class="card" style="text-align:center"><span class="tag">${esc(EX.title)}</span><p class="hint" style="margin:10px 0 4px">${auto?"Waktu habis. ":""}Skor Anda</p><div class="score">${r.correct}/${r.total}</div><p style="font-size:18px;font-weight:700;margin:6px 0">${r.pct}%</p>${r.blank?`<p class="hint">${r.blank} soal tidak dijawab.</p>`:""}
  <p class="hint">Kunci dan pembahasan akan dibahas bersama tutor Anda.${prev?" <b>(Pratinjau: hasil tidak disimpan.)</b>":""}</p>
  <div class="row" style="margin-top:12px"><button class="btn" id="again">Kerjakan lagi</button> <a class="btn secondary" href="index.html">Kembali ke Lumina</a></div></div>`);
