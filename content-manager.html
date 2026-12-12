@@ -327,6 +327,7 @@ function go(t){
  autoSaveSet();
  tab=t;matEdit=null;qEdit=null;qImport=false;if(t!=="practice")pracSkill=null;
  buildTabs();render();window.scrollTo({top:0,behavior:"smooth"});
+ if(t==="accounts"||t==="recap")loadAcc();
  try{history.replaceState(null,"","#"+t);}catch(e){}
 }
 function render(){
@@ -719,7 +720,7 @@ function topBox(){
  const m2c={};TOP.cls.forEach(c=>(c.members||[]).forEach(m=>{m2c[m.user]=c;}));
  const nm={};ACC.forEach(a=>{nm[a.user]=a.name;});
  const list=Object.values(best).filter(b=>nm[b.user]!==undefined).sort((x,y)=>y.best-x.best||x.ts-y.ts).slice(0,20);
- return `<div class="box${RPS.top?" shut":""}"><div class="boxhead"><h3><button class="chv" data-act="boxTog" data-id="top"><i></i>🏆 Skor TOEFL tertinggi (Pre-Test)</button></h3><button class="btn secondary small" data-act="topReload">↻ Muat ulang</button></div><div class="bd"><div class="row" style="gap:6px;margin:4px 0 8px">${[["all","Semua"],["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(x=>`<button class="btn small ${TOPLV===x[0]?"":"secondary"}" data-act="topLv" data-id="${x[0]}" style="padding:4px 12px;font-size:11.5px">${x[1]}</button>`).join("")}</div>${TOP.err?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(TOP.err)}</div>`:""}<div style="overflow:auto"><table class="cmp tp"><thead><tr><th>#</th><th>NAMA</th><th>TERBAIK</th><th>KELAS · TUTOR</th><th>PERCOBAAN</th><th title="Total meninggalkan halaman/tab saat ujian">PINDAH TAB</th><th>TANGGAL</th></tr></thead><tbody>${list.length?list.map((b,i)=>{const c=m2c[b.user];return `<tr><td><b>${i+1}</b></td><td>${esc(nm[b.user])} <span class="hint">${esc(b.user)}</span></td><td><b>${b.best}</b></td><td>${c?esc(c.name)+' <span class="hint">· '+esc(c.tutorName)+"</span>":'<span class="hint">—</span>'}</td><td>${b.n}</td><td>${b.lv?`<span class="tag ${b.lv>=3?"bad":""}">${b.lv}×</span>`:"0"}</td><td>${fmtDate(b.ts)}</td></tr>`;}).join(""):'<tr><td colspan="7" class="empty">Belum ada hasil Pre-Test${TOPLV==="all"?"":" level "+TOPLV}.</td></tr>'}</tbody></table></div><p class="hint">20 teratas dari seluruh mahasiswa${TOPLV==="all"?" (semua level)":" untuk level "+TOPLV}, berdasarkan skor total terbaik (estimasi 310–680).</p></div></div>`;
+ return `<div class="box${RPS.top?" shut":""}"><div class="boxhead"><h3><button class="chv" data-act="boxTog" data-id="top"><i></i>🏆 Skor TOEFL tertinggi (Pre-Test)</button></h3><button class="btn secondary small" data-act="topReload">↻ Muat ulang</button></div><div class="bd"><div class="row" style="gap:6px;margin:4px 0 8px">${[["all","Semua"],["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(x=>`<button class="btn small ${TOPLV===x[0]?"":"secondary"}" data-act="topLv" data-id="${x[0]}" style="padding:4px 12px;font-size:11.5px">${x[1]}</button>`).join("")}</div>${TOP.err?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(TOP.err)}</div>`:""}<div style="overflow:auto"><table class="cmp tp"><thead><tr><th>#</th><th>NAMA</th><th>SKOR TERBAIK</th><th>KELAS · TUTOR</th><th>PERCOBAAN</th><th title="Total meninggalkan halaman/tab saat ujian">PINDAH TAB</th><th>TANGGAL</th></tr></thead><tbody>${list.length?list.map((b,i)=>{const c=m2c[b.user];return `<tr><td><b>${i+1}</b></td><td>${esc(nm[b.user])} <span class="hint">${esc(b.user)}</span></td><td><b>${b.best}</b></td><td>${c?esc(c.name)+' <span class="hint">· '+esc(c.tutorName)+"</span>":'<span class="hint">—</span>'}</td><td>${b.n}</td><td>${b.lv?`<span class="tag ${b.lv>=3?"bad":""}">${b.lv}×</span>`:"0"}</td><td>${fmtDate(b.ts)}</td></tr>`;}).join(""):'<tr><td colspan="7" class="empty">Belum ada hasil Pre-Test${TOPLV==="all"?"":" level "+TOPLV}.</td></tr>'}</tbody></table></div><p class="hint">20 teratas dari seluruh mahasiswa${TOPLV==="all"?" (semua level)":" untuk level "+TOPLV}, berdasarkan skor total terbaik (estimasi 310–680).</p></div></div>`;
 }
 function vRecap(){
  if(PRG===null&&!prgBusy)loadPrg().then(()=>{if(tab==="recap")vRecap();});
@@ -1376,6 +1377,9 @@ function enter(){
  const h=(location.hash||"").slice(1);
  if(TABS.some(t=>t[0]===h))tab=h;
  buildTabs();render();loadAcc();
+ /* data akun otomatis diperbarui (mis. akun yang dihapus tutor) saat tab akun terbuka */
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&["accounts","home","recap"].includes(tab))loadAcc();});
+ setInterval(()=>{if(!document.hidden&&["accounts","home","recap"].includes(tab))loadAcc();},45000);
 }
 $("#login-form").addEventListener("submit",e=>{
  e.preventDefault();

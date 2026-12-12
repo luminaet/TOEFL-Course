@@ -102,7 +102,8 @@ function draw0(){
     if(o.t==="pen"||o.t==="hl"){var d="M"+o.pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");if(o.pts.length===1)d+=" l0.1 0";
       el("path",{d:d,fill:"none",stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-linejoin":"round",opacity:o.t==="hl"?0.35:1},g);}
     else if(o.t==="line"){
-      var m=el("marker",{id:"lbm"+o.id,markerWidth:7,markerHeight:7,refX:7,refY:3.5,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0L7 3.5L0 7z",fill:c},m);
+      var hs=Math.round(5+o.w*2.5);   /* kepala panah ikut tebal garis: tipis 7, sedang 10, tebal 15 */
+      var m=el("marker",{id:"lbm"+o.id,markerWidth:hs,markerHeight:hs,refX:hs,refY:hs/2,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0L"+hs+" "+hs/2+"L0 "+hs+"z",fill:c},m);
       el("line",{x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-dasharray":dash,"marker-end":o.arrow?"url(#lbm"+o.id+")":""},g);}
     else if(o.t==="brace"){var L=Math.hypot(o.x2-o.x1,o.y2-o.y1),ang=Math.atan2(o.y2-o.y1,o.x2-o.x1)*180/Math.PI;
       el("path",{d:bracePath(L),fill:"none",stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-linejoin":"round",transform:"translate("+o.x1+" "+o.y1+") rotate("+ang+") scale(1 "+(o.flip?-1:1)+")"},g);}
