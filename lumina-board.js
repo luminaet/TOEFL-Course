@@ -5,7 +5,7 @@
 "use strict";
 var BOARD_USERS=["Kampret"];
 var COLORS=["#111827","#dc2626","#2563eb","#16a34a","#d97706","#7c3aed"];
-var S={mode:"box",ox:0,oy:0,wide:null,open:false,min:false,tool:"sel",color:COLORS[1],w:0.8,pt:11,ept:14,cur:null,objs:[],sel:null,undo:[],redo:[],nid:1,push:{y:12},btn:null,panel:null,svg:null,drag:null,ta:null};
+var S={mode:"box",ox:0,oy:0,wide:null,open:false,min:false,tool:"sel",color:COLORS[0],w:0.8,pt:11,ept:14,cur:null,objs:[],sel:null,undo:[],redo:[],nid:1,push:{y:12},btn:null,panel:null,svg:null,drag:null,ta:null};
 var NS="http://www.w3.org/2000/svg";
 var mob=function(){return window.innerWidth<700;};
 function me(){try{var s=window.Lumina&&Lumina.getSession&&Lumina.getSession();return s&&s.user||"";}catch(e){return "";}}
@@ -102,7 +102,7 @@ function draw0(){
     if(o.t==="pen"||o.t==="hl"){var d="M"+o.pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");if(o.pts.length===1)d+=" l0.1 0";
       el("path",{d:d,fill:"none",stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-linejoin":"round",opacity:o.t==="hl"?0.35:1},g);}
     else if(o.t==="line"){
-      var m=el("marker",{id:"lbm"+o.id,markerWidth:10,markerHeight:10,refX:8,refY:5,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:c},m);
+      var m=el("marker",{id:"lbm"+o.id,markerWidth:7,markerHeight:7,refX:7,refY:3.5,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0L7 3.5L0 7z",fill:c},m);
       el("line",{x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-dasharray":dash,"marker-end":o.arrow?"url(#lbm"+o.id+")":""},g);}
     else if(o.t==="brace"){var L=Math.hypot(o.x2-o.x1,o.y2-o.y1),ang=Math.atan2(o.y2-o.y1,o.x2-o.x1)*180/Math.PI;
       el("path",{d:bracePath(L),fill:"none",stroke:c,"stroke-width":o.w,"stroke-linecap":"round","stroke-linejoin":"round",transform:"translate("+o.x1+" "+o.y1+") rotate("+ang+") scale(1 "+(o.flip?-1:1)+")"},g);}
@@ -136,7 +136,7 @@ function down(e){
   var p=pt(e);S.svg.setPointerCapture&&S.svg.setPointerCapture(e.pointerId);e.preventDefault();
   var t=S.tool,pre0=JSON.stringify({o:S.objs,n:S.nid});
   if(t==="pen"||t==="hl"||t==="era"){S.cur=(t==="era")?p:null;var o={id:S.nid++,t:t==="era"?"erase":t,color:S.color,w:t==="hl"?hlW(S.w):t==="era"?Math.round(S.ept*4/3):S.w,pts:[[p.x,p.y]]};S.objs.push(o);S.drag={k:"draw",o:o,pre:pre0};draw();return;}
-  if(t==="line"||t==="brace"){var l={id:S.nid++,t:t,color:S.color,w:S.w,x1:p.x,y1:p.y,x2:p.x,y2:p.y,dash:0,arrow:0,flip:0};S.objs.push(l);S.drag={k:"new",o:l,pre:pre0};S.sel=l.id;draw();return;}
+  if(t==="line"||t==="brace"||t==="arrow"){var l={id:S.nid++,t:t==="arrow"?"line":t,color:S.color,w:S.w,x1:p.x,y1:p.y,x2:p.x,y2:p.y,dash:0,arrow:t==="arrow"?1:0,flip:0};S.objs.push(l);S.drag={k:"new",o:l,pre:pre0};S.sel=l.id;draw();return;}
   if(t==="rect"||t==="ell"){var r={id:S.nid++,t:t,color:S.color,w2:S.w,x:p.x,y:p.y,w:1,h:1,dash:0,ox:p.x,oy:p.y};S.objs.push(r);S.drag={k:"newshape",o:r,pre:pre0};S.sel=r.id;draw();return;}
   if(t==="text"){var h0=topAt(p);if(h0&&h0.t==="text")t="sel";else{S.sel=null;openText(p);return;}}
   var h=hdl(p);
@@ -146,7 +146,7 @@ function down(e){
   if(o2)S.drag={k:"move",o:o2,last:p,start:p,pre:pre0,moved:false};
 }
 function applyCursor(p){if(!S.svg)return;var t=S.tool,c="default";
-  if(t==="pen"||t==="hl"||t==="line"||t==="brace"||t==="rect"||t==="ell")c="crosshair";
+  if(t==="pen"||t==="hl"||t==="line"||t==="brace"||t==="arrow"||t==="rect"||t==="ell")c="crosshair";
   else if(t==="era")c=S.cur?"none":"crosshair";
   else{ /* sel & text: I-beam hanya tepat di atas kata; ruang kosong kotak/objek = tanda geser */
     var o=p?topAt(p):null;
@@ -326,7 +326,7 @@ function attach(){
 }
 
 /* ---------- panel ---------- */
-var TOOLS=[["sel","✋","Pilih / geser"],["pen","✏️","Pena"],["hl","🖍️","Stabilo"],["era","🧼","Penghapus (bulat, ukuran pt di samping)"],["line","╱","Garis (tarik ujungnya)"],["brace","{","Kurung kurawal (tarik ujungnya)"],["rect","▭","Kotak"],["ell","◯","Lingkaran"],["text","T","Ketik teks"]];
+var TOOLS=[["sel","✋","Pilih / geser"],["pen","✏️","Pena"],["hl","🖍️","Stabilo"],["era","🧼","Penghapus (bulat, ukuran pt di samping)"],["line","╱","Garis (tarik ujungnya)"],["arrow","➝","Panah (tarik ujungnya, kepala kecil solid)"],["brace","{","Kurung kurawal (tarik ujungnya)"],["rect","▭","Kotak"],["ell","◯","Lingkaran"],["text","T","Ketik teks"]];
 function build(){
   var b=document.createElement("button");b.className="lb-btn";b.type="button";b.id="lb-btn";b.textContent="✏️ Papan";b.style.display="none";b.onclick=function(){S.open=!S.open;S.min=false;if(S.open)S.tool="text";render();};document.body.appendChild(b);S.btn=b;
   var p=document.createElement("div");p.className="lb-panel";p.id="lb-panel";
@@ -341,7 +341,7 @@ function build(){
    '<span class="lb-sep"></span><button data-a="bold" title="Tebal: teks yang dipilih saat mengedit (klik 2x kotak), atau seluruh kotak"><b>B</b></button><button data-a="ital" title="Miring"><i>I</i></button><button data-a="hlw" title="Stabilo teks yang dipilih (saat mengedit)">🖍</button>'+
    '<select id="lb-pt" title="Ukuran teks (pt)">'+[8,9,10,11,12,13,14].map(function(n){return '<option value="'+n+'"'+(n===11?' selected':'')+'>'+n+'</option>';}).join("")+'</select>'+
    '<span class="lb-sep"></span><button data-a="undo" title="Undo">↶</button><button data-a="redo" title="Redo">↷</button><span class="lb-sep"></span>'+
-   '<button data-a="rot" title="Putar 90° (garis / kurawal)">⟳</button><button data-a="flip" title="Balik sisi kurawal">⇅</button><button data-a="dup" title="Gandakan">⧉</button><button data-a="front" title="Ke depan">⬆</button><button data-a="back" title="Ke belakang">⬇</button><button data-a="dash" title="Putus-putus">┅</button><button data-a="arrow" title="Panah">➝</button><button data-a="del" title="Hapus yang dipilih">🗑</button><button data-a="clear" title="Kosongkan papan">🧹</button>';
+   '<button data-a="rot" title="Putar 90° (garis / kurawal)">⟳</button><button data-a="flip" title="Balik sisi kurawal">⇅</button><button data-a="dup" title="Gandakan">⧉</button><button data-a="front" title="Ke depan">⬆</button><button data-a="back" title="Ke belakang">⬇</button><button data-a="dash" title="Putus-putus">┅</button><button data-a="arrow" title="Tambah/hapus kepala panah pada garis terpilih">⇾</button><button data-a="del" title="Hapus yang dipilih">🗑</button><button data-a="clear" title="Kosongkan papan">🧹</button>';
   tb.innerHTML=h;
   var keep=function(e){if(S.ta&&e.target.closest&&e.target.closest("#lb-tb button,#lb-hd button"))e.preventDefault();};
   p.addEventListener("mousedown",keep);p.addEventListener("touchstart",keep,{passive:false});p.addEventListener("pointerdown",function(e){if(S.ta&&e.target.closest&&e.target.closest("#lb-tb button"))e.preventDefault();});
@@ -366,6 +366,7 @@ function sync(){var p=S.panel;if(!p)return;
   [].forEach.call(p.querySelectorAll("[data-t]"),function(b){b.classList.toggle("a",b.dataset.t===S.tool);});
   [].forEach.call(p.querySelectorAll("[data-c]"),function(b){b.classList.toggle("a",b.dataset.c===S.color);});
   applyCursor(null);
+  var ws_=p.querySelector("#lb-w");if(ws_&&ws_.value!==String(S.w))ws_.value=String(S.w);
   var s=find(S.sel),isT=s&&s.t==="text";
   [].forEach.call(p.querySelectorAll("[data-a]"),function(b){var a=b.dataset.a;
     if(a==="undo")b.disabled=!S.undo.length;else if(a==="redo")b.disabled=!S.redo.length;
@@ -408,7 +409,7 @@ function render(){
   if(S.min){S.panel.style.height="auto";}else if(S.panel.style.height==="auto"&&!wide)S.panel.style.height="400px";
   try{document.body.style.paddingBottom=(on&&mob()&&!S.min&&!wide)?"52vh":"";}catch(e){}
   if(on){draw();sync();}}
-function reset(){S.mode="box";S.ox=0;S.oy=0;S.objs=[];S.undo=[];S.redo=[];S.sel=null;S.push.y=12;S.tool="text";if(S.ta){S.ta.parentNode&&S.ta.parentNode.removeChild(S.ta);S.ta=null;}if(S.svg)draw();render();sync();}
+function reset(){S.color=COLORS[0];S.w=0.8;S.pt=11;S.mode="box";S.ox=0;S.oy=0;S.objs=[];S.undo=[];S.redo=[];S.sel=null;S.push.y=12;S.tool="text";if(S.ta){S.ta.parentNode&&S.ta.parentNode.removeChild(S.ta);S.ta=null;}if(S.svg)draw();render();sync();}
 
 function tick(){if(!S.panel&&allowed())build();if(S.panel){attach();render();}}
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(tick,150);}
