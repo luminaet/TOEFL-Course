@@ -13,7 +13,7 @@ function sess(){try{return window.Lumina&&Lumina.getSession&&Lumina.getSession()
 function isHost(){var s=sess();return !!s&&(s.type==="tutor"||s.role==="admin");}
 function allowed(){var u=String(me()).toLowerCase();return isHost()||BOARD_USERS.some(function(x){return x.toLowerCase()===u;});}
 function onMat(){var p=document.querySelector(".page:not(.hidden)");var id=p?p.id:"";return id==="materials"||id.indexOf("mat-")===0;}
-function inExam(){if(isHost()&&onMat())return true;var rn=document.getElementById("run");if(isHost()&&rn&&!rn.classList.contains("hidden"))return true;var ex=document.getElementById("exam");if(ex)return !ex.classList.contains("hidden");return !!document.querySelector(".q");}
+function inExam(){if(isHost()&&(onMat()||document.body.hasAttribute("data-lumina-lesson")))return true;var rn=document.getElementById("run");if(isHost()&&rn&&!rn.classList.contains("hidden"))return true;var ex=document.getElementById("exam");if(ex)return !ex.classList.contains("hidden");return !!document.querySelector(".q");}
 function isSeg(o){return o.t==="line"||o.t==="brace";}
 
 /* ---------- gaya ---------- */
@@ -351,7 +351,7 @@ function build(){
    '<button data-a="rot" title="Putar 90° (garis / kurawal)">⟳</button><button data-a="flip" title="Balik sisi kurawal">⇅</button><button data-a="dup" title="Gandakan">⧉</button><button data-a="front" title="Ke depan">⬆</button><button data-a="back" title="Ke belakang">⬇</button><button data-a="dash" title="Putus-putus">┅</button><button data-a="arrow" title="Tambah/hapus kepala panah pada garis terpilih">⇾</button><button data-a="del" title="Hapus yang dipilih">🗑</button><button data-a="clear" title="Kosongkan papan">🧹</button>';
   tb.innerHTML=h;
   var keep=function(e){if(S.ta&&e.target.closest&&e.target.closest("#lb-tb button,#lb-hd button"))e.preventDefault();};
-  p.addEventListener("mousedown",keep);p.addEventListener("touchstart",keep,{passive:false});p.addEventListener("pointerdown",function(e){if(S.ta&&e.target.closest&&e.target.closest("#lb-tb button"))e.preventDefault();});
+  p.addEventListener("mousedown",keep);p.addEventListener("pointerdown",function(e){if(S.ta&&e.target.closest&&e.target.closest("#lb-tb button"))e.preventDefault();});
   p.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;
     if(S.ta&&!(x.dataset.c||/^(bold|ital|hlw)$/.test(x.dataset.a||"")))commitText();
     if(x.dataset.t){S.tool=x.dataset.t;if(S.tool!=="sel"&&S.tool!=="text"){S.sel=null;}draw();sync();}

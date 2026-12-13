@@ -700,9 +700,15 @@ function downloadProgress(){
 }
 
 /* ---------- MATERI (daftar skill) ---------- */
+/* Materi di situs yang sama dibuka di tab baru TANPA noopener supaya login ikut terbawa (papan tutor di halaman materi). Tautan luar tetap noopener. */
+function lnkAttr(u){
+ if(!/^https?:/i.test(u))return "";
+ let same=false;try{same=new URL(u,location.href).origin===location.origin;}catch(e){}
+ return same?' target="_blank"':' target="_blank" rel="noopener"';
+}
 function skillRow(p,i,sec){
  const u=p.file?L.safeUrl(p.file):"";
- const title=u?`<a class="sk-title sk-link" data-skill="${esc(p.id)}" href="${esc(u)}"${/^https?:/i.test(u)?' target="_blank" rel="noopener"':""}>${esc(p.label)}</a>`:`<span class="sk-title">${esc(p.label)}</span>`;
+ const title=u?`<a class="sk-title sk-link" data-skill="${esc(p.id)}" href="${esc(u)}"${lnkAttr(u)}>${esc(p.label)}</a>`:`<span class="sk-title">${esc(p.label)}</span>`;
  const d=descHTML(p),n=qCount(p.id);
  return `<div class="sk" data-sk="${esc(p.id)}"><div class="sk-head">${bullet(p,i)}${title}${n?`<button class="btn secondary small sk-act" data-act="start-skill" data-id="${esc(p.id)}" title="Practice this skill">✏️ Practice</button>`:""}<button class="chev" data-act="chev" data-id="${esc(p.id)}" aria-expanded="false" aria-label="Show description" ${d?"":"disabled"}>${CHEV}</button></div>${d?`<div class="sk-desc" id="sd-${esc(p.id)}" hidden>${d}</div>`:""}</div>`;
 }
@@ -744,7 +750,7 @@ R.practice=function(){
   const stt=prog&&n?pill(L.skillStatus(L.skillStats(prog,p.id),pass)):"";
   const u=p.file?L.safeUrl(p.file):"";
 return `<div class="sk"><div class="sk-head">${bullet(p,i)}<div class="sk-title">${esc(p.label)}${stt?` ${stt}`:""}<div class="sk-meta">${meta}</div></div>
-   <div class="sk-acts">${u?`<a class="btn secondary small sk-link" data-skill="${esc(p.id)}" href="${esc(u)}"${/^https?:/i.test(u)?' target="_blank" rel="noopener"':""}>📖 Material</a>`:""}<button class="btn small" data-act="start-skill" data-id="${esc(p.id)}" ${n?"":"disabled"}>${n?"Start practice →":"Coming soon"}</button></div></div></div>`;
+   <div class="sk-acts">${u?`<a class="btn secondary small sk-link" data-skill="${esc(p.id)}" href="${esc(u)}"${lnkAttr(u)}>📖 Material</a>`:""}<button class="btn small" data-act="start-skill" data-id="${esc(p.id)}" ${n?"":"disabled"}>${n?"Start practice →":"Coming soon"}</button></div></div></div>`;
  }).join("");
  $("practice-body").innerHTML=`<div class="page-title"><div><div class="kicker">SKILL PRACTICE</div><h2>Practice by skill</h2><p>Each skill has its own exercise. Your results are saved to your portfolio.</p></div></div>
   <div class="chips">${chips}</div><div class="sk-list sk-practice">${list||'<div class="empty">No skills in this section yet.</div>'}</div>`;

@@ -65,7 +65,7 @@ var why="belum dipanggil";
 function start(o){o=o||{};if(st.on)return;var s=sess();
  var dbg=/[?&#](lgdebug|guard=1)/.test(location.href);
  if(o.skip&&!dbg){why="dilewati (pratinjau)";return;}
- if(s&&s.role==="admin"&&!dbg){why="akun admin dikecualikan (tambahkan ?lgdebug di alamat untuk mencoba)";return;}
+ if(s&&(s.role==="admin"||s.type==="tutor")&&!dbg){why="akun admin/tutor dikecualikan (tambahkan ?lgdebug di alamat untuk mencoba)";return;}
  why="aktif";
  css();bind();st.key=o.key||"x";st.name=String(o.name||(s&&s.name)||(s&&s.user)||"");st.max=Number(o.maxLeave)||0;st.onLimit=o.onLimit||null;
  try{st.n=Number(sessionStorage.getItem("lg:"+st.key))||0;}catch(e){st.n=0;}
