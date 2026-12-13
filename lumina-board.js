@@ -22,7 +22,7 @@ var css=".lb-btn{position:fixed;right:10px;bottom:52px;z-index:9400;border:0;bor
 ".lb-wide{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9300;display:none}.lb-wide svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}.lb-panel.wide{height:auto!important}.lb-panel.wide .lb-body{display:none!important}"+
 ".lb-panel.on{display:flex}.lb-panel.mob{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:50vh!important;border-radius:12px 12px 0 0}"+
 ".lb-hd{display:flex;align-items:center;gap:5px;padding:3px 7px;background:#1e293b;color:#fff;cursor:move;font-weight:700;font-size:11px;touch-action:none}.lb-hd span{flex:1}.lb-modeb{background:#1d4ed8!important;font-weight:700;white-space:nowrap}.lb-modeb.w{background:#16a34a!important}.lb-modeb.c{background:#d97706!important}"+
-".lb-fol{display:none;flex-direction:column;gap:1px;padding:3px 8px;background:#ecfdf5;border-bottom:1px solid #bbf7d0;font-size:11px;color:#14532d;cursor:pointer}.lb-fol small{font-size:10px;color:#166534;line-height:1.25}.lb-fol input{vertical-align:middle;margin:0 3px 0 0}"+
+".lb-kio{display:none;align-items:center;gap:2px;font-size:10px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap}.lb-kio input{margin:0;width:12px;height:12px}.lb-ttl{text-align:center}"+
 ".lb-led{width:10px;height:10px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 1px #fff6;flex:none}.lb-led.on{background:#22c55e;box-shadow:0 0 7px 2px #22c55e99}.lb-tutb{background:#475569!important;font-weight:700}.lb-tutb.on{background:#15803d!important}"+
 ".lb-hd button{background:#334155;color:#fff;border:0;border-radius:5px;padding:1px 7px;font-size:11px;cursor:pointer}"+
 ".lb-tb{display:flex;flex-wrap:wrap;gap:3px;padding:3px 4px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;align-items:center}"+
@@ -337,8 +337,7 @@ var TOOLS=[["sel","✋","Pilih / geser"],["pen","✏️","Pena"],["hl","🖍️"
 function build(){
   var b=document.createElement("button");b.className="lb-btn";b.type="button";b.id="lb-btn";b.textContent="✏️ Papan";b.style.display="none";b.onclick=function(){S.open=!S.open;S.min=false;if(S.open)S.tool="text";render();};document.body.appendChild(b);S.btn=b;
   var p=document.createElement("div");p.className="lb-panel";p.id="lb-panel";
-  p.innerHTML='<div class="lb-hd" id="lb-hd"><button data-a="mode" id="lb-mode" class="lb-modeb">▣ Kotak</button>'+(isHost()?'<button data-a="tutor" id="lb-tutor" class="lb-tutb" title="Mode Tutor: timer berhenti & soal tampil urut sama untuk kelas Anda">Tutor</button><i id="lb-led" class="lb-led" title="Merah = mode mati, hijau = mode aktif"></i>':"")+'<span>Papan</span><button data-a="min" title="Kecilkan">▁</button><button data-a="close" title="Tutup">✕</button></div>'+
-   (isHost()?'<label class="lb-fol" id="lb-fol" style="display:none"><span><input type="checkbox" id="lb-follow"> <b>Ikat layar mahasiswa</b></span><small>Layar mahasiswa ikut pindah ke soal Anda; tombol pindah soal mereka dikunci.</small></label>':"")+
+  p.innerHTML='<div class="lb-hd" id="lb-hd"><button data-a="mode" id="lb-mode" class="lb-modeb">▣ Kotak</button>'+(isHost()?'<button data-a="tutor" id="lb-tutor" class="lb-tutb" title="Mode Tutor: timer berhenti & soal tampil urut sama untuk kelas Anda">Tutor</button><i id="lb-led" class="lb-led" title="Merah = mode mati, hijau = mode aktif"></i><label class="lb-kio" id="lb-kio" style="display:none" title="Ikat layar mahasiswa"><input type="checkbox" id="lb-follow">Kiosk</label>':"")+'<span class="lb-ttl">Papan</span><button data-a="min" title="Kecilkan">▁</button><button data-a="close" title="Tutup">✕</button></div>'+
    '<div class="lb-tb" id="lb-tb"></div><div class="lb-body" id="lb-body"><svg id="lb-svg"></svg><div class="lb-rz" id="lb-rz"></div></div>';
   document.body.appendChild(p);S.panel=p;var fcb=p.querySelector("#lb-follow");if(fcb)fcb.addEventListener("change",function(){if(window.LuminaTeach)LuminaTeach.setFollow(fcb.checked);});S.svg=p.querySelector("#lb-svg");
   p.style.left="10px";p.style.top="60px";p.style.width="370px";p.style.height="400px";
@@ -361,7 +360,7 @@ function build(){
   p.querySelector("#lb-pt").addEventListener("change",function(e){setPt(+e.target.value);});
   S.svg.addEventListener("pointerdown",down);S.svg.addEventListener("pointermove",move);S.svg.addEventListener("pointerup",up);S.svg.addEventListener("pointercancel",up);S.svg.addEventListener("pointerleave",function(){if(S.cur&&!S.drag){S.cur=null;draw();}});
   var hd=p.querySelector("#lb-hd"),dr=null;
-  hd.addEventListener("pointerdown",function(e){if(e.target.closest("button")||mob())return;dr={x:e.clientX-p.offsetLeft,y:e.clientY-p.offsetTop};hd.setPointerCapture(e.pointerId);});
+  hd.addEventListener("pointerdown",function(e){if(e.target.closest("button,label,input")||mob())return;dr={x:e.clientX-p.offsetLeft,y:e.clientY-p.offsetTop};hd.setPointerCapture(e.pointerId);});
   hd.addEventListener("pointermove",function(e){if(!dr)return;p.style.left=Math.max(0,Math.min(window.innerWidth-80,e.clientX-dr.x))+"px";p.style.top=Math.max(0,Math.min(window.innerHeight-40,e.clientY-dr.y))+"px";});
   hd.addEventListener("pointerup",function(){dr=null;});
   var rz=p.querySelector("#lb-rz"),rs=null;
@@ -385,7 +384,7 @@ function sync(){var p=S.panel;if(!p)return;
     else if(a==="flip")b.disabled=!s||s.t!=="brace";
     else if(a==="bold"||a==="ital")b.disabled=!(isT||S.ta);
     else if(a==="hlw")b.disabled=!S.ta;});
-  var fl=p.querySelector("#lb-fol");if(fl){var show=!!(window.LuminaTeach&&LuminaTeach.mine())&&!S.min;fl.style.display=show?"flex":"none";var cb=fl.querySelector("input");if(cb&&!show)cb.checked=false;}
+  var fl=p.querySelector("#lb-kio");if(fl){var show=!!(window.LuminaTeach&&LuminaTeach.mine());fl.style.display=show?"inline-flex":"none";var cb=fl.querySelector("input");if(cb&&!show)cb.checked=false;}
   var tbn=p.querySelector("#lb-tutor"),led=p.querySelector("#lb-led"),tOn=!!(window.LuminaTeach&&LuminaTeach.on());if(tbn)tbn.classList.toggle("on",tOn);if(led)led.classList.toggle("on",tOn);
   var mb=p.querySelector("#lb-mode");if(mb){mb.style.display=wideOk()?"":"none";mb.className="lb-modeb"+(S.mode==="draw"?" w":S.mode==="click"?" c":"");
     mb.textContent=S.mode==="box"?"▣ Kotak":S.mode==="draw"?"⛶ Luas · Coret":"👆 Luas · Klik halaman";

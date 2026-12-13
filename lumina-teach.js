@@ -12,14 +12,15 @@ function api(a,p){return (window.Lumina&&Lumina.api)?Lumina.api(a,p):Promise.rej
 function banner(){
   if(!ban){
     var st=document.createElement("style");
-    st.textContent=".lt-ban{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9600;background:#14532d;color:#fff;font:700 12px system-ui,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.3);display:none;pointer-events:none}.lt-ban.on{display:block}";
+    st.textContent=".lt-ban{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9600;background:#14532d;color:#fff;font:700 12px system-ui,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.3);display:none;pointer-events:none;max-width:92vw;text-align:center}.lt-ban.on{display:block}";
     document.head.appendChild(st);
     ban=document.createElement("div");ban.className="lt-ban";ban.setAttribute("translate","no");
-    ban.textContent="● Mode Tutor aktif — timer dan pengacakan soal pada mahasiswa disesuaikan";document.body.appendChild(ban);}
-  ban.classList.toggle("on",on&&mine);
+    document.body.appendChild(ban);}
 }
+var bt=null;
+function toast(msg){banner();ban.textContent=msg;ban.classList.add("on");clearTimeout(bt);bt=setTimeout(function(){ban.classList.remove("on");},2000);}
 function set(v){
-  v=!!v;if(v===on)return;on=v;banner();
+  v=!!v;if(v===on)return;on=v;banner();if(!on&&ban)ban.classList.remove("on");if(on&&mine)toast("● Mode tutor aktif");
   subs.slice().forEach(function(f){try{f(on);}catch(e){}});
 }
 /* ---- sisi tutor ---- */
@@ -56,7 +57,7 @@ window.LuminaTeach={
   toggle:function(){if(mine)stop();else start();},
   follow:function(){return on&&fol;},
   pos:function(v){if(v===undefined)return pos;v=String(v||"");if(mine&&v!==pos){pos=v;if(fol)beat();}return pos;},
-  setFollow:function(v){fol=!!v;if(mine)beat();},
+  setFollow:function(v){fol=!!v;if(mine){beat();if(fol)toast("Kiosk: layar mahasiswa ikut pindah ke soal Anda dan tombol pindah soal mereka dikunci.");}},
   onChange:function(f){subs.push(f);}
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
