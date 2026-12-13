@@ -43,7 +43,8 @@ footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#a
 <script src="lumina-core.js"></script>
 <script src="lumina-exam.js?v=20261207"></script>
 <script src="lumina-guard.js?v=20261223"></script>
-<script src="lumina-board.js?v=20261225"></script>
+<script src="lumina-teach.js?v=20261227"></script>
+<script src="lumina-board.js?v=20261226"></script>
 <script>
 const L=window.Lumina,X=window.LuminaExam,esc=L.esc,$=s=>document.querySelector(s);
 const SEC_N={listening:"Listening",swo:"Structure & Written Expression",reading:"Reading"};
@@ -90,7 +91,7 @@ function start(){
   ${u.questions.map(q=>{no++;return `<div class="q"><div class="t"><span class="n">${no}.</span>${q.q?fmtQ(q.q):""}</div>${q.o.map((o,i)=>`<label class="opt" data-q="${esc(q.id)}"><input type="radio" name="${esc(q.id)}" value="${i}"><span><b>${"ABCD"[i]}.</b> ${esc(o)}</span></label>`).join("")}</div>`;}).join("")}</div>`).join("");
  main(`${EX.minutes?'<div class="timer" id="tm"><span>⏱ Sisa waktu</span><span id="tv">--:--</span></div>':""}${units}<div class="card"><div id="se" class="err"></div><button class="btn" id="sub">Kirim jawaban</button> <span class="hint" id="cnt"></span></div>`);
  refreshLeft();updCnt();
- if(EX.minutes){tick=setInterval(()=>{const r=Math.max(0,EX.minutes*60-Math.round((Date.now()-t0)/1000));$("#tv").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("#tm").classList.toggle("low",r<=60);if(r<=0){clearInterval(tick);submit(true);}},500);}
+ if(EX.minutes){let lt=Date.now();tick=setInterval(()=>{const nw=Date.now();if(window.LuminaTeach&&LuminaTeach.on())t0+=nw-lt;lt=nw;const r=Math.max(0,EX.minutes*60-Math.round((Date.now()-t0)/1000));$("#tv").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("#tm").classList.toggle("low",r<=60);if(r<=0){clearInterval(tick);submit(true);}},500);}
  $("#sub").onclick=()=>submit(false);
  try{document.body.dataset.lbSec=EX.section||"";}catch(e){}
  if(window.LuminaGuard){LuminaGuard.start({key:"ex:"+ID,name:(L.getSession()||{}).name,skip:PREVIEW});LuminaGuard.reset();}

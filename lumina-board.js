@@ -9,8 +9,11 @@ var S={mode:"box",ox:0,oy:0,wide:null,open:false,min:false,tool:"sel",color:COLO
 var NS="http://www.w3.org/2000/svg";
 var mob=function(){return window.innerWidth<700;};
 function me(){try{var s=window.Lumina&&Lumina.getSession&&Lumina.getSession();return s&&s.user||"";}catch(e){return "";}}
-function allowed(){var u=String(me()).toLowerCase();return BOARD_USERS.some(function(x){return x.toLowerCase()===u;});}
-function inExam(){var ex=document.getElementById("exam");if(ex)return !ex.classList.contains("hidden");return !!document.querySelector(".q");}
+function sess(){try{return window.Lumina&&Lumina.getSession&&Lumina.getSession()||null;}catch(e){return null;}}
+function isHost(){var s=sess();return !!s&&(s.type==="tutor"||s.role==="admin");}
+function allowed(){var u=String(me()).toLowerCase();return isHost()||BOARD_USERS.some(function(x){return x.toLowerCase()===u;});}
+function onMat(){var p=document.querySelector(".page:not(.hidden)");var id=p?p.id:"";return id==="materials"||id.indexOf("mat-")===0;}
+function inExam(){if(isHost()&&onMat())return true;var rn=document.getElementById("run");if(isHost()&&rn&&!rn.classList.contains("hidden"))return true;var ex=document.getElementById("exam");if(ex)return !ex.classList.contains("hidden");return !!document.querySelector(".q");}
 function isSeg(o){return o.t==="line"||o.t==="brace";}
 
 /* ---------- gaya ---------- */
@@ -19,6 +22,8 @@ var css=".lb-btn{position:fixed;right:10px;bottom:52px;z-index:9400;border:0;bor
 ".lb-wide{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9300;display:none}.lb-wide svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}.lb-panel.wide{height:auto!important}.lb-panel.wide .lb-body{display:none!important}"+
 ".lb-panel.on{display:flex}.lb-panel.mob{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:50vh!important;border-radius:12px 12px 0 0}"+
 ".lb-hd{display:flex;align-items:center;gap:5px;padding:3px 7px;background:#1e293b;color:#fff;cursor:move;font-weight:700;font-size:11px;touch-action:none}.lb-hd span{flex:1}.lb-modeb{background:#1d4ed8!important;font-weight:700;white-space:nowrap}.lb-modeb.w{background:#16a34a!important}.lb-modeb.c{background:#d97706!important}"+
+".lb-fol{display:none;flex-direction:column;gap:1px;padding:3px 8px;background:#ecfdf5;border-bottom:1px solid #bbf7d0;font-size:11px;color:#14532d;cursor:pointer}.lb-fol small{font-size:10px;color:#166534;line-height:1.25}.lb-fol input{vertical-align:middle;margin:0 3px 0 0}"+
+".lb-led{width:10px;height:10px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 1px #fff6;flex:none}.lb-led.on{background:#22c55e;box-shadow:0 0 7px 2px #22c55e99}.lb-tutb{background:#475569!important;font-weight:700}.lb-tutb.on{background:#15803d!important}"+
 ".lb-hd button{background:#334155;color:#fff;border:0;border-radius:5px;padding:1px 7px;font-size:11px;cursor:pointer}"+
 ".lb-tb{display:flex;flex-wrap:wrap;gap:3px;padding:3px 4px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;align-items:center}"+
 ".lb-tb button,.lb-tb select{border:1px solid #cbd5e1;background:#fff;border-radius:6px;min-width:24px;height:24px;font-size:12px;cursor:pointer;padding:0 4px;color:#111827}"+
@@ -243,6 +248,7 @@ function rot90(o){var cx=(o.x1+o.x2)/2,cy=(o.y1+o.y2)/2;[["x1","y1"],["x2","y2"]
 function act(a){var s=find(S.sel);
   if(a==="undo")return undo();if(a==="redo")return redo();
   if(a==="clear"){if(!S.objs.length)return;if(!confirm("Hapus SEMUA isi papan? (masih bisa di-undo)"))return;snap();S.objs=[];S.sel=null;draw();sync();return;}
+  if(a==="tutor"){if(window.LuminaTeach)LuminaTeach.toggle();sync();return;}
   if(a==="close"){S.open=false;render();return;}
   if(a==="min"){S.min=!S.min;render();return;}
   if(a==="mode")return setMode(S.mode==="box"?"draw":S.mode==="draw"?"click":"box");
@@ -331,9 +337,10 @@ var TOOLS=[["sel","✋","Pilih / geser"],["pen","✏️","Pena"],["hl","🖍️"
 function build(){
   var b=document.createElement("button");b.className="lb-btn";b.type="button";b.id="lb-btn";b.textContent="✏️ Papan";b.style.display="none";b.onclick=function(){S.open=!S.open;S.min=false;if(S.open)S.tool="text";render();};document.body.appendChild(b);S.btn=b;
   var p=document.createElement("div");p.className="lb-panel";p.id="lb-panel";
-  p.innerHTML='<div class="lb-hd" id="lb-hd"><button data-a="mode" id="lb-mode" class="lb-modeb">▣ Kotak</button><span>Papan</span><button data-a="min" title="Kecilkan">▁</button><button data-a="close" title="Tutup">✕</button></div>'+
+  p.innerHTML='<div class="lb-hd" id="lb-hd"><button data-a="mode" id="lb-mode" class="lb-modeb">▣ Kotak</button>'+(isHost()?'<button data-a="tutor" id="lb-tutor" class="lb-tutb" title="Mode Tutor: timer berhenti & soal tampil urut sama untuk kelas Anda">Tutor</button><i id="lb-led" class="lb-led" title="Merah = mode mati, hijau = mode aktif"></i>':"")+'<span>Papan</span><button data-a="min" title="Kecilkan">▁</button><button data-a="close" title="Tutup">✕</button></div>'+
+   (isHost()?'<label class="lb-fol" id="lb-fol" style="display:none"><span><input type="checkbox" id="lb-follow"> <b>Ikat layar mahasiswa</b></span><small>Layar mahasiswa ikut pindah ke soal Anda; tombol pindah soal mereka dikunci.</small></label>':"")+
    '<div class="lb-tb" id="lb-tb"></div><div class="lb-body" id="lb-body"><svg id="lb-svg"></svg><div class="lb-rz" id="lb-rz"></div></div>';
-  document.body.appendChild(p);S.panel=p;S.svg=p.querySelector("#lb-svg");
+  document.body.appendChild(p);S.panel=p;var fcb=p.querySelector("#lb-follow");if(fcb)fcb.addEventListener("change",function(){if(window.LuminaTeach)LuminaTeach.setFollow(fcb.checked);});S.svg=p.querySelector("#lb-svg");
   p.style.left="10px";p.style.top="60px";p.style.width="370px";p.style.height="400px";
   var tb=p.querySelector("#lb-tb"),h="";
   TOOLS.forEach(function(t){h+='<button data-t="'+t[0]+'" title="'+t[2]+'">'+t[1]+'</button>';});
@@ -378,6 +385,8 @@ function sync(){var p=S.panel;if(!p)return;
     else if(a==="flip")b.disabled=!s||s.t!=="brace";
     else if(a==="bold"||a==="ital")b.disabled=!(isT||S.ta);
     else if(a==="hlw")b.disabled=!S.ta;});
+  var fl=p.querySelector("#lb-fol");if(fl){var show=!!(window.LuminaTeach&&LuminaTeach.mine())&&!S.min;fl.style.display=show?"flex":"none";var cb=fl.querySelector("input");if(cb&&!show)cb.checked=false;}
+  var tbn=p.querySelector("#lb-tutor"),led=p.querySelector("#lb-led"),tOn=!!(window.LuminaTeach&&LuminaTeach.on());if(tbn)tbn.classList.toggle("on",tOn);if(led)led.classList.toggle("on",tOn);
   var mb=p.querySelector("#lb-mode");if(mb){mb.style.display=wideOk()?"":"none";mb.className="lb-modeb"+(S.mode==="draw"?" w":S.mode==="click"?" c":"");
     mb.textContent=S.mode==="box"?"▣ Kotak":S.mode==="draw"?"⛶ Luas · Coret":"👆 Luas · Klik halaman";
     mb.title=S.mode==="box"?"Mode Kotak. Klik untuk Mode Luas (coret di seluruh halaman)":S.mode==="draw"?"Mode Luas: bisa mencoret di seluruh halaman. Klik untuk beralih ke Klik halaman":"Mode Klik halaman: tombol & jawaban bisa diklik. Klik untuk kembali ke Kotak";}
@@ -405,6 +414,7 @@ function render(){
   S.panel.classList.toggle("wide",wide);
   if(S.mode==="box"&&(S.ox||S.oy)){S.ox=0;S.oy=0;}
   if(on&&!S.wasOn&&!mob()){S.panel.style.left="10px";S.panel.style.top="10px";}
+  if(!on&&window.LuminaTeach&&LuminaTeach.mine())LuminaTeach.stop();   /* papan ditutup -> mode Tutor mati */
   S.wasOn=on;
   tb.style.display=S.min?"none":"";body.style.display=S.min?"none":"";
   if(S.min){S.panel.style.height="auto";}else if(S.panel.style.height==="auto"&&!wide)S.panel.style.height="400px";
@@ -414,7 +424,7 @@ function reset(){S.color=COLORS[0];S.w=0.8;S.pt=11;S.mode="box";S.ox=0;S.oy=0;S.
 
 function tick(){if(!S.panel&&allowed())build();if(S.panel){attach();render();}}
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(tick,150);}
-function init(){new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(t&&t.closest&&t.closest("#lb-panel"))continue;later();return;}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+function init(){if(window.LuminaTeach)LuminaTeach.onChange(function(){try{sync();}catch(e){}});new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(t&&t.closest&&t.closest("#lb-panel"))continue;later();return;}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
   setInterval(tick,2000);tick();}
 window.addEventListener("selectstart",function(e){var t=e.target;t=t&&t.nodeType===3?t.parentNode:t;if(t&&t.closest&&t.closest(".lb-ed"))e.stopImmediatePropagation();},true);
 window.LuminaBoard={_rich:richOf,reset:reset,toBoard:toBoard,_state:S,_allowed:allowed};

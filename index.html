@@ -806,6 +806,7 @@ R.run=function(){
  clearInterval(run.timer);
  run.timer=setInterval(()=>{
   if(!run||run.done){return;}
+  if(window.LuminaTeach&&LuminaTeach.on())return;   /* Mode Tutor: timer berhenti */
   if(run.remaining>0){run.remaining--;tm.textContent=fmtTime(run.remaining);}
   else{tm.textContent="Time is up";submitRun(true);}
  },1000);
@@ -974,7 +975,8 @@ window.addEventListener("lumina-restored",()=>{try{
 <script src="lumina-exam.js?v=20261207"></script>
 <script src="lumina-cam.js?v=20261209"></script>
 <script src="lumina-guard.js?v=20261223"></script>
-<script src="lumina-board.js?v=20261225"></script>
+<script src="lumina-teach.js?v=20261226"></script>
+<script src="lumina-board.js?v=20261226"></script>
 <script src="lumina-pretest.js?v=20261209"></script>
 </body>
 </html>
