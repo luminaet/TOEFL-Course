@@ -87,6 +87,7 @@ button{cursor:pointer}
 .opts .ok{color:var(--green);font-weight:700}
 .boxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .boxhead h3{margin:0}
+.box.cls-card{padding:8px 14px;margin-bottom:9px}.box.cls-card .boxhead{margin-bottom:2px}.box.cls-card .boxhead h3{font-size:14px}#cl-tutor{font-size:14.5px;padding:8px 10px;min-width:min(380px,100%);border-radius:9px}.cl-lab{font-size:13.5px!important}.cl-info{font-size:13.5px;color:#536075}
 table.cmp th,table.cmp td{padding:5px 7px;font-size:11.5px;white-space:nowrap;line-height:1.25}
 table.cmp th{font-size:9.5px;letter-spacing:.5px}
 table.cmp.tp th,table.cmp.tp td{padding:3px 5px;font-size:10.5px}table.cmp.tp th{font-size:9px}table.cmp.tp .hint{font-size:9.5px}
@@ -886,7 +887,7 @@ function repPrint(users){
 }
 const RPS={};
 function vReport(){
- const head=title("LAPORAN","Progress Mahasiswa","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
+ const head=title("LAPORAN","Laporan kemajuan 1 halaman","Satu lembar per mahasiswa untuk tiap periode: capaian target skill, skor Pre-Test, belajar di luar kelas, dan catatan tutor.");
  if(!REP){
   $("#view").innerHTML=head+(repErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(repErr)} <button class="btn small" data-act="repReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');
   if(!repBusy&&!repErr)loadRep().then(()=>{if(tab==="report")vReport();});
@@ -965,7 +966,7 @@ function vClasses(){
  const cards=vis.map(c=>{
   const shown=!!qrShown[c.code],made=qrMade(c.code),open=!!clsOpen[c.code];
   return `<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
-  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><div class="row"><span class="hint">${c.count}</span><button type="button" class="btn secondary small cls-chev" data-act="clsTog" data-id="${esc(c.code)}" aria-expanded="${open}" title="${open?"Ciutkan":"Buka"} kelas" style="padding:3px 8px;min-width:30px;font-size:13px">${open?"▾":"▸"}</button></div></div>
+  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span> <span class="tag" title="Jumlah mahasiswa">${c.count}</span></h3><div class="row"><button type="button" class="btn secondary small cls-chev" data-act="clsTog" data-id="${esc(c.code)}" aria-expanded="${open}" title="${open?"Ciutkan":"Buka"} kelas" style="padding:3px 8px;min-width:30px;font-size:13px">${open?"▾":"▸"}</button></div></div>
   <div class="cls-body" ${open?"":"hidden"}><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">${shown?'<div class="cls-qr"></div>':""}
    <div style="flex:1;min-width:220px">${shown?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">`:""}
     <div class="row" style="margin-top:${shown?8:0}px">${shown?`<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsQrHide" data-id="${esc(c.code)}">Sembunyikan QR</button>`:`<button class="btn small" data-act="clsQr" data-id="${esc(c.code)}">▦ ${made?"Tampilkan QR":"Buat QR"}</button>`}<button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":"" }small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
@@ -973,8 +974,8 @@ function vClasses(){
     <div style="margin-top:8px"><input readonly placeholder="🔍 Cari nama atau username mahasiswa…" data-act="clsPick" data-id="${esc(c.code)}" style="width:100%;cursor:pointer"></div>
    </div></div></div></div>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Daftar Tutor &amp; Kelas</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)}) · ${nCls[t.user]||0} kelas</option>`).join("")}</select></label><span class="hint" style="padding-bottom:6px">${vis.length} kelas · ${visN} mahasiswa</span></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
-  <p class="hint">Tutor & Kelas diberi pita biru <b>TUTOR</b>, QR pendaftaran mahasiswa ada pada Panel Tutor masing-masing.</p></div>`+
+ `<div class="box"><h3>Daftar Tutor &amp; Kelas</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="cl-lab" style="display:grid;gap:5px;font-size:13.5px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)}) · ${nCls[t.user]||0} kelas</option>`).join("")}</select></label><span class="cl-info" style="padding-bottom:9px">${vis.length} kelas · ${visN} mahasiswa</span></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+  <p class="hint" style="font-size:12.5px;line-height:1.5;margin:10px 0 2px">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
  (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||`<div class="note">${clsTut?"Tutor ini belum punya kelas.":"Belum ada akun Tutor."}</div>`);
  const sel=$("#cl-tutor");if(sel)sel.onchange=()=>{clsTut=sel.value;try{localStorage.setItem("cmClsTut",clsTut);}catch(e){}vClasses();};
  document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrShown[c.code])return;try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
