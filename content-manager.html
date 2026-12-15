@@ -957,12 +957,13 @@ function vClasses(){
  if(CLS===null){$("#view").innerHTML=head+'<div class="note">Memuat…</div>';if(!clsBusy)loadCls().then(()=>{if(tab==="classes")vClasses();});return;}
  const tutors=ACC.filter(a=>a.type==="tutor"),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
  const m2c={};CLS.forEach(c=>c.members.forEach(m=>{m2c[m.user]=c.name;}));
- if(clsTut&&!tutors.some(t=>t.user===clsTut))clsTut="";
+ if(!tutors.some(t=>t.user===clsTut)){let sv="";try{sv=localStorage.getItem("cmClsTut")||"";}catch(e){}
+  const me=(L.getSession&&L.getSession()||{}).user;
+  clsTut=[sv,me,(tutors.find(t=>/afif/i.test(t.name))||{}).user,(tutors[0]||{}).user].find(u=>u&&tutors.some(t=>t.user===u))||"";}
  const nCls={};CLS.forEach(c=>{nCls[c.tutor]=(nCls[c.tutor]||0)+1;});
- const chips=`<div class="chips" style="margin:2px 0 14px;align-items:center"><span class="hint" style="font-weight:700">Daftar tutor</span><button type="button" class="chip${clsTut===""?" active":""}" data-act="clsTutSet" data-id="">Semua (${CLS.length})</button>${tutors.map(t=>`<button type="button" class="chip${clsTut===t.user?" active":""}" data-act="clsTutSet" data-id="${esc(t.user)}">🎓 ${esc(t.name)} (${nCls[t.user]||0})</button>`).join("")}</div>`;
- const vis=CLS.filter(c=>!clsTut||c.tutor===clsTut),visN=vis.reduce((n,c)=>n+c.count,0);
+ const vis=CLS.filter(c=>c.tutor===clsTut),visN=vis.reduce((n,c)=>n+c.count,0);
  const cards=vis.map(c=>{
-  const shown=!!qrShown[c.code],made=qrMade(c.code),open=clsOpen[c.code]!==undefined?clsOpen[c.code]:!!clsTut;
+  const shown=!!qrShown[c.code],made=qrMade(c.code),open=!!clsOpen[c.code];
   return `<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
   <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><div class="row"><span class="hint">${c.count} mahasiswa</span><button type="button" class="btn secondary small cls-chev" data-act="clsTog" data-id="${esc(c.code)}" aria-expanded="${open}" title="${open?"Ciutkan":"Buka"} kelas" style="padding:3px 8px;min-width:30px;font-size:13px">${open?"▾":"▸"}</button></div></div>
   <div class="cls-body" ${open?"":"hidden"}><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">${shown?'<div class="cls-qr"></div>':""}
@@ -972,9 +973,10 @@ function vClasses(){
     <div style="margin-top:8px"><input readonly placeholder="🔍 Cari nama atau username mahasiswa…" data-act="clsPick" data-id="${esc(c.code)}" style="width:100%;cursor:pointer"></div>
    </div></div></div></div>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:200px"></label><button class="btn" data-act="clsMake">＋ Buat kelas &amp; QR</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+ `<div class="box"><h3>Daftar Tutor &amp; Kelas</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)}) · ${nCls[t.user]||0} kelas</option>`).join("")}</select></label><span class="hint" style="padding-bottom:6px">${vis.length} kelas · ${visN} mahasiswa</span></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
   <p class="hint">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
- (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(CLS.length?chips+(clsTut?`<div class="hint" style="margin:-6px 0 10px">${vis.length} kelas · ${visN} mahasiswa</div>`:""):"")+(cards||`<div class="note">${clsTut?"Tutor ini belum punya kelas.":"Belum ada kelas."}</div>`);
+ (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||`<div class="note">${clsTut?"Tutor ini belum punya kelas.":"Belum ada akun Tutor."}</div>`);
+ const sel=$("#cl-tutor");if(sel)sel.onchange=()=>{clsTut=sel.value;try{localStorage.setItem("cmClsTut",clsTut);}catch(e){}vClasses();};
  document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrShown[c.code])return;try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
 }
 const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(tab==="classes")vClasses();}).catch(e=>alert(e.message));
