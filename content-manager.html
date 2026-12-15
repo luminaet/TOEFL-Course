@@ -87,7 +87,7 @@ button{cursor:pointer}
 .opts .ok{color:var(--green);font-weight:700}
 .boxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .boxhead h3{margin:0}
-.box.cls-card{padding:8px 14px;margin-bottom:9px}.box.cls-card .boxhead{margin-bottom:2px}.box.cls-card .boxhead h3{font-size:14px}#cl-tutor{font-size:14.5px;padding:8px 10px;min-width:min(380px,100%);border-radius:9px}.cl-lab{font-size:13.5px!important}.cl-info{font-size:13.5px;color:#536075}
+.box.cls-card{padding:8px 14px;margin-bottom:9px}.box.cls-card .boxhead{margin-bottom:2px}.box.cls-card .boxhead h3{font-size:14px}#cl-tutor{font-size:14.5px;padding:8px 10px;min-width:min(380px,100%);border-radius:9px}.cl-lab{font-size:13.5px!important}.cls-n{font-size:12.5px;font-weight:800;color:#536075;margin-left:2px}.cl-info{font-size:13.5px;color:#536075}
 table.cmp th,table.cmp td{padding:5px 7px;font-size:11.5px;white-space:nowrap;line-height:1.25}
 table.cmp th{font-size:9.5px;letter-spacing:.5px}
 table.cmp.tp th,table.cmp.tp td{padding:3px 5px;font-size:10.5px}table.cmp.tp th{font-size:9px}table.cmp.tp .hint{font-size:9.5px}
@@ -966,7 +966,7 @@ function vClasses(){
  const cards=vis.map(c=>{
   const shown=!!qrShown[c.code],made=qrMade(c.code),open=!!clsOpen[c.code];
   return `<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
-  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span> <span class="tag" title="Jumlah mahasiswa">${c.count}</span></h3><div class="row"><button type="button" class="btn secondary small cls-chev" data-act="clsTog" data-id="${esc(c.code)}" aria-expanded="${open}" title="${open?"Ciutkan":"Buka"} kelas" style="padding:3px 8px;min-width:30px;font-size:13px">${open?"▾":"▸"}</button></div></div>
+  <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(c.tutorName)}</span> ${esc(c.name)} <span style="white-space:nowrap"><span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span> <b class="cls-n" title="Jumlah mahasiswa">${c.count}</b></span></h3><div class="row"><button type="button" class="btn secondary small cls-chev" data-act="clsTog" data-id="${esc(c.code)}" aria-expanded="${open}" title="${open?"Ciutkan":"Buka"} kelas" style="padding:3px 8px;min-width:30px;font-size:13px">${open?"▾":"▸"}</button></div></div>
   <div class="cls-body" ${open?"":"hidden"}><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">${shown?'<div class="cls-qr"></div>':""}
    <div style="flex:1;min-width:220px">${shown?`<input readonly value="${esc(clsUrl(c.code))}" style="width:100%" onclick="this.select()">`:""}
     <div class="row" style="margin-top:${shown?8:0}px">${shown?`<button class="btn small" data-act="clsCopy" data-id="${esc(c.code)}">Salin tautan</button><button class="btn secondary small" data-act="clsDl" data-id="${esc(c.code)}">⬇ Unduh QR</button><button class="btn secondary small" data-act="clsQrHide" data-id="${esc(c.code)}">Sembunyikan QR</button>`:`<button class="btn small" data-act="clsQr" data-id="${esc(c.code)}">▦ ${made?"Tampilkan QR":"Buat QR"}</button>`}<button class="btn secondary small" data-act="clsRename" data-id="${esc(c.code)}">Ubah nama</button><button class="btn ${c.active?"danger ":"" }small" data-act="clsToggle" data-id="${esc(c.code)}">${c.active?"Tutup pendaftaran":"Buka lagi"}</button></div>
