@@ -10,7 +10,13 @@ var NS="http://www.w3.org/2000/svg";
 var mob=function(){return window.innerWidth<700;};
 function me(){try{var s=window.Lumina&&Lumina.getSession&&Lumina.getSession();return s&&s.user||"";}catch(e){return "";}}
 function sess(){try{return window.Lumina&&Lumina.getSession&&Lumina.getSession()||null;}catch(e){return null;}}
-function isHost(){var s=sess();return !!s&&(s.type==="tutor"||s.role==="admin");}
+var hostFlag=null;   /* null = belum diketahui (dianggap aktif), false = dimatikan admin */
+function loadFlag(){
+  var s=sess();if(!s||s.type!=="tutor"||!window.Lumina||!Lumina.api)return;
+  try{var c=JSON.parse(sessionStorage.getItem("lbOn")||"null");if(c&&c.u===s.user&&Date.now()-c.t<300000){hostFlag=c.on;return;}}catch(e){}
+  Lumina.api("boardGet",{}).then(function(r){hostFlag=!!(r&&r.on);try{sessionStorage.setItem("lbOn",JSON.stringify({u:s.user,t:Date.now(),on:hostFlag}));}catch(e){}}).catch(function(){});
+}
+function isHost(){var s=sess();return !!s&&(s.role==="admin"||(s.type==="tutor"&&hostFlag!==false));}
 function allowed(){var u=String(me()).toLowerCase();return isHost()||BOARD_USERS.some(function(x){return x.toLowerCase()===u;});}
 function onMat(){var p=document.querySelector(".page:not(.hidden)");var id=p?p.id:"";return id==="materials"||id.indexOf("mat-")===0;}
 function inExam(){if(isHost()&&(onMat()||document.body.hasAttribute("data-lumina-lesson")))return true;var rn=document.getElementById("run");if(isHost()&&rn&&!rn.classList.contains("hidden"))return true;var ex=document.getElementById("exam");if(ex)return !ex.classList.contains("hidden");return !!document.querySelector(".q");}
@@ -118,6 +124,8 @@ function draw0(){
       if(o.box)el("rect",{x:o.x,y:o.y,width:L2.bw,height:L2.h,fill:"#f8fafc",stroke:"#cbd5e1","stroke-width":0.7,rx:3},g);
       L2.lines.forEach(function(ln,li){var by=o.y+PY+(li+1)*L2.lh-Math.round(L2.lh*0.25);
         ln.forEach(function(w){
+          if(o.liveW===w.i)el("rect",{x:o.x+PX+w.x-2,y:o.y+PY+li*L2.lh,width:w.w+4,height:L2.lh,fill:"#facc15",opacity:0.9,rx:3},g);
+          else if(o.liveA>=0&&w.i>=o.liveA&&w.i<=o.liveB)el("rect",{x:o.x+PX+w.x-1,y:o.y+PY+li*L2.lh+1,width:w.w+2,height:L2.lh-2,fill:"#fef9c3",opacity:0.85,rx:2},g);
           if(w.st.h)el("rect",{x:o.x+PX+w.x-1,y:o.y+PY+li*L2.lh+1,width:w.w+2,height:L2.lh-2,fill:w.st.h,opacity:0.4,rx:2},g);
           var tc=w.st.c||c;
           if(w.st.u)el("line",{x1:o.x+PX+w.x,x2:o.x+PX+w.x+w.w,y1:by+2,y2:by+2,stroke:tc,"stroke-width":0.8},g);
@@ -289,6 +297,36 @@ function toBoard(src){var rich=(src&&typeof src==='object')?src:null;var text=St
   var o={id:S.nid++,t:"text",color:"#111827",x:12,y:S.push.y,w:w,text:text,pt:11,ws:rich?rich.ws:{},box:1};
   var h=textH(o),H=S.svg.clientHeight||300;if(o.y+h>H-10)o.y=12+((S.objs.length*14)%Math.max(20,H/3));
   snap();S.objs.push(o);S.push.y=o.y+h+10;if(S.push.y>H-30)S.push.y=12;S.sel=o.id;draw();sync();}
+/* ---------- transcript Listening: "+" memasukkan naskah ke papan; saat audio TTS diputar, kata yang dibaca disorot ---------- */
+function trObj(key){for(var i=0;i<S.objs.length;i++)if(S.objs[i].tag===key)return S.objs[i];return null;}
+function addTranscript(key,segs){
+  var old=trObj(key);if(old){S.open=true;S.min=false;render();S.sel=old.id;draw();sync();return;}
+  var lines=[],map=[],idx=0,ws={};
+  segs.forEach(function(sg){var txt=String(sg.text||""),re=/\S+/g,m,starts=[],words=[];while((m=re.exec(txt))){starts.push(m.index);words.push(m[0]);}
+    if(!words.length)return;
+    var lab=sg.label?sg.label+":":"",a=idx;if(lab){ws[idx]={b:1};idx++;}
+    map.push({wA:a,w0:idx,n:words.length,starts:starts});idx+=words.length;
+    lines.push((lab?lab+" ":"")+words.join(" "));});
+  if(!lines.length)return;
+  toBoard({text:lines.join("\n"),ws:ws});
+  var o=find(S.sel);if(!o)return;o.tag=key;o.map=map;o.liveA=o.liveB=o.liveW=-1;
+  var W=S.svg.clientWidth||320;o.w=Math.max(160,Math.min(W-24,mob()?W-24:460));draw();sync();}
+function trProg(key,k,ci){
+  var o=trObj(key);if(!o||!o.map)return;var m=o.map[k];
+  if(!m){if(o.liveA===-1&&o.liveW===-1)return;o.liveA=o.liveB=o.liveW=-1;}
+  else{o.liveA=m.w0;o.liveB=m.w0+m.n-1;o.liveW=-1;
+    if(ci>=0){var j=0;for(var q=0;q<m.starts.length;q++)if(m.starts[q]<=ci)j=q;o.liveW=m.w0+j;}}
+  if(S.open&&!S.min)draw();}
+function trEnd(key){trProg(key,-1,-1);}
+/* tombol "+" di kotak audio (hanya akun yang boleh memakai papan). Halaman menyediakan window.LuminaTrOf(kotak) -> {key,segs:[{label,text}]} */
+function attachTr(){
+  if(!allowed()||!inExam()||typeof window.LuminaTrOf!=="function")return;
+  [].slice.call(document.querySelectorAll(".audio-box .row, .audio")).forEach(function(c){
+    if(c.dataset.lbTr||c.closest("#lb-panel"))return;c.dataset.lbTr="1";
+    var b=document.createElement("span");b.className="lb-add";b.textContent="+";b.title="Masukkan transcript ke papan";b.setAttribute("role","button");
+    b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var d=null;try{d=window.LuminaTrOf(c);}catch(x){}if(d&&d.segs&&d.segs.length)addTranscript(d.key,d.segs);else alert("Transcript tidak tersedia untuk audio ini.");});
+    b.addEventListener("pointerdown",function(e){e.stopPropagation();});
+    c.appendChild(b);});}
 /* ambil teks soal BESERTA formatnya (tebal, miring, garis bawah, (A)(B) superskrip pada Error Analysis) */
 function richOf(n){
   var segs=[];
@@ -319,6 +357,7 @@ function tokenize(segs){
   return {text:text,ws:ws};}
 /* hanya TEKS SOAL pada soal Structure (bukan opsi A–D, bukan Reading/Listening) */
 function attach(){
+  attachTr();
   if(!allowed()||!inExam())return;
   var isSwo=function(n){var qq=n.closest(".question");if(qq){var m=qq.querySelector(".q-meta");return !!m&&/structure/i.test(m.textContent);}
     return document.body.dataset.lbSec==="swo";};
@@ -423,9 +462,9 @@ function reset(){S.color=COLORS[0];S.w=0.8;S.pt=11;S.mode="box";S.ox=0;S.oy=0;S.
 
 function tick(){if(!S.panel&&allowed())build();if(S.panel){attach();render();}}
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(tick,150);}
-function init(){if(window.LuminaTeach)LuminaTeach.onChange(function(){try{sync();}catch(e){}});new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(t&&t.closest&&t.closest("#lb-panel"))continue;later();return;}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+function init(){loadFlag();if(window.LuminaTeach)LuminaTeach.onChange(function(){try{sync();}catch(e){}});new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(t&&t.closest&&t.closest("#lb-panel"))continue;later();return;}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
   setInterval(tick,2000);tick();}
 window.addEventListener("selectstart",function(e){var t=e.target;t=t&&t.nodeType===3?t.parentNode:t;if(t&&t.closest&&t.closest(".lb-ed"))e.stopImmediatePropagation();},true);
-window.LuminaBoard={_rich:richOf,reset:reset,toBoard:toBoard,_state:S,_allowed:allowed};
+window.LuminaBoard={trProg:trProg,trEnd:trEnd,addTranscript:addTranscript,_rich:richOf,reset:reset,toBoard:toBoard,_state:S,_allowed:allowed};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

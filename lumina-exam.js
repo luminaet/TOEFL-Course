@@ -289,24 +289,25 @@ function pitchFor(role,plan,c){
  return p;
 }
 function pickVoice(role,cfg){return planVoices(cfg)[role];}
-function speakScript(script,cfg,onend){
+function speakScript(script,cfg,onend,onprog){
  if(!root.speechSynthesis){if(onend)onend(false);return {stop:function(){}};}
- var items=parseScript(script),i=0,stopped=false,plan=null;
+ var items=parseScript(script),i=0,stopped=false,plan=null,sk=-1;   /* onprog(k,charIndex): k = urutan ucapan (tanpa jeda); k=-1 selesai/berhenti */
  function next(){
   if(stopped)return;
-  if(i>=items.length){if(onend)onend(true);return;}
+  if(i>=items.length){if(onprog)onprog(-1,-1);if(onend)onend(true);return;}
   var it=items[i++];
   if(it.role==="pause"){setTimeout(next,it.pause*1000);return;}
-  var u=new SpeechSynthesisUtterance(it.text),c=(cfg&&cfg[it.role])||{},v=plan[it.role];
+  var k=++sk;var u=new SpeechSynthesisUtterance(it.text),c=(cfg&&cfg[it.role])||{},v=plan[it.role];
   if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-US";
   u.rate=c.rate||0.95;u.pitch=pitchFor(it.role,plan,c);
+  u.onstart=function(){if(!stopped&&onprog)onprog(k,-1);};u.onboundary=function(e){if(!stopped&&onprog&&(!e.name||e.name==="word"))onprog(k,e.charIndex);};
   u.onend=function(){if(!stopped)setTimeout(next,it.role==="narrator"?500:350);};
   u.onerror=function(){if(!stopped)next();};
   root.speechSynthesis.speak(u);
  }
  root.speechSynthesis.cancel();
  setTimeout(function(){plan=planVoices(cfg);next();},60);
- return {stop:function(){stopped=true;root.speechSynthesis.cancel();}};
+ return {stop:function(){stopped=true;root.speechSynthesis.cancel();if(onprog)onprog(-1,-1);}};
 }
 
 root.LuminaExam={fmt:fmt,fmtPassage:fmtPassage,LEVELS:LEVELS,SECS:SECS,ROLES:ROLES,META:META,PTYPES:PTYPES,SEC_DIR:SEC_DIR,DEF_VOICES:DEF_VOICES,

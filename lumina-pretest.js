@@ -276,7 +276,7 @@ function renderUnit(){
   var a=ex.answers[it.id];
   return '<article class="question" id="exq-'+it.gi+'"><div class="q-meta">Question '+it.num+' · '+m.short+'</div>'+(it.q.q?'<div class="q-text">'+qHTML(it)+'</div>':'')+'<div class="options">'+
    permOf(it).map(function(j,k){return '<label class="option"><input type="radio" name="'+esc(it.id)+'" data-qid="'+esc(it.id)+'" value="'+j+'"'+(a===j?" checked":"")+'><span>'+"ABCD"[k]+". "+fmt(esc(it.q.o[j]))+'</span></label>';}).join("")+
-   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+(isTeach()?'<button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑</button>':"")+'</div>'+(isTeach()?'<div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'</article>';
+   '</div><div class="ex-q-foot"><button type="button" class="btn secondary small ex-flag'+(ex.flags[it.id]?" on":"")+'" data-xact="flag" data-id="'+esc(it.id)+'">⚑ '+(ex.flags[it.id]?"Flagged":"Flag for review")+'</button>'+(a!=null?'<button type="button" class="btn secondary small" data-xact="clear" data-id="'+esc(it.id)+'">Clear answer</button>':"")+(isTeach()?'<button type="button" class="tk-btn" data-xact="tkey" data-id="'+esc(it.id)+'" title="Answer key (teacher password)">🔑 key</button>':"")+'</div>'+(isTeach()?'<div class="tk-box" data-tk="'+esc(it.id)+'"'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?'':' hidden')+'>'+(ex.tkOpen&&ex.tkOpen[it.id]&&ex.teach?tkHTML(it):'')+'</div>':'')+'</article>';
  }).join("");
  var last=ex.idx===ex.flat.units.length-1;
  h+='<div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn secondary" data-xact="prev"'+(ex.idx===0?" disabled":"")+'>← Previous</button>'+(last?'<button class="btn" data-xact="submit">Review &amp; submit</button>':'<button class="btn" data-xact="next">Next →</button>')+'</div>';
@@ -329,6 +329,12 @@ function updatePlays(){
  el.textContent=left===Infinity?"Unlimited plays":("Plays left: "+left);
  b.disabled=ex.playing||left===0;b.textContent=ex.playing?"Playing…":"▶ Play audio";
 }
+/* transcript untuk tombol "+" di papan (tutor/admin) */
+(function(){var prev=window.LuminaTrOf;window.LuminaTrOf=function(c){
+ if(!c||!c.closest||!c.closest("#exam"))return prev?prev(c):null;
+ if(!ex)return null;var u=curUnit().unit;if(!u||!u.script)return null;
+ return {key:u.id,segs:X.parseScript(u.script).filter(function(it){return it.role!=="pause";}).map(function(it){return {label:it.role==="narrator"?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text};})};
+};})();
 function playAudio(){
  var u=curUnit().unit;if(ex.playing||playsLeft(u)===0)return;
  stopAudio();ex.plays[u.id]=(ex.plays[u.id]||0)+1;persist();ex.playing=true;updatePlays();
@@ -340,7 +346,7 @@ function playAudio(){
   a.play().catch(function(){a.onerror();});
  }else if(u.script){
   if(!window.speechSynthesis){alert("This browser does not support speech playback.");ex.plays[unitId]--;done();return;}
-  ex.audio=X.speakScript(u.script,ex.cfg.settings.voices,done);
+  ex.audio=X.speakScript(u.script,ex.cfg.settings.voices,done,function(k,ci){if(window.LuminaBoard)LuminaBoard.trProg(unitId,k,ci);});
  }else done();
 }
 

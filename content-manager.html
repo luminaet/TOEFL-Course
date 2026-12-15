@@ -172,7 +172,7 @@ footer{text-align:center;color:#8993a4;font-size:11px;padding:20px}
    <button class="btn ghost small" id="va-open" type="button" title="Lihat web sebagai jenis akun lain">👁 Lihat sebagai</button>
    <a class="btn ghost small" href="index.html" target="_blank" rel="noopener">Lihat web ↗</a>
   </div>
-  <button class="btn ghost small hero-out" id="logout" type="button">Keluar</button>
+  <button class="btn ghost small hero-out" id="logout" type="button" title="Kembali ke Dashboard utama">Dashboard</button>
  </div></header>
  <div class="banner" id="banner"></div>
  <div class="shell">
@@ -945,14 +945,14 @@ function repOpenModal(user){
 }
 
 /* ---------- TUTOR & KELAS (admin) ---------- */
-let CLS=null,clsErr="",clsBusy=false,qrShown={},clsTut="",clsOpen={};
+let CLS=null,clsErr="",clsBusy=false,qrShown={},clsTut="",clsOpen={},BOFF=null;
 const qrMadeGet=()=>{try{const a=JSON.parse(localStorage.getItem("luminaQrMade")||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const qrMade=c=>qrMadeGet().indexOf(c)>=0;
 const ckVals=(cls,code,visible)=>[...document.querySelectorAll("input."+cls+'[data-code="'+code+'"]')].filter(x=>x.checked&&(!visible||x.closest("label").style.display!=="none")).map(x=>x.value);
 const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).href;
 const clsBan=()=>({t:"KELAS TUTOR",c:"#1d6fd0"});
 const clsLabel=c=>c.tutorName+" · "+c.name;
-function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc()]).then(r=>{CLS=r[0].classes;clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
+function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc(),L.api("boardList").catch(()=>null)]).then(r=>{CLS=r[0].classes;BOFF=r[2]&&r[2].off?r[2].off:(r[2]?{}:null);clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
 function vClasses(){
  const head=title("TUTOR & KELAS","Tutor &amp; kelas","Setiap kelas milik satu tutor dan punya QR pendaftaran sendiri. Mahasiswa yang mendaftar lewat QR kelas otomatis masuk daftar kelas tutornya. Tutor juga bisa membuat kelas sendiri dari halaman tutor.");
  if(CLS===null){$("#view").innerHTML=head+'<div class="note">Memuat…</div>';if(!clsBusy)loadCls().then(()=>{if(tab==="classes")vClasses();});return;}
@@ -974,7 +974,7 @@ function vClasses(){
     <div style="margin-top:8px"><input readonly placeholder="🔍 Cari nama atau username mahasiswa…" data-act="clsPick" data-id="${esc(c.code)}" style="width:100%;cursor:pointer"></div>
    </div></div></div></div>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Daftar Tutor &amp; Kelas</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="cl-lab" style="display:grid;gap:5px;font-size:13.5px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)}) · ${nCls[t.user]||0} kelas</option>`).join("")}</select></label><span class="cl-info" style="padding-bottom:9px">${vis.length} kelas · ${visN} mahasiswa</span></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+ `<div class="box"><h3>Daftar Tutor &amp; Kelas</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="cl-lab" style="display:grid;gap:5px;font-size:13.5px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTut?" selected":""}>${esc(t.name)} (${esc(t.user)}) · ${nCls[t.user]||0} kelas</option>`).join("")}</select></label><span class="cl-info" style="padding-bottom:9px">${vis.length} kelas · ${visN} mahasiswa</span>${BOFF&&clsTut?`<button type="button" class="btn small" data-act="boardTog" data-id="${esc(clsTut)}" title="Nyalakan atau matikan fitur Papan untuk tutor ini" style="margin-bottom:5px;background:${BOFF[clsTut]?"#fde8ea":"#e3f6ec"};color:${BOFF[clsTut]?"#8f2234":"#146c43"};border:1px solid ${BOFF[clsTut]?"#f1b8c0":"#a8dcc0"}">✏️ Papan: ${BOFF[clsTut]?"Mati":"Aktif"}</button>`:""}</div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
   <p class="hint" style="font-size:12.5px;line-height:1.5;margin:10px 0 2px">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
  (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||`<div class="note">${clsTut?"Tutor ini belum punya kelas.":"Belum ada akun Tutor."}</div>`);
  const sel=$("#cl-tutor");if(sel)sel.onchange=()=>{clsTut=sel.value;try{localStorage.setItem("cmClsTut",clsTut);}catch(e){}vClasses();};
@@ -1123,6 +1123,7 @@ const A={
  clsDl(id){const c=CLS.find(x=>x.code===id);if(!c)return;const a=document.createElement("a");a.href=qrCanvas(clsUrl(id),clsLabel(c),clsBan()).toDataURL("image/png");a.download="qr-kelas-"+c.tutor+"-"+c.name.replace(/[^A-Za-z0-9]+/g,"_")+".png";document.body.appendChild(a);a.click();a.remove();},
  clsQr(id){const a=qrMadeGet();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem("luminaQrMade",JSON.stringify(a));}catch(e){}qrShown[id]=true;vClasses();},
  clsQrHide(id){delete qrShown[id];vClasses();},
+ boardTog(id,b){const on=!!BOFF[id];if(b)b.disabled=true;L.api("boardSet",{user:id,on:on}).then(()=>{if(on)delete BOFF[id];else BOFF[id]=1;toast("Papan "+(on?"diaktifkan":"dimatikan")+" untuk tutor ini ✓");vClasses();}).catch(e=>{if(b)b.disabled=false;alert(e.message);});},
  clsTutSet(id){clsTut=id||"";vClasses();},
  clsTog(id,b){const card=b.closest(".cls-card"),body=card.querySelector(".cls-body"),open=body.hidden;body.hidden=!open;clsOpen[id]=open;b.textContent=open?"▾":"▸";b.setAttribute("aria-expanded",open);b.title=(open?"Ciutkan":"Buka")+" kelas";},
  clsPick(id){
@@ -1407,7 +1408,7 @@ $("#login-form").addEventListener("submit",e=>{
   showErr(err.message);
  }).finally(()=>{btn.disabled=false;});
 });
-$("#logout").addEventListener("click",()=>{L.setSession(null);showLogin();});
+$("#logout").addEventListener("click",()=>{location.href="index.html";});
 /* admin: lihat web sebagai jenis akun lain (hanya tampilan; tidak mengubah akun, tidak mengirim progres) */
 $("#va-open").addEventListener("click",()=>{
  const types=L.TYPE_KEYS;
