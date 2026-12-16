@@ -257,7 +257,7 @@ function parseScript(script){
  return String(script||"").split(/\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){
   var pm=l.match(PAUSE_RE);if(pm)return {role:"pause",pause:pauseSec(pm[1])};
   var m=l.match(/^([A-Za-z][A-Za-z0-9 .]{0,24}):\s*(.+)$/);
-  return m?{role:roleOf(m[1]),text:m[2]}:{role:"narrator",text:l};
+  return m?{role:roleOf(m[1]),text:m[2],sp:m[1]}:{role:"narrator",text:l};
  });
 }
 var FEM=/(zira|samantha|female|aria|jenny|susan|karen|moira|tessa|victoria|hazel|allison|libby|sonia|serena|fiona|joanna|salli|kimberly|emma|olivia|nicole|kendra|#female|-x-(sfg|tpc|tpf|iob|iog|iof)\b)/i,

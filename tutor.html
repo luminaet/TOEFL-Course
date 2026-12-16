@@ -363,7 +363,7 @@ function vClasses(){
  const qrBtn=CLS.length?`<button class="btn hdr sm8" data-act="${on?"tqrHide":"tqrMake"}">▦ ${on?"Sembunyikan QR":(made?"Tampilkan QR":"Buat QR pendaftaran")}</button>`:"";
  const qrBox=on?`<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div id="tq-qr"></div><div style="flex:1;min-width:220px"><input readonly value="${esc(tUrl())}" style="width:100%" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn hdr sm8" data-act="tqrCopy">Salin tautan</button><button class="btn secondary sm8" data-act="tqrDl">⬇ Unduh QR</button></div></div></div>`:"";
  $("#view").innerHTML=title("KELAS & QR","Kelas &amp; QR pendaftaran","Buat kelas Anda, lalu bagikan satu QR pendaftaran. Mahasiswa memilih kelasnya di formulir dan otomatis menjadi daftar mahasiswa kelas tersebut.")+
- `<div class="box"><style>.cl-wrap{container-type:inline-size}.cl-new{display:grid;gap:8px 10px;grid-template-columns:minmax(120px,180px) minmax(160px,1fr);align-items:start}.cl-new label{display:grid;gap:3px;font-size:11.5px;font-weight:700;min-width:0}.cl-new input{height:32px;box-sizing:border-box;font-size:12.5px;padding:4px 8px;width:100%}.cl-new .cl-bt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.cl-new .cl-bt .btn{height:32px;box-sizing:border-box;margin:0;display:inline-flex;align-items:center;white-space:nowrap}@container (min-width:780px){.cl-new{grid-template-columns:180px minmax(200px,1fr) auto}.cl-new .cl-bt{grid-column:auto;padding-top:17px;flex-wrap:nowrap}}@container (max-width:440px){.cl-new{grid-template-columns:1fr}}</style><h3>Buat kelas baru</h3><div class="cl-wrap"><div class="cl-new"><label class="cl-n">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)"></label><label class="cl-d">Deskripsi<input id="cl-desc" maxlength="120" placeholder="Deskripsi kelas (opsional)" style="width:100%"><span class="hint" style="font-weight:400">mis. <i>Kelas PIBI Periode 2026 ganjil</i>.</span></label><div class="cl-bt"><button class="btn hdr sm8" data-act="clsMake">＋ Buat kelas</button>${qrBtn}</div></div></div>${qrBox}</div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
+ `<div class="box"><style>.cl-wrap{container-type:inline-size}.cl-new{display:grid;gap:8px 10px;grid-template-columns:minmax(120px,180px) minmax(160px,1fr);align-items:start}.cl-new label{display:grid;gap:3px;font-size:11.5px;font-weight:700;min-width:0}.cl-new input{height:32px;box-sizing:border-box;font-size:12.5px;padding:4px 8px;width:100%}.cl-new .cl-bt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.cl-new .cl-bt .btn{height:32px;box-sizing:border-box;margin:0;display:inline-flex;align-items:center;white-space:nowrap}@container (min-width:780px){.cl-new{grid-template-columns:180px minmax(200px,1fr) auto}.cl-new .cl-bt{grid-column:auto;padding-top:17px;flex-wrap:nowrap}}@container (max-width:440px){.cl-new{grid-template-columns:1fr}}</style><h3>Buat kelas baru</h3><div class="cl-wrap"><div class="cl-new"><label class="cl-n">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)"></label><label class="cl-d">Deskripsi<input id="cl-desc" maxlength="120" placeholder="Deskripsi kelas (opsional)" style="width:100%"><span class="hint" style="font-weight:400">Petunjuk: tulis keterangan singkat kelas, mis. <i>Kelas PIBI Periode 2026 ganjil</i>.</span></label><div class="cl-bt"><button class="btn hdr sm8" data-act="clsMake">＋ Buat kelas</button>${qrBtn}</div></div></div>${qrBox}</div>`+(cards||'<div class="note">Belum ada kelas. Buat kelas pertama Anda di atas.</div>');
  if(qrOn()&&!TQR&&CLS.length&&qrShown){L.api("tqrGet").then(r=>{TQR=r.code;if(tab==="classes")vClasses();}).catch(e=>toast(e.message||"Gagal memuat QR"));return;}
  if(on){try{const cv=qrCanvas(tUrl(),ME.name||"Tutor",clsBan);cv.style.cssText="width:180px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";$("#tq-qr").appendChild(cv);}catch(x){}}
 }
@@ -394,7 +394,7 @@ function vStudents(){
    <button class="btn secondary small" data-act="stDir" title="Balik urutan">${stSort.d>0?"▲ Naik":"▼ Turun"}</button>
    <label style="display:flex;gap:6px;align-items:center;font-size:12px">Status <select id="st-stat"><option value="">Semua</option><option value="active" ${stStat==="active"?"selected":""}>Aktif</option><option value="frozen" ${stStat==="frozen"?"selected":""}>Dibekukan</option></select></label>
   </div>
-  ${list.length?`<div class="mbar"><b>Total: ${list.length}</b><label style="cursor:pointer;display:flex;align-items:center;gap:4px"><input type="checkbox" data-act="stAll"> Pilih semua</label><select id="mv-to"><option value="">Pindah ke kelas…</option>${CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}</select><button class="btn small" data-act="stMove">Pindahkan</button><button class="btn danger small" data-act="stOut" title="Hapus permanen akun mahasiswa yang dicentang">🗑 Hapus akun</button></div>`:""}<div style="overflow:auto"><table class="cmp"><thead><tr><th></th>${th("name","NAMA")}<th>USERNAME</th>${th("class","KELAS")}${th("last","LAST SEEN")}${th("tries","TRIAL")}${th("mast","TUNTAS")}${th("avg","AVERAGE")}${th("pt","PRE-TEST")}<th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="10" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div><div class="row" style="margin-top:12px"><button class="btn" data-act="bcGo">📣 Kirim pemberitahuan / instruksi ke grup</button><span class="hint">Latihan, Pre-Test, materi, akun login, atau laporan mingguan.</span></div></div>`;
+  ${list.length?`<div class="mbar"><b>Total: ${list.length}</b><label style="cursor:pointer;display:flex;align-items:center;gap:4px"><input type="checkbox" data-act="stAll"> Pilih semua</label><select id="mv-to"><option value="">Pindah ke kelas…</option>${CLS.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}</select><button class="btn small" data-act="stMove">Pindahkan</button><button class="btn danger small" data-act="stOut" title="Hapus permanen akun mahasiswa yang dicentang">🗑 Hapus akun</button></div>`:""}<div style="overflow:auto"><table class="cmp"><thead><tr><th></th>${th("name","NAMA")}<th>USERNAME</th>${th("class","KELAS")}${th("last","TERAKHIR AKTIF")}${th("tries","PERCOBAAN")}${th("mast","SKILL TUNTAS")}${th("avg","RATA-RATA")}${th("pt","PRE-TEST")}<th>STATUS</th></tr></thead><tbody>${rows||'<tr><td colspan="10" class="empty">Belum ada mahasiswa. Bagikan QR kelas agar mahasiswa mendaftar.</td></tr>'}</tbody></table></div><div class="row" style="margin-top:12px"><button class="btn" data-act="bcGo">📣 Kirim pemberitahuan / instruksi ke grup</button><span class="hint">Latihan, Pre-Test, materi, akun login, atau laporan mingguan.</span></div></div>`;
  $("#st-cls").onchange=e=>{stCls=e.target.value;vStudents();};
  $("#st-sort").onchange=e=>{const x=ST_SORTS.find(z=>z[0]===e.target.value);stSort={k:x[0],d:x[2]};vStudents();};
  $("#st-stat").onchange=e=>{stStat=e.target.value;vStudents();};
@@ -408,13 +408,13 @@ function vReport(){
  const rows=list.map(a=>{const d=repData(a.user,repSel);return `<tr><td>${esc(a.name)}</td><td>${esc(clsName(MEMS[a.user]))}</td><td>${d.done}/${d.total}</td><td>${toeflCell(d.pt)}</td><td>${d.activeDays}d</td><td><span class="tag ${d.reached?"ok":"bad"}">${d.reached?"Tercapai":"Belum"}</span></td><td><button class="btn small" data-act="repOpen" data-id="${esc(a.user)}">Buka laporan</button></td></tr>`;}).join("");
  $("#view").innerHTML=title("LAPORAN","Progress Mahasiswa","Satu lembar per mahasiswa kelas Anda. Periode dan target diatur oleh admin; catatan tutor bisa diisi otomatis lalu Anda edit sebelum dicetak.")+
  `<div class="box"><div class="boxhead"><h3>Daftar mahasiswa</h3><div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:12px">Periode <select id="rp-sel">${REP.periods.map((p,i)=>`<option value="${i}" ${i===repSel?"selected":""}>${esc(p.name)} · ${esc(REP_FOCUS[p.focus])}</option>`).join("")}</select></label>${clsSel("rp-cls",repCls)}<button class="btn secondary small" data-act="reload">↻ Muat ulang</button><button class="btn secondary small" data-act="repFillAll" title="Hanya mengisi catatan yang masih kosong">📝 Isi catatan semua (gratis)</button><button class="btn small" data-act="repPrintAll">🖨 Cetak semua</button></div></div>
-  <div style="overflow:auto"><table class="cmp rp"><thead><tr><th>NAMA</th><th>KELAS</th><th>TUNTAS</th><th>TOEFL</th><th>AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody></table></div></div>`;
+  <div style="overflow:auto"><table class="cmp rp"><thead><tr><th>NAMA</th><th>KELAS</th><th>SKILL SELESAI</th><th>SKOR TOEFL</th><th>AKTIF</th><th>TARGET</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Belum ada mahasiswa.</td></tr>'}</tbody></table></div></div>`;
  $("#rp-sel").onchange=e=>{repSel=Number(e.target.value);vReport();};$("#rp-cls").onchange=e=>{repCls=e.target.value;vReport();};
 }
 /* ---------- BUAT SOAL ---------- */
 /*BCSTART*/
 /* ---------- BROADCAST (pemberitahuan ke grup WhatsApp + pengamanan Pre-Test) ---------- */
-let BC=null,bcErr="",bcCls="",bcType="latihan",bcF={tone:"baru",target:null},bcTxt=null;
+let BC=null,bcErr="",bcCls="",bcType="latihan",bcF={tone:"baru",target:null},bcTxt=null,bcCh="both",bcAppTxt=null;
 const BC_TYPES=[["latihan","📝 Latihan"],["pretest","🎯 Pre-Test"],["materi","📖 Materi"],["akun","🔐 Akun login"],["laporan","📊 Laporan mingguan"]];
 const BC_LV={easy:"Easy",medium:"Medium",hard:"Hard"};
 const platUrl=()=>new URL("index.html",location.href).href;
@@ -440,7 +440,7 @@ function bcMsg(){
  }else if(t==="materi"){
   const pg=bcPage(f.mat);if(!pg)return "";
   const u=pg.p.file?new URL(pg.p.file,location.href).href:platUrl();
-  o=[head("MATERI"),"",rem?"Jangan lupa mempelajari materi berikut:":"Halo semua, silakan pelajari materi berikut:","📖 *"+pg.p.label+"*","    "+REP_FOCUS[pg.sec],tg,dl,"","Cara membuka:","1. Masuk ke "+platUrl()+" dengan username dan password Anda","2. Buka materi di Dashboard:",u,...note,"",...foot];
+  o=[head("MATERI"),"",rem?"Jangan lupa mempelajari materi berikut:":"Halo semua, silakan pelajari materi berikut:","📖 *"+pg.p.label+"*","    "+REP_FOCUS[pg.sec],tg,dl,"","Cara membuka:","1. Masuk ke "+platUrl()+" dengan username dan password Anda","2. Buka materi lewat tautan ini:",u,...note,"",...foot];
  }else if(t==="akun"){
   const l=bcStudents();
   o=["🔐 *AKUN PLATFORM"+(cn?" — "+cn:"")+"*","","Berikut username untuk masuk ke platform:",...l.map((a,i)=>(i+1)+". "+a.name+" — *"+a.user+"*"),"","Masuk di: "+platUrl(),"Password: NIM",...note,"",...foot];
@@ -451,7 +451,17 @@ function bcMsg(){
  o=o.filter(x=>x!==null);
  return o.filter((x,i)=>x!==""||(i>0&&o[i-1]!=="")).join("\n").replace(/\n{3,}/g,"\n\n");
 }
-function bcPrefill(){bcF.target=bcDefTarget(bcType);bcTxt=null;}
+function bcPrefill(){bcF.target=bcDefTarget(bcType);bcTxt=null;bcAppTxt=null;}
+function bcAppMsg(){   /* teks pendek untuk notifikasi aplikasi (maks 240 huruf); judul otomatis "Nama tutor · Kelas" */
+ const f=bcF,rem=f.tone==="ingat",t=bcType,pre=rem?"Pengingat: ":"",dl=f.deadline?" Tenggat "+dtTxt(f.deadline)+".":"";let m="";
+ if(t==="latihan"){const ex=(EXL||[]).find(x=>x.id===f.ex);if(ex)m=pre+'Kerjakan latihan "'+ex.title+'" ('+ex.qcount+" soal)."+dl;}
+ else if(t==="pretest")m=pre+"Kerjakan Pre-Test "+BC_LV[f.lv||"easy"]+"."+dl;
+ else if(t==="materi"){const pg=bcPage(f.mat);if(pg)m=pre+"Pelajari materi: "+pg.p.label+"."+dl;}
+ else if(t==="akun")m="Cek daftar username akun Lumina di grup kelas.";
+ else if(t==="laporan")m="Laporan progress mingguan sudah tersedia di grup kelas.";
+ if(f.note)m+=" "+String(f.note).replace(/\s+/g," ").trim();
+ return m.slice(0,240);
+}
 function vBroadcast(){
  const head=title("BROADCAST","Broadcast ke grup WhatsApp","Buat pengumuman latihan, Pre-Test, materi, akun, atau laporan mingguan, lalu kirim ke grup kelas. Pengamanan Pre-Test juga diatur di sini.");
  if(BC===null){$("#view").innerHTML=head+(bcErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(bcErr)} <button class="btn small" data-act="bcReload">Coba lagi</button></div>`:'<div class="note">Memuat…</div>');if(!bcErr)L.api("bcGet").then(r=>{BC=r;bcErr="";}).catch(e=>{bcErr=e.message||"Gagal memuat.";}).then(()=>{if(tab==="bc")vBroadcast();});return;}
@@ -492,15 +502,18 @@ function vBroadcast(){
   <div class="form">${clsSel("bc-cls",bcCls).replace('<option value="">Semua kelas</option>',"")}${fields}</div>
   ${bcType==="laporan"?`<div class="row" style="margin:10px 0"><button class="btn secondary" data-act="bcPdf">🖨 Buat PDF laporan kelas</button><span class="hint">Pilih "Simpan sebagai PDF" di dialog cetak, lalu lampirkan file itu di grup.</span></div>`:""}${bcType==="akun"?`<div class="row" style="margin:10px 0"><button class="btn secondary" data-act="bcPdf">🖨 Buat PDF daftar Nama &amp; Username</button><span class="hint">Berisi nama dan username saja. Simpan sebagai PDF, lalu lampirkan di grup.</span></div>`:""}
   <div class="form" style="margin-top:12px"><label>Pratinjau pesan (boleh diedit)<textarea id="bc-txt" rows="14">${esc(txt)}</textarea></label></div>
-  ${link?"":`<div class="note" style="margin-top:10px;background:#fff8e6;color:#7a5200">Tautan grup kelas ini belum diisi (langkah 1).</div>`}
-  <div class="row" style="margin-top:10px"><button class="btn" data-act="bcOpen" ${link?"":"disabled"}>📋 Salin &amp; buka grup WhatsApp</button><button class="btn secondary" data-act="bcCopy">Salin teks saja</button><button class="btn secondary small" data-act="bcWa">Kirim lewat WhatsApp (pilih chat)</button></div>
-  <p class="hint" style="margin-top:8px">Cara: tekan <b>Salin &amp; buka grup</b>, lalu tempel (paste) pesan di grup dan kirim.</p></div>`;
+  <div class="box" style="margin:12px 0 0;background:#f7f9fc"><b>Kirim lewat</b>
+   <div class="row" style="gap:16px;margin-top:6px;flex-wrap:wrap">${[["wa","💬 WhatsApp"],["app","📱 Aplikasi"],["both","Keduanya"]].map(c=>`<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="bc-ch" value="${c[0]}" ${bcCh===c[0]?"checked":""}> ${c[1]}</label>`).join("")}</div>
+   ${bcCh!=="wa"?`<div class="form" style="margin-top:10px"><label>Teks notifikasi aplikasi (maks 240 huruf, boleh diedit)<textarea id="bc-app" rows="3" maxlength="240">${esc(bcAppTxt!==null?bcAppTxt:bcAppMsg())}</textarea></label></div><p class="hint" style="margin-top:6px">Judul notifikasi di HP mahasiswa: <b>${esc((ME&&ME.name)||"Tutor")} · ${esc((CLS.find(c=>c.code===bcCls)||{}).name||"Kelas")}</b>. Hanya mahasiswa kelas ini yang menerima, dan hanya yang sudah memasang aplikasi.</p>`:""}</div>
+  ${bcCh!=="app"&&!link?`<div class="note" style="margin-top:10px;background:#fff8e6;color:#7a5200">Tautan grup kelas ini belum diisi (langkah 1).</div>`:""}
+  <div class="row" style="margin-top:10px">${bcCh==="app"?`<button class="btn" data-act="bcApp">📱 Kirim ke aplikasi mahasiswa</button>`:bcCh==="both"?`<button class="btn" data-act="bcBoth" ${link?"":"disabled"}>📱💬 Kirim ke aplikasi &amp; buka grup WhatsApp</button><button class="btn secondary" data-act="bcApp">📱 Aplikasi saja</button>`:`<button class="btn" data-act="bcOpen" ${link?"":"disabled"}>📋 Salin &amp; buka grup WhatsApp</button>`}${bcCh!=="app"?`<button class="btn secondary" data-act="bcCopy">Salin teks saja</button><button class="btn secondary small" data-act="bcWa">Kirim lewat WhatsApp (pilih chat)</button>`:""}</div>
+  <p class="hint" style="margin-top:8px">${bcCh==="app"?"Pesan langsung masuk ke HP mahasiswa yang memakai aplikasi Lumina.":"WhatsApp tidak bisa dikirim otomatis: tombol akan menyalin pesan dan membuka grup, lalu tempel (paste) dan kirim di sana."}</p></div>`;
  bcBind();
 }
 function bcBind(){
- const upd=()=>{bcTxt=null;const t=$("#bc-txt");if(t)t.value=bcMsg();};
+ const upd=()=>{bcTxt=null;const t=$("#bc-txt");if(t)t.value=bcMsg();bcAppTxt=null;const a=$("#bc-app");if(a)a.value=bcAppMsg();};
  const on=(id,ev,fn)=>{const e=$("#"+id);if(e)e.addEventListener(ev,fn);};
- on("bc-cls","change",e=>{bcCls=e.target.value;bcTxt=null;vBroadcast();});
+ on("bc-cls","change",e=>{bcCls=e.target.value;bcTxt=null;bcAppTxt=null;vBroadcast();});
  on("bc-ex","change",e=>{bcF.ex=e.target.value;upd();});
  on("bc-lv","change",e=>{bcF.lv=e.target.value;upd();});
  on("bc-mat","change",e=>{bcF.mat=e.target.value;upd();});
@@ -510,6 +523,8 @@ function bcBind(){
  on("bc-dl","input",e=>{bcF.deadline=e.target.value;upd();});
  on("bc-note","input",e=>{bcF.note=e.target.value;upd();});
  on("bc-txt","input",e=>{bcTxt=e.target.value;});
+ on("bc-app","input",e=>{bcAppTxt=e.target.value;});
+ document.querySelectorAll('input[name="bc-ch"]').forEach(r=>r.addEventListener("change",()=>{bcCh=r.value;vBroadcast();}));
  on("bc-cam","change",e=>{if(e.target.checked){const v=$("#bc-view");if(v)v.checked=false;}});
  on("bc-view","change",e=>{if(e.target.checked){const v=$("#bc-cam");if(v)v.checked=false;}});
 }
@@ -783,6 +798,10 @@ const A={
   async bcSaveWa(){const wa={};document.querySelectorAll(".bc-wa").forEach(i=>{wa[i.dataset.c]=i.value.trim();});try{const r=await L.api("bcSave",{wa});BC.wa=r.wa;toast("Tautan grup tersimpan ✓");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
   async bcSaveCam(){try{const r=await L.api("bcSave",{cam:$("#bc-cam").checked,lock:$("#bc-lock").checked,view:$("#bc-view").checked,camSec:$("#bc-camsec").value,pvEvery:$("#bc-pvevery").value,pvSec:$("#bc-pvsec").value});BC.cam=r.cam;BC.lock=r.lock;BC.view=r.view;BC.camSec=r.camSec;BC.pvEvery=r.pvEvery;BC.pvSec=r.pvSec;toast((r.cam||r.lock||r.view)?"Pengamanan Pre-Test tersimpan ✓":"Pengamanan dimatikan");bcTxt=null;vBroadcast();}catch(x){alert(x.message);}},
   async bcCopy(){await bcCopy();},
+  async bcApp(){const msg=String(($("#bc-app")||{}).value||"").trim();if(!bcCls){alert("Pilih kelas dulu.");return false;}if(!msg){alert("Teks notifikasi masih kosong.");return false;}
+   const bs=document.querySelectorAll('[data-act="bcApp"],[data-act="bcBoth"]');bs.forEach(b=>b.disabled=true);
+   try{await L.api("pushSend",{scope:"class",code:bcCls,msg});toast("Notifikasi terkirim ke aplikasi ✓");return true;}catch(x){alert(x.message);return false;}finally{bs.forEach(b=>b.disabled=false);}},
+  async bcBoth(){if(await A.bcApp())await A.bcOpen();},
   async bcOpen(){await bcCopy();const l=BC.wa[bcCls];if(l)window.open(l,"_blank","noopener");},
   bcWa(){const t=($("#bc-txt")||{}).value||"";if(t.length>1800){alert("Pesan terlalu panjang untuk tombol ini. Gunakan Salin & buka grup.");return;}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");},
   bcPdf(){if(bcType==="akun"){bcAkunPdf();return;}const u=bcStudents().map(a=>a.user);if(!u.length){alert("Belum ada mahasiswa di kelas ini.");return;}repPrint(u);},

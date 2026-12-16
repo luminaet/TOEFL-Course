@@ -99,11 +99,13 @@ function start(){
 function refreshLeft(){EX.units.forEach(u=>{const el=document.querySelector('[data-left="'+u.id+'"]');if(!el)return;const used=playsUsed(u.id);el.textContent=EX.plays?"Sisa putar: "+Math.max(0,EX.plays-used)+"×":"";const b=document.querySelector('[data-play="'+u.id+'"]');if(b)b.disabled=!!EX.plays&&used>=EX.plays&&!PREVIEW;});}
 function updCnt(){const n=Object.keys(ans).length,t=qCount(),c=$("#cnt");if(c)c.textContent=n+" dari "+t+" soal terjawab";}
 window.LuminaTrOf=c=>{const bt=c.querySelector('[data-play]');const u=bt&&EX.units.find(x=>x.id===bt.dataset.play);if(!u||!u.script)return null;
- return {key:u.id,segs:X.parseScript(u.script).filter(it=>it.role!=="pause").map(it=>({label:it.role==="narrator"?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text}))};};
+ return {key:u.id,segs:X.parseScript(u.script).filter(it=>it.role!=="pause").map(it=>({label:(it.role==="narrator"&&!it.sp)?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text}))};};
 function play(uid){
  const u=EX.units.find(x=>x.id===uid);if(!u)return;
- if(EX.plays&&!PREVIEW&&playsUsed(uid)>=EX.plays)return;
- stopAudio();if(!PREVIEW)playsInc(uid);refreshLeft();
+ const free=PREVIEW||(window.LuminaTeach&&LuminaTeach.on())||((L.getSession()||{}).type==="tutor"||(L.getSession()||{}).role==="admin");
+ if(EX.plays&&!free&&playsUsed(uid)>=EX.plays)return;
+ stopAudio();if(!free)playsInc(uid);refreshLeft();
+ if(!window.speechSynthesis&&!u.audioUrl){alert("Browser ini tidak mendukung suara TTS. Buka dengan Chrome/Edge/Safari terbaru.");return;}
  const b=document.querySelector('[data-play="'+uid+'"]');
  if(u.audioUrl){const a=new Audio(L.normalizeAudioUrl(u.audioUrl));audioCtl={stop(){a.pause();}};a.onerror=()=>alert("Audio tidak dapat dimuat. Hubungi tutor Anda.");a.play().catch(()=>a.onerror());}
  else audioCtl=X.speakScript(u.script,VOICES||X.DEF_VOICES,null,(k,ci)=>{if(window.LuminaBoard)LuminaBoard.trProg(uid,k,ci);});

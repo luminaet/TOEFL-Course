@@ -321,22 +321,22 @@ function go(i){if(i<0||i>=ex.flat.units.length)return;if(navLocked()&&!ex._fj)re
 
 /* ---------- audio ---------- */
 function stopAudio(){if(ex&&ex.audio){try{ex.audio.stop();}catch(e){}ex.audio=null;}ex&&(ex.playing=false);if(window.speechSynthesis)speechSynthesis.cancel();updatePlays();}
-function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max||isTeach()||(me&&me.type==="plus"))return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
+function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max||isTeach()||(me&&(me.type==="plus"||me.type==="tutor"||me.role==="admin"))||(window.LuminaTeach&&LuminaTeach.on()&&LuminaTeach.mine()))return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
 function updatePlays(){
  if(!ex||ex.done||!curUnit())return;
  var u=curUnit().unit,el=$("ex-plays"),b=$("ex-play");if(!el||!b)return;
  var left=playsLeft(u);
  el.textContent=left===Infinity?"Unlimited plays":("Plays left: "+left);
- b.disabled=ex.playing||left===0;b.textContent=ex.playing?"Playing…":"▶ Play audio";
+ b.disabled=(ex.playing&&left!==Infinity)||left===0;b.textContent=ex.playing?(left===Infinity?"↻ Replay":"Playing…"):"▶ Play audio";
 }
 /* transcript untuk tombol "+" di papan (tutor/admin) */
 (function(){var prev=window.LuminaTrOf;window.LuminaTrOf=function(c){
  if(!c||!c.closest||!c.closest("#exam"))return prev?prev(c):null;
  if(!ex)return null;var u=curUnit().unit;if(!u||!u.script)return null;
- return {key:u.id,segs:X.parseScript(u.script).filter(function(it){return it.role!=="pause";}).map(function(it){return {label:it.role==="narrator"?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text};})};
+ return {key:u.id,segs:X.parseScript(u.script).filter(function(it){return it.role!=="pause";}).map(function(it){return {label:(it.role==="narrator"&&!it.sp)?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text};})};
 };})();
 function playAudio(){
- var u=curUnit().unit;if(ex.playing||playsLeft(u)===0)return;
+ var u=curUnit().unit;if((ex.playing&&playsLeft(u)!==Infinity)||playsLeft(u)===0)return;
  stopAudio();ex.plays[u.id]=(ex.plays[u.id]||0)+1;persist();ex.playing=true;updatePlays();
  var unitId=u.id,done=function(){if(ex&&curUnit().unit.id===unitId){ex.playing=false;ex.audio=null;updatePlays();}};
  var url=L.safeUrl(L.normalizeAudioUrl(u.audioUrl));
@@ -345,7 +345,7 @@ function playAudio(){
   a.onended=done;a.onerror=function(){ex.plays[unitId]=Math.max(0,(ex.plays[unitId]||1)-1);persist();alert("The audio could not be loaded. Your play was not counted.");done();};
   a.play().catch(function(){a.onerror();});
  }else if(u.script){
-  if(!window.speechSynthesis){alert("This browser does not support speech playback.");ex.plays[unitId]--;done();return;}
+  if(!window.speechSynthesis){alert("Browser ini tidak mendukung suara TTS (speech playback). Buka dengan Chrome/Edge/Safari terbaru, bukan dari browser di dalam aplikasi lain.");ex.plays[unitId]--;done();return;}
   ex.audio=X.speakScript(u.script,ex.cfg.settings.voices,done,function(k,ci){if(window.LuminaBoard)LuminaBoard.trProg(unitId,k,ci);});
  }else done();
 }
