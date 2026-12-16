@@ -772,6 +772,7 @@ R.pretest=function(){
 (function(){const prev=window.LuminaTrOf;window.LuminaTrOf=function(c){if(!c||!c.closest||!c.closest("#run"))return prev?prev(c):null;return run&&run.script?{key:"run:"+run.id,segs:[{label:"",text:run.script}]}:null;};})();
 function stopAllAudio(){
  if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(window.__trk){window.__trk.stop();window.__trk=null;if(window.LuminaBoard&&run)LuminaBoard.trEnd("run:"+run.id);}
  document.querySelectorAll("#run-extra audio").forEach(a=>a.pause());
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -873,7 +874,9 @@ document.addEventListener("click",e=>{
  else if(a==="tts"){
   if(!("speechSynthesis" in window)){alert("Speech synthesis is not supported by this browser.");return;}
   stopAllAudio();const u=new SpeechSynthesisUtterance(run.script);u.lang="en-US";u.rate=.88;
-  u.onstart=()=>{if(window.LuminaBoard)LuminaBoard.trProg("run:"+run.id,0,-1);};u.onboundary=e=>{if(window.LuminaBoard&&(!e.name||e.name==="word"))LuminaBoard.trProg("run:"+run.id,0,e.charIndex);};u.onend=u.onerror=()=>{if(window.LuminaBoard)LuminaBoard.trEnd("run:"+run.id);};
+  const key="run:"+run.id;
+  window.__trk=window.LuminaExam&&LuminaExam.trackSpeech?LuminaExam.trackSpeech(u,run.script,u.rate,ci=>{if(window.LuminaBoard)LuminaBoard.trProg(key,0,ci);}):null;
+  u.onend=u.onerror=()=>{if(window.__trk)window.__trk.stop();if(window.LuminaBoard)LuminaBoard.trEnd(key);};
   speechSynthesis.speak(u);
  }
  else if(a==="tts-stop")stopAllAudio();
@@ -981,12 +984,12 @@ window.addEventListener("lumina-restored",()=>{try{
  L.qrLogin(m[1]).then(a=>{L.setSession(a);return boot(true);}).catch(err=>{bootMsg=err.message||"QR code is invalid.";return boot();});
 })();
 </script>
-<script src="lumina-exam.js?v=20261207"></script>
+<script src="lumina-exam.js?v=20261230"></script>
 <script src="lumina-cam.js?v=20261209"></script>
 <script src="lumina-guard.js?v=20261223"></script>
 <script src="lumina-teach.js?v=20261226"></script>
 <script src="lumina-app.js?v=20261228"></script>
-<script src="lumina-board.js?v=20261226"></script>
-<script src="lumina-pretest.js?v=20261209"></script>
+<script src="lumina-board.js?v=20261229"></script>
+<script src="lumina-pretest.js?v=20261229"></script>
 </body>
 </html>
