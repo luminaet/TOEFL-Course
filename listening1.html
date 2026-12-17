@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 1 - Restatement &amp; Synonym Recognition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; }
+        .ex + .ex { margin-top: 8px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+
+        .chevron-icon {
+            transition: transform 0.2s ease;
+        }
+        .chevron-icon.is-open {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L1</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part A</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 1: Restatement &amp; Synonym Recognition</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Second Line Focus</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 1">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan Konseptual Listening</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part A • Short Conversations Core Skill</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Restatement &amp; Synonym Recognition = Menangkap Makna Inti Baris Kedua &amp; Mencocokkan Parafrasanya.</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Pada percakapan singkat TOEFL, jawaban yang benar hampir selalu merangkum gagasan utama dari <b>pembicara kedua (second line)</b> dengan menggunakan <b>sinonim</b> atau <b>struktur kalimat berbeda</b> yang maknanya setara.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Fokus pada Pembicara Kedua</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Jawaban benar hampir selalu merangkum gagasan utama yang diucapkan oleh pembicara kedua (<i>second line</i>).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Parafrasa Makna, Bukan Kata</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Jawaban benar jarang memakai kata yang sama persis dengan audio; ia memakai sinonim atau struktur setara.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Identifikasi Kata Kunci</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Tangkap <i>main verb</i>, <i>adjective</i>, atau frasa inti pada baris kedua, lalu cari padanan maknanya di opsi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">Hal yang Perlu Diperhatikan</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2">
+                    <li><b>Fokus pada Pembicara Kedua (<i>Second Line</i>):</b> Jawaban benar hampir selalu merangkum gagasan utama yang diucapkan oleh pembicara kedua.</li>
+                    <li><b>Parafrasa Makna, Bukan Kata:</b> Jawaban benar jarang menggunakan kosakata yang sama persis dengan audio; sebaliknya, ia menggunakan sinonim atau struktur kalimat berbeda dengan makna setara.</li>
+                    <li><b>Identifikasi Kata Kunci:</b> Tangkap kata kerja utama (<i>main verb</i>), kata sifat (<i>adjective</i>), atau frasa inti pada baris kedua, lalu cari padanan maknanya di opsi jawaban.</li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Alur Cepat Menyimak Skill 1 di Audio</h3>
+                <div class="text-xs font-mono-code space-y-1.5 text-slate-800">
+                    <p><b>1.</b> Dengarkan baris pertama untuk memahami konteks situasi/pertanyaan.</p>
+                    <p><b>2.</b> Konsentrasi penuh pada <span class="kw">baris kedua (pembicara kedua)</span> dan tangkap <i>main verb</i> / <i>adjective</i> / inti frasa.</p>
+                    <p><b>3.</b> Ubah inti makna tersebut ke bahasa sendiri (parafrasa), lalu pilih opsi dengan <span class="syn">makna setara</span>.</p>
+                    <p><b>4.</b> Singkirkan opsi yang hanya mengecoh lewat <span class="trap">bunyi mirip</span> atau <span class="trap">kata yang dipelintir konteksnya</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Khas pada Restatement &amp; Synonym Recognition</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Opsi pengecoh pada Short Conversations sering memanfaatkan kemiripan bunyi atau kemunculan kata mentah untuk mengalihkan perhatian dari makna sebenarnya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan #1</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Sound-Alike Distractors</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Opsi pengecoh menggunakan kata yang pelafalannya mirip dengan kata di audio, tetapi memiliki arti yang jauh berbeda.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs font-mono-code">
+                            <p><span class="trap">starring</span> vs. <span class="syn">starting</span></p>
+                            <p><span class="trap">rent</span> vs. <span class="syn">sent</span></p>
+                            <p><span class="trap">depart</span> vs. <span class="syn">part</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Jangan memilih opsi hanya karena terdengar "akrab" secara bunyi; pastikan makna kalimatnya sesuai dengan baris kedua.</p>
+                    </div>
+
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan #2</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Exact-Word Trap</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Opsi mengulang kata dari pembicara pertama atau kedua, tetapi memutarbalikkan konteks kalimatnya.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs">
+                            <p class="font-mono-code text-[11px]"><span class="bad">✗</span> Mengambil kata <i>proposal</i> atau <i>meeting</i> tetapi mengubah hubungan sebab-akibat atau tindakan aslinya.</p>
+                            <p class="font-mono-code text-[11px] ok">✓ Memilih parafrasa yang mempertahankan makna inti pembicara kedua.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Periksa fungsi kata tersebut dalam kalimat. Kata yang persis sama sering menjadi umpan konteks yang terbalik.</p>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <h3 class="text-xs font-bold text-slate-900">Ringkasan Matriks Jebakan Skill 1</h3>
+                    <table class="cmp">
+                        <tr><th>Tipe Jebakan</th><th>Ciri di Opsi Jawaban</th><th>Cara Menghindarinya</th></tr>
+                        <tr>
+                            <td><b>Sound-Alike Distractors</b></td>
+                            <td>Kata berbunyi mirip kata di audio (<i>starring/starting, rent/sent, depart/part</i>) namun artinya berbeda</td>
+                            <td>Bandingkan makna kontekstual kalimat, bukan bunyi vokal/konsonan yang mirip</td>
+                        </tr>
+                        <tr>
+                            <td><b>Exact-Word Trap</b></td>
+                            <td>Mengulang kata dari dialog tetapi memutarbalikkan konteks atau makna tindakannya</td>
+                            <td>Pastikan subjek, tindakan, dan makna kalimat sesuai dengan baris kedua</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Example</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Contoh &amp; Analisis</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Bedah dialog pendek, identifikasi kata kunci pada baris kedua, dan evaluasi setiap opsi jawaban.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">Skrip Audio</span><br>
+                        <b>Woman:</b> <i>Why was Mark so upset after the meeting?</i><br>
+                        <b>Man:</b> <i>He realized his proposal had been <span class="kw">completely overlooked</span>.</i><br>
+                        <b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) Mark looked over the proposal carefully.</li>
+                            <li class="ok">(B) The committee ignored Mark’s suggestion.</li>
+                            <li>(C) Mark was upset because he missed the meeting.</li>
+                            <li>(D) The proposal was approved right away.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis</span><br>
+                        Kata kunci pada pembicara kedua adalah <span class="kw">completely overlooked</span> (diabaikan sepenuhnya). Sinonim yang tepat adalah <span class="syn">ignored</span> pada opsi <b>(B)</b>. Opsi (A) mengecoh dengan kata <span class="trap">looked over</span> (memeriksa), yang berlawanan makna dengan <i>overlooked</i>.
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Pelajaran Penting dari Contoh Ini</h3>
+                    <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1">
+                        <li><b><i>Overlooked</i> ≠ <i>Looked over</i>:</b> Perubahan partikel/konteks mengubah arti secara drastis (diabaikan vs. diperiksa).</li>
+                        <li><b>Sinonim sebagai Kunci:</b> <i>His proposal had been completely overlooked</i> diparafrasakan menjadi <i>The committee ignored Mark’s suggestion</i>.</li>
+                        <li><b>Waspada Konteks Terbalik:</b> Opsi (C) dan (D) memakai unsur dari dialog (<i>upset, meeting, proposal</i>) tetapi tidak sesuai dengan inti jawaban pembicara kedua.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN KONSEPTUAL LISTENING ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Latihan Konseptual Listening</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan Soal Konseptual: Restatement &amp; Synonym Recognition</h2>
+                        <p class="text-slate-600 text-xs md:text-sm">Putar audio TTS tiap soal, lalu klik chevron kecil bila ingin menampilkan atau menyembunyikan teks skrip.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 10</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Skill 1: Restatement &amp; Synonym Recognition</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan Konseptual Listening",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+        let openScripts = {};
+
+        function showTtsNotice(msg) {
+            const el = document.getElementById('tts-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideTtsNotice() {
+            const el = document.getElementById('tts-status');
+            if (el) el.classList.add('hidden');
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            updateAudioButtons();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function pickEnglishVoice(voices, role) {
+            const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!enVoices.length) return null;
+            const preferredNames = role === 'woman'
+                ? ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google US English', 'Microsoft Zira', 'Microsoft Jenny']
+                : ['Alex', 'Daniel', 'Fred', 'Arthur', 'Google UK English Male', 'Microsoft Guy', 'Microsoft Mark'];
+
+            for (const name of preferredNames) {
+                const match = enVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+                if (match) return match;
+            }
+            return enVoices[0];
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS). Klik chevron kecil di sebelah tombol Play Audio untuk membaca skrip.");
+                return;
+            }
+
+            hideTtsNotice();
+            window.speechSynthesis.cancel();
+            playingQuestionId = qId;
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = q.ttsSegments && q.ttsSegments.length
+                ? q.ttsSegments
+                : [{ text: q.ttsText || q.question, role: 'narrator' }];
+
+            let idx = 0;
+            const speakNext = () => {
+                if (playingQuestionId !== qId) return;
+                if (idx >= segments.length) {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+
+                if (seg.role === 'woman') {
+                    utter.pitch = 1.15;
+                    utter.rate = 0.96;
+                } else if (seg.role === 'man') {
+                    utter.pitch = 0.88;
+                    utter.rate = 0.96;
+                } else {
+                    utter.pitch = 1.0;
+                    utter.rate = 0.98;
+                }
+
+                utter.onend = speakNext;
+                utter.onerror = () => {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                };
+
+                window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        function toggleScript(qId) {
+            openScripts[qId] = !openScripts[qId];
+            renderQuiz();
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const LEVELS = {
+            easy:   { label: "Mudah",  cls: "bg-emerald-100 text-emerald-800" },
+            medium: { label: "Sedang", cls: "bg-amber-100 text-amber-800" },
+            hard:   { label: "Sulit",  cls: "bg-rose-100 text-rose-800" }
+        };
+
+        const SECTIONS = {
+            "Parafrasa & Sinonim": { label: "Bagian 1", hint: "Putar audio dan tentukan makna setara dari baris kedua percakapan" },
+            "Analisis Jebakan & Konsep": { label: "Bagian 2", hint: "Putar audio dan evaluasi konsep Skill 1 serta jebakan sound-alike & exact-word" }
+        };
+
+        function listeningQ(type, level, scriptHTML, ttsSegments, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                level,
+                scriptHTML,
+                ttsSegments,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== BAGIAN 1: PARAFRASA & SINONIM (6 SOAL) =====
+            listeningQ(
+                "Parafrasa & Sinonim", "easy",
+                "<b>Woman:</b> <i>Did you enjoy the movie last night?</i><br><b>Man:</b> <i>It was hilarious—I couldn’t stop laughing.</i><br><b>Narrator:</b> <i>What does the man say about the movie?</i>",
+                [
+                    { text: "Did you enjoy the movie last night?", role: "woman" },
+                    { text: "It was hilarious—I couldn't stop laughing.", role: "man" },
+                    { text: "What does the man say about the movie?", role: "narrator" }
+                ],
+                "Pilih parafrasa yang paling tepat untuk pernyataan pembicara kedua.",
+                "It was very funny.",
+                ["It was far too long.", "It was quite confusing.", "It was rather expensive."],
+                "Kata kunci pada baris kedua adalah <i>hilarious</i> dan <i>couldn't stop laughing</i>, yang diparafrasakan menjadi <i>very funny</i>."
+            ),
+            listeningQ(
+                "Parafrasa & Sinonim", "easy",
+                "<b>Man:</b> <i>Did you manage to get tickets for tonight’s concert?</i><br><b>Woman:</b> <i>Unfortunately, they were sold out before I got to the box office.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Did you manage to get tickets for tonight's concert?", role: "man" },
+                    { text: "Unfortunately, they were sold out before I got to the box office.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "Pilih simpulan makna yang sesuai dengan baris kedua.",
+                "No tickets were left when she arrived.",
+                ["She bought the last tickets at the box office.", "The concert was canceled due to low sales.", "She sold her tickets to someone else."],
+                "<i>Sold out</i> (habis terjual) pada baris kedua setara dengan <i>no tickets were left when she arrived</i>."
+            ),
+            listeningQ(
+                "Parafrasa & Sinonim", "medium",
+                "<b>Woman:</b> <i>How is your research paper coming along?</i><br><b>Man:</b> <i>I’m still trying to narrow down my topic.</i><br><b>Narrator:</b> <i>What does the man say about his research paper?</i>",
+                [
+                    { text: "How is your research paper coming along?", role: "woman" },
+                    { text: "I'm still trying to narrow down my topic.", role: "man" },
+                    { text: "What does the man say about his research paper?", role: "narrator" }
+                ],
+                "Pilih padanan makna dari frasa <i>narrow down my topic</i>.",
+                "He needs to make his subject more specific.",
+                ["He has finished writing the final draft.", "He decided to change his major completely.", "His topic is too narrow to find sources."],
+                "<i>Narrow down</i> bermakna mempersempit/memfokuskan, yang bersinonim dengan <i>make his subject more specific</i>."
+            ),
+            listeningQ(
+                "Parafrasa & Sinonim", "medium",
+                "<b>Woman:</b> <i>Why hasn't Professor Davis posted the syllabus yet?</i><br><b>Man:</b> <i>He said he’s still revising a few sections.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "Why hasn't Professor Davis posted the syllabus yet?", role: "woman" },
+                    { text: "He said he's still revising a few sections.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "Pilih parafrasa yang tepat dari baris kedua.",
+                "Professor Davis is making changes to the syllabus.",
+                ["The syllabus has already been printed.", "The course was canceled this semester.", "Students do not need a syllabus for the class."],
+                "<i>Revising a few sections</i> pada baris kedua diparafrasakan menjadi <i>making changes to the syllabus</i>."
+            ),
+            listeningQ(
+                "Parafrasa & Sinonim", "hard",
+                "<b>Man:</b> <i>Are you going to take the train to Chicago?</i><br><b>Woman:</b> <i>The fare is steep, so I think I’ll drive instead.</i><br><b>Narrator:</b> <i>What does the woman imply?</i>",
+                [
+                    { text: "Are you going to take the train to Chicago?", role: "man" },
+                    { text: "The fare is steep, so I think I'll drive instead.", role: "woman" },
+                    { text: "What does the woman imply?", role: "narrator" }
+                ],
+                "Pilih makna kontekstual yang tepat dari pernyataan wanita tersebut.",
+                "The train ticket is too expensive.",
+                ["The road to Chicago is very steep.", "She prefers driving because it is faster.", "She already bought a train ticket."],
+                "Dalam konteks tarif (<i>fare</i>), <i>steep</i> bermakna mahal (<i>too expensive</i>), bukan jalanan curam secara harfiah."
+            ),
+            listeningQ(
+                "Parafrasa & Sinonim", "hard",
+                "<b>Man:</b> <i>How did Elena react when the funding was cut?</i><br><b>Woman:</b> <i>She took it in stride and immediately adjusted the project timeline.</i><br><b>Narrator:</b> <i>What does the woman imply about Elena?</i>",
+                [
+                    { text: "How did Elena react when the funding was cut?", role: "man" },
+                    { text: "She took it in stride and immediately adjusted the project timeline.", role: "woman" },
+                    { text: "What does the woman imply about Elena?", role: "narrator" }
+                ],
+                "Pilih padanan makna idiomatik dari <i>took it in stride</i> pada baris kedua.",
+                "She handled the setback calmly and adapted.",
+                ["She refused to continue the project.", "She blamed the team for the budget cut.", "She stepped down from leading the project."],
+                "<i>Took it in stride</i> berarti menghadapi hambatan/kejadian tak terduga dengan tenang dan menyesuaikan langkah."
+            ),
+
+            // ===== BAGIAN 2: ANALISIS JEBAKAN & KONSEP (4 SOAL) =====
+            listeningQ(
+                "Analisis Jebakan & Konsep", "easy",
+                "<b>Narrator:</b> <i>Listen to the conceptual note for Skill 1. In short conversations, the correct answer usually restates the main idea of the second speaker. Why should you focus on the second line?</i>",
+                [
+                    { text: "In short conversations, the correct answer usually restates the main idea of the second speaker. Why should you focus on the second line?", role: "narrator" }
+                ],
+                "Mengapa siswa perlu memusatkan perhatian pada pembicara kedua (<i>second line</i>) di Skill 1?",
+                "Karena jawaban benar hampir selalu merangkum gagasan utama yang diucapkan pembicara kedua",
+                ["Karena pembicara pertama selalu memberi kunci jawaban akhir", "Karena pembicara kedua selalu mengulang kata yang sama persis dengan opsi", "Karena pertanyaan narator selalu menanyakan latar tempat pembicara pertama"],
+                "Pada <i>Short Conversations</i>, inti respons dan jawaban soal umumnya berada pada baris kedua yang diucapkan pembicara kedua."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "medium",
+                "<b>Narrator:</b> <i>Listen to this distractor case.</i><br><b>Woman:</b> <i>What time is the play starting tonight?</i><br><b>Man:</b> <i>It’s starting at seven sharp.</i><br><b>Narrator:</b> <i>A trap option uses the word \"starring\" instead of \"starting\". What kind of trap is that?</i>",
+                [
+                    { text: "What time is the play starting tonight?", role: "woman" },
+                    { text: "It's starting at seven sharp.", role: "man" },
+                    { text: "A trap option uses the word starring instead of starting. What kind of trap is that?", role: "narrator" }
+                ],
+                "Jenis jebakan apakah yang terjadi pada pasangan kata <i>starring</i> vs. <i>starting</i> (atau <i>rent</i> vs. <i>sent</i>)?",
+                "Sound-alike distractor (kata berbunyi mirip namun berbeda makna)",
+                ["Exact-word trap (pengulangan kata persis dengan konteks benar)", "Double negative (negatif ganda yang saling meniadakan)", "Agent reversal (pertukaran pelaku aktif dan pasif)"],
+                "<i>Sound-alike distractors</i> mengecoh pendengar melalui pelafalan yang mirip (<i>starring/starting, rent/sent, depart/part</i>) tetapi maknanya tidak sesuai konteks."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "medium",
+                "<b>Woman:</b> <i>Why was Mark so upset after the meeting?</i><br><b>Man:</b> <i>He realized his proposal had been completely overlooked.</i><br><b>Narrator:</b> <i>Why is an option saying \"Mark looked over the proposal carefully\" incorrect?</i>",
+                [
+                    { text: "Why was Mark so upset after the meeting?", role: "woman" },
+                    { text: "He realized his proposal had been completely overlooked.", role: "man" },
+                    { text: "Why is an option saying Mark looked over the proposal carefully incorrect?", role: "narrator" }
+                ],
+                "Mengapa opsi pengecoh tersebut keliru meski memuat kata <i>proposal</i> dan <i>over</i>?",
+                "Karena <i>looked over</i> (memeriksa) berlawanan makna dengan <i>overlooked</i> (diabaikan) dalam konteks baris kedua",
+                ["Karena kata <i>proposal</i> hanya boleh muncul di baris pertama", "Karena kalimat di opsi tersebut menggunakan bentuk waktu masa depan", "Karena <i>overlooked</i> selalu berarti menyetujui usulan"],
+                "Opsi tersebut memanfaatkan kemiripan unsur kata/frasa tetapi memutarbalikkan makna yang dimaksud pada baris kedua."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "hard",
+                "<b>Narrator:</b> <i>In Skill 1, correct choices rarely repeat exact words with a twisted meaning; instead, they restate the second speaker's point using synonyms or a different structure. Which option matches this rule?</i>",
+                [
+                    { text: "In Skill 1, correct choices rarely repeat exact words with a twisted meaning; instead, they restate the second speaker's point using synonyms or a different structure. Which option matches this rule?", role: "narrator" }
+                ],
+                "Manakah ciri opsi jawaban benar yang paling khas pada Skill 1?",
+                "Menggunakan sinonim atau struktur kalimat berbeda dengan makna yang setara dengan baris kedua",
+                ["Selalu menyalin kata-kata yang sama persis tanpa perubahan makna", "Selalu mengulang pertanyaan dari pembicara pertama secara harfiah", "Selalu memilih kata yang pelafalannya paling mirip dengan audio"],
+                "Skill 1 menguji pemahaman makna melalui restatement/parafrasa (sinonim atau restrukturisasi kalimat yang maknanya setara)."
+            )
+        ];
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                const qCard = document.createElement('div');
+                qCard.className = "border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3";
+                let optionsHTML = '';
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    const isAnswered = userAnswers[q.id] !== undefined;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    if (isAnswered) {
+                        if (opt.isCorrect) btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                        else if (isSelected) btnStyle = "bg-rose-50 border-rose-400 text-rose-900";
+                        else btnStyle = "bg-white border-slate-200 text-slate-400 opacity-60";
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isAnswered ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs font-mono-code">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (userAnswers[q.id] !== undefined) {
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                        </div>`;
+                }
+
+                const isScriptOpen = !!openScripts[q.id];
+                const isPlaying = playingQuestionId === q.id;
+                const audioBarHTML = `
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${isPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                                ${isPlaying
+                                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`}
+                            </button>
+                            <button type="button" onclick="toggleScript(${q.id})" aria-expanded="${isScriptOpen}" title="Tampilkan / sembunyikan skrip"
+                                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-red-800 hover:bg-red-50 border border-slate-200 cursor-pointer transition">
+                                <span>Script</span>
+                                <svg class="w-3.5 h-3.5 chevron-icon ${isScriptOpen ? 'is-open' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+                        <div class="${isScriptOpen ? '' : 'hidden'} pt-2 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+                            ${q.scriptHTML}
+                        </div>
+                    </div>`;
+
+                const lv = LEVELS[q.level];
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        <span class="bg-red-100 text-red-800 text-[9px] font-bold px-2 py-0.5 rounded-full">${q.type}</span>
+                        <span class="${lv.cls} text-[9px] font-bold px-2 py-0.5 rounded-full">${lv.label}</span>
+                    </div>
+                    ${audioBarHTML}
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            score = 0;
+            quizQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]].isCorrect) score++;
+            });
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            openScripts = {};
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

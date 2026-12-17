@@ -1,16 +1,142 @@
 {
   "version": 4,
-  "updatedAt": 1796629432213,
+  "updatedAt": 1797495949192,
   "materials": [],
   "materialPages": {
     "listening": [
       {
-        "id": "listening-skill1",
-        "label": "Listening Skill 1",
-        "file": "",
+        "id": "p-mxragv4hhe4qm",
+        "label": "Skill 1: Restatement & Synonym Recognition",
+        "file": "listening1.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Menangkap makna inti baris kedua percakapan dan mencocokkannya dengan sinonim atau parafrasa yang setara.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4h3767n",
+        "label": "Skill 2: Negatives",
+        "file": "listening2.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Memahami makna negatif eksplisit, negatif ganda, serta kata bernuansa negatif parsial seperti hardly, barely, dan seldom.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hu9syn",
+        "label": "Skill 3: Suggestions & Invitations",
+        "file": "listening3.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Mengenali ungkapan saran atau ajakan (Why not, Let's, How about) dan menentukan tindakan yang diusulkan.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hh0pw4",
+        "label": "Skill 4: Passives & Agent Confusion",
+        "file": "listening4.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Membedakan kalimat aktif dan pasif serta memastikan pelaku dan penerima tindakan tidak tertukar.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hu9kr0",
+        "label": "Skill 5: Modals & Wishes",
+        "file": "listening5.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Menangkap makna tersirat dari pengandaian, harapan, atau modal lampau yang berlawanan dengan fakta.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4h3w7gl",
+        "label": "Skill 6: Agreement, Uncertainty, & Surprise",
+        "file": "listening6.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Memahami fungsi sikap pembicara kedua—apakah menyetujui, ragu, atau terkejut lewat intonasi dan ekspresi.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hj159o",
+        "label": "Skill 7: Idioms & Phrasal Verbs",
+        "file": "listening7.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Memahami makna kesatuan dari ungkapan idiomatik dan phrasal verbs tanpa terjebak arti kata secara harfiah.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4h6ev7q",
+        "label": "Skill 8: Anticipating Questions from Answer Choices",
+        "file": "listening8.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Memindai pilihan jawaban pada jeda pra-audio untuk menebak jenis informasi yang akan ditanyakan.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hnyuoq",
+        "label": "Skill 9: Identifying Topic & Main Idea in Opening Lines",
+        "file": "listening9.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Menangkap pokok bahasan utama percakapan dari kalimat-kalimat pembuka.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hlqz6o",
+        "label": "Skill 10: Chronological & Ordered Detail Tracking",
+        "file": "listening10.html",
         "color": "#16866b",
-        "bullet": "number",
-        "desc": "",
+        "bullet": "dot",
+        "desc": "Mengikuti alur informasi spesifik yang muncul secara kronologis sepanjang dialog, termasuk ralat atau pembaruan.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4ha6ptw",
+        "label": "Skill 11: Inferring Setting, Speaker Roles, & Attitude",
+        "file": "listening11.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Menyimpulkan tempat kejadian, hubungan/peran pembicara, serta emosi atau sikap dari petunjuk konteks.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4h9oddr",
+        "label": "Skill 12: Topic, Purpose, & Academic Context of the Talk",
+        "file": "listening12.html",
+        "color": "#16866b",
+        "bullet": "dot",
+        "desc": "Menentukan topik ceramah, tujuan pembicara menyampaikan monolog, serta latar mata kuliah atau situasinya.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4h9ftvc",
+        "label": "Skill 13: Sequential Facts, Definitions, & Cause–Effect",
+        "file": "listening13.html",
+        "color": "#16866b",
+        "bullet": "dot",
+        "desc": "Mengingat definisi istilah, urutan fakta/proses, serta hubungan sebab dan akibat dalam ceramah.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hr016c",
+        "label": "Skill 14: Contrast, Exception, & Shift Markers",
+        "file": "listening14.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Mendeteksi perubahan alur argumen atau pengecualian melalui penanda seperti however, except, dan contrary to.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxragv4hfawhs",
+        "label": "Skill 15: Concluding Remarks, Predictions, & Next Steps",
+        "file": "listening15.html",
+        "color": "#2f9e44",
+        "bullet": "dot",
+        "desc": "Membedakan simpulan atau tugas akhir rekaman dari topik yang baru akan dibahas pada pertemuan selanjutnya.",
         "descFmt": "plain"
       }
     ],
@@ -173,56 +299,6 @@
     ]
   },
   "practice": {
-    "listening-skill1": {
-      "passage": "",
-      "audioUrl": "",
-      "audioScript": "Woman: Have you finished the report for Professor Allen? Man: Almost. I still need to check the figures in the final section. Woman: The professor said he would like to receive it before noon tomorrow. Man: That should be fine. I will review it tonight and send it first thing in the morning. Woman: Great. Let me know if you need me to check anything.",
-      "minutes": 10,
-      "questions": [
-        {
-          "id": "q-mwgh8pv1n8v2w",
-          "q": "What are the speakers mainly discussing?",
-          "o": [
-            "A class schedule",
-            "A report that needs to be completed",
-            "A meeting with Professor Allen",
-            "A change in research topic"
-          ],
-          "a": 1,
-          "e": "They discuss checking the figures and submitting the report before the deadline.",
-          "topic": "",
-          "ctx": ""
-        },
-        {
-          "id": "q-mwgh8pv1u2zqk",
-          "q": "What does the man still need to do?",
-          "o": [
-            "Write the introduction",
-            "Meet the professor",
-            "Check the figures",
-            "Print the report"
-          ],
-          "a": 2,
-          "e": "He says he still needs to check the figures in the final section.",
-          "topic": "",
-          "ctx": ""
-        },
-        {
-          "id": "q-mwgh8pv1i50l8",
-          "q": "When does the professor want to receive the report?",
-          "o": [
-            "Tonight",
-            "Tomorrow before noon",
-            "Tomorrow evening",
-            "Next week"
-          ],
-          "a": 1,
-          "e": "The woman says the professor wants it before noon tomorrow.",
-          "topic": "",
-          "ctx": ""
-        }
-      ]
-    },
     "p-mwgh8pv1hri4a": {
       "passage": "",
       "audioUrl": "",

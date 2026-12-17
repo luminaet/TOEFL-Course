@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 2 - Negatives (Explicit, Double, &amp; Almost Negatives)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; }
+        .ex + .ex { margin-top: 8px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L2</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part A</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 2: Negatives (Explicit, Double, &amp; Almost Negatives)</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Negative Signal Focus</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 2">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part A • Short Conversations Core Skill</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Negatives = Membaca Penanda Negatif Eksplisit, Efek Negatif Ganda, &amp; Kata "Almost Negative".</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Pada percakapan pendek TOEFL, makna kalimat sering dibalik atau diperhalus melalui kata negatif eksplisit, kombinasi dua penanda negatif, atau kata bermakna <b>hampir tidak pernah / hampir tidak ada</b> yang tampak positif secara bentuk.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Negatif Eksplisit</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Penggunaan penanda negatif langsung seperti <i>not, never, none, nobody, nowhere</i>.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Negatif Ganda (<i>Double Negatives</i>)</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Dua penanda negatif dalam satu klausa menghasilkan makna positif lemah atau penegasan (mis. <i>not uncommon</i>, <i>nobody didn't come</i>).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Almost Negatives</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Kata yang terlihat positif tetapi bermakna hampir tidak pernah (<i>hardly ever, rarely, seldom</i>) atau hampir tidak (<i>hardly, barely, scarcely</i>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">1. Hal yang Perlu Diperhatikan</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2">
+                    <li><b>Negatif Eksplisit:</b> Penggunaan <i>not, never, none, nobody, nowhere</i>.</li>
+                    <li><b>Negatif Ganda (<i>Double Negatives</i>):</b> Dua penanda negatif dalam satu klausa menghasilkan makna positif lemah atau penegasan (contoh: <i>not uncommon</i> = cukup umum; <i>nobody didn't come</i> = semua datang).</li>
+                    <li><b>Almost Negatives:</b> Kata-kata yang secara tata bahasa terlihat positif, tetapi bermakna hampir tidak pernah/sangat sedikit:
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><b>Frekuensi:</b> <i>hardly ever, rarely, seldom</i> (= hampir tidak pernah).</li>
+                            <li><b>Kuantitas/Tingkat:</b> <i>hardly, barely, scarcely</i> (= hampir tidak).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Alur Cepat Menyimak Skill 2 di Audio</h3>
+                <div class="text-xs font-mono-code space-y-1.5 text-slate-800">
+                    <p><b>1.</b> Tangkap penanda negatif eksplisit (<span class="kw">not, never, none, nobody, nowhere</span>) pada baris kedua.</p>
+                    <p><b>2.</b> Perhatikan bila ada dua unsur negatif sekaligus (<span class="syn">double negative / not + un-</span>) yang mengarah ke makna positif.</p>
+                    <p><b>3.</b> Waspadai kata <span class="kw">hardly ever, rarely, seldom</span> (frekuensi) dan <span class="kw">hardly, barely, scarcely</span> (kuantitas/tingkat).</p>
+                    <p><b>4.</b> Tolak opsi yang mengabaikan kata pembatas tersebut dan memilih makna <span class="trap">penuh, pasti, atau sering</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">2. Jebakan Khas pada Negatives</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Kesalahan umum terjadi saat pendengar terfokus pada kata utama yang bernada positif dan melewatkan nuansa negatif halus atau kombinasi negatif.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan #1</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Mengabaikan Penanda Negatif Halus</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Siswa hanya mendengar kata kerja positif (misalnya <i>passed</i> atau <i>on time</i>) dan melewatkan kata <i>barely</i> atau <i>rarely</i>, sehingga memilih jawaban yang bermakna penuh/sering.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs font-mono-code">
+                            <p><span class="trap">barely passed</span> → bukan lulus dengan mudah/nilai tinggi, melainkan hampir tidak lulus</p>
+                            <p><span class="trap">rarely on time</span> → bukan selalu tepat waktu, melainkan jarang tepat waktu</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Dengarkan kata keterangan sebelum kata kerja/frasa inti (<i>barely, scarcely, hardly, rarely, seldom</i>).</p>
+                    </div>
+
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan #2</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Salah Memaknai <i>Not Un-</i></span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Menganggap <i>not unhappy</i> berarti sedih, padahal artinya puas/cukup senang.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs">
+                            <p class="font-mono-code text-[11px]"><span class="bad">✗</span> Mengartikan <i>not unhappy</i> sebagai "sedih/kecewa".</p>
+                            <p class="font-mono-code text-[11px] ok">✓ Memaknai <i>not unhappy</i> sebagai "cukup senang/puas" (positif lemah).</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Pisahkan penanda <i>not</i> dengan awalan negatif seperti <i>un-</i> (<i>unhappy, uncommon, unlikely</i>) untuk melihat arah maknanya.</p>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <h3 class="text-xs font-bold text-slate-900">Ringkasan Matriks Kategori &amp; Jebakan Skill 2</h3>
+                    <table class="cmp">
+                        <tr><th>Kategori / Jebakan</th><th>Penanda / Pola</th><th>Makna &amp; Cara Menghindari Jebakan</th></tr>
+                        <tr>
+                            <td><b>Explicit Negatives</b></td>
+                            <td><i>not, never, none, nobody, nowhere</i></td>
+                            <td>Menyatakan penolakan, ketiadaan, atau penyangkalan langsung; pastikan tidak terlewat</td>
+                        </tr>
+                        <tr>
+                            <td><b>Double Negatives &amp; <i>Not Un-</i></b></td>
+                            <td><i>not uncommon</i>, <i>not unhappy</i>, <i>nobody didn't come</i></td>
+                            <td>Dua negatif saling menguatkan/menetralkan ke arah positif atau penegasan; hindari mengartikan <i>not unhappy</i> sebagai "sedih"</td>
+                        </tr>
+                        <tr>
+                            <td><b>Almost Negatives (Jebakan Halus)</b></td>
+                            <td><i>hardly ever, rarely, seldom</i>; <i>hardly, barely, scarcely</i></td>
+                            <td>Jangan hanya menangkap kata <i>passed</i> atau <i>on time</i> lalu mengabaikan <i>barely</i> atau <i>rarely</i></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta contoh tambahan untuk <i>Almost Negatives (Kuantitas)</i> dan <i>Double Negative / Not Un-</i>.</p>
+                </div>
+
+                <!-- Contoh Utama dari User -->
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">Contoh Utama • Frekuensi (Almost Negative)</span><br>
+                        <b>Woman:</b> <i>Does Professor Miller usually start his lectures on time?</i><br>
+                        <b>Man:</b> <i>He is <span class="kw">seldom late</span> to class.</i><br>
+                        <b>Narrator:</b> <i>What does the man say about Professor Miller?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) He frequently arrives after class begins.</li>
+                            <li class="ok">(B) He is almost always punctual.</li>
+                            <li>(C) He rarely attends his own lectures.</li>
+                            <li>(D) He prefers to end his classes early.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis</span><br>
+                        <span class="kw">Seldom late</span> berarti hampir tidak pernah terlambat. Padanan maknanya adalah <span class="syn">almost always punctual</span> pada opsi <b>(B)</b>.
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 1: Kuantitas / Tingkat (barely) -->
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <span class="orig-tag">Contoh Tambahan 1 • Kuantitas / Tingkat (Barely)</span><br>
+                        <b>Man:</b> <i>How did David do on the chemistry final?</i><br>
+                        <b>Woman:</b> <i>He <span class="kw">barely passed</span> the exam.</i><br>
+                        <b>Narrator:</b> <i>What does the woman mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) He earned one of the highest grades.</li>
+                            <li class="ok">(B) His score was just barely enough to pass.</li>
+                            <li>(C) He failed the chemistry exam.</li>
+                            <li>(D) He studied very little for the test.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        Banyak siswa hanya mendengar kata <span class="trap">passed</span> lalu mengira ia lulus dengan baik, padahal <span class="kw">barely passed</span> menunjukkan ia hampir tidak lulus (nilai pas-pasan), sesuai dengan <span class="syn">His score was just barely enough to pass</span> pada opsi <b>(B)</b>.
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 2: Not Un- / Double Negative -->
+                <div class="box space-y-3">
+                    <div class="orig orig-3">
+                        <span class="orig-tag">Contoh Tambahan 2 • Not Un- &amp; Negatif Ganda</span><br>
+                        <b>Woman:</b> <i>Was Sarah upset about moving to the new apartment?</i><br>
+                        <b>Man:</b> <i>Actually, she’s <span class="kw">not unhappy</span> with the place at all.</i><br>
+                        <b>Narrator:</b> <i>What does the man say about Sarah?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) She is unhappy about the move.</li>
+                            <li class="ok">(B) She is fairly pleased with the apartment.</li>
+                            <li>(C) She refuses to live there.</li>
+                            <li>(D) She hasn't seen the apartment yet.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        Frasa <span class="kw">not unhappy</span> tidak berarti sedih (menghindari jebakan salah memaknai <i>not un-</i>), melainkan bermakna cukup senang/puas, yang sepadan dengan <span class="syn">She is fairly pleased with the apartment</span> pada opsi <b>(B)</b>.
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Pelajaran Penting dari Contoh-Contoh Ini</h3>
+                    <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1">
+                        <li><b><i>Seldom late</i> = <i>Almost always punctual</i>:</b> Jarang terlambat sama artinya dengan hampir selalu tepat waktu.</li>
+                        <li><b><i>Barely passed</i> ≠ Lulus dengan mulus:</b> Kata <i>barely</i> membatasi tingkat kelulusan ke batas minimum.</li>
+                        <li><b><i>Not unhappy</i> ≠ Sedih:</b> Gabungan <i>not</i> + <i>unhappy</i> mengarah pada makna positif (cukup senang/puas).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Latihan</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 15</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="result-summary" class="hidden rounded-xl p-3.5 border text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span id="answered-progress" class="text-xs text-slate-600 font-medium">Terjawab: 0 / 15</span>
+                    <button id="submit-quiz-btn" onclick="submitQuiz()" class="bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition">
+                        Submit Jawaban
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Skill 2: Negatives (Explicit, Double, &amp; Almost Negatives)</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+
+        function showTtsNotice(msg) {
+            const el = document.getElementById('tts-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideTtsNotice() {
+            const el = document.getElementById('tts-status');
+            if (el) el.classList.add('hidden');
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            updateAudioButtons();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function pickEnglishVoice(voices, role) {
+            const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!enVoices.length) return null;
+            const preferredNames = role === 'woman'
+                ? ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google US English', 'Microsoft Zira', 'Microsoft Jenny']
+                : ['Alex', 'Daniel', 'Fred', 'Arthur', 'Google UK English Male', 'Microsoft Guy', 'Microsoft Mark'];
+
+            for (const name of preferredNames) {
+                const match = enVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+                if (match) return match;
+            }
+            return enVoices[0];
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            window.speechSynthesis.cancel();
+            playingQuestionId = qId;
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = q.ttsSegments && q.ttsSegments.length
+                ? q.ttsSegments
+                : [{ text: q.ttsText || q.question, role: 'narrator' }];
+
+            let idx = 0;
+            const speakNext = () => {
+                if (playingQuestionId !== qId) return;
+                if (idx >= segments.length) {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+
+                if (seg.role === 'woman') {
+                    utter.pitch = 1.15;
+                    utter.rate = 0.96;
+                } else if (seg.role === 'man') {
+                    utter.pitch = 0.88;
+                    utter.rate = 0.96;
+                } else {
+                    utter.pitch = 1.0;
+                    utter.rate = 0.98;
+                }
+
+                utter.onend = speakNext;
+                utter.onerror = () => {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                };
+
+                window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const LEVELS = {
+            easy:   { label: "Mudah",  cls: "bg-emerald-100 text-emerald-800" },
+            medium: { label: "Sedang", cls: "bg-amber-100 text-amber-800" },
+            hard:   { label: "Sulit",  cls: "bg-rose-100 text-rose-800" }
+        };
+
+        const SECTIONS = {
+            "Pola Negatif & Makna": { label: "Bagian 1", hint: "Tentukan makna tepat dari penanda negatif pada percakapan" },
+            "Analisis Jebakan & Konsep": { label: "Bagian 2", hint: "Evaluasi konsep Skill 2 serta jebakan negatif halus & not un-" }
+        };
+
+        function listeningQ(type, level, scriptHTML, ttsSegments, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                level,
+                scriptHTML,
+                ttsSegments,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== BAGIAN 1: POLA NEGATIF & MAKNA (9 SOAL) =====
+            listeningQ(
+                "Pola Negatif & Makna", "easy",
+                "<b>Woman:</b> <i>Does Professor Miller usually start his lectures on time?</i><br><b>Man:</b> <i>He is seldom late to class.</i><br><b>Narrator:</b> <i>What does the man say about Professor Miller?</i>",
+                [
+                    { text: "Does Professor Miller usually start his lectures on time?", role: "woman" },
+                    { text: "He is seldom late to class.", role: "man" },
+                    { text: "What does the man say about Professor Miller?", role: "narrator" }
+                ],
+                "Pilih makna yang paling tepat dari pernyataan <i>He is seldom late to class</i>.",
+                "He is almost always punctual.",
+                ["He frequently arrives after class begins.", "He rarely attends his own lectures.", "He prefers to end his classes early."],
+                "<i>Seldom late</i> (hampir tidak pernah terlambat) berarti hampir selalu tepat waktu (<i>almost always punctual</i>)."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "easy",
+                "<b>Man:</b> <i>Did anyone leave any messages for me while I was out?</i><br><b>Woman:</b> <i>No, nobody called or stopped by this afternoon.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Did anyone leave any messages for me while I was out?", role: "man" },
+                    { text: "No, nobody called or stopped by this afternoon.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "Pilih simpulan yang sesuai dengan negatif eksplisit pada baris kedua.",
+                "No one tried to reach him that afternoon.",
+                ["Several people left messages at the front desk.", "Someone called right before he came back.", "He missed an important afternoon meeting."],
+                "Penanda negatif eksplisit <i>nobody</i> menunjukkan tidak ada seorang pun yang menelepon atau mampir pada siang itu."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "medium",
+                "<b>Woman:</b> <i>Could you hear the speaker from the back row?</i><br><b>Man:</b> <i>I could barely hear a word over the noise.</i><br><b>Narrator:</b> <i>What does the man imply?</i>",
+                [
+                    { text: "Could you hear the speaker from the back row?", role: "woman" },
+                    { text: "I could barely hear a word over the noise.", role: "man" },
+                    { text: "What does the man imply?", role: "narrator" }
+                ],
+                "Pilih makna kuantitas/tingkat dari frasa <i>barely hear a word</i>.",
+                "It was very difficult for him to hear what was said.",
+                ["He heard every detail clearly.", "The room was completely silent.", "He left before the speaker began."],
+                "<i>Barely</i> (hampir tidak) menunjukkan tingkat pendengaran yang sangat minim sehingga ia nyaris tidak bisa mendengar."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "medium",
+                "<b>Man:</b> <i>Is it unusual for a student to change majors in the first year?</i><br><b>Woman:</b> <i>Actually, it’s not uncommon at all.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Is it unusual for a student to change majors in the first year?", role: "man" },
+                    { text: "Actually, it's not uncommon at all.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "Pilih padanan makna dari bentuk negatif ganda <i>not uncommon</i>.",
+                "Changing majors in the first year happens fairly often.",
+                ["Students are forbidden from changing majors.", "That situation almost never happens.", "The woman finds the idea very strange."],
+                "<i>Not uncommon</i> adalah negatif ganda yang bermakna cukup umum/sering terjadi."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "hard",
+                "<b>Woman:</b> <i>Did everyone finish the lab report before the deadline?</i><br><b>Man:</b> <i>I don’t think there was anybody who didn’t submit it on time.</i><br><b>Narrator:</b> <i>What does the man imply?</i>",
+                [
+                    { text: "Did everyone finish the lab report before the deadline?", role: "woman" },
+                    { text: "I don't think there was anybody who didn't submit it on time.", role: "man" },
+                    { text: "What does the man imply?", role: "narrator" }
+                ],
+                "Pilih makna yang sesuai dengan struktur negatif ganda pada baris kedua.",
+                "Almost everyone turned in the report on time.",
+                ["Most students failed to submit the report.", "Nobody finished the lab report by the deadline.", "The deadline was extended for the whole class."],
+                "Kombinasi negatif ganda (<i>don't ... anybody ... didn't</i>) berfungsi sebagai penegasan bahwa hampir semua orang menyerahkannya tepat waktu."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "hard",
+                "<b>Man:</b> <i>Do you eat fast food on weekdays?</i><br><b>Woman:</b> <i>I scarcely ever eat out during the week.</i><br><b>Narrator:</b> <i>What does the woman say about her weekday habits?</i>",
+                [
+                    { text: "Do you eat fast food on weekdays?", role: "man" },
+                    { text: "I scarcely ever eat out during the week.", role: "woman" },
+                    { text: "What does the woman say about her weekday habits?", role: "narrator" }
+                ],
+                "Pilih parafrasa yang paling tepat untuk <i>scarcely ever eat out</i>.",
+                "She almost never eats outside on weekdays.",
+                ["She eats at restaurants almost every weekday.", "She never cooks meals at home.", "She only eats fast food on Mondays."],
+                "<i>Scarcely ever</i> termasuk <i>almost negative</i> frekuensi yang berarti hampir tidak pernah."
+            ),
+            // --- 3 soal baru Bagian 1 ---
+            listeningQ(
+                "Pola Negatif & Makna", "easy",
+                "<b>Man:</b> <i>Did you find any extra seats in the auditorium?</i><br><b>Woman:</b> <i>None of the rows had an empty chair.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Did you find any extra seats in the auditorium?", role: "man" },
+                    { text: "None of the rows had an empty chair.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "Pilih simpulan yang tepat dari negatif eksplisit <i>None of the rows had an empty chair</i>.",
+                "The auditorium was completely full.",
+                ["Only the front row was occupied.", "Several chairs were still available.", "The auditorium was closed for repairs."],
+                "<i>None</i> adalah penanda negatif eksplisit yang menyatakan tidak satu pun baris memiliki kursi kosong, sehingga auditorium penuh."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "medium",
+                "<b>Woman:</b> <i>Have you had time to read the new history textbook?</i><br><b>Man:</b> <i>I’ve hardly glanced at the first chapter.</i><br><b>Narrator:</b> <i>What does the man say about the textbook?</i>",
+                [
+                    { text: "Have you had time to read the new history textbook?", role: "woman" },
+                    { text: "I've hardly glanced at the first chapter.", role: "man" },
+                    { text: "What does the man say about the textbook?", role: "narrator" }
+                ],
+                "Pilih makna yang sesuai dengan frasa <i>hardly glanced at</i>.",
+                "He has barely started reading it.",
+                ["He already finished the entire textbook.", "He memorized the first chapter carefully.", "He dislikes studying history."],
+                "<i>Hardly</i> (hampir tidak) menunjukkan bahwa ia baru sedikit sekali atau nyaris belum membaca bab pertama."
+            ),
+            listeningQ(
+                "Pola Negatif & Makna", "hard",
+                "<b>Man:</b> <i>Do you think Lisa will accept the job offer in Boston?</i><br><b>Woman:</b> <i>It’s not unlikely that she’ll take it.</i><br><b>Narrator:</b> <i>What does the woman imply?</i>",
+                [
+                    { text: "Do you think Lisa will accept the job offer in Boston?", role: "man" },
+                    { text: "It's not unlikely that she'll take it.", role: "woman" },
+                    { text: "What does the woman imply?", role: "narrator" }
+                ],
+                "Pilih padanan makna dari bentuk negatif ganda <i>not unlikely</i>.",
+                "Lisa will probably accept the offer.",
+                ["Lisa will definitely turn down the offer.", "Lisa has already moved to Boston.", "Lisa never applied for the position."],
+                "<i>Not unlikely</i> (tidak mustahil / tidak tidak mungkin) adalah negatif ganda yang bermakna cukup mungkin atau kemungkinan besar."
+            ),
+
+            // ===== BAGIAN 2: ANALISIS JEBAKAN & KONSEP (6 SOAL) =====
+            listeningQ(
+                "Analisis Jebakan & Konsep", "easy",
+                "<b>Narrator:</b> <i>Words like hardly ever, rarely, and seldom look positive in form, yet they express frequency. What do they mean?</i>",
+                [
+                    { text: "Words like hardly ever, rarely, and seldom look positive in form, yet they express frequency. What do they mean?", role: "narrator" }
+                ],
+                "Apa makna dari kelompok <i>almost negatives</i> frekuensi (<i>hardly ever, rarely, seldom</i>)?",
+                "Hampir tidak pernah",
+                ["Selalu atau setiap hari", "Dalam jumlah sangat banyak", "Sudah pasti terjadi"],
+                "<i>Hardly ever, rarely,</i> dan <i>seldom</i> menyatakan frekuensi yang sangat rendah, yaitu hampir tidak pernah."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "medium",
+                "<b>Narrator:</b> <i>Consider a student who hears the word passed in the sentence \"He barely passed the test\" and chooses the option \"He passed with a high score.\" What mistake did the student make?</i>",
+                [
+                    { text: "Consider a student who hears the word passed in the sentence He barely passed the test and chooses the option He passed with a high score. What mistake did the student make?", role: "narrator" }
+                ],
+                "Kesalahan apakah yang terjadi ketika pendengar hanya menangkap kata <i>passed</i> dan mengabaikan <i>barely</i>?",
+                "Mengabaikan penanda negatif halus sehingga memilih makna penuh/tinggi",
+                ["Salah membedakan kata benda dan kata kerja", "Menganggap kalimat tersebut sebagai pertanyaan retoris", "Menafsirkan <i>barely</i> sebagai kata keterangan waktu lampau"],
+                "Mengabaikan kata seperti <i>barely</i> atau <i>rarely</i> membuat pendengar menangkap makna yang terlalu positif atau penuh."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "medium",
+                "<b>Narrator:</b> <i>In English listening, a speaker says \"She is not unhappy with the decision.\" Why is it wrong to conclude that she is sad?</i>",
+                [
+                    { text: "In English listening, a speaker says She is not unhappy with the decision. Why is it wrong to conclude that she is sad?", role: "narrator" }
+                ],
+                "Mengapa menyimpulkan bahwa ia sedih dari frasa <i>not unhappy</i> merupakan kekeliruan?",
+                "Karena <i>not unhappy</i> berarti cukup senang/puas, bukan sedih",
+                ["Karena awalan <i>un-</i> selalu berarti sangat bahagia", "Karena kata <i>not</i> menghilangkan kata sifat di belakangnya", "Karena frasa tersebut hanya dipakai untuk menyatakan kemarahan"],
+                "Dalam Skill 2, jebakan <i>not un-</i> sering muncul saat siswa mengira <i>not unhappy</i> berarti sedih, padahal artinya puas atau cukup senang."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "hard",
+                "<b>Narrator:</b> <i>Which group contains words that express quantity or degree rather than frequency among almost negatives?</i>",
+                [
+                    { text: "Which group contains words that express quantity or degree rather than frequency among almost negatives?", role: "narrator" }
+                ],
+                "Kelompok kata manakah yang termasuk <i>almost negatives</i> untuk kuantitas/tingkat?",
+                "<i>hardly, barely, scarcely</i> (= hampir tidak)",
+                ["<i>hardly ever, rarely, seldom</i> (= hampir tidak pernah)", "<i>not, never, none</i> (= negatif eksplisit)", "<i>nobody, nowhere, nothing</i> (= penentu subjek/tempat)"],
+                "<i>Hardly, barely,</i> dan <i>scarcely</i> menyatakan kuantitas atau tingkat (hampir tidak), sedangkan <i>hardly ever, rarely,</i> dan <i>seldom</i> menyatakan frekuensi."
+            ),
+            // --- 2 soal baru Bagian 2 ---
+            listeningQ(
+                "Analisis Jebakan & Konsep", "easy",
+                "<b>Narrator:</b> <i>In the clause \"Nobody didn't come to the meeting,\" what effect do the two negative markers create?</i>",
+                [
+                    { text: "In the clause Nobody didn't come to the meeting, what effect do the two negative markers create?", role: "narrator" }
+                ],
+                "Apa makna dari negatif ganda <i>Nobody didn't come</i>?",
+                "Semua datang (penegasan positif)",
+                ["Tidak ada seorang pun yang datang", "Hanya sebagian kecil yang datang", "Rapat dibatalkan sejak awal"],
+                "Dua penanda negatif dalam satu klausa (<i>nobody</i> + <i>didn't</i>) saling meniadakan sehingga bermakna semua orang datang."
+            ),
+            listeningQ(
+                "Analisis Jebakan & Konsep", "medium",
+                "<b>Narrator:</b> <i>Which of the following sets consists strictly of explicit negative words?</i>",
+                [
+                    { text: "Which of the following sets consists strictly of explicit negative words?", role: "narrator" }
+                ],
+                "Manakah kelompok kata yang seluruhnya merupakan negatif eksplisit?",
+                "<i>not, never, none, nobody, nowhere</i>",
+                ["<i>hardly, barely, scarcely, seldom</i>", "<i>rarely, almost, slightly, only</i>", "<i>unhappy, uncommon, unlikely, unable</i>"],
+                "Negatif eksplisit mencakup penanda negatif langsung seperti <i>not, never, none, nobody,</i> dan <i>nowhere</i>."
+            )
+        ];
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let isSubmitted = false;
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function updateProgressUI() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const prog = document.getElementById('answered-progress');
+            if (prog) {
+                prog.textContent = isSubmitted
+                    ? `Selesai dinilai: Benar ${score} dari ${quizQuestions.length} soal`
+                    : `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+            }
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                const selectedIdx = userAnswers[q.id];
+                const isSelectedAny = selectedIdx !== undefined;
+                const isCorrectAnswer = isSubmitted && isSelectedAny && q.options[selectedIdx].isCorrect;
+                const isWrongAnswer = isSubmitted && (!isSelectedAny || !q.options[selectedIdx].isCorrect);
+
+                const qCard = document.createElement('div');
+                let cardBorder = "border-slate-200 bg-slate-50";
+                if (isSubmitted) {
+                    cardBorder = isCorrectAnswer
+                        ? "border-emerald-300 bg-emerald-50/40"
+                        : "border-rose-300 bg-rose-50/40";
+                }
+                qCard.className = `border rounded-xl p-4 space-y-3 ${cardBorder}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    let letterStyle = "bg-slate-100 text-slate-600";
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = "bg-amber-50 border-amber-500 text-slate-900 font-semibold ring-1 ring-amber-400";
+                            letterStyle = "bg-amber-400 text-red-950";
+                        }
+                    } else {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            letterStyle = "bg-emerald-500 text-white";
+                        } else if (isSelected && !opt.isCorrect) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                            letterStyle = "bg-rose-500 text-white";
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 text-xs font-mono-code ${letterStyle}">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 text-xs space-y-2.5">
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                                <span class="font-bold text-slate-900 block mb-1">Skrip Audio:</span>
+                                ${q.scriptHTML}
+                            </div>
+                            <div class="space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                                <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>`;
+                }
+
+                const isPlaying = playingQuestionId === q.id;
+                const audioBarHTML = `
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${isPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                            ${isPlaying
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`}
+                        </button>
+                    </div>`;
+
+                const lv = LEVELS[q.level];
+                let statusBadge = '';
+                if (isSubmitted) {
+                    statusBadge = isCorrectAnswer
+                        ? `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">✓ Benar</span>`
+                        : `<span class="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">${isSelectedAny ? '✗ Salah' : '✗ Belum Dijawab'}</span>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        <span class="bg-red-100 text-red-800 text-[9px] font-bold px-2 py-0.5 rounded-full">${q.type}</span>
+                        <span class="${lv.cls} text-[9px] font-bold px-2 py-0.5 rounded-full">${lv.label}</span>
+                        ${statusBadge}
+                    </div>
+                    ${audioBarHTML}
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+
+            updateProgressUI();
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            stopAudio();
+            isSubmitted = true;
+            score = 0;
+            const wrongNumbers = [];
+
+            quizQuestions.forEach((q, idx) => {
+                const selectedIdx = userAnswers[q.id];
+                if (selectedIdx !== undefined && q.options[selectedIdx].isCorrect) {
+                    score++;
+                } else {
+                    wrongNumbers.push(idx + 1);
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                if (wrongNumbers.length === 0) {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-emerald-50 border-emerald-300 text-emerald-900";
+                    summaryEl.innerHTML = `<b>Luar biasa!</b> Semua jawaban benar (${score}/${quizQuestions.length}).`;
+                } else {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-rose-50 border-rose-300 text-rose-900";
+                    summaryEl.innerHTML = `<b>Hasil:</b> Benar <b>${score}</b> dari <b>${quizQuestions.length}</b> soal. Nomor yang salah / belum dijawab: <b>${wrongNumbers.join(', ')}</b>. Periksa skrip audio dan pembahasan di tiap soal.`;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.className = "bg-slate-300 text-slate-500 font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm cursor-not-allowed";
+                submitBtn.textContent = "Sudah Di-submit";
+            }
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            isSubmitted = false;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.className = "bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition";
+                submitBtn.textContent = "Submit Jawaban";
+            }
+
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

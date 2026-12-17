@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 4 - Passives &amp; Agent Confusion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; }
+        .ex + .ex { margin-top: 8px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L4</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part A</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 4: Passives &amp; Agent Confusion</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Active ↔ Passive Focus</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 4">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part A • Short Conversations Core Skill</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Passives &amp; Agent Confusion = Membalik Bentuk Aktif ↔ Pasif Tanpa Menukar Pelaku &amp; Penerima Aksi.</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Pada percakapan singkat TOEFL, jawaban yang benar sering mengubah kalimat <b>aktif</b> di audio menjadi <b>pasif</b> di opsi jawaban, atau sebaliknya. Kunci utamanya adalah memastikan <b>siapa melakukan apa kepada siapa</b> tidak tertukar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Transformasi Aktif ↔ Pasif</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Jika audio memakai kalimat aktif, jawaban benar sering berbentuk pasif. Jika audio memakai kalimat pasif, jawaban benar sering berbentuk aktif.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Periksa Pelaku (<i>Agent</i>) &amp; Penerima Aksi (<i>Receiver</i>)</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Pastikan siapa subjek yang melakukan tindakan tidak tertukar dengan pihak yang menerima tindakan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">1. Hal yang Perlu Diperhatikan</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2">
+                    <li><b>Transformasi Aktif ↔ Pasif:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>Jika audio menggunakan kalimat <b>aktif</b>, jawaban benar sering kali berbentuk <b>pasif</b>.</li>
+                            <li>Jika audio menggunakan kalimat <b>pasif</b>, jawaban benar sering kali berbentuk <b>aktif</b>.</li>
+                        </ul>
+                    </li>
+                    <li><b>Periksa Pelaku (<i>Agent</i>) dan Penerima Aksi (<i>Receiver</i>):</b> Pastikan siapa subjek yang melakukan tindakan tidak tertukar.</li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Alur Cepat Menyimak Skill 4 di Audio</h3>
+                <div class="text-xs font-mono-code space-y-1.5 text-slate-800">
+                    <p><b>1.</b> Tangkap kata kerja utama pada baris kedua dan perhatikan apakah ia <span class="kw">aktif</span> atau <span class="kw">pasif (be + V3)</span>.</p>
+                    <p><b>2.</b> Tandai dengan jelas siapa <span class="syn">Agent (pelaku)</span> dan siapa/apa <span class="syn">Receiver (penerima aksi)</span>.</p>
+                    <p><b>3.</b> Di opsi jawaban, cari bentuk kebalikannya (aktif → pasif atau pasif → aktif) dengan peran yang tetap sama.</p>
+                    <p><b>4.</b> Tolak opsi yang mempertahankan kata kerja sama tetapi <span class="trap">menukar subjek dan objek</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">2. Jebakan Khas pada Passives &amp; Agent Confusion</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Opsi pengecoh pada Skill 4 sering mempertahankan kosakata asli namun membalik siapa yang bertindak dan siapa yang dikenai tindakan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan Utama</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Pembalikan Peran (<i>Role Reversal</i>)</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Opsi mengecoh dengan mempertahankan kata kerja yang sama, tetapi menukar posisi subjek dan objek.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs font-mono-code">
+                            <p>Audio: <i>The advisor approved Tom's schedule.</i></p>
+                            <p><span class="bad">✗</span> Pengecoh: <i>Tom approved the advisor's schedule.</i></p>
+                            <p><span class="ok">✓</span> Benar: <i>Tom's schedule was approved by the advisor.</i></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Jangan hanya mencocokkan kata kerja; pastikan pelaku (<i>the advisor</i>) tetap menjadi pelaku di opsi jawaban.</p>
+                    </div>
+
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan Pendukung</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Mengabaikan Frasa <i>by + Agent</i></span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Pada kalimat pasif, pendengar sering terkecoh memilih kata benda pertama (subjek gramatikal) sebagai pelaku tindakan sebenarnya.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs">
+                            <p class="font-mono-code text-[11px]"><span class="bad">✗</span> <i>guidelines were distributed by the chair</i> → "The students distributed the guidelines".</p>
+                            <p class="font-mono-code text-[11px] ok">✓ Fokus pada frasa setelah <i>by</i>: <i>the chair</i> adalah pelaku yang membagikan.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Pada bentuk pasif (<i>be + V3 + by ...</i>), pelaku asli selalu berada setelah kata <i>by</i>.</p>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <h3 class="text-xs font-bold text-slate-900">Ringkasan Matriks Transformasi Skill 4</h3>
+                    <table class="cmp">
+                        <tr><th>Bentuk di Audio</th><th>Transformasi Benar di Opsi</th><th>Contoh Role Reversal yang Salah</th></tr>
+                        <tr>
+                            <td><b>Aktif:</b> <i>A approved B's schedule.</i></td>
+                            <td><b>Pasif:</b> <i>B's schedule was approved by A.</i></td>
+                            <td><i>B approved A's schedule.</i> (Subjek &amp; objek tertukar)</td>
+                        </tr>
+                        <tr>
+                            <td><b>Pasif:</b> <i>Guidelines were distributed by the chair.</i></td>
+                            <td><b>Aktif:</b> <i>The chair handed out the new rules.</i></td>
+                            <td><i>The students distributed the guidelines to the chair.</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Aktif:</b> <i>The staff set up the projector.</i></td>
+                            <td><b>Pasif:</b> <i>The projector was installed by the crew.</i></td>
+                            <td><i>The speaker brought his own projector.</i></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta contoh tambahan transformasi aktif ↔ pasif dan jebakan pembalikan peran.</p>
+                </div>
+
+                <!-- Contoh Utama dari User -->
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">Contoh Utama • Pasif → Aktif</span><br>
+                        <b>Woman:</b> <i>Did you hear about the new policy on late assignments?</i><br>
+                        <b>Man:</b> <i>Yes, the new guidelines <span class="kw">were distributed by the department chair</span> this morning.</i><br>
+                        <b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li class="ok">(A) The department chair handed out the new rules.</li>
+                            <li>(B) The students distributed the guidelines to the chair.</li>
+                            <li>(C) The new policy has not been announced yet.</li>
+                            <li>(D) The department chair rejected the late assignments.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis</span><br>
+                        Kalimat pasif <span class="kw">were distributed by the department chair</span> diubah menjadi kalimat aktif pada opsi <b>(A)</b>: <span class="syn">The department chair handed out...</span>.
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 1: Aktif -> Pasif -->
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <span class="orig-tag">Contoh Tambahan 1 • Aktif → Pasif (Role Reversal)</span><br>
+                        <b>Woman:</b> <i>Did you get your fall class list signed?</i><br>
+                        <b>Man:</b> <i>Yes, <span class="kw">the advisor approved Tom's schedule</span> yesterday.</i><br>
+                        <b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) Tom approved the advisor's schedule.</li>
+                            <li class="ok">(B) Tom's schedule was approved by the advisor.</li>
+                            <li>(C) The advisor asked Tom to reschedule the meeting.</li>
+                            <li>(D) Tom refused to sign the fall class list.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        Kalimat aktif <span class="kw">the advisor approved Tom's schedule</span> diparafrasakan ke bentuk pasif <span class="syn">Tom's schedule was approved by the advisor</span> pada opsi <b>(B)</b>. Opsi (A) adalah jebakan pembalikan peran (<i>role reversal</i>) karena menukar subjek dan objek.
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 2: Pasif -> Aktif -->
+                <div class="box space-y-3">
+                    <div class="orig orig-3">
+                        <span class="orig-tag">Contoh Tambahan 2 • Pasif Tanpa Agent yang Menipu</span><br>
+                        <b>Man:</b> <i>Who is giving the keynote speech at the seminar?</i><br>
+                        <b>Woman:</b> <i>The guest speaker <span class="kw">was invited by the dean</span> last week.</i><br>
+                        <b>Narrator:</b> <i>What does the woman say?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) The guest speaker invited the dean to the seminar.</li>
+                            <li class="ok">(B) The dean asked the guest speaker to come.</li>
+                            <li>(C) The seminar was canceled last week.</li>
+                            <li>(D) The dean will deliver the keynote speech alone.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        Pelaku tindakan berada setelah <i>by</i>, yaitu <b>the dean</b>. Maka bentuk aktif yang tepat adalah <span class="syn">The dean asked the guest speaker to come</span> pada opsi <b>(B)</b>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Latihan</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 15</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="result-summary" class="hidden rounded-xl p-3.5 border text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span id="answered-progress" class="text-xs text-slate-600 font-medium">Terjawab: 0 / 15</span>
+                    <button id="submit-quiz-btn" onclick="submitQuiz()" class="bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition">
+                        Submit Jawaban
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Skill 4: Passives &amp; Agent Confusion</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+
+        function showTtsNotice(msg) {
+            const el = document.getElementById('tts-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideTtsNotice() {
+            const el = document.getElementById('tts-status');
+            if (el) el.classList.add('hidden');
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            updateAudioButtons();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function pickEnglishVoice(voices, role) {
+            const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!enVoices.length) return null;
+            const preferredNames = role === 'woman'
+                ? ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google US English', 'Microsoft Zira', 'Microsoft Jenny']
+                : ['Alex', 'Daniel', 'Fred', 'Arthur', 'Google UK English Male', 'Microsoft Guy', 'Microsoft Mark'];
+
+            for (const name of preferredNames) {
+                const match = enVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+                if (match) return match;
+            }
+            return enVoices[0];
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            window.speechSynthesis.cancel();
+            playingQuestionId = qId;
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = q.ttsSegments && q.ttsSegments.length
+                ? q.ttsSegments
+                : [{ text: q.ttsText || q.question, role: 'narrator' }];
+
+            let idx = 0;
+            const speakNext = () => {
+                if (playingQuestionId !== qId) return;
+                if (idx >= segments.length) {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+
+                if (seg.role === 'woman') {
+                    utter.pitch = 1.15;
+                    utter.rate = 0.96;
+                } else if (seg.role === 'man') {
+                    utter.pitch = 0.88;
+                    utter.rate = 0.96;
+                } else {
+                    utter.pitch = 1.0;
+                    utter.rate = 0.98;
+                }
+
+                utter.onend = speakNext;
+                utter.onerror = () => {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                };
+
+                window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const SECTIONS = {
+            "Transformasi Aktif ↔ Pasif": { label: "Bagian 1", hint: "Tentukan bentuk aktif/pasif yang tepat tanpa menukar pelaku dan penerima aksi" },
+            "Analisis Jebakan & Konsep": { label: "Bagian 2", hint: "Evaluasi konsep Skill 4 serta jebakan role reversal" }
+        };
+
+        function listeningQ(type, scriptHTML, ttsSegments, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                scriptHTML,
+                ttsSegments,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        function conceptQ(type, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                scriptHTML: null,
+                ttsSegments: null,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== BAGIAN 1: TRANSFORMASI AKTIF <-> PASIF (9 SOAL - DENGAN AUDIO) =====
+            // --- 3 Soal asli dari paket Skill 4 ---
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Man:</b> <i>Is the conference room ready for the guest speaker?</i><br><b>Woman:</b> <i>Yes, the maintenance staff set up the projector an hour ago.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Is the conference room ready for the guest speaker?", role: "man" },
+                    { text: "Yes, the maintenance staff set up the projector an hour ago.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "What does the woman mean?",
+                "The projector was installed by the maintenance crew.",
+                ["The guest speaker brought his own projector.", "The maintenance staff is waiting in the conference room.", "The projector will be set up in an hour."],
+                "Kalimat aktif <i>the maintenance staff set up the projector</i> diubah ke pasif menjadi <i>The projector was installed by the maintenance crew</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Woman:</b> <i>Why wasn't your article published in this month’s journal?</i><br><b>Man:</b> <i>The editorial board requested several revisions first.</i><br><b>Narrator:</b> <i>What does the man say about his article?</i>",
+                [
+                    { text: "Why wasn't your article published in this month's journal?", role: "woman" },
+                    { text: "The editorial board requested several revisions first.", role: "man" },
+                    { text: "What does the man say about his article?", role: "narrator" }
+                ],
+                "What does the man say about his article?",
+                "Changes were required by the editors before publication.",
+                ["He asked the editors to revise his article.", "The journal will publish his article without changes.", "The editorial board rejected his submission permanently."],
+                "Kalimat aktif <i>The editorial board requested several revisions</i> diparafrasakan menjadi pasif <i>Changes were required by the editors</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Man:</b> <i>How did the committee decide on the scholarship winners?</i><br><b>Woman:</b> <i>Every application was reviewed independently by three faculty members.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "How did the committee decide on the scholarship winners?", role: "man" },
+                    { text: "Every application was reviewed independently by three faculty members.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "What does the woman mean?",
+                "Three professors evaluated all the applications separately.",
+                ["Three faculty members applied for the scholarship.", "Each faculty member reviewed only three applications.", "The committee has not reviewed the applications yet."],
+                "Kalimat pasif <i>Every application was reviewed independently by three faculty members</i> diubah menjadi kalimat aktif <i>Three professors evaluated all the applications separately</i>."
+            ),
+            // --- 6 Soal tambahan Bagian 1 ---
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Woman:</b> <i>Did you pick up the tickets for tonight’s play?</i><br><b>Man:</b> <i>The tickets were already reserved by my roommate this morning.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "Did you pick up the tickets for tonight's play?", role: "woman" },
+                    { text: "The tickets were already reserved by my roommate this morning.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "What does the man mean?",
+                "His roommate booked the tickets earlier.",
+                ["He reserved tickets for his roommate tonight.", "The play was canceled by the theater this morning.", "His roommate forgot to book the tickets."],
+                "Pelaku setelah <i>by</i> adalah <i>my roommate</i>, sehingga transformasi aktifnya adalah <i>His roommate booked the tickets earlier</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Man:</b> <i>Has anyone checked the lab equipment yet?</i><br><b>Woman:</b> <i>The senior technician inspected all the microscopes yesterday.</i><br><b>Narrator:</b> <i>What does the woman say?</i>",
+                [
+                    { text: "Has anyone checked the lab equipment yet?", role: "man" },
+                    { text: "The senior technician inspected all the microscopes yesterday.", role: "woman" },
+                    { text: "What does the woman say?", role: "narrator" }
+                ],
+                "What does the woman say?",
+                "All the microscopes were examined by the senior technician.",
+                ["All the microscopes were broken by the technician.", "The students inspected the equipment yesterday.", "The senior technician needs to inspect the microscopes tomorrow."],
+                "Kalimat aktif <i>The senior technician inspected all the microscopes</i> diparafrasakan ke pasif menjadi <i>All the microscopes were examined by the senior technician</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Woman:</b> <i>Why is the parking garage closed today?</i><br><b>Man:</b> <i>The entrance gates are being repainted by a local contractor.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "Why is the parking garage closed today?", role: "woman" },
+                    { text: "The entrance gates are being repainted by a local contractor.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "What does the man mean?",
+                "A local contractor is painting the gates.",
+                ["The garage staff is selling paint to contractors.", "The entrance gates were removed yesterday.", "Local contractors are parking inside the garage."],
+                "Kalimat pasif <i>are being repainted by a local contractor</i> diubah ke bentuk aktif <i>A local contractor is painting the gates</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Man:</b> <i>Did the students finish their final presentations?</i><br><b>Woman:</b> <i>Professor Carter graded every presentation before noon.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "Did the students finish their final presentations?", role: "man" },
+                    { text: "Professor Carter graded every presentation before noon.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "What does the woman mean?",
+                "All the presentations were scored by the professor this morning.",
+                ["The students graded Professor Carter's lecture.", "No presentations were graded before noon.", "Professor Carter postponed the final presentations."],
+                "Kalimat aktif diubah menjadi pasif dengan tetap mempertahankan <i>Professor Carter</i> sebagai pelaku penilaian."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Woman:</b> <i>Where can I find the updated bus schedule?</i><br><b>Man:</b> <i>A revised timetable was posted on the bulletin board by the transit office.</i><br><b>Narrator:</b> <i>What does the man say?</i>",
+                [
+                    { text: "Where can I find the updated bus schedule?", role: "woman" },
+                    { text: "A revised timetable was posted on the bulletin board by the transit office.", role: "man" },
+                    { text: "What does the man say?", role: "narrator" }
+                ],
+                "What does the man say?",
+                "The transit office put up a new schedule on the board.",
+                ["The transit office took down the bulletin board.", "The woman needs to revise the bus timetable.", "Passengers mailed a schedule to the transit office."],
+                "Bentuk pasif <i>was posted ... by the transit office</i> diparafrasakan ke aktif <i>The transit office put up a new schedule...</i>."
+            ),
+            listeningQ(
+                "Transformasi Aktif ↔ Pasif",
+                "<b>Man:</b> <i>How did you hear about the scholarship ceremony?</i><br><b>Woman:</b> <i>The dean sent an official invitation to all finalists.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>",
+                [
+                    { text: "How did you hear about the scholarship ceremony?", role: "man" },
+                    { text: "The dean sent an official invitation to all finalists.", role: "woman" },
+                    { text: "What does the woman mean?", role: "narrator" }
+                ],
+                "What does the woman mean?",
+                "All finalists were invited by the dean.",
+                ["All finalists sent an invitation to the dean.", "The dean canceled the scholarship ceremony.", "Only one finalist received an invitation."],
+                "Kalimat aktif <i>The dean sent an official invitation to all finalists</i> diubah menjadi pasif <i>All finalists were invited by the dean</i>."
+            ),
+
+            // ===== BAGIAN 2: ANALISIS JEBAKAN & KONSEP (6 SOAL - TANPA AUDIO) =====
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Jika audio pada TOEFL Listening menggunakan kalimat <b>aktif</b>, bentuk kalimat apakah yang paling sering menjadi jawaban benar?",
+                "Kalimat pasif dengan pelaku dan penerima aksi yang tetap sama",
+                ["Kalimat aktif dengan subjek dan objek ditukar", "Kalimat tanya alasan yang diawali <i>Because...</i>", "Kalimat negatif ganda tanpa subjek"],
+                "Skill 4 menekankan transformasi aktif ↔ pasif: kalimat aktif di audio sering diparafrasakan menjadi kalimat pasif di opsi jawaban."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Apa yang dimaksud dengan jebakan <i>role reversal</i> (pembalikan peran) pada Skill 4?",
+                "Mempertahankan kata kerja sama tetapi menukar posisi subjek dan objek",
+                ["Mengubah kata kerja utama menjadi sinonim dengan makna setara", "Menghilangkan kata kerja bantu pada kalimat pasif", "Menggunakan kata berbunyi mirip untuk mengecoh pendengar"],
+                "Pada <i>role reversal</i>, opsi mempertahankan kata kerja dari audio tetapi membalik siapa pelaku (<i>agent</i>) dan siapa penerima aksi (<i>receiver</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Pada kalimat <i>\"The advisor approved Tom's schedule.\"</i>, manakah opsi yang merupakan jebakan <i>role reversal</i>?",
+                "<i>Tom approved the advisor's schedule.</i>",
+                ["<i>Tom's schedule was approved by the advisor.</i>", "<i>The advisor signed off on Tom's timetable.</i>", "<i>Tom received approval for his schedule from the advisor.</i>"],
+                "Opsi <i>Tom approved the advisor's schedule</i> menukar pelaku (<i>the advisor</i>) dengan penerima aksi (<i>Tom</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Pada kalimat pasif <i>\"The guidelines were distributed by the department chair\"</i>, siapa pelaku tindakan (<i>agent</i>) yang sebenarnya?",
+                "<i>The department chair</i>",
+                ["<i>The guidelines</i>", "<i>The students</i>", "<i>Late assignments</i>"],
+                "Dalam konstruksi pasif <i>be + V3 + by ...</i>, pelaku tindakan sebenarnya berada setelah kata <i>by</i>, yaitu <i>the department chair</i>."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Pada contoh <i>\"The new guidelines were distributed by the department chair\"</i>, mengapa opsi <i>\"The students distributed the guidelines to the chair\"</i> keliru?",
+                "Karena pelaku tindakan tertukar; seharusnya ketua jurusan yang membagikan pedoman",
+                ["Karena kata <i>guidelines</i> tidak boleh muncul pada kalimat aktif", "Karena kalimat tersebut menggunakan waktu masa depan", "Karena tidak ada kata <i>by</i> pada opsi tersebut"],
+                "Opsi tersebut membalik peran sehingga mahasiswa seolah-olah menjadi pihak yang membagikan pedoman kepada ketua jurusan."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Langkah pengecekan terpenting setelah mendengar kalimat aktif atau pasif di baris kedua adalah...",
+                "Memastikan siapa pelaku (<i>agent</i>) dan siapa penerima aksi (<i>receiver</i>) tidak tertukar",
+                ["Mencari opsi yang mengulang kata kerja yang sama persis dengan urutan kata sama", "Memilih opsi terpanjang yang memuat kata <i>by</i>", "Mengabaikan subjek dan hanya fokus pada kata keterangan waktu"],
+                "Inti Skill 4 adalah menjaga konsistensi peran antara pelaku dan penerima aksi saat terjadi transformasi aktif ↔ pasif."
+            )
+        ];
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let isSubmitted = false;
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function updateProgressUI() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const prog = document.getElementById('answered-progress');
+            if (prog) {
+                prog.textContent = isSubmitted
+                    ? `Selesai dinilai: Benar ${score} dari ${quizQuestions.length} soal`
+                    : `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+            }
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                const selectedIdx = userAnswers[q.id];
+                const isSelectedAny = selectedIdx !== undefined;
+                const isCorrectAnswer = isSubmitted && isSelectedAny && q.options[selectedIdx].isCorrect;
+
+                const qCard = document.createElement('div');
+                let cardBorder = "border-slate-200 bg-slate-50";
+                if (isSubmitted) {
+                    cardBorder = isCorrectAnswer
+                        ? "border-emerald-300 bg-emerald-50/40"
+                        : "border-rose-300 bg-rose-50/40";
+                }
+                qCard.className = `border rounded-xl p-4 space-y-3 ${cardBorder}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    let letterStyle = "bg-slate-100 text-slate-600";
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = "bg-amber-50 border-amber-500 text-slate-900 font-semibold ring-1 ring-amber-400";
+                            letterStyle = "bg-amber-400 text-red-950";
+                        }
+                    } else {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            letterStyle = "bg-emerald-500 text-white";
+                        } else if (isSelected && !opt.isCorrect) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                            letterStyle = "bg-rose-500 text-white";
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 text-xs font-mono-code ${letterStyle}">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    const scriptBlock = q.scriptHTML
+                        ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                                <span class="font-bold text-slate-900 block mb-1">Skrip Audio:</span>
+                                ${q.scriptHTML}
+                           </div>`
+                        : '';
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 text-xs space-y-2.5">
+                            ${scriptBlock}
+                            <div class="space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                                <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>`;
+                }
+
+                const hasAudio = Array.isArray(q.ttsSegments) && q.ttsSegments.length > 0;
+                const isPlaying = playingQuestionId === q.id;
+                const audioBarHTML = hasAudio ? `
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${isPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                            ${isPlaying
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`}
+                        </button>
+                    </div>` : '';
+
+                let statusBadge = '';
+                if (isSubmitted) {
+                    statusBadge = isCorrectAnswer
+                        ? `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">✓ Benar</span>`
+                        : `<span class="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">${isSelectedAny ? '✗ Salah' : '✗ Belum Dijawab'}</span>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    ${audioBarHTML}
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+
+            updateProgressUI();
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            stopAudio();
+            isSubmitted = true;
+            score = 0;
+            const wrongNumbers = [];
+
+            quizQuestions.forEach((q, idx) => {
+                const selectedIdx = userAnswers[q.id];
+                if (selectedIdx !== undefined && q.options[selectedIdx].isCorrect) {
+                    score++;
+                } else {
+                    wrongNumbers.push(idx + 1);
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                if (wrongNumbers.length === 0) {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-emerald-50 border-emerald-300 text-emerald-900";
+                    summaryEl.innerHTML = `<b>Luar biasa!</b> Semua jawaban benar (${score}/${quizQuestions.length}).`;
+                } else {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-rose-50 border-rose-300 text-rose-900";
+                    summaryEl.innerHTML = `<b>Hasil:</b> Benar <b>${score}</b> dari <b>${quizQuestions.length}</b> soal. Nomor yang salah / belum dijawab: <b>${wrongNumbers.join(', ')}</b>. Periksa skrip audio dan pembahasan di tiap soal.`;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.className = "bg-slate-300 text-slate-500 font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm cursor-not-allowed";
+                submitBtn.textContent = "Sudah Di-submit";
+            }
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            isSubmitted = false;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.className = "bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition";
+                submitBtn.textContent = "Submit Jawaban";
+            }
+
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

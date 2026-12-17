@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 8 - Anticipating Questions from Answer Choices</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #334155; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 5px; }
+        .orig-1 { background: #fffbeb; border-color: #fde68a; } .orig-1 .orig-tag { background: #b91c1c; }
+        .orig-2 { background: #f0fdfa; border-color: #99f6e4; } .orig-2 .orig-tag { background: #0d9488; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L8</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part B</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 8: Anticipating Questions from Answer Choices</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Part B</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 8">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part B • Long Conversations</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Anticipating Questions from Answer Choices = Memprediksi Jenis Pertanyaan dari Opsi Jawaban.</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Sebelum rekaman percakapan diputar, biasanya ada <b>jeda beberapa detik</b>. Skill 8 mengajarkan cara memanfaatkan jeda ini untuk memindai opsi jawaban (A, B, C, D) sehingga Anda sudah punya gambaran <i>jenis pertanyaan</i> yang akan diajukan sebelum audio mulai berbunyi.
+                    </p>
+                </div>
+            </div>
+
+            <div id="ex-tts-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Manfaatkan Jeda Sebelum Audio</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Ada jeda beberapa detik sebelum percakapan dimulai. Gunakan waktu ini untuk memindai opsi jawaban (A, B, C, D) secara horizontal dan vertikal.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Identifikasi Pola Pertanyaan dari Opsi</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Jenis kata dalam opsi (tempat, waktu, atau alasan/tindakan) menjadi petunjuk kuat tentang pertanyaan yang akan dibacakan narator.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Baca Cepat Kata Kunci Saja</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Jangan membaca seluruh kalimat opsi secara lambat; cukup tangkap kata benda utama, kata kerja, atau pembeda antaropsi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">1. Hal yang Perlu Diperhatikan (Part B)</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2.5">
+                    <li><b>Manfaatkan Jeda Sebelum Audio:</b> Pada TOEFL Listening, ada jeda beberapa detik sebelum percakapan panjang dimulai. Gunakan waktu ini untuk memindai <i>opsi jawaban (A, B, C, D)</i> secara horizontal dan vertikal.</li>
+                    <li><b>Identifikasi Pola Pertanyaan dari Opsi:</b>
+                        <ul class="list-[circle] pl-5 mt-1.5 space-y-1">
+                            <li>Jika opsi berisi <b>nama tempat/ruangan/fasilitas</b> → kemungkinan pertanyaan menanyakan <i>lokasi</i> (<i>Where does the conversation take place?</i>).</li>
+                            <li>Jika opsi berisi <b>waktu, hari, atau durasi</b> → kemungkinan pertanyaan menanyakan <i>kapan/berapa lama</i> (<i>When...? / How long...?</i>).</li>
+                            <li>Jika opsi berisi <b>alasan atau tindakan</b> → kemungkinan pertanyaan menanyakan <i>mengapa/apa yang harus dilakukan</i> (<i>Why...? / What does the student need to do?</i>).</li>
+                        </ul>
+                    </li>
+                    <li><b>Baca Cepat Kata Kunci Saja:</b> Jangan membaca seluruh kalimat opsi secara lambat; cukup tangkap kata benda utama, kata kerja, atau pembeda antaropsi.</li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Pola Opsi Jawaban &amp; Jenis Pertanyaan yang Diantisipasi</h3>
+                <table class="cmp">
+                    <tr><th>Isi Opsi Jawaban</th><th>Jenis Pertanyaan yang Diantisipasi</th><th>Contoh Petunjuk Dalam Audio</th></tr>
+                    <tr>
+                        <td><span class="kw">Nama tempat / ruangan / fasilitas</span></td>
+                        <td>Lokasi — <i>Where does the conversation take place?</i></td>
+                        <td>Sapaan ke staf tertentu, sebutan ruangan, atau istilah yang hanya muncul di tempat itu.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="syn">Waktu, hari, atau durasi</span></td>
+                        <td>Waktu — <i>When...? / How long...?</i></td>
+                        <td>Penyebutan tenggat, jadwal, atau lama suatu kegiatan di tengah/akhir dialog.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="trap">Alasan atau tindakan</span></td>
+                        <td>Alasan/Tindak lanjut — <i>Why...? / What does ... need to do?</i></td>
+                        <td>Penjelasan sebab suatu masalah, atau instruksi langkah berikutnya yang harus diambil.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">2. Jebakan Khas pada Skill 8 (Part B)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Memindai opsi sebelum audio sangat membantu, tetapi dua kebiasaan berikut justru bisa membuat siswa kehilangan informasi penting dari rekaman.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 1</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Membaca Terlalu Lambat</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <b>Membaca Terlalu Lambat hingga Terlambat Menyimak Awal Audio:</b> Siswa sibuk membaca opsi nomor 2–4 saat audio nomor 1 sedang memutar kalimat pembuka yang justru memuat topik utama.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs">
+                            <p class="font-mono-code text-[11px] bad">✗ Masih membaca opsi soal berikutnya ketika narator mulai memutar kalimat pembuka audio.</p>
+                            <p class="font-mono-code text-[11px] ok">✓ Pindai cepat kata kunci semua opsi sebelum audio mulai, lalu fokus penuh begitu rekaman diputar.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Manfaatkan jeda sebelum audio untuk memindai opsi secepat mungkin, bukan untuk membaca setiap kata secara utuh.</p>
+                        <div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap1-audio" onclick="playExampleAudio('trap1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+                            <div><b>Woman:</b> <i>The main reason I came is that I lost my student ID card this morning.</i><br><b>Man:</b> <i>I'm sorry to hear that. Have you checked the cafeteria?</i><br><b>Woman:</b> <i>Yes, and the library too. Nobody has turned it in.</i><br><b>Man:</b> <i>Then let's order you a replacement.</i></div><p class="mt-1.5"><b>Question 1. What is the woman's problem?</b></p><div class="cons"><div>(A) She missed her class</div><div>(B) She cannot borrow a book</div><div>(C) She lost her ID card</div><div>(D) She cannot find the cafeteria</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (C) She lost her ID card</span><br><span class="bad">✗ Jebakan: (D) She cannot find the cafeteria</span></p><p class="text-slate-600">Topik disebut di kalimat pertama. Siswa yang masih membaca opsi hanya menangkap <i>cafeteria</i> dan <i>library</i>.</p></div>
+                    </div>
+
+                    <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 2</span>
+                            <span class="text-[11px] font-semibold text-rose-600">Menebak Tanpa Verifikasi</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <b>Menebak Jawaban Sebelum Mendengar Audio:</b> Menganggap prediksi jenis pertanyaan sama dengan jawaban pasti tanpa memverifikasinya lewat rekaman.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs">
+                            <p class="font-mono-code text-[11px] bad">✗ Langsung memilih opsi hanya karena cocok dengan pola yang diprediksi, tanpa menyimak audio.</p>
+                            <p class="font-mono-code text-[11px] ok">✓ Gunakan prediksi pola hanya untuk tahu "apa yang harus dicari", lalu konfirmasi jawaban dari informasi di rekaman.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Prediksi jenis pertanyaan membantu fokus menyimak, tetapi jawaban akhir harus selalu dikonfirmasi oleh apa yang benar-benar diucapkan pembicara.</p>
+                        <div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap2-audio" onclick="playExampleAudio('trap2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+                            <div><b>Man:</b> <i>Should we meet at the library to work on our project?</i><br><b>Woman:</b> <i>I'd like to, but it's being painted this week.</i><br><b>Man:</b> <i>How about the student center, then?</i><br><b>Woman:</b> <i>Perfect. See you there.</i></div><p class="mt-1.5"><b>Question 1. Where will the speakers probably meet?</b></p><div class="cons"><div>(A) At the student center</div><div>(B) In the cafeteria</div><div>(C) At the library</div><div>(D) In a painting studio</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (A) At the student center</span><br><span class="bad">✗ Jebakan: (C) At the library</span></p><p class="text-slate-600">Opsi tempat memang sudah diprediksi, tetapi <i>library</i> yang terdengar pertama ternyata batal.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B Pre-Audio Scanning Examples</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis (Part B)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">
+                        Urutan tiap contoh: <b>(1) Opsi Jawaban (Pra-Audio)</b> → <b>(2) Audio &amp; Transkrip</b> → <b>(3) Analisa</b>.
+                     Setiap long conversation memuat 3 soal.</p>
+                </div>
+
+                <!-- Contoh 1 (Pola: Lokasi) -->
+                
+
+                <!-- Contoh 2 (Pola: Waktu) -->
+                
+            <div class="box space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">Contoh 1 • Long Conversation (Questions for number 1 to 3)</span>
+                <button type="button" id="btn-ex1-audio" onclick="playExampleAudio('ex1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span></button>
+            </div>
+            <div class="orig orig-1"><span class="orig-tag">1. Opsi Jawaban (Pra-Audio)</span><div class="cons mt-2">
+            <b>1.</b> <div>(A) In a chemistry laboratory</div><div>(B) At the registrar's office</div><div>(C) In a professor's office</div><div>(D) At the campus bookstore</div></div><div class="cons mt-2">
+            <b>2.</b> <div>(A) The material is too difficult</div><div>(B) His work schedule changed</div><div>(C) He dislikes the instructor</div><div>(D) He failed a lab course</div></div><div class="cons mt-2">
+            <b>3.</b> <div>(A) Sign a withdrawal form</div><div>(B) Call the man's employer</div><div>(C) Cancel her office hours</div><div>(D) Check the class list</div></div></div>
+            <div class="orig orig-2"><span class="orig-tag">2. Audio &amp; Transkrip</span><div class="text-xs leading-relaxed"><b>Man:</b> <i>Excuse me, Dr. Patel. Do you have a few minutes?</i><br><b>Woman:</b> <i>Come on in, Jason. My office hours just started. What's on your mind?</i><br><b>Man:</b> <i>I wanted to ask about dropping your seminar before the deadline.</i><br><b>Woman:</b> <i>I'm sorry to hear that. Is the material giving you trouble?</i><br><b>Man:</b> <i>No, I really enjoy it. The problem is that my work schedule changed, and now I'm working three evenings a week.</i><br><b>Woman:</b> <i>I see. Let's take a look at your course load for this semester.</i><br><b>Man:</b> <i>I'm taking five courses, including two with labs.</i><br><b>Woman:</b> <i>That is a lot. Before you decide, would you consider switching to my morning section? It covers the same material.</i><br><b>Man:</b> <i>I didn't know there was one. Is there still space?</i><br><b>Woman:</b> <i>I believe so. I'll check the class list right now.</i><br><b>Narrator:</b> <i>Question 1. Where does this conversation most likely take place?</i><br><b>Narrator:</b> <i>Question 2. Why does the man want to drop the seminar?</i><br><b>Narrator:</b> <i>Question 3. What will the woman probably do next?</i></div></div>
+            <div class="orig orig-4"><span class="orig-tag">3. Analisa</span><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>1. Where does this conversation most likely take place?</b><br>Opsi berisi tempat. Petunjuknya <span class="kw">Dr. Patel</span> dan <span class="kw">My office hours</span>. Jawaban: <span class="ok">(C) In a professor's office</span></p><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>2. Why does the man want to drop the seminar?</b><br>Opsi berisi alasan. Pria itu menyebut <span class="kw">my work schedule changed</span>. Opsi materi sulit adalah jebakan karena ia membantahnya. Jawaban: <span class="ok">(B) His work schedule changed</span></p><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>3. What will the woman probably do next?</b><br>Opsi berisi tindakan. Kalimat penutup <span class="kw">I'll check the class list</span> memberi jawabannya. Jawaban: <span class="ok">(D) Check the class list</span></p></div>
+        </div><div class="box space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">Contoh 2 • Long Conversation (Questions for number 4 to 6)</span>
+                <button type="button" id="btn-ex2-audio" onclick="playExampleAudio('ex2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span></button>
+            </div>
+            <div class="orig orig-1"><span class="orig-tag">1. Opsi Jawaban (Pra-Audio)</span><div class="cons mt-2">
+            <b>4.</b> <div>(A) Returning a damaged book</div><div>(B) Picking up a reserved book</div><div>(C) Buying a history textbook</div><div>(D) Applying for a student card</div></div><div class="cons mt-2">
+            <b>5.</b> <div>(A) Right away</div><div>(B) In two weeks</div><div>(C) In four weeks</div><div>(D) At the end of the semester</div></div><div class="cons mt-2">
+            <b>6.</b> <div>(A) She has unpaid fines</div><div>(B) Her card has expired</div><div>(C) Another student is waiting for it</div><div>(D) The book belongs to a professor</div></div></div>
+            <div class="orig orig-2"><span class="orig-tag">2. Audio &amp; Transkrip</span><div class="text-xs leading-relaxed"><b>Woman:</b> <i>Hi, I'd like to pick up a book I reserved online. It's for my history research paper.</i><br><b>Man:</b> <i>Sure. Can I see your student card?</i><br><b>Woman:</b> <i>Here it is.</i><br><b>Man:</b> <i>Thanks. Here's your book. Just a reminder, this one needs to come back in two weeks instead of our usual four.</i><br><b>Woman:</b> <i>Only two weeks? Why is that?</i><br><b>Man:</b> <i>Another student has requested it next.</i><br><b>Woman:</b> <i>Can I renew it if I'm not finished?</i><br><b>Man:</b> <i>Unfortunately not this time, since someone else is waiting for it.</i><br><b>Woman:</b> <i>Then I'd better start reading tonight.</i><br><b>Man:</b> <i>Good idea. You could also scan the chapters you need on the second floor.</i><br><b>Narrator:</b> <i>Question 4. What is the woman doing?</i><br><b>Narrator:</b> <i>Question 5. When does the woman need to return the book?</i><br><b>Narrator:</b> <i>Question 6. Why can't the woman renew the book?</i></div></div>
+            <div class="orig orig-4"><span class="orig-tag">3. Analisa</span><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>4. What is the woman doing?</b><br>Opsi berisi aktivitas. Kalimat pertama menyebut <span class="kw">pick up a book I reserved</span>. Jawaban: <span class="ok">(B) Picking up a reserved book</span></p><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>5. When does the woman need to return the book?</b><br>Opsi berisi waktu. Jawabannya <span class="kw">in two weeks</span>. <span class="trap">Four weeks</span> hanya masa pinjam biasa. Jawaban: <span class="ok">(B) In two weeks</span></p><p class="text-xs text-slate-700 leading-relaxed mt-2">
+            <b>6. Why can't the woman renew the book?</b><br>Opsi berisi alasan. Petugas menyebut <span class="kw">someone else is waiting for it</span>. Jawaban: <span class="ok">(C) Another student is waiting for it</span></p></div>
+        </div></div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B Practice</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan Skill 8: Anticipating Questions from Answer Choices</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 15</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="result-summary" class="hidden rounded-xl p-3.5 border text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span id="answered-progress" class="text-xs text-slate-600 font-medium">Terjawab: 0 / 15</span>
+                    <button id="submit-quiz-btn" onclick="submitQuiz()" class="bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition">
+                        Submit Jawaban
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Part B • Skill 8: Anticipating Questions from Answer Choices</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+        let gapTimer = null;
+        let playingExampleKey = null;
+        let playingGroupKey = null;
+
+        const EXAMPLE_AUDIO_SEGMENTS = {
+            "ex1": [
+                {
+                    "role": "narrator",
+                    "text": "Questions for number 1 to 3."
+                },
+                {
+                    "role": "man",
+                    "text": "Excuse me, Dr. Patel. Do you have a few minutes?"
+                },
+                {
+                    "role": "woman",
+                    "text": "Come on in, Jason. My office hours just started. What's on your mind?"
+                },
+                {
+                    "role": "man",
+                    "text": "I wanted to ask about dropping your seminar before the deadline."
+                },
+                {
+                    "role": "woman",
+                    "text": "I'm sorry to hear that. Is the material giving you trouble?"
+                },
+                {
+                    "role": "man",
+                    "text": "No, I really enjoy it. The problem is that my work schedule changed, and now I'm working three evenings a week."
+                },
+                {
+                    "role": "woman",
+                    "text": "I see. Let's take a look at your course load for this semester."
+                },
+                {
+                    "role": "man",
+                    "text": "I'm taking five courses, including two with labs."
+                },
+                {
+                    "role": "woman",
+                    "text": "That is a lot. Before you decide, would you consider switching to my morning section? It covers the same material."
+                },
+                {
+                    "role": "man",
+                    "text": "I didn't know there was one. Is there still space?"
+                },
+                {
+                    "role": "woman",
+                    "text": "I believe so. I'll check the class list right now."
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 1. Where does this conversation most likely take place?"
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 2. Why does the man want to drop the seminar?"
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 3. What will the woman probably do next?"
+                }
+            ],
+            "ex2": [
+                {
+                    "role": "narrator",
+                    "text": "Questions for number 4 to 6."
+                },
+                {
+                    "role": "woman",
+                    "text": "Hi, I'd like to pick up a book I reserved online. It's for my history research paper."
+                },
+                {
+                    "role": "man",
+                    "text": "Sure. Can I see your student card?"
+                },
+                {
+                    "role": "woman",
+                    "text": "Here it is."
+                },
+                {
+                    "role": "man",
+                    "text": "Thanks. Here's your book. Just a reminder, this one needs to come back in two weeks instead of our usual four."
+                },
+                {
+                    "role": "woman",
+                    "text": "Only two weeks? Why is that?"
+                },
+                {
+                    "role": "man",
+                    "text": "Another student has requested it next."
+                },
+                {
+                    "role": "woman",
+                    "text": "Can I renew it if I'm not finished?"
+                },
+                {
+                    "role": "man",
+                    "text": "Unfortunately not this time, since someone else is waiting for it."
+                },
+                {
+                    "role": "woman",
+                    "text": "Then I'd better start reading tonight."
+                },
+                {
+                    "role": "man",
+                    "text": "Good idea. You could also scan the chapters you need on the second floor."
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 4. What is the woman doing?"
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 5. When does the woman need to return the book?"
+                },
+                {
+                    "role": "narrator",
+                    "text": "Question 6. Why can't the woman renew the book?"
+                }
+            ]
+        };
+
+        Object.assign(EXAMPLE_AUDIO_SEGMENTS, {"trap1": [{"role": "woman", "text": "The main reason I came is that I lost my student ID card this morning."}, {"role": "man", "text": "I'm sorry to hear that. Have you checked the cafeteria?"}, {"role": "woman", "text": "Yes, and the library too. Nobody has turned it in."}, {"role": "man", "text": "Then let's order you a replacement."}, {"role": "narrator", "text": "Question 1. What is the woman's problem?"}], "trap2": [{"role": "man", "text": "Should we meet at the library to work on our project?"}, {"role": "woman", "text": "I'd like to, but it's being painted this week."}, {"role": "man", "text": "How about the student center, then?"}, {"role": "woman", "text": "Perfect. See you there."}, {"role": "narrator", "text": "Question 1. Where will the speakers probably meet?"}]});
+
+        function showTtsNotice(msg) {
+            const ids = ['tts-status', 'ex-tts-notice'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = msg;
+                    el.classList.remove('hidden');
+                }
+            });
+        }
+
+        function hideTtsNotice() {
+            const ids = ['tts-status', 'ex-tts-notice'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            playingExampleKey = null;
+            playingGroupKey = null;
+            updateAudioButtons();
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+        }
+
+        let voiceCast = {};
+
+        function pickEnglishVoice(voices, role) {
+            const quality = v => /natural|neural|premium|enhanced/i.test(v.name) ? 2 : /google/i.test(v.name) ? 1 : 0;
+            const en = voices.filter(v => /^en/i.test(v.lang)).sort((a, b) => quality(b) - quality(a));
+            if (!en.length) return null;
+            const prefs = {
+                woman: ['Ava', 'Emma', 'Jenny', 'Aria', 'Google UK English Female', 'Samantha', 'Karen', 'Zira'],
+                man: ['Andrew', 'Brian', 'Guy', 'Ryan', 'Google UK English Male', 'Evan', 'Daniel', 'Alex', 'David', 'Mark'],
+                narrator: ['Sonia', 'Libby', 'Michelle', 'Natasha', 'Google US English', 'Serena', 'Kate', 'Moira', 'Victoria', 'Tessa']
+            };
+            const cast = {};
+            for (const r of ['woman', 'man', 'narrator']) {
+                const used = Object.values(cast);
+                const match = list => list.find(v => !used.includes(v) && prefs[r].some(n => new RegExp('\\b' + n + '\\b', 'i').test(v.name)));
+                // suara neural dulu, baru suara biasa
+                cast[r] = match(en.filter(v => quality(v) === 2)) || match(en) || en.find(v => !used.includes(v)) || en[0];
+            }
+            voiceCast = cast;
+            return cast[role] || cast.narrator;
+        }
+
+        function applyRoleProsody(utter, role) {
+            // Pitch asli paling natural; diubah hanya jika satu suara terpaksa dipakai dua peran
+            const shared = Object.keys(voiceCast).some(r => r !== role && voiceCast[r] === utter.voice);
+            utter.pitch = !utter.voice || shared ? { woman: 1.15, man: 0.85 }[role] || 1 : 1;
+            utter.rate = role === 'narrator' ? 0.95 : 0.98;
+        }
+
+function updateExampleAudioButtons() {
+            Object.keys(EXAMPLE_AUDIO_SEGMENTS).forEach(key => {
+                const btn = document.getElementById(`btn-${key}-audio`);
+                if (!btn) return;
+                const isPlaying = playingExampleKey === key;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                btn.className = isPlaying
+                    ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition"
+                    : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+            });
+        }
+
+        function playExampleAudio(key) {
+            const segments = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segments) return;
+
+            if (playingExampleKey === key) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingQuestionId = null;
+            playingGroupKey = null;
+            playingExampleKey = key;
+            updateAudioButtons();
+            updateGroupAudioButtons();
+            updateExampleAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            let idx = 0;
+
+            const speakNext = () => {
+                if (playingExampleKey !== key) return;
+                if (idx >= segments.length) {
+                    playingExampleKey = null;
+                    updateExampleAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+                applyRoleProsody(utter, seg.role);
+
+                utter.onend = () => {
+                    const isQuestion = seg.text.startsWith('Question ');
+                    gapTimer = setTimeout(speakNext, isQuestion && idx < segments.length ? 5000 : 0);
+                };
+                utter.onerror = () => {
+                    playingExampleKey = null;
+                    updateExampleAudioButtons();
+                };
+
+                window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        function updateGroupAudioButtons() {
+            document.querySelectorAll('[data-group-audio-btn]').forEach(btn => {
+                const gKey = btn.getAttribute('data-group-audio-btn');
+                const isPlaying = playingGroupKey === gKey;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span>`;
+                btn.className = isPlaying
+                    ? "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition"
+                    : "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+            });
+        }
+
+        function playGroupAudio(groupKey) {
+            const grp = AUDIO_GROUPS[groupKey];
+            if (!grp) return;
+
+            if (playingGroupKey === groupKey) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingQuestionId = null;
+            playingExampleKey = null;
+            playingGroupKey = groupKey;
+            updateAudioButtons();
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = grp.segments;
+            let idx = 0;
+
+            const speakNext = () => {
+                if (playingGroupKey !== groupKey) return;
+                if (idx >= segments.length) {
+                    playingGroupKey = null;
+                    updateGroupAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+                applyRoleProsody(utter, seg.role);
+
+                utter.onend = () => {
+                    const isQuestion = seg.text.startsWith('Question ');
+                    gapTimer = setTimeout(speakNext, isQuestion && idx < segments.length ? 5000 : 0);
+                };
+                utter.onerror = () => {
+                    playingGroupKey = null;
+                    updateGroupAudioButtons();
+                };
+
+                window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-900 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q || !q.narratorQuestion) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingExampleKey = null;
+            playingGroupKey = null;
+            playingQuestionId = qId;
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const utter = new SpeechSynthesisUtterance(q.narratorQuestion);
+            utter.lang = 'en-US';
+            const voice = pickEnglishVoice(voices, 'narrator');
+            if (voice) utter.voice = voice;
+            applyRoleProsody(utter, 'narrator');
+
+            utter.onend = () => {
+                playingQuestionId = null;
+                updateAudioButtons();
+            };
+            utter.onerror = () => {
+                playingQuestionId = null;
+                updateAudioButtons();
+            };
+
+            window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const SECTIONS = {
+            "Part B Listening (Audio)": { label: "Bagian 1", hint: "1 conversation = 3 soal; pindai pola opsi sebelum audio, lalu konfirmasi lewat rekaman" },
+            "Strategi Antisipasi Pertanyaan & Jebakan": { label: "Bagian 2", hint: "Evaluasi konsep Skill 8, pola opsi jawaban, dan penghindaran jebakan" }
+        };
+
+        const AUDIO_GROUPS = {
+            "grp1": {
+                "title": "Conversation 1 • Questions for number 1 to 3",
+                "desc": "Satu percakapan panjang antara dua mahasiswa mengenai persiapan program studi ke luar negeri (3 soal).",
+                "scriptHTML": "<b>Woman:</b> <i>Hi, Daniel. I heard you're planning to spend next fall semester in Madrid.</i><br><b>Man:</b> <i>That's the plan! I'm actually meeting with the international programs coordinator later today to finalize my application for the study-abroad program.</i><br><b>Woman:</b> <i>Oh, nice. Have you already turned in all the required documents?</i><br><b>Man:</b> <i>Almost everything. The deadline is by the end of this week, and I still need to submit a recommendation letter from one of my professors.</i><br><b>Woman:</b> <i>Who are you asking?</i><br><b>Man:</b> <i>Professor Alvarez. She taught my Spanish literature course last year, so she knows my work well.</i><br><b>Woman:</b> <i>That sounds like a busy week. Did you already choose your courses over there?</i><br><b>Man:</b> <i>Mostly. I want to take art history and an advanced Spanish class.</i><br><b>Woman:</b> <i>Will those credits count toward your degree?</i><br><b>Man:</b> <i>The coordinator says they will, as long as my department approves them.</i>",
+                "segments": [
+                    {
+                        "role": "narrator",
+                        "text": "Questions for number 1 to 3."
+                    },
+                    {
+                        "text": "Hi, Daniel. I heard you're planning to spend next fall semester in Madrid.",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "That's the plan! I'm actually meeting with the international programs coordinator later today to finalize my application for the study-abroad program.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "Oh, nice. Have you already turned in all the required documents?",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "Almost everything. The deadline is by the end of this week, and I still need to submit a recommendation letter from one of my professors.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "Who are you asking?",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "Professor Alvarez. She taught my Spanish literature course last year, so she knows my work well.",
+                        "role": "man"
+                    },
+                    {
+                        "role": "woman",
+                        "text": "That sounds like a busy week. Did you already choose your courses over there?"
+                    },
+                    {
+                        "role": "man",
+                        "text": "Mostly. I want to take art history and an advanced Spanish class."
+                    },
+                    {
+                        "role": "woman",
+                        "text": "Will those credits count toward your degree?"
+                    },
+                    {
+                        "role": "man",
+                        "text": "The coordinator says they will, as long as my department approves them."
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 1. What is the man preparing to do?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 2. When is the application due?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 3. What does the man still need to do for his application?"
+                    }
+                ]
+            },
+            "grp2": {
+                "title": "Conversation 2 • Questions for number 4 to 6",
+                "desc": "Satu percakapan antara mahasiswa dan petugas registrasi mengenai penarikan mata kuliah setelah tenggat (3 soal).",
+                "scriptHTML": "<b>Woman:</b> <i>Excuse me, I need to withdraw from one of my courses, but I think the deadline has passed.</i><br><b>Man:</b> <i>Let me check... yes, the standard withdrawal deadline closed last Friday. However, you can still request a late withdrawal if you have your academic advisor sign an exception form.</i><br><b>Woman:</b> <i>Oh, I didn't know that. Where do I get that form?</i><br><b>Man:</b> <i>You can pick it up right here at the counter, but the advisor's signature has to be obtained before next Wednesday.</i><br><b>Man:</b> <i>May I ask why you want to withdraw?</i><br><b>Woman:</b> <i>I started an internship, and it takes much more time than I expected.</i><br><b>Man:</b> <i>That's understandable. Your advisor will probably ask about that, so be ready to explain it.</i><br><b>Woman:</b> <i>Is there a fee for withdrawing late?</i><br><b>Man:</b> <i>No, there's no fee, but the course will appear on your transcript with a W.</i><br><b>Woman:</b> <i>Okay, I'll try to see her this week.</i>",
+                "segments": [
+                    {
+                        "role": "narrator",
+                        "text": "Questions for number 4 to 6."
+                    },
+                    {
+                        "text": "Excuse me, I need to withdraw from one of my courses, but I think the deadline has passed.",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "Let me check... yes, the standard withdrawal deadline closed last Friday. However, you can still request a late withdrawal if you have your academic advisor sign an exception form.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "Oh, I didn't know that. Where do I get that form?",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "You can pick it up right here at the counter, but the advisor's signature has to be obtained before next Wednesday.",
+                        "role": "man"
+                    },
+                    {
+                        "role": "man",
+                        "text": "May I ask why you want to withdraw?"
+                    },
+                    {
+                        "role": "woman",
+                        "text": "I started an internship, and it takes much more time than I expected."
+                    },
+                    {
+                        "role": "man",
+                        "text": "That's understandable. Your advisor will probably ask about that, so be ready to explain it."
+                    },
+                    {
+                        "role": "woman",
+                        "text": "Is there a fee for withdrawing late?"
+                    },
+                    {
+                        "role": "man",
+                        "text": "No, there's no fee, but the course will appear on your transcript with a W."
+                    },
+                    {
+                        "text": "Okay, I'll try to see her this week.",
+                        "role": "woman"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 4. Where does this conversation most likely take place?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 5. Why can't the woman withdraw from the course through the normal process?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 6. What does the woman need to do before Wednesday?"
+                    }
+                ]
+            },
+            "grp3": {
+                "title": "Conversation 3 • Questions for number 7 to 9",
+                "desc": "Satu percakapan antara mahasiswa dan dosen mengenai jadwal ujian susulan (3 soal).",
+                "scriptHTML": "<b>Man:</b> <i>Professor Reyes, I wanted to ask about taking the makeup exam for the midterm I missed.</i><br><b>Woman:</b> <i>Of course. I can offer makeup exams only during my office hours this week, so you'd need to come in on Thursday afternoon.</i><br><b>Man:</b> <i>Would 2 PM work? I have a lab until 1:30.</i><br><b>Woman:</b> <i>That should be fine, as long as you arrive by 2:15 since the exam takes about forty-five minutes.</i><br><b>Man:</b> <i>Will the makeup exam cover the same chapters as the midterm?</i><br><b>Woman:</b> <i>Yes, chapters one through six, but the questions will be different.</i><br><b>Man:</b> <i>Should I review the lecture slides too?</i><br><b>Woman:</b> <i>Definitely. Pay special attention to the examples we discussed in class.</i><br><b>Man:</b> <i>Great, I'll be there at two.</i><br><b>Woman:</b> <i>Perfect. Just bring a photo ID and a pencil.</i>",
+                "segments": [
+                    {
+                        "role": "narrator",
+                        "text": "Questions for number 7 to 9."
+                    },
+                    {
+                        "text": "Professor Reyes, I wanted to ask about taking the makeup exam for the midterm I missed.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "Of course. I can offer makeup exams only during my office hours this week, so you'd need to come in on Thursday afternoon.",
+                        "role": "woman"
+                    },
+                    {
+                        "text": "Would 2 PM work? I have a lab until 1:30.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "That should be fine, as long as you arrive by 2:15 since the exam takes about forty-five minutes.",
+                        "role": "woman"
+                    },
+                    {
+                        "role": "man",
+                        "text": "Will the makeup exam cover the same chapters as the midterm?"
+                    },
+                    {
+                        "role": "woman",
+                        "text": "Yes, chapters one through six, but the questions will be different."
+                    },
+                    {
+                        "role": "man",
+                        "text": "Should I review the lecture slides too?"
+                    },
+                    {
+                        "role": "woman",
+                        "text": "Definitely. Pay special attention to the examples we discussed in class."
+                    },
+                    {
+                        "text": "Great, I'll be there at two.",
+                        "role": "man"
+                    },
+                    {
+                        "text": "Perfect. Just bring a photo ID and a pencil.",
+                        "role": "woman"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 7. When will the man most likely take the makeup exam?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 8. How long does the exam take?"
+                    },
+                    {
+                        "role": "narrator",
+                        "text": "Question 9. What is the man asked to bring to the exam?"
+                    }
+                ]
+            }
+        };
+
+        function listeningGroupQ(groupKey, openingFocus, narratorQuestion, correct, wrong, explanation) {
+            return {
+                type: "Part B Listening (Audio)",
+                groupKey,
+                openingFocus,
+                narratorQuestion,
+                question: narratorQuestion,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        function conceptQ(type, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                groupKey: null,
+                openingFocus: null,
+                narratorQuestion: null,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== CONVERSATION 1 (SOAL 1–3) =====
+            listeningGroupQ(
+                "grp1",
+                "Opsi berisi campuran program/aktivitas (reservasi, magang, ujian, studi luar negeri) menandakan pertanyaan tentang tindakan/topik utama yang sedang dipersiapkan.",
+                "What is the man preparing to do?",
+                "Registering for a study-abroad program",
+                ["Changing a flight reservation", "Applying for a summer internship", "Rescheduling a final exam"],
+                "Pria tersebut menyebut sedang menemui koordinator program internasional untuk <i>finalize my application for the study-abroad program</i>, yang diparafrasakan menjadi <b>Registering for a study-abroad program</b>."
+            ),
+            listeningGroupQ(
+                "grp1",
+                "Opsi berisi hari/periode waktu menandakan pertanyaan 'When' tentang tenggat.",
+                "When is the application due?",
+                "By the end of this week",
+                ["Next Monday", "Next month", "At the start of next semester"],
+                "Pria tersebut secara eksplisit mengatakan <i>the deadline is by the end of this week</i>, sesuai dengan opsi <b>By the end of this week</b>."
+            ),
+            listeningGroupQ(
+                "grp1",
+                "Opsi berisi tindakan/dokumen menandakan pertanyaan 'What does ... still need to do'.",
+                "What does the man still need to do for his application?",
+                "Submit a recommendation letter",
+                ["Pay a late registration fee", "Complete an online orientation", "Meet with the department advisor"],
+                "Pria tersebut menyebutkan <i>I still need to submit a recommendation letter from one of my professors</i>, sesuai dengan opsi <b>Submit a recommendation letter</b>."
+            ),
+
+            // ===== CONVERSATION 2 (SOAL 4–6) =====
+            listeningGroupQ(
+                "grp2",
+                "Opsi berisi nama ruangan/kantor kampus menandakan pertanyaan lokasi (Where).",
+                "Where does this conversation most likely take place?",
+                "At the registrar's office",
+                ["In a professor's office", "At the library help desk", "In a dean's office"],
+                "Percakapan membahas penarikan mata kuliah, formulir pengecualian, dan tenggat administratif — topik yang ditangani di <b>registrar's office</b>, bukan ruang dosen atau perpustakaan."
+            ),
+            listeningGroupQ(
+                "grp2",
+                "Opsi berisi alasan/kondisi menandakan pertanyaan 'Why'.",
+                "Why can't the woman withdraw from the course through the normal process?",
+                "She missed the standard withdrawal deadline",
+                ["She has not paid tuition", "Her course has no available seats", "Her advisor denied the request"],
+                "Petugas menjelaskan bahwa <i>the standard withdrawal deadline closed last Friday</i>, yang berarti mahasiswi tersebut <b>missed the standard withdrawal deadline</b>."
+            ),
+            listeningGroupQ(
+                "grp2",
+                "Opsi berisi tindakan/dokumen menandakan pertanyaan tindak lanjut (What does ... need to do).",
+                "What does the woman need to do before Wednesday?",
+                "Obtain her advisor's signature on the form",
+                ["Submit a tuition payment", "Attend an orientation session", "Email the registrar's office"],
+                "Petugas menyebutkan bahwa <i>the advisor's signature has to be obtained before next Wednesday</i>, sesuai dengan opsi <b>Obtain her advisor's signature on the form</b>."
+            ),
+
+            // ===== CONVERSATION 3 (SOAL 7–9) =====
+            listeningGroupQ(
+                "grp3",
+                "Opsi berisi hari/periode waktu menandakan pertanyaan 'When'.",
+                "When will the man most likely take the makeup exam?",
+                "Thursday afternoon",
+                ["Monday morning", "Friday evening", "Next Monday"],
+                "Profesor menyebut makeup exam hanya tersedia <i>on Thursday afternoon</i>, dan pria tersebut setuju datang pukul dua siang hari itu."
+            ),
+            listeningGroupQ(
+                "grp3",
+                "Opsi berisi keterangan durasi menandakan pertanyaan 'How long'.",
+                "How long does the exam take?",
+                "Forty-five minutes",
+                ["Fifteen minutes", "Thirty minutes", "One hour"],
+                "Profesor menyebutkan bahwa <i>the exam takes about forty-five minutes</i>, sesuai dengan opsi <b>Forty-five minutes</b>."
+            ),
+            listeningGroupQ(
+                "grp3",
+                "Opsi berisi benda yang harus dibawa menandakan pertanyaan tindakan (What is ... asked to bring).",
+                "What is the man asked to bring to the exam?",
+                "A photo ID and a pencil",
+                ["A laptop", "A calculator", "A textbook"],
+                "Di akhir dialog, profesor berpesan: <i>Just bring a photo ID and a pencil</i>."
+            ),
+
+            // ===== BAGIAN 2: STRATEGI ANTISIPASI PERTANYAAN & JEBAKAN (6 SOAL - TANPA AUDIO) =====
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Apa manfaat utama memindai opsi jawaban sebelum audio mulai diputar?",
+                "Siswa dapat memprediksi jenis pertanyaan yang kemungkinan akan diajukan, sehingga tahu informasi apa yang harus dicari saat menyimak",
+                ["Siswa dapat langsung memastikan jawaban tanpa perlu mendengarkan audio", "Siswa dapat mengetahui nama semua pembicara terlebih dahulu", "Siswa dapat melewati bagian menyimak sepenuhnya"],
+                "Memindai opsi sebelum audio membantu siswa memprediksi pola/jenis pertanyaan agar dapat fokus mencari informasi yang relevan, bukan untuk menebak jawaban secara langsung."
+            ),
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Jika opsi jawaban berisi nama tempat/ruangan/fasilitas, pertanyaan apa yang paling mungkin diajukan?",
+                "Where does the conversation take place?",
+                ["When does the conversation happen?", "Why does the problem occur?", "What should the student do next?"],
+                "Opsi berisi nama tempat/ruangan/fasilitas menandakan pertanyaan tentang lokasi percakapan (<i>Where...?</i>)."
+            ),
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Jika opsi jawaban berisi keterangan waktu, hari, atau durasi, pertanyaan apa yang paling mungkin diajukan?",
+                "When...? atau How long...?",
+                ["Where...?", "Who...?", "What does the speaker look like?"],
+                "Opsi berisi waktu, hari, atau durasi menandakan pertanyaan tentang kapan sesuatu terjadi atau berapa lama sesuatu berlangsung."
+            ),
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Jika opsi jawaban berisi alasan atau tindakan, pertanyaan apa yang paling mungkin diajukan?",
+                "Why...? atau What does the student need to do?",
+                ["Where does the conversation take place?", "How long does the activity take?", "Who is speaking in the conversation?"],
+                "Opsi berisi alasan atau tindakan menandakan pertanyaan tentang sebab suatu masalah atau langkah yang harus diambil selanjutnya."
+            ),
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Apa risiko dari jebakan 'membaca opsi terlalu lambat'?",
+                "Siswa terlambat menyimak kalimat pembuka audio yang justru memuat informasi kunci",
+                ["Siswa menjadi terlalu cepat menjawab tanpa membaca opsi", "Siswa kehilangan kesempatan mengulang audio lebih dari sekali", "Siswa tidak diberi waktu jeda sama sekali sebelum audio diputar"],
+                "Jika siswa masih sibuk membaca opsi soal berikutnya saat audio dimulai, ia bisa melewatkan kalimat pembuka yang sering memuat topik atau informasi penting."
+            ),
+            conceptQ(
+                "Strategi Antisipasi Pertanyaan & Jebakan",
+                "Apa risiko dari jebakan 'menebak jawaban sebelum mendengar audio'?",
+                "Siswa menganggap prediksi jenis pertanyaan sebagai jawaban pasti tanpa memverifikasinya lewat rekaman",
+                ["Siswa menjadi terlalu teliti membaca setiap kata dalam opsi jawaban", "Siswa tidak pernah bisa memprediksi jenis pertanyaan sama sekali", "Siswa justru lebih fokus menyimak keseluruhan audio secara detail"],
+                "Prediksi pola pertanyaan hanya membantu menentukan fokus menyimak; jawaban akhir tetap harus dikonfirmasi berdasarkan informasi yang benar-benar diucapkan dalam rekaman."
+            )
+        ];
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let isSubmitted = false;
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function updateProgressUI() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const prog = document.getElementById('answered-progress');
+            if (prog) {
+                prog.textContent = isSubmitted
+                    ? `Selesai dinilai: Benar ${score} dari ${quizQuestions.length} soal`
+                    : `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+            }
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+            let lastGroup = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                // Tampilkan 1 audio utama ("Play Audio") di atas soal pertama tiap conversation
+                if (q.groupKey && q.groupKey !== lastGroup) {
+                    lastGroup = q.groupKey;
+                    const grp = AUDIO_GROUPS[q.groupKey];
+                    const isGrpPlaying = playingGroupKey === q.groupKey;
+                    const groupAudioBox = document.createElement('div');
+                    groupAudioBox.className = "bg-red-50/70 border border-red-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                    groupAudioBox.innerHTML = `
+                        <div class="space-y-0.5">
+                            <div class="text-xs font-extrabold text-red-950">${grp.title} • Audio Utama</div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">${grp.desc}</p>
+                        </div>
+                        <button type="button" data-group-audio-btn="${q.groupKey}" onclick="playGroupAudio('${q.groupKey}')"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold shrink-0 ${isGrpPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                            ${isGrpPlaying
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span>`}
+                        </button>`;
+                    quizContainer.appendChild(groupAudioBox);
+                }
+
+                const selectedIdx = userAnswers[q.id];
+                const isSelectedAny = selectedIdx !== undefined;
+                const isCorrectAnswer = isSubmitted && isSelectedAny && q.options[selectedIdx].isCorrect;
+
+                const qCard = document.createElement('div');
+                let cardBorder = "border-slate-200 bg-slate-50";
+                if (isSubmitted) {
+                    cardBorder = isCorrectAnswer
+                        ? "border-emerald-300 bg-emerald-50/40"
+                        : "border-rose-300 bg-rose-50/40";
+                }
+                qCard.className = `border rounded-xl p-4 space-y-3 ${cardBorder}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    let letterStyle = "bg-slate-100 text-slate-600";
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = "bg-amber-50 border-amber-500 text-slate-900 font-semibold ring-1 ring-amber-400";
+                            letterStyle = "bg-amber-400 text-red-950";
+                        }
+                    } else {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            letterStyle = "bg-emerald-500 text-white";
+                        } else if (isSelected && !opt.isCorrect) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                            letterStyle = "bg-rose-500 text-white";
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 text-xs font-mono-code ${letterStyle}">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    const grpObj = q.groupKey ? AUDIO_GROUPS[q.groupKey] : null;
+                    const scriptBlock = grpObj
+                        ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                                <span class="font-bold text-slate-900 block mb-1">Transcript (${grpObj.title}):</span>
+                                ${grpObj.scriptHTML}<br>
+                                <b>Narrator:</b> <i>${q.narratorQuestion}</i>
+                           </div>`
+                        : '';
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 text-xs space-y-2.5">
+                            ${scriptBlock}
+                            <div class="space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                                <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>`;
+                }
+
+                const hasNarratorQ = Boolean(q.narratorQuestion);
+                const isPlayingQ = playingQuestionId === q.id;
+
+                let statusBadge = '';
+                if (isSubmitted) {
+                    statusBadge = isCorrectAnswer
+                        ? `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">✓ Benar</span>`
+                        : `<span class="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">${isSelectedAny ? '✗ Salah' : '✗ Belum Dijawab'}</span>`;
+                }
+
+                const narratorPromptBox = hasNarratorQ ? `
+                    <div class="flex items-center justify-between gap-2.5">
+                        <div class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">
+                            <span>${q.question}</span>
+                        </div>
+                        <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${isPlayingQ ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-900'} shadow-xs cursor-pointer transition">
+                            ${isPlayingQ
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Audio</span>`}
+                        </button>
+                    </div>` : `<p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>`;
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    ${q.openingFocus ? `<p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5"><span class="font-bold">🎯 Pola Opsi:</span> ${q.openingFocus}</p>` : ''}
+                    ${narratorPromptBox}
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+
+            updateProgressUI();
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            stopAudio();
+            isSubmitted = true;
+            score = 0;
+            const wrongNumbers = [];
+
+            quizQuestions.forEach((q, idx) => {
+                const selectedIdx = userAnswers[q.id];
+                if (selectedIdx !== undefined && q.options[selectedIdx].isCorrect) {
+                    score++;
+                } else {
+                    wrongNumbers.push(idx + 1);
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                if (wrongNumbers.length === 0) {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-emerald-50 border-emerald-300 text-emerald-900";
+                    summaryEl.innerHTML = `<b>Luar biasa!</b> Semua jawaban benar (${score}/${quizQuestions.length}).`;
+                } else {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-rose-50 border-rose-300 text-rose-900";
+                    summaryEl.innerHTML = `<b>Hasil:</b> Benar <b>${score}</b> dari <b>${quizQuestions.length}</b> soal. Nomor yang salah / belum dijawab: <b>${wrongNumbers.join(', ')}</b>. Periksa transcript dan pembahasan di tiap soal.`;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.className = "bg-slate-300 text-slate-500 font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm cursor-not-allowed";
+                submitBtn.textContent = "Sudah Di-submit";
+            }
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            isSubmitted = false;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.className = "bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition";
+                submitBtn.textContent = "Submit Jawaban";
+            }
+
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

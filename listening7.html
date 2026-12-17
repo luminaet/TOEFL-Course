@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 7 - Idioms, Phrasal Verbs, &amp; Two-/Three-Part Verbs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; }
+        .ex + .ex { margin-top: 8px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L7</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part A</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 7: Idioms, Phrasal Verbs, &amp; Two-/Three-Part Verbs</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Idiomatic Meaning Focus</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 7">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part A • Short Conversations Core Skill</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Idioms, Phrasal Verbs, &amp; Two-/Three-Part Verbs = Makna Gabungan yang Berbeda dari Arti Harfiah.</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Pada Skill 7, Anda perlu memahami makna <b>phrasal verbs</b> (kata kerja + partikel) serta <b>idiom kampus/sehari-hari</b> yang tidak dapat diterjemahkan kata per kata. Opsi jawaban benar biasanya merupakan parafrasa atau sinonim formal dari ekspresi tersebut.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Phrasal Verbs (Kata Kerja + Partikel)</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Makna gabungan berbeda dari kata kerja dasarnya: <i>put off</i>, <i>call off</i>, <i>look into</i>, <i>come up with</i>, <i>run out of</i>, <i>catch up on</i>, <i>turn down</i>.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Idiom Sehari-hari &amp; Kampus</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Ungkapan figuratif yang sering muncul: <i>under the weather</i>, <i>on the same page</i>, <i>burn the midnight oil</i>, <i>a piece of cake</i>, <i>by and large</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">1. Hal yang Perlu Diperhatikan</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2.5">
+                    <li><b>Phrasal Verbs (Kata Kerja + Partikel):</b> Makna gabungan berbeda dari kata kerja dasarnya. Contoh penting dalam konteks akademik TOEFL:
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><b>put off</b> = menunda (<i>postpone</i>)</li>
+                            <li><b>call off</b> = membatalkan (<i>cancel</i>)</li>
+                            <li><b>look into</b> = menyelidiki/memeriksa (<i>investigate</i>)</li>
+                            <li><b>come up with</b> = menemukan ide/solusi (<i>think of / devise</i>)</li>
+                            <li><b>run out of</b> = kehabisan (<i>exhaust the supply of</i>)</li>
+                            <li><b>catch up on</b> = mengejar ketertinggalan (<i>bring up to date</i>)</li>
+                            <li><b>turn down</b> = menolak (<i>reject</i>)</li>
+                        </ul>
+                    </li>
+                    <li><b>Idiom Sehari-hari &amp; Kampus:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><b>under the weather</b> = kurang enak badan (<i>sick</i>)</li>
+                            <li><b>on the same page</b> = sepaham (<i>in agreement</i>)</li>
+                            <li><b>burn the midnight oil</b> = begadang belajar/bekerja (<i>stay up late working/studying</i>)</li>
+                            <li><b>a piece of cake</b> = sangat mudah (<i>very easy</i>)</li>
+                            <li><b>by and large</b> = secara keseluruhan (<i>generally</i>)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Tabel Ringkas Padanan Idiomatik Skill 7</h3>
+                <table class="cmp">
+                    <tr><th>Ekspresi / Phrasal Verb</th><th>Makna Indonesia</th><th>Sinonim / Parafrasa TOEFL</th></tr>
+                    <tr><td><span class="kw">put off</span></td><td>menunda</td><td><i>postpone, delay</i></td></tr>
+                    <tr><td><span class="kw">call off</span></td><td>membatalkan</td><td><i>cancel</i></td></tr>
+                    <tr><td><span class="kw">look into</span></td><td>menyelidiki / memeriksa</td><td><i>investigate, examine</i></td></tr>
+                    <tr><td><span class="kw">come up with</span></td><td>menemukan ide/solusi</td><td><i>think of, devise</i></td></tr>
+                    <tr><td><span class="kw">run out of</span></td><td>kehabisan</td><td><i>exhaust the supply of</i></td></tr>
+                    <tr><td><span class="kw">catch up on</span></td><td>mengejar ketertinggalan</td><td><i>bring up to date</i></td></tr>
+                    <tr><td><span class="kw">turn down</span></td><td>menolak</td><td><i>reject, refuse</i></td></tr>
+                    <tr><td><span class="syn">under the weather</span></td><td>kurang enak badan</td><td><i>sick, ill, not feeling well</i></td></tr>
+                    <tr><td><span class="syn">on the same page</span></td><td>sepaham</td><td><i>in agreement</i></td></tr>
+                    <tr><td><span class="syn">burn the midnight oil</span></td><td>begadang belajar/bekerja</td><td><i>stay up late working/studying</i></td></tr>
+                    <tr><td><span class="syn">a piece of cake</span></td><td>sangat mudah</td><td><i>very easy</i></td></tr>
+                    <tr><td><span class="syn">by and large</span></td><td>secara keseluruhan</td><td><i>generally, overall</i></td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">2. Jebakan Khas: Literal Word Trap</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Opsi jawaban pengecoh mengambil satu kata dari idiom atau <i>phrasal verb</i> lalu menggunakannya dalam arti harfiahnya.</p>
+                </div>
+
+                <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan Utama</span>
+                        <span class="text-[11px] font-semibold text-rose-600">Literal Word Trap</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Opsi jawaban mengambil satu kata dari idiom dan menggunakannya dalam arti harfiah (misalnya <i>burning the midnight oil</i> dijebak dengan opsi tentang kehabisan minyak lampu atau kebakaran).
+                    </p>
+                    <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1 text-xs font-mono-code">
+                        <p>Audio: <i>I was burning the midnight oil to finish my lab report.</i></p>
+                        <p><span class="bad">✗</span> Pengecoh Literal: <i>He accidentally burned his lab report / fixed an oil lamp.</i></p>
+                        <p><span class="ok">✓</span> Makna Benar: <i>He stayed up very late working on his assignment.</i></p>
+                    </div>
+                    <p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Jika sebuah opsi mengulang kata fisik dari idiom (<i>oil</i>, <i>burn</i>, <i>cake</i>, <i>weather</i>, <i>page</i>, <i>turn</i>, <i>look</i>), curigai opsi tersebut sebagai jebakan literal.</p>
+                </div>
+
+                <div class="box space-y-2">
+                    <h3 class="text-xs font-bold text-slate-900">Perbandingan Jebakan Literal vs. Makna Sebenarnya</h3>
+                    <table class="cmp">
+                        <tr><th>Idiom / Phrasal Verb</th><th>Jebakan Literal (Salah)</th><th>Makna Sebenarnya (Benar)</th></tr>
+                        <tr>
+                            <td><i>burn the midnight oil</i></td>
+                            <td>Memperbaiki lampu minyak / membakar laporan.</td>
+                            <td>Begadang belajar atau bekerja hingga larut malam.</td>
+                        </tr>
+                        <tr>
+                            <td><i>a piece of cake</i></td>
+                            <td>Makan sepotong kue di kafe.</td>
+                            <td>Sangat mudah dikerjakan.</td>
+                        </tr>
+                        <tr>
+                            <td><i>under the weather</i></td>
+                            <td>Berdiri di luar saat hujan atau badai.</td>
+                            <td>Merasa kurang enak badan / sakit.</td>
+                        </tr>
+                        <tr>
+                            <td><i>turn down</i> (proposal)</td>
+                            <td>Memutar volume atau membalik halaman.</td>
+                            <td>Menolak proposal / permintaan.</td>
+                        </tr>
+                        <tr>
+                            <td><i>look into</i> (an issue)</td>
+                            <td>Melihat ke dalam kotak / mencari barang baru.</td>
+                            <td>Menyelidiki atau memeriksa masalah.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta dua contoh tambahan untuk idiom dan <i>phrasal verb</i>.</p>
+                </div>
+
+                <!-- Contoh Utama dari User -->
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">Contoh Utama • Phrasal Verb (put off vs. cancel)</span><br>
+                        <b>Man:</b> <i>Why did the student council cancel Friday's outdoor concert?</i><br>
+                        <b>Woman:</b> <i>They didn't cancel it; they just <span class="kw">put it off</span> until next month.</i><br>
+                        <b>Narrator:</b> <i>What does the woman say about the concert?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) It will not take place at all.</li>
+                            <li class="ok">(B) It has been postponed to a later date.</li>
+                            <li>(C) It was moved indoors because of the weather.</li>
+                            <li>(D) It took place last month instead.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis</span><br>
+                        <span class="kw">Put it off</span> bermakna menunda (<span class="syn">postponed</span>), bukan membatalkan (<i>cancel</i>). Jawaban benar adalah <b>(B)</b>.
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 1: Idiom -->
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <span class="orig-tag">Contoh Tambahan 1 • Idiom (burn the midnight oil)</span><br>
+                        <b>Woman:</b> <i>You look exhausted today, Mark.</i><br>
+                        <b>Man:</b> <i>I was <span class="trap">burning the midnight oil</span> to finish my lab report.</i><br>
+                        <b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li class="ok">(A) He stayed up very late working on his assignment.</li>
+                            <li>(B) He accidentally burned his lab report last night.</li>
+                            <li>(C) He fell asleep early while reading his report.</li>
+                            <li>(D) He had to fix an oil lamp in the laboratory.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        Opsi (B) dan (D) adalah <i>literal word traps</i> yang memanfaatkan kata <i>burned</i> dan <i>oil</i>. Makna sebenarnya adalah <span class="syn">begadang hingga larut malam</span> untuk menyelesaikan tugas (opsi <b>(A)</b>).
+                    </div>
+                </div>
+
+                <!-- Contoh Tambahan 2: Phrasal Verb -->
+                <div class="box space-y-3">
+                    <div class="orig orig-3">
+                        <span class="orig-tag">Contoh Tambahan 2 • Phrasal Verb (turn down)</span><br>
+                        <b>Man:</b> <i>Did the dean approve our funding request for the robotics club?</i><br>
+                        <b>Woman:</b> <i>Unfortunately, our proposal was <span class="kw">turned down</span>.</i><br>
+                        <b>Narrator:</b> <i>What does the woman say about the proposal?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) The dean asked them to turn it in later.</li>
+                            <li class="ok">(B) Their request for funding was rejected.</li>
+                            <li>(C) The proposal was approved with minor edits.</li>
+                            <li>(D) The dean hasn't looked at the request yet.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        <span class="kw">Turned down</span> berarti ditolak (<span class="syn">rejected</span>). Hati-hati dengan pengecoh mirip bunyi seperti <i>turn it in</i> (mengumpulkan) pada opsi (A). Jawaban tepat adalah <b>(B)</b>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Latihan</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 15</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="result-summary" class="hidden rounded-xl p-3.5 border text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span id="answered-progress" class="text-xs text-slate-600 font-medium">Terjawab: 0 / 15</span>
+                    <button id="submit-quiz-btn" onclick="submitQuiz()" class="bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition">
+                        Submit Jawaban
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Skill 7: Idioms, Phrasal Verbs, &amp; Two-/Three-Part Verbs</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+
+        function showTtsNotice(msg) {
+            const el = document.getElementById('tts-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideTtsNotice() {
+            const el = document.getElementById('tts-status');
+            if (el) el.classList.add('hidden');
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            updateAudioButtons();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function pickEnglishVoice(voices, role) {
+            const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!enVoices.length) return null;
+            const preferredNames = role === 'woman'
+                ? ['Samantha', 'Victoria', 'Karen', 'Moira', 'Fiona', 'Google US English', 'Microsoft Zira', 'Microsoft Jenny']
+                : ['Alex', 'Daniel', 'Fred', 'Arthur', 'Google UK English Male', 'Microsoft Guy', 'Microsoft Mark'];
+
+            for (const name of preferredNames) {
+                const match = enVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+                if (match) return match;
+            }
+            return enVoices[0];
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            window.speechSynthesis.cancel();
+            playingQuestionId = qId;
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = q.ttsSegments && q.ttsSegments.length
+                ? q.ttsSegments
+                : [{ text: q.ttsText || q.question, role: 'narrator' }];
+
+            let idx = 0;
+            const speakNext = () => {
+                if (playingQuestionId !== qId) return;
+                if (idx >= segments.length) {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+
+                if (seg.role === 'woman') {
+                    utter.pitch = 1.15;
+                    utter.rate = 0.96;
+                } else if (seg.role === 'man') {
+                    utter.pitch = 0.88;
+                    utter.rate = 0.96;
+                } else {
+                    utter.pitch = 1.0;
+                    utter.rate = 0.98;
+                }
+
+                utter.onend = speakNext;
+                utter.onerror = () => {
+                    playingQuestionId = null;
+                    updateAudioButtons();
+                };
+
+                window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const SECTIONS = {
+            "Idioms & Phrasal Verbs": { label: "Bagian 1", hint: "Dengarkan percakapan dan pilih makna idiomatik atau parafrasa yang tepat" },
+            "Analisis Jebakan & Konsep": { label: "Bagian 2", hint: "Evaluasi padanan phrasal verb, idiom kampus, dan literal word trap" }
+        };
+
+        function listeningQ(type, scriptHTML, ttsSegments, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                scriptHTML,
+                ttsSegments,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        function conceptQ(type, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                scriptHTML: null,
+                ttsSegments: null,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== BAGIAN 1: LISTENING (9 SOAL - DENGAN AUDIO) =====
+            // --- 3 Soal asli dari paket Skill 7 ---
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Woman:</b> <i>You look exhausted today, Mark.</i><br><b>Man:</b> <i>I was burning the midnight oil to finish my lab report.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "You look exhausted today, Mark.", role: "woman" },
+                    { text: "I was burning the midnight oil to finish my lab report.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "What does the man mean?",
+                "He stayed up very late working on his assignment.",
+                ["He accidentally burned his lab report last night.", "He fell asleep early while reading his report.", "He had to fix an oil lamp in the laboratory."],
+                "Idiom <i>burning the midnight oil</i> berarti begadang belajar atau bekerja hingga larut malam. Opsi tentang membakar laporan atau lampu minyak adalah <i>literal word trap</i>."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Man:</b> <i>Did the dean approve our funding request for the robotics club?</i><br><b>Woman:</b> <i>Unfortunately, our proposal was turned down.</i><br><b>Narrator:</b> <i>What does the woman say about the proposal?</i>",
+                [
+                    { text: "Did the dean approve our funding request for the robotics club?", role: "man" },
+                    { text: "Unfortunately, our proposal was turned down.", role: "woman" },
+                    { text: "What does the woman say about the proposal?", role: "narrator" }
+                ],
+                "What does the woman say about the proposal?",
+                "Their request for funding was rejected.",
+                ["The dean asked them to turn it in later.", "The proposal was approved with minor edits.", "The dean hasn't looked at the request yet."],
+                "<i>Turned down</i> adalah phrasal verb yang berarti menolak (<i>rejected</i>)."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Woman:</b> <i>Have you been able to solve that software glitch yet?</i><br><b>Man:</b> <i>Not yet, but the IT team is looking into it.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "Have you been able to solve that software glitch yet?", role: "woman" },
+                    { text: "Not yet, but the IT team is looking into it.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "What does the man mean?",
+                "Technicians are investigating the issue.",
+                ["The IT team has already fixed the problem.", "He is looking for a new computer program.", "The IT team refused to look at the software."],
+                "<i>Looking into</i> berarti menyelidiki atau memeriksa (<i>investigating</i>)."
+            ),
+            // --- 6 Soal tambahan Bagian 1 ---
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Man:</b> <i>Why isn't Sarah at the group presentation today?</i><br><b>Woman:</b> <i>She's feeling a bit under the weather this morning.</i><br><b>Narrator:</b> <i>What does the woman say about Sarah?</i>",
+                [
+                    { text: "Why isn't Sarah at the group presentation today?", role: "man" },
+                    { text: "She's feeling a bit under the weather this morning.", role: "woman" },
+                    { text: "What does the woman say about Sarah?", role: "narrator" }
+                ],
+                "What does the woman say about Sarah?",
+                "She is not feeling well today.",
+                ["She got caught in a sudden rainstorm.", "She forgot to check the weather forecast.", "She prefers giving presentations outdoors."],
+                "<i>Under the weather</i> adalah idiom yang berarti kurang enak badan atau sakit (<i>sick / not feeling well</i>)."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Woman:</b> <i>How did you do on the calculus quiz this morning?</i><br><b>Man:</b> <i>It was a piece of cake! I finished ten minutes early.</i><br><b>Narrator:</b> <i>What does the man mean?</i>",
+                [
+                    { text: "How did you do on the calculus quiz this morning?", role: "woman" },
+                    { text: "It was a piece of cake! I finished ten minutes early.", role: "man" },
+                    { text: "What does the man mean?", role: "narrator" }
+                ],
+                "What does the man mean?",
+                "The quiz was very easy for him.",
+                ["He ate cake during the calculus quiz.", "He thought the quiz was extremely difficult.", "He didn't have enough time to finish the test."],
+                "<i>A piece of cake</i> berarti sangat mudah (<i>very easy</i>). Opsi tentang makan kue adalah <i>literal word trap</i>."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Man:</b> <i>We need to print fifty copies of the survey for class.</i><br><b>Woman:</b> <i>We can't right now; the printer just ran out of toner.</i><br><b>Narrator:</b> <i>What is the problem?</i>",
+                [
+                    { text: "We need to print fifty copies of the survey for class.", role: "man" },
+                    { text: "We can't right now; the printer just ran out of toner.", role: "woman" },
+                    { text: "What is the problem?", role: "narrator" }
+                ],
+                "What is the problem?",
+                "There is no toner left in the printer.",
+                ["The printer ran off the table.", "The survey has more than fifty pages.", "They already printed too many copies."],
+                "<i>Ran out of</i> berarti kehabisan (<i>exhausted the supply of</i>)."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Woman:</b> <i>Are we still having the outdoor field trip this Friday?</i><br><b>Man:</b> <i>No, the professor had to call it off because of the heavy rain.</i><br><b>Narrator:</b> <i>What does the man say about the field trip?</i>",
+                [
+                    { text: "Are we still having the outdoor field trip this Friday?", role: "woman" },
+                    { text: "No, the professor had to call it off because of the heavy rain.", role: "man" },
+                    { text: "What does the man say about the field trip?", role: "narrator" }
+                ],
+                "What does the man say about the field trip?",
+                "It has been canceled.",
+                ["The professor will call students on Friday.", "It was moved to a different outdoor location.", "It will happen earlier than scheduled."],
+                "<i>Call it off</i> adalah phrasal verb yang berarti membatalkan (<i>cancel</i>)."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Man:</b> <i>I missed two lectures last week while I was traveling.</i><br><b>Woman:</b> <i>You should borrow Maya's notes to catch up on the material.</i><br><b>Narrator:</b> <i>What does the woman suggest the man do?</i>",
+                [
+                    { text: "I missed two lectures last week while I was traveling.", role: "man" },
+                    { text: "You should borrow Maya's notes to catch up on the material.", role: "woman" },
+                    { text: "What does the woman suggest the man do?", role: "narrator" }
+                ],
+                "What does the woman suggest the man do?",
+                "Bring himself up to date on the missed lessons.",
+                ["Ask Maya to travel with him next time.", "Turn in his notes before next week.", "Catch the bus with Maya after class."],
+                "<i>Catch up on</i> berarti mengejar ketertinggalan (<i>bring up to date</i>)."
+            ),
+            listeningQ(
+                "Idioms & Phrasal Verbs",
+                "<b>Woman:</b> <i>Do you think we can solve this lab budget problem before Monday?</i><br><b>Man:</b> <i>Don't worry; Lisa usually comes up with a creative solution.</i><br><b>Narrator:</b> <i>What does the man say about Lisa?</i>",
+                [
+                    { text: "Do you think we can solve this lab budget problem before Monday?", role: "woman" },
+                    { text: "Don't worry; Lisa usually comes up with a creative solution.", role: "man" },
+                    { text: "What does the man say about Lisa?", role: "narrator" }
+                ],
+                "What does the man say about Lisa?",
+                "She can usually think of a good idea.",
+                ["She will visit the lab on Monday morning.", "She created the budget problem.", "She prefers not to discuss creative projects."],
+                "<i>Comes up with</i> berarti menemukan atau menghasilkan ide/solusi (<i>think of / devise</i>)."
+            ),
+
+            // ===== BAGIAN 2: ANALISIS JEBAKAN & KONSEP (6 SOAL - TANPA AUDIO) =====
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Apa perbedaan makna antara <i>put off</i> dan <i>call off</i>?",
+                "<i>put off</i> berarti menunda (<i>postpone</i>), sedangkan <i>call off</i> berarti membatalkan (<i>cancel</i>)",
+                ["<i>put off</i> berarti membatalkan, sedangkan <i>call off</i> berarti menunda", "Keduanya sama-sama berarti menyelidiki masalah", "<i>put off</i> berarti menolak, sedangkan <i>call off</i> berarti menerima"],
+                "<i>Put off</i> = menunda ke waktu lain (<i>postpone</i>); <i>call off</i> = membatalkan sepenuhnya (<i>cancel</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Apa makna idiom <i>'on the same page'</i> dalam konteks diskusi kelompok?",
+                "Sepaham atau memiliki kesepakatan yang sama (<i>in agreement</i>)",
+                ["Sedang membaca buku di halaman yang sama secara harfiah", "Tidak setuju dengan pendapat anggota kelompok lain", "Menunda tugas hingga halaman terakhir selesai"],
+                "<i>On the same page</i> adalah idiom kampus/kerja yang berarti sepaham atau sepakat."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Apa arti ungkapan <i>'by and large'</i>?",
+                "Secara keseluruhan (<i>generally</i>)",
+                ["Berukuran sangat besar", "Bekerja berdampingan dengan orang lain", "Menghindari masalah besar"],
+                "<i>By and large</i> berarti secara umum atau secara keseluruhan (<i>generally</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Mengapa opsi <i>'He had to fix an oil lamp in the laboratory.'</i> disebut <b>Literal Word Trap</b> untuk kalimat <i>'I was burning the midnight oil.'</i>?",
+                "Karena mengambil kata <i>oil</i> dan mengartikannya secara harfiah, bukan idiomatik",
+                ["Karena pembicara tidak bekerja di laboratorium", "Karena kalimat tersebut menggunakan bentuk lampau", "Karena idiom tersebut berarti meminta pengulangan"],
+                "<i>Literal word trap</i> memancing peserta dengan arti harfiah dari salah satu kata dalam idiom (seperti <i>oil</i> atau <i>burn</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Phrasal verb manakah yang berarti <b>menyelidiki atau memeriksa</b> (<i>investigate</i>)?",
+                "<i>look into</i>",
+                ["<i>turn down</i>", "<i>run out of</i>", "<i>put off</i>"],
+                "<i>Look into</i> = menyelidiki/memeriksa (<i>investigate</i>)."
+            ),
+            conceptQ(
+                "Analisis Jebakan & Konsep",
+                "Phrasal verb manakah yang berarti <b>menemukan ide atau solusi</b> (<i>think of / devise</i>)?",
+                "<i>come up with</i>",
+                ["<i>call off</i>", "<i>catch up on</i>", "<i>turn down</i>"],
+                "<i>Come up with</i> = memikirkan atau menemukan ide/solusi."
+            )
+        ];
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let isSubmitted = false;
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function updateProgressUI() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const prog = document.getElementById('answered-progress');
+            if (prog) {
+                prog.textContent = isSubmitted
+                    ? `Selesai dinilai: Benar ${score} dari ${quizQuestions.length} soal`
+                    : `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+            }
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                const selectedIdx = userAnswers[q.id];
+                const isSelectedAny = selectedIdx !== undefined;
+                const isCorrectAnswer = isSubmitted && isSelectedAny && q.options[selectedIdx].isCorrect;
+
+                const qCard = document.createElement('div');
+                let cardBorder = "border-slate-200 bg-slate-50";
+                if (isSubmitted) {
+                    cardBorder = isCorrectAnswer
+                        ? "border-emerald-300 bg-emerald-50/40"
+                        : "border-rose-300 bg-rose-50/40";
+                }
+                qCard.className = `border rounded-xl p-4 space-y-3 ${cardBorder}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    let letterStyle = "bg-slate-100 text-slate-600";
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = "bg-amber-50 border-amber-500 text-slate-900 font-semibold ring-1 ring-amber-400";
+                            letterStyle = "bg-amber-400 text-red-950";
+                        }
+                    } else {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            letterStyle = "bg-emerald-500 text-white";
+                        } else if (isSelected && !opt.isCorrect) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                            letterStyle = "bg-rose-500 text-white";
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 text-xs font-mono-code ${letterStyle}">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    const scriptBlock = q.scriptHTML
+                        ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                                <span class="font-bold text-slate-900 block mb-1">Skrip Audio:</span>
+                                ${q.scriptHTML}
+                           </div>`
+                        : '';
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 text-xs space-y-2.5">
+                            ${scriptBlock}
+                            <div class="space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                                <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>`;
+                }
+
+                const hasAudio = Array.isArray(q.ttsSegments) && q.ttsSegments.length > 0;
+                const isPlaying = playingQuestionId === q.id;
+                const audioBarHTML = hasAudio ? `
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${isPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                            ${isPlaying
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`}
+                        </button>
+                    </div>` : '';
+
+                let statusBadge = '';
+                if (isSubmitted) {
+                    statusBadge = isCorrectAnswer
+                        ? `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">✓ Benar</span>`
+                        : `<span class="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">${isSelectedAny ? '✗ Salah' : '✗ Belum Dijawab'}</span>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    ${audioBarHTML}
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+
+            updateProgressUI();
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            stopAudio();
+            isSubmitted = true;
+            score = 0;
+            const wrongNumbers = [];
+
+            quizQuestions.forEach((q, idx) => {
+                const selectedIdx = userAnswers[q.id];
+                if (selectedIdx !== undefined && q.options[selectedIdx].isCorrect) {
+                    score++;
+                } else {
+                    wrongNumbers.push(idx + 1);
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                if (wrongNumbers.length === 0) {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-emerald-50 border-emerald-300 text-emerald-900";
+                    summaryEl.innerHTML = `<b>Luar biasa!</b> Semua jawaban benar (${score}/${quizQuestions.length}).`;
+                } else {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-rose-50 border-rose-300 text-rose-900";
+                    summaryEl.innerHTML = `<b>Hasil:</b> Benar <b>${score}</b> dari <b>${quizQuestions.length}</b> soal. Nomor yang salah / belum dijawab: <b>${wrongNumbers.join(', ')}</b>. Periksa skrip audio dan pembahasan di tiap soal.`;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.className = "bg-slate-300 text-slate-500 font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm cursor-not-allowed";
+                submitBtn.textContent = "Sudah Di-submit";
+            }
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            isSubmitted = false;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.className = "bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition";
+                submitBtn.textContent = "Submit Jawaban";
+            }
+
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

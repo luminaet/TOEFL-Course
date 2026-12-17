@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Listening Mastery: Skill 9 - Identifying Topic &amp; Main Idea in Opening Lines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        .kw { color: #047857; font-weight: 700; background: #ecfdf5; border-radius: 3px; padding: 0 3px; }
+        .trap { color: #e11d48; font-weight: 700; background: #fff1f2; border-radius: 3px; padding: 0 3px; }
+        .syn { color: #4338ca; font-weight: 700; background: #eef2ff; border-radius: 3px; padding: 0 3px; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #334155; }
+
+        .orig { border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 8px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 5px; }
+        .orig-1 { background: #fffbeb; border-color: #fde68a; } .orig-1 .orig-tag { background: #b91c1c; }
+        .orig-2 { background: #f0fdfa; border-color: #99f6e4; } .orig-2 .orig-tag { background: #0d9488; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #991b1b; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 7px 9px; background: #fff; vertical-align: top; }
+
+        /* Header hidup & tab interaktif */
+        @keyframes headerGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .crimson-header {
+            background: linear-gradient(120deg, #7f1d1d, #b91c1c, #991b1b, #dc2626, #7f1d1d);
+            background-size: 240% 240%;
+            animation: headerGlow 10s ease infinite;
+        }
+
+        .crimson-header.is-scrolled {
+            box-shadow: 0 12px 28px -6px rgba(127, 29, 29, 0.55);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .tab-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn:hover svg {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .tab-btn.is-active svg {
+            transform: scale(1.12);
+        }
+
+        /* Warna ikon per tab */
+        .icon-overview { color: #fde047; }
+        .icon-pitfalls { color: #fda4af; }
+        .icon-examples { color: #67e8f9; }
+        .icon-practice { color: #86efac; }
+
+        .tab-btn.is-active .icon-overview { color: #facc15; }
+        .tab-btn.is-active .icon-pitfalls { color: #fb7185; }
+        .tab-btn.is-active .icon-examples { color: #22d3ee; }
+        .tab-btn.is-active .icon-practice { color: #4ade80; }
+
+        /* Border berwarna saat tab aktif */
+        .tab-active-overview {
+            color: #fef08a;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-pitfalls {
+            color: #fecdd3;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-examples {
+            color: #a5f3fc;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-active-practice {
+            color: #bbf7d0;
+            background-color: rgba(69, 10, 10, 0.78);
+            border: 1.5px solid #4ade80;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .tab-inactive {
+            color: #fecaca;
+            background-color: rgba(127, 29, 29, 0.35);
+            border: 1.5px solid rgba(254, 202, 202, 0.18);
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(153, 27, 27, 0.75);
+            border-color: rgba(254, 202, 202, 0.45);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content:not(.hidden) {
+            animation: fadeSlideIn 0.24s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <header id="main-header" class="crimson-header text-white sticky top-0 z-50 border-b border-red-950/70 shadow-md transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-[7px] gap-[7px]">
+                <div class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-300 via-yellow-200 to-rose-200 flex items-center justify-center font-extrabold text-red-950 text-[13px] shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">L9</div>
+                    <div>
+                        <span class="bg-red-950/65 text-amber-200 text-[9px] font-semibold px-[7px] py-px rounded-full uppercase tracking-wider border border-red-300/30">TOEFL Listening Mastery • Part B &amp; Part C</span>
+                        <h1 class="text-[14px] md:text-base font-bold tracking-tight text-white leading-tight mt-0.5">Skill 9: Identifying Topic &amp; Main Idea in Opening Lines</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-[8px] bg-red-950/60 px-[11px] py-[5px] rounded-lg border border-red-300/25 text-[11px] backdrop-blur-xs">
+                    <div class="flex items-center gap-1.5 text-amber-200 font-medium">
+                        <span class="w-[7px] h-[7px] rounded-full bg-amber-300 animate-ping"></span>
+                        <span class="font-semibold">Part B &amp; Part C</span>
+                    </div>
+                    <span class="text-red-400/70">|</span>
+                    <div class="text-rose-100 font-medium">
+                        <span id="header-active-label" class="font-semibold text-amber-200">Hal yang Perlu Diperhatikan</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto space-x-1.5 border-t border-red-400/25 pt-[5px] pb-[4px]" aria-label="Navigasi Materi Skill 9">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-overview" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Hal yang Perlu Diperhatikan</span>
+                </button>
+                <button onclick="switchTab('pitfalls')" id="tab-pitfalls" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-pitfalls" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Jebakan Khas</span>
+                </button>
+                <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-examples" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Contoh &amp; Analisis</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+                    <svg class="w-3.5 h-3.5 shrink-0 icon-practice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Latihan</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: HAL YANG PERLU DIPERHATIKAN ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-red-950 via-red-900 to-rose-950 rounded-2xl p-4 md:p-6 text-white border border-red-900 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-semibold border border-amber-300/40">Part B &amp; Part C • Long Conversations &amp; Short Talks</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Identifying Topic &amp; Main Idea in Opening Lines = Menangkap Topik &amp; Gagasan Utama dari Kalimat Pembuka.</h2>
+                    <p class="text-red-100 text-xs md:text-sm leading-relaxed">
+                        Skill 9 dapat digunakan untuk <b>Part B (Long Conversations) dan Part C (Short Talks)</b>. Pada percakapan panjang maupun monolog/kuliah singkat, topik atau gagasan utama sering diperkenalkan pada bagian pembuka sehingga menyimak awal rekaman secara fokus menjadi kunci utama.
+                    </p>
+                </div>
+            </div>
+
+            <div id="ex-tts-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Kalimat Pembuka Adalah Kunci</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Topik atau gagasan utama (<i>topic / main idea / what they are discussing</i>) sering muncul pada 30–50 detik pertama (1–2 pertukaran dialog awal atau kalimat pembuka).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Bedakan Topik dan Detail</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Topik bersifat umum dan mencakup keseluruhan dialog/monolog, sedangkan detail hanya membahas satu bagian kecil atau contoh.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">Respons Pembicara Kedua</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Pembicara pertama sering membuka masalah atau topik, lalu pembicara kedua mempertegas inti pembicaraan (dan pada Part C, pembicara monolog menetapkan fokus utama).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">1. Hal yang Perlu Diperhatikan (Part B &amp; Part C)</h3>
+                <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-2.5">
+                    <li><b>Kalimat Pembuka Adalah Kunci:</b> Dalam percakapan panjang (<b>Part B</b>) maupun ceramah/pengumuman singkat (<b>Part C</b>), topik atau gagasan utama (<i>topic / main idea / what they are discussing / what the talk is mainly about</i>) sering diperkenalkan pada <i>30–50 detik pertama</i> (1–2 pertukaran dialog awal atau kalimat pembuka).</li>
+                    <li><b>Bedakan Topik dan Detail:</b> Topik bersifat umum dan mencakup keseluruhan dialog atau monolog (misalnya masalah parkir kampus, penyempitan <i>thesis statement</i>, atau pengenalan fenomena ilmiah), sedangkan detail hanya membahas satu bagian kecil.</li>
+                    <li><b>Perhatikan Respons Pembicara Kedua:</b> Pada percakapan panjang (Part B), sering kali pembicara pertama membuka masalah atau topik, lalu pembicara kedua mempertegas arah pembicaraan; pada monolog/kuliah (Part C), perhatikan kalimat pembuka pembicara yang memperkenalkan pokok bahasan.</li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Perbandingan Topik Utama vs. Detail Pendukung (Part B &amp; Part C)</h3>
+                <div class="overflow-x-auto"><table class="cmp">
+                    <tr><th>Aspek</th><th>Topik / Main Idea (Cakupan Luas)</th><th>Detail / Contoh (Bagian Spesifik)</th></tr>
+                    <tr>
+                        <td><span class="kw">Posisi dalam Audio</span></td>
+                        <td>Umumnya muncul pada bagian pembuka (1–2 pertukaran awal atau kalimat pembuka monolog).</td>
+                        <td>Muncul di tengah atau akhir untuk menjelaskan, membuktikan, atau memberi contoh.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="syn">Cakupan Isi</span></td>
+                        <td>Mencakup benang merah keseluruhan percakapan atau pembicaraan.</td>
+                        <td>Hanya menyentuh satu fakta, angka, contoh kasus, atau langkah kecil.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="trap">Risiko pada Soal Main Topic</span></td>
+                        <td>Menjadi jawaban tepat jika merangkum inti pembicaraan secara akurat.</td>
+                        <td>Menjadi distractor sempit (<i>too narrow</i>) jika hanya mengutip satu potongan kecil.</td>
+                    </tr>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JEBAKAN KHAS ==================== -->
+        <section id="content-pitfalls" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B &amp; Part C Distractor Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">2. Jebakan Khas pada Skill 9 (Part B &amp; Part C)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Soal topik dan gagasan utama sering mengecoh lewat opsi yang terlalu sempit, terlalu luas, atau teralihkan oleh selingan pembicaraan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+<div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 1</span><span class="text-[11px] font-semibold text-rose-600">Terlalu Sempit</span></div>
+<p class="text-xs text-slate-700 leading-relaxed">Opsi hanya mengambil satu detail dari percakapan.</p>
+<div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1"><p class="font-mono-code text-[11px] bad">✗ Memilih aturan parkir pengunjung sebagai topik utama.</p><p class="font-mono-code text-[11px] ok">✓ Pilih opsi yang mencakup seluruh percakapan.</p></div>
+<p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Uji apakah opsi mencakup pembuka sampai akhir.</p>
+<div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap1-audio" onclick="playExampleAudio('trap1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div><b>Man:</b> <i>My parking permit stopped working at the gate.</i><br><b>Woman:</b> <i>It expired last month, so you'll need to renew it online.</i><br><b>Man:</b> <i>Can I use the visitor lot today?</i><br></div><p class="mt-1.5"><b>Question 1. What is the conversation mainly about?</b></p><div class="cons"><div>(A) Using the visitor lot</div><div>(B) Renewing a student ID photo</div><div>(C) An expired parking permit</div><div>(D) Repairing the parking gate</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (C) An expired parking permit</span><br><span class="bad">✗ Jebakan: (A) Using the visitor lot</span></p><p class="text-slate-600">Visitor lot hanya solusi sementara di akhir.</p></div>
+</div>
+<div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+<div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 2</span><span class="text-[11px] font-semibold text-rose-600">Selingan Topik</span></div>
+<p class="text-xs text-slate-700 leading-relaxed">Sapaan atau obrolan sampingan muncul sebelum atau di tengah topik utama.</p>
+<div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1"><p class="font-mono-code text-[11px] bad">✗ Menganggap obrolan cuaca sebagai topik.</p><p class="font-mono-code text-[11px] ok">✓ Tangkap persoalan yang terus dibahas.</p></div>
+<p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Tunggu sampai pembicara menyebut keperluannya.</p>
+<div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap2-audio" onclick="playExampleAudio('trap2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div><b>Woman:</b> <i>Hi, Ben. Awful weather today, isn't it?</i><br><b>Man:</b> <i>Terrible. Listen, could I borrow your chemistry notes? I missed Monday's class.</i><br><b>Woman:</b> <i>Sure, I'll send you a copy tonight.</i><br></div><p class="mt-1.5"><b>Question 1. What are the speakers mainly discussing?</b></p><div class="cons"><div>(A) Missing a chemistry exam</div><div>(B) Borrowing class notes</div><div>(C) Choosing a new class</div><div>(D) The bad weather</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (B) Borrowing class notes</span><br><span class="bad">✗ Jebakan: (D) The bad weather</span></p><p class="text-slate-600">Cuaca hanya basa-basi pembuka.</p></div>
+</div>
+<div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+<div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 3</span><span class="text-[11px] font-semibold text-rose-600">Terlalu Luas</span></div>
+<p class="text-xs text-slate-700 leading-relaxed">Opsi benar bidangnya, tetapi jauh lebih umum daripada isi rekaman.</p>
+<div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1"><p class="font-mono-code text-[11px] bad">✗ Memilih <i>marine biology</i> untuk talk tentang satu fenomena.</p><p class="font-mono-code text-[11px] ok">✓ Pilih opsi yang cakupannya pas.</p></div>
+<p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Cocokkan opsi dengan istilah utama di pembuka.</p>
+<div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap3-audio" onclick="playExampleAudio('trap3')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div><b>Professor:</b> <i>Today we'll look at coral bleaching. When ocean water gets too warm, corals expel the algae that live inside them.</i><br></div><p class="mt-1.5"><b>Question 1. What is the talk mainly about?</b></p><div class="cons"><div>(A) The design of a new aquarium</div><div>(B) Life in the ocean</div><div>(C) Fishing rules in warm waters</div><div>(D) The cause of coral bleaching</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (D) The cause of coral bleaching</span><br><span class="bad">✗ Jebakan: (B) Life in the ocean</span></p><p class="text-slate-600"><i>Life in the ocean</i> melampaui isi talk.</p></div>
+</div>
+<div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+<div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Jebakan 4</span><span class="text-[11px] font-semibold text-rose-600">Kata yang Sama</span></div>
+<p class="text-xs text-slate-700 leading-relaxed">Opsi mengulang kata dari audio tetapi mengubah maksudnya.</p>
+<div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1"><p class="font-mono-code text-[11px] bad">✗ Mendengar <i>library</i> lalu memilih opsi tentang meminjam buku.</p><p class="font-mono-code text-[11px] ok">✓ Pahami maksud seluruh kalimat.</p></div>
+<p class="text-[11px] text-slate-600"><b>Antisipasi:</b> Jangan memilih hanya karena ada kata yang sama.</p>
+<div class="orig orig-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="orig-tag">Contoh Jebakan</span><button type="button" id="btn-trap4-audio" onclick="playExampleAudio('trap4')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div><b>Man:</b> <i>I'm thinking of applying for the part-time job at the library.</i><br><b>Woman:</b> <i>Good idea. The application is due this Friday.</i><br></div><p class="mt-1.5"><b>Question 1. What is the conversation mainly about?</b></p><div class="cons"><div>(A) Applying for a library job</div><div>(B) Returning an overdue book</div><div>(C) Borrowing a library book</div><div>(D) Studying for a Friday test</div></div><p class="mt-1.5"><span class="ok">✓ Jawaban: (A) Applying for a library job</span><br><span class="bad">✗ Jebakan: (C) Borrowing a library book</span></p><p class="text-slate-600"><i>Library</i> muncul, tetapi topiknya lowongan kerja.</p></div>
+</div>
+</div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH & ANALISIS ==================== -->
+        <section id="content-examples" class="tab-content hidden space-y-4">
+<div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+<span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B Long Conversations</span>
+<h2 class="text-xl font-bold text-slate-900">3. Contoh &amp; Analisis (Long Conversation)</h2><p class="text-slate-600 text-xs md:text-sm">Urutan contoh: <b>(1) Opsi Jawaban (Pra-Audio)</b> → <b>(2) Audio &amp; Transkrip</b> → <b>(3) Analisa</b>.</p>
+<div class="box space-y-3">
+<div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold">Questions for number 1 to 2</span>
+<button type="button" id="btn-ex1-audio" onclick="playExampleAudio('ex1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div class="orig orig-1"><span class="orig-tag">1. Opsi Jawaban (Pra-Audio)</span><div class="cons grid grid-cols-1 sm:grid-cols-2 gap-3"><div><b>1.</b><div>(A) How to format citations in a research paper</div>
+                                <div>(B) Narrowing down a thesis statement for a paper</div>
+                                <div>(C) Finding books in the university library</div>
+                                <div>(D) Professor Bennett’s grading policy on attendance</div></div><div><b>2.</b><div>(A) An entire decade of economic history</div>
+                                <div>(B) Urban transit</div>
+                                <div>(C) Grading rubrics for ten-page papers</div>
+                                <div>(D) Library borrowing rules</div></div></div></div>
+<div class="orig orig-2"><span class="orig-tag">2. Audio &amp; Transkrip</span><div><b>Woman:</b> <i>Hi, Sam. You look stressed. What’s going on?</i><br>
+                            <b>Man:</b> <i>I just got my draft back from Professor Bennett, and she said my thesis statement is way too broad for a ten-page paper.</i><br>
+                            <b>Woman:</b> <i>That happened to me last month. She suggested picking one specific case study instead of trying to cover an entire decade.</i><br>
+                            <b>Man:</b> <i>Right. She also recommended narrowing my scope to urban transit before I pull more library sources or worry about formatting citations.</i><br>
+                            <b>Woman:</b> <i>Good plan. Once your thesis is focused, the outline will come together much faster.</i><br>
+                            <b>Narrator:</b> <i>Question 1. What is the main topic of the conversation?</i><br>
+                            <b>Narrator:</b> <i>Question 2. What specific focus does the man plan to narrow his scope to?</i></div></div>
+<div class="orig orig-4 space-y-2"><span class="orig-tag">3. Analisa</span><p class="text-xs text-slate-700 leading-relaxed"><b>1. What is the main topic of the conversation?</b><br><span class="ok">(B) Narrowing down a thesis statement for a paper.</span> Pada awal dialog, Sam menyebut <span class="kw">thesis statement is way too broad for a ten-page paper</span> dan pembicara kedua mempertegas penyempitan fokus makalah. Opsi <i>library sources</i> dan <i>citations</i> hanya rincian kecil.</p><p class="text-xs text-slate-700 leading-relaxed"><b>2. What specific focus does the man plan to narrow his scope to?</b><br><span class="ok">(B) Urban transit.</span> Pada bagian tengah dialog, Sam mengatakan <i>narrowing my scope to urban transit</i>.</p></div>
+</div>
+<div class="box space-y-3">
+<div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold">Questions for number 3 to 4</span>
+<button type="button" id="btn-ex2-audio" onclick="playExampleAudio('ex2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 text-white cursor-pointer"><span>Play Audio</span></button></div>
+<div class="orig orig-1"><span class="orig-tag">1. Opsi Jawaban (Pra-Audio)</span><div class="cons grid grid-cols-1 sm:grid-cols-2 gap-3"><div><b>3.</b><div>(A) Printing handouts at the copy center</div>
+                                <div>(B) Rescheduling their group project presentation</div>
+                                <div>(C) Applying for a research grant extension</div>
+                                <div>(D) Changing their assigned lab partner</div></div><div><b>4.</b><div>(A) Their slides are not finished yet</div>
+                                <div>(B) Two team members have a field trip conflict on Tuesday morning</div>
+                                <div>(C) The classroom is closed on Tuesday</div>
+                                <div>(D) They have not printed the handouts</div></div></div></div>
+<div class="orig orig-2"><span class="orig-tag">2. Audio &amp; Transkrip</span><div><b>Man:</b> <i>Hey, Claire. I wanted to talk about moving our group presentation from Tuesday to Thursday.</i><br>
+                            <b>Woman:</b> <i>Oh, why Thursday? Did something come up with our slides?</i><br>
+                            <b>Man:</b> <i>The slides are ready, but two of our team members have a field trip conflict on Tuesday morning.</i><br>
+                            <b>Woman:</b> <i>That makes sense. Let’s email the professor today to ask if Thursday works, and I’ll still print the handouts once the slot is confirmed.</i><br>
+                            <b>Narrator:</b> <i>Question 3. What are the speakers mainly talking about?</i><br>
+                            <b>Narrator:</b> <i>Question 4. Why do they want to move the presentation from Tuesday?</i></div></div>
+<div class="orig orig-4 space-y-2"><span class="orig-tag">3. Analisa</span><p class="text-xs text-slate-700 leading-relaxed"><b>3. What are the speakers mainly talking about?</b><br><span class="ok">(B) Rescheduling their group project presentation.</span> Pada kalimat pembuka, pembicara laki-laki langsung menetapkan topik utama: <span class="kw">moving our group presentation from Tuesday to Thursday</span>. Mencetak <i>handouts</i> hanya persiapan di akhir.</p><p class="text-xs text-slate-700 leading-relaxed"><b>4. Why do they want to move the presentation from Tuesday?</b><br><span class="ok">(B) Two team members have a field trip conflict on Tuesday morning.</span> Penjelasan lanjutan menyebut <i>two of our team members have a field trip conflict on Tuesday morning</i>.</p></div>
+</div>
+</div>
+</section>
+
+        <!-- ==================== TAB 4: LATIHAN ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Part B &amp; Part C Practice</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Latihan Skill 9: Topic &amp; Main Idea (Part B &amp; Part C)</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="stopAudio()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⏹ Stop Audio</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↺ Ulangi</button>
+                        <div class="bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800">
+                            <span>Score: </span><span id="quiz-score" class="text-amber-300 font-bold text-sm">0 / 15</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tts-status" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs"></div>
+                <div id="result-summary" class="hidden rounded-xl p-3.5 border text-xs"></div>
+                <div id="quiz-container" class="space-y-4"></div>
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span id="answered-progress" class="text-xs text-slate-600 font-medium">Terjawab: 0 / 15</span>
+                    <button id="submit-quiz-btn" onclick="submitQuiz()" class="bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition">
+                        Submit Jawaban
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Listening Part B &amp; Part C • Skill 9: Identifying Topic &amp; Main Idea in Opening Lines</div>
+    </footer>
+
+    <script>
+        const TAB_CONFIG = {
+            overview: {
+                label: "Hal yang Perlu Diperhatikan",
+                activeClass: "tab-btn tab-active-overview is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            pitfalls: {
+                label: "Jebakan Khas",
+                activeClass: "tab-btn tab-active-pitfalls is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            examples: {
+                label: "Contoh & Analisis",
+                activeClass: "tab-btn tab-active-examples is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            },
+            practice: {
+                label: "Latihan",
+                activeClass: "tab-btn tab-active-practice is-active px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer"
+            }
+        };
+
+        const TAB_OFF = "tab-btn tab-inactive px-3 py-[5px] rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer";
+
+        function switchTab(tabId) {
+            stopAudio();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = TAB_OFF;
+                btn.classList.remove('is-active');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn && TAB_CONFIG[tabId]) {
+                activeTabBtn.className = TAB_CONFIG[tabId].activeClass;
+                const badge = document.getElementById('header-active-label');
+                if (badge) badge.textContent = TAB_CONFIG[tabId].label;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const hdr = document.getElementById('main-header');
+            if (!hdr) return;
+            if (window.scrollY > 12) hdr.classList.add('is-scrolled');
+            else hdr.classList.remove('is-scrolled');
+        }, { passive: true });
+
+        /* ==================== TEXT-TO-SPEECH (TTS) ENGINE ==================== */
+        let playingQuestionId = null;
+        let gapTimer = null;
+        let playingExampleKey = null;
+        let playingGroupKey = null;
+
+        const EXAMPLE_AUDIO_SEGMENTS = {
+            ex1: [
+{ text: "Questions for number 1 to 2.", role: "narrator" },
+                { text: "Hi, Sam. You look stressed. What's going on?", role: "woman" },
+                { text: "I just got my draft back from Professor Bennett, and she said my thesis statement is way too broad for a ten-page paper.", role: "man" },
+                { text: "That happened to me last month. She suggested picking one specific case study instead of trying to cover an entire decade.", role: "woman" },
+                { text: "Right. She also recommended narrowing my scope to urban transit before I pull more library sources or worry about formatting citations.", role: "man" },
+                { text: "Good plan. Once your thesis is focused, the outline will come together much faster.", role: "woman" },
+                { text: "Question 1. What is the main topic of the conversation?", role: "narrator" },
+                { text: "Question 2. What specific focus does the man plan to narrow his scope to?", role: "narrator" }
+            ],
+            ex2: [
+{ text: "Questions for number 3 to 4.", role: "narrator" },
+                { text: "Hey, Claire. I wanted to talk about moving our group presentation from Tuesday to Thursday.", role: "man" },
+                { text: "Oh, why Thursday? Did something come up with our slides?", role: "woman" },
+                { text: "The slides are ready, but two of our team members have a field trip conflict on Tuesday morning.", role: "man" },
+                { text: "That makes sense. Let's email the professor today to ask if Thursday works, and I'll still print the handouts once the slot is confirmed.", role: "woman" },
+                { text: "Question 3. What are the speakers mainly talking about?", role: "narrator" },
+                { text: "Question 4. Why do they want to move the presentation from Tuesday?", role: "narrator" }
+            ]
+        };
+
+        Object.assign(EXAMPLE_AUDIO_SEGMENTS, {"trap1": [{"role": "man", "text": "My parking permit stopped working at the gate."}, {"role": "woman", "text": "It expired last month, so you'll need to renew it online."}, {"role": "man", "text": "Can I use the visitor lot today?"}, {"role": "narrator", "text": "Question 1. What is the conversation mainly about?"}], "trap2": [{"role": "woman", "text": "Hi, Ben. Awful weather today, isn't it?"}, {"role": "man", "text": "Terrible. Listen, could I borrow your chemistry notes? I missed Monday's class."}, {"role": "woman", "text": "Sure, I'll send you a copy tonight."}, {"role": "narrator", "text": "Question 1. What are the speakers mainly discussing?"}], "trap3": [{"role": "woman", "text": "Today we'll look at coral bleaching. When ocean water gets too warm, corals expel the algae that live inside them."}, {"role": "narrator", "text": "Question 1. What is the talk mainly about?"}], "trap4": [{"role": "man", "text": "I'm thinking of applying for the part-time job at the library."}, {"role": "woman", "text": "Good idea. The application is due this Friday."}, {"role": "narrator", "text": "Question 1. What is the conversation mainly about?"}]});
+
+        function showTtsNotice(msg) {
+            const ids = ['tts-status', 'ex-tts-notice'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = msg;
+                    el.classList.remove('hidden');
+                }
+            });
+        }
+
+        function hideTtsNotice() {
+            const ids = ['tts-status', 'ex-tts-notice'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            }
+            playingQuestionId = null;
+            playingExampleKey = null;
+            playingGroupKey = null;
+            updateAudioButtons();
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+        }
+
+        let voiceCast = {};
+
+        function pickEnglishVoice(voices, role) {
+            const quality = v => /natural|neural|premium|enhanced/i.test(v.name) ? 2 : /google/i.test(v.name) ? 1 : 0;
+            const en = voices.filter(v => /^en/i.test(v.lang)).sort((a, b) => quality(b) - quality(a));
+            if (!en.length) return null;
+            const prefs = {
+                woman: ['Ava', 'Emma', 'Jenny', 'Aria', 'Google UK English Female', 'Samantha', 'Karen', 'Zira'],
+                man: ['Andrew', 'Brian', 'Guy', 'Ryan', 'Google UK English Male', 'Evan', 'Daniel', 'Alex', 'David', 'Mark'],
+                narrator: ['Sonia', 'Libby', 'Michelle', 'Natasha', 'Google US English', 'Serena', 'Kate', 'Moira', 'Victoria', 'Tessa']
+            };
+            const cast = {};
+            for (const r of ['woman', 'man', 'narrator']) {
+                const used = Object.values(cast);
+                const match = list => list.find(v => !used.includes(v) && prefs[r].some(n => new RegExp('\\b' + n + '\\b', 'i').test(v.name)));
+                // suara neural dulu, baru suara biasa
+                cast[r] = match(en.filter(v => quality(v) === 2)) || match(en) || en.find(v => !used.includes(v)) || en[0];
+            }
+            voiceCast = cast;
+            return cast[role] || cast.narrator;
+        }
+
+        function applyRoleProsody(utter, role) {
+            // Pitch asli paling natural; diubah hanya jika satu suara terpaksa dipakai dua peran
+            const shared = Object.keys(voiceCast).some(r => r !== role && voiceCast[r] === utter.voice);
+            utter.pitch = !utter.voice || shared ? { woman: 1.15, man: 0.85 }[role] || 1 : 1;
+            utter.rate = role === 'narrator' ? 0.95 : 0.98;
+        }
+
+function updateExampleAudioButtons() {
+            Object.keys(EXAMPLE_AUDIO_SEGMENTS).forEach(key => {
+                const btn = document.getElementById(`btn-${key}-audio`);
+                if (!btn) return;
+                const isPlaying = playingExampleKey === key;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                btn.className = isPlaying
+                    ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition"
+                    : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+            });
+        }
+
+        function playExampleAudio(key) {
+            const segments = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segments) return;
+
+            if (playingExampleKey === key) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingQuestionId = null;
+            playingGroupKey = null;
+            playingExampleKey = key;
+            updateAudioButtons();
+            updateGroupAudioButtons();
+            updateExampleAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            let idx = 0;
+
+            const speakNext = () => {
+                if (playingExampleKey !== key) return;
+                if (idx >= segments.length) {
+                    playingExampleKey = null;
+                    updateExampleAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+                applyRoleProsody(utter, seg.role);
+
+                utter.onend = () => {
+                    const isQ = seg.text.startsWith('Question ');
+                    gapTimer = setTimeout(speakNext, isQ && idx < segments.length ? 5000 : 0);
+                };
+                utter.onerror = () => {
+                    playingExampleKey = null;
+                    updateExampleAudioButtons();
+                };
+
+                window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        function updateGroupAudioButtons() {
+            document.querySelectorAll('[data-group-audio-btn]').forEach(btn => {
+                const gKey = btn.getAttribute('data-group-audio-btn');
+                const isPlaying = playingGroupKey === gKey;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`;
+                btn.className = isPlaying
+                    ? "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition"
+                    : "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition";
+            });
+        }
+
+        function playGroupAudio(groupKey) {
+            const grp = AUDIO_GROUPS[groupKey];
+            if (!grp) return;
+
+            if (playingGroupKey === groupKey) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingQuestionId = null;
+            playingExampleKey = null;
+            playingGroupKey = groupKey;
+            updateAudioButtons();
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const segments = grp.segments;
+            let idx = 0;
+
+            const speakNext = () => {
+                if (playingGroupKey !== groupKey) return;
+                if (idx >= segments.length) {
+                    playingGroupKey = null;
+                    updateGroupAudioButtons();
+                    return;
+                }
+
+                const seg = segments[idx++];
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = 'en-US';
+                const voice = pickEnglishVoice(voices, seg.role);
+                if (voice) utter.voice = voice;
+                applyRoleProsody(utter, seg.role);
+
+                utter.onend = () => {
+                    const isQ = seg.text.startsWith('Question ');
+                    gapTimer = setTimeout(speakNext, isQ && idx < segments.length ? 5000 : 0);
+                };
+                utter.onerror = () => {
+                    playingGroupKey = null;
+                    updateGroupAudioButtons();
+                };
+
+                window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+            };
+
+            speakNext();
+        }
+
+        function updateAudioButtons() {
+            document.querySelectorAll('[data-audio-btn]').forEach(btn => {
+                const qId = Number(btn.getAttribute('data-audio-btn'));
+                const isPlaying = playingQuestionId === qId;
+                btn.innerHTML = isPlaying
+                    ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                    : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Audio</span>`;
+                if (isPlaying) {
+                    btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-red-950 border border-amber-500 shadow-xs cursor-pointer transition";
+                } else {
+                    btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-900 shadow-xs cursor-pointer transition";
+                }
+            });
+        }
+
+        function playQuestionAudio(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            if (!q || !q.narratorQuestion) return;
+
+            if (playingQuestionId === qId) {
+                stopAudio();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+
+            hideTtsNotice();
+            clearTimeout(gapTimer);
+            window.speechSynthesis.cancel();
+            playingExampleKey = null;
+            playingGroupKey = null;
+            playingQuestionId = qId;
+            updateExampleAudioButtons();
+            updateGroupAudioButtons();
+            updateAudioButtons();
+
+            const voices = window.speechSynthesis.getVoices();
+            const utter = new SpeechSynthesisUtterance(q.narratorQuestion);
+            utter.lang = 'en-US';
+            const voice = pickEnglishVoice(voices, 'narrator');
+            if (voice) utter.voice = voice;
+            applyRoleProsody(utter, 'narrator');
+
+            utter.onend = () => {
+                playingQuestionId = null;
+                updateAudioButtons();
+            };
+            utter.onerror = () => {
+                playingQuestionId = null;
+                updateAudioButtons();
+            };
+
+            window.currentUtterance = utter;
+            window.speechSynthesis.speak(utter);
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        const SECTIONS = {
+            "Part B & Part C Listening (Audio)": { label: "Bagian 1", hint: "1 conversation/talk utama = 3–4 soal; 1 soal tepat di bawah audio utama dengan pertanyaan narrator" },
+            "Strategi Topik Pembuka & Jebakan": { label: "Bagian 2", hint: "Evaluasi konsep Skill 9, pembedaan topik vs. detail, dan penghindaran jebakan" }
+        };
+
+        // Latihan 1 (3 soal: Expired Student Parking Permit)
+        const LAT1_HTML =
+            "<b>Man:</b> <i>Excuse me, could you tell me why my student ID card isn't working at the parking gate?</i><br>" +
+            "<b>Woman:</b> <i>Let me check your account. Oh, it looks like your parking permit expired at the end of last month.</i><br>" +
+            "<b>Man:</b> <i>Really? I thought it was valid for the whole academic year.</i><br>" +
+            "<b>Woman:</b> <i>Student parking permits are issued by semester, not by year. You’ll need to renew it online and pay the semester fee before the gate reader will accept your card again.</i><br>" +
+            "<b>Man:</b> <i>Got it. Can I still park in the visitor lot today while I take care of it?</i><br>" +
+            "<b>Woman:</b> <i>Yes, just pull a ticket at the visitor entrance and pay when you leave.</i>";
+
+        const LAT1_SEGMENTS = [
+            { text: "Excuse me, could you tell me why my student ID card isn't working at the parking gate?", role: "man" },
+            { text: "Let me check your account. Oh, it looks like your parking permit expired at the end of last month.", role: "woman" },
+            { text: "Really? I thought it was valid for the whole academic year.", role: "man" },
+            { text: "Student parking permits are issued by semester, not by year. You'll need to renew it online and pay the semester fee before the gate reader will accept your card again.", role: "woman" },
+            { text: "Got it. Can I still park in the visitor lot today while I take care of it?", role: "man" },
+            { text: "Yes, just pull a ticket at the visitor entrance and pay when you leave.", role: "woman" }
+        ];
+
+        // Set 2 (3 soal: Biology Lab Report Tasks)
+        const SET2_HTML =
+            "<b>Woman:</b> <i>Hi, Liam. I’m glad we caught up after class—we still need to divide up the tasks for our biology lab report before Friday.</i><br>" +
+            "<b>Man:</b> <i>Agreed. I can draft the methods and data table tonight if you want to handle the discussion section and graphs.</i><br>" +
+            "<b>Woman:</b> <i>That works for me. Let’s also set aside twenty minutes tomorrow to review the whole draft together.</i>";
+
+        const SET2_SEGMENTS = [
+            { text: "Hi, Liam. I'm glad we caught up after class—we still need to divide up the tasks for our biology lab report before Friday.", role: "woman" },
+            { text: "Agreed. I can draft the methods and data table tonight if you want to handle the discussion section and graphs.", role: "man" },
+            { text: "That works for me. Let's also set aside twenty minutes tomorrow to review the whole draft together.", role: "woman" }
+        ];
+
+        // Set 3 (3 soal: Bioluminescence in Marine Organisms)
+        const SET3_HTML =
+            "<b>Narrator:</b> <i>Listen to part of a talk in a marine biology lecture.</i><br>" +
+            "<b>Professor:</b> <i>Today’s talk focuses on bioluminescence—the ability of certain marine organisms to produce their own light through chemical reactions. In the deep ocean where sunlight cannot reach, organisms use this light to attract prey, camouflage themselves, or communicate.</i>";
+
+        const SET3_SEGMENTS = [
+            { text: "Listen to part of a talk in a marine biology lecture.", role: "narrator" },
+            { text: "Today's talk focuses on bioluminescence—the ability of certain marine organisms to produce their own light through chemical reactions. In the deep ocean where sunlight cannot reach, organisms use this light to attract prey, camouflage themselves, or communicate.", role: "woman" }
+        ];
+
+        const AUDIO_GROUPS = {
+            grp1: {
+                title: "Conversation 1 (Soal 1–3)",
+                desc: "Satu percakapan panjang antara mahasiswa dan petugas kampus mengenai kartu mahasiswa & izin parkir (3 soal).",
+                scriptHTML: LAT1_HTML,
+                segments: LAT1_SEGMENTS
+            },
+            grp2: {
+                title: "Conversation 2 (Soal 4–6)",
+                desc: "Satu percakapan panjang antara dua rekan satu kelompok mengenai pembagian tugas laporan praktikum biologi (3 soal).",
+                scriptHTML: SET2_HTML,
+                segments: SET2_SEGMENTS
+            },
+            grp3: {
+                title: "Talk 3 (Soal 7–9)",
+                desc: "Satu monolog kuliah singkat mengenai bioluminesens pada organisme laut dalam (3 soal).",
+                scriptHTML: SET3_HTML,
+                segments: SET3_SEGMENTS
+            }
+        };
+
+        function listeningGroupQ(groupKey, openingFocus, narratorQuestion, correct, wrong, explanation) {
+            return {
+                type: "Part B & Part C Listening (Audio)",
+                groupKey,
+                openingFocus,
+                narratorQuestion,
+                question: narratorQuestion,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        function conceptQ(type, questionText, correct, wrong, explanation) {
+            return {
+                type,
+                groupKey: null,
+                openingFocus: null,
+                narratorQuestion: null,
+                question: questionText,
+                options: [
+                    { text: correct, isCorrect: true },
+                    ...wrong.map(w => ({ text: w, isCorrect: false }))
+                ],
+                explanation
+            };
+        }
+
+        const rawQuestions = [
+            // ===== CONVERSATION 1 (SOAL 1–3) =====
+            listeningGroupQ(
+                "grp1",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What are the speakers mainly discussing?",
+                "An expired student parking permit and how to renew it",
+                ["How to apply for a campus ID card for the first time", "Paying a ticket at the visitor entrance only", "Changing the operating hours of the parking gate"],
+                "Pembicaraan dibuka dengan masalah kartu akses di gerbang parkir lalu dipertegas oleh respons pembicara kedua bahwa <i>parking permit expired</i> dan perlu diperpanjang."
+            ),
+            listeningGroupQ(
+                "grp1",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "Why did the man’s ID card not work at the parking gate?",
+                "His parking permit had expired at the end of last month",
+                ["He left his student ID card at home", "The parking gate reader was broken", "He registered for the wrong academic year"],
+                "Pembicara kedua menjelaskan bahwa izin parkir mahasiswa kedaluwarsa pada akhir bulan lalu (<i>expired at the end of last month</i>)."
+            ),
+            listeningGroupQ(
+                "grp1",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What does the woman advise the man to do today if he parks in the visitor lot?",
+                "Take a ticket at the visitor entrance and pay when leaving",
+                ["Use his expired ID card at the visitor gate", "Wait until next semester to park on campus", "Submit a written request to the parking office"],
+                "Pembicara perempuan menyarankan: <i>just pull a ticket at the visitor entrance and pay when you leave</i>."
+            ),
+
+            // ===== CONVERSATION 2 (SOAL 4–6) =====
+            listeningGroupQ(
+                "grp2",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What is the main topic of the conversation?",
+                "Dividing up tasks for a biology lab report",
+                ["Scheduling a makeup biology exam", "Buying new microscopes for the lab", "Writing a history research paper"],
+                "Sejak kalimat pembuka, pembicara perempuan menyatakan mereka perlu <i>divide up the tasks for our biology lab report</i>."
+            ),
+            listeningGroupQ(
+                "grp2",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What part of the report does the man offer to draft tonight?",
+                "The methods and data table",
+                ["The discussion section and graphs", "The title page and bibliography", "The lab safety summary"],
+                "Pembicara laki-laki mengatakan: <i>I can draft the methods and data table tonight</i>."
+            ),
+            listeningGroupQ(
+                "grp2",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What do the speakers agree to do tomorrow?",
+                "Spend twenty minutes reviewing the full draft together",
+                ["Submit the final report to the instructor", "Repeat the biology experiment in the lab", "Meet with the lab teaching assistant"],
+                "Di akhir dialog, mereka sepakat meluangkan dua puluh menit besok untuk meninjau draf secara bersama-sama."
+            ),
+
+            // ===== TALK 3 (SOAL 7–9) =====
+            listeningGroupQ(
+                "grp3",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "What is the main topic of the talk?",
+                "Bioluminescence and how marine organisms produce light",
+                ["Deep-sea diving equipment and safety rules", "Coral reef bleaching caused by warmer oceans", "Migration patterns of whales in the Pacific"],
+                "Pembicara membuka bahasan dengan menyatakan fokus utama pada <i>bioluminescence</i>—kemampuan organisme laut menghasilkan cahaya melalui reaksi kimia—sebelum merinci contoh fungsinya."
+            ),
+            listeningGroupQ(
+                "grp3",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "According to the speaker, how do deep-ocean organisms use bioluminescence?",
+                "To attract prey, camouflage themselves, or communicate",
+                ["To generate heat for deep-water currents", "To navigate using Earth's magnetic field", "To break down ocean floor minerals"],
+                "Pembicara menyebut tiga fungsi: menarik mangsa (<i>attract prey</i>), menyamar (<i>camouflage themselves</i>), atau berkomunikasi (<i>communicate</i>)."
+            ),
+            listeningGroupQ(
+                "grp3",
+                "Simak kalimat pembuka, lalu ikuti detail sesuai urutan.",
+                "Why is bioluminescence especially relevant in the deep ocean mentioned in the talk?",
+                "Sunlight cannot reach the deep ocean",
+                ["Water temperature there stays above boiling", "There are no predators in deep waters", "Chemical reactions only occur in shallow tide pools"],
+                "Pembicara menyebutkan bahwa di laut dalam <i>sunlight cannot reach</i> sehingga produksi cahaya sangat penting."
+            ),
+
+            // ===== BAGIAN 2: STRATEGI TOPIK PEMBUKA & JEBAKAN (6 SOAL - TANPA AUDIO) =====
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Skill 9 dapat diterapkan pada bagian mana saja dalam TOEFL Listening?",
+                "<b>Part B (Long Conversations) dan Part C (Short Talks)</b>",
+                ["Hanya pada Part A (Short Conversations) saja", "Hanya pada bagian Reading Comprehension", "Tidak berlaku pada percakapan panjang maupun monolog/kuliah"],
+                "Skill 9 berfokus pada identifikasi topik dan gagasan utama sejak kalimat pembuka pada <b>Part B (Long Conversations)</b> dan <b>Part C (Short Talks)</b>."
+            ),
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Mengapa 1–2 pertukaran dialog awal atau kalimat pembuka sangat penting pada Skill 9?",
+                "Karena topik atau gagasan utama (<i>topic / main idea</i>) sering diperkenalkan pada bagian pembuka sebelum detail dibahas",
+                ["Karena semua jawaban detail selalu berada di kalimat pertama", "Karena bagian setelah kalimat pembuka tidak pernah memuat pertanyaan", "Karena pertanyaan topik selalu menanyakan nama pembicara"],
+                "Bagian pembuka sering memunculkan arah dan topik utama pembicaraan, sehingga menyimak sejak awal membantu menangkap gambaran besar."
+            ),
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Apa perbedaan mendasar antara <b>topik/gagasan utama</b> dan <b>detail</b> dalam percakapan panjang atau monolog?",
+                "Topik/gagasan utama mencakup keseluruhan pembicaraan secara umum, sedangkan detail hanya membahas satu bagian kecil atau contoh",
+                ["Detail selalu lebih umum daripada topik utama", "Topik utama selalu berupa angka atau tanggal spesifik", "Tidak ada perbedaan antara topik utama dan satu contoh kecil"],
+                "Topik bersifat menyeluruh untuk alur pembicaraan, sedangkan detail hanya menjelaskan satu aspek atau contoh tertentu."
+            ),
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Apa yang dimaksud jebakan <b>Over-Generalization vs. Too Narrow</b> pada soal topik/gagasan utama?",
+                "Opsi terlalu sempit (hanya mengambil satu detail/contoh kecil) atau terlalu luas/tidak disebut dalam audio",
+                ["Opsi terlalu pendek sehingga terdiri atas satu kata saja", "Opsi menggunakan sinonim yang tepat dari gagasan utama", "Opsi memuat kesimpulan yang sejalan dengan pembuka dialog"],
+                "Distractor sering kali terlalu sempit (hanya satu rincian kecil) atau terlalu luas/melampaui fakta dalam rekaman."
+            ),
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Bagaimana cara menghindari jebakan <b>perubahan topik sampingan</b> (selingan atau contoh singkat) dalam dialog?",
+                "Membedakan selingan singkat atau basa-basi dari inti persoalan/topik utama yang memicu dan mengarahkan pembicaraan",
+                ["Memilih opsi berdasarkan candaan atau selingan paling lucu", "Mengabaikan bagian pembuka dan memilih opsi yang paling panjang", "Menebak tanpa memperhatikan konteks dialog"],
+                "Selingan singkat atau contoh sampingan bukan inti pembicaraan; fokuslah pada topik utama yang dibahas secara substansial."
+            ),
+            conceptQ(
+                "Strategi Topik Pembuka & Jebakan",
+                "Pada percakapan panjang (<b>Part B</b>), mengapa kita perlu memperhatikan <b>respons pembicara kedua</b> di awal dialog?",
+                "Karena pembicara pertama sering membuka masalah atau sapaan umum, lalu pembicara kedua mempertegas inti persoalan yang dibahas",
+                ["Karena pembicara kedua selalu membacakan kunci jawaban secara langsung", "Karena pembicara pertama tidak pernah menyampaikan informasi apa pun", "Karena respons pembicara kedua selalu mengakhiri percakapan"],
+                "Kombinasi pembuka pembicara pertama dan respons pembicara kedua pada awal dialog sering memperjelas topik utama."
+            )
+        ];
+
+        // Audio utama: nomor soal dibacakan di awal, pertanyaan narrator di akhir
+        Object.keys(AUDIO_GROUPS).forEach((key, i) => {
+            const qs = rawQuestions.map((q, n) => ({ q, n: n + 1 })).filter(x => x.q.groupKey === key);
+            AUDIO_GROUPS[key].segments.unshift({ role: "narrator", text: `Questions for number ${i * 3 + 1} to ${i * 3 + 3}.` });
+            qs.forEach(x => AUDIO_GROUPS[key].segments.push({ role: "narrator", text: `Question ${x.n}. ${x.q.narratorQuestion}` }));
+        });
+
+        const quizQuestions = rawQuestions.map((q, i) => ({
+            ...q,
+            id: i + 1,
+            question: `${i + 1}. ${q.question}`
+        }));
+
+        let userAnswers = {};
+        let isSubmitted = false;
+        let score = 0;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuiz() {
+            quizQuestions.forEach(q => shuffle(q.options));
+        }
+
+        function updateProgressUI() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const prog = document.getElementById('answered-progress');
+            if (prog) {
+                prog.textContent = isSubmitted
+                    ? `Selesai dinilai: Benar ${score} dari ${quizQuestions.length} soal`
+                    : `Terjawab: ${answeredCount} / ${quizQuestions.length}`;
+            }
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            quizContainer.innerHTML = '';
+            let lastType = null;
+            let lastGroup = null;
+
+            quizQuestions.forEach((q, index) => {
+                if (q.type !== lastType) {
+                    lastType = q.type;
+                    const total = quizQuestions.filter(x => x.type === q.type).length;
+                    const meta = SECTIONS[q.type];
+                    const head = document.createElement('div');
+                    head.className = "flex flex-wrap items-center gap-2 pt-2 pb-2 border-b border-slate-200";
+                    head.innerHTML = `
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">${meta.label}</span>
+                        <h3 class="text-sm font-bold text-slate-900">${q.type}</h3>
+                        <span class="text-xs text-slate-500">${meta.hint} (${total} soal)</span>`;
+                    quizContainer.appendChild(head);
+                }
+
+                // Tampilkan 1 audio utama ("Play Audio") di atas soal pertama tiap conversation/talk
+                if (q.groupKey && q.groupKey !== lastGroup) {
+                    lastGroup = q.groupKey;
+                    const grp = AUDIO_GROUPS[q.groupKey];
+                    const isGrpPlaying = playingGroupKey === q.groupKey;
+                    const groupAudioBox = document.createElement('div');
+                    groupAudioBox.className = "bg-red-50/70 border border-red-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                    groupAudioBox.innerHTML = `
+                        <div class="space-y-0.5">
+                            <div class="text-xs font-extrabold text-red-950">${grp.title} • Audio Utama</div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">${grp.desc}</p>
+                        </div>
+                        <button type="button" data-group-audio-btn="${q.groupKey}" onclick="playGroupAudio('${q.groupKey}')"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold shrink-0 ${isGrpPlaying ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border border-red-950'} shadow-xs cursor-pointer transition">
+                            ${isGrpPlaying
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop Audio</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play Audio</span>`}
+                        </button>`;
+                    quizContainer.appendChild(groupAudioBox);
+                }
+
+                const selectedIdx = userAnswers[q.id];
+                const isSelectedAny = selectedIdx !== undefined;
+                const isCorrectAnswer = isSubmitted && isSelectedAny && q.options[selectedIdx].isCorrect;
+
+                const qCard = document.createElement('div');
+                let cardBorder = "border-slate-200 bg-slate-50";
+                if (isSubmitted) {
+                    cardBorder = isCorrectAnswer
+                        ? "border-emerald-300 bg-emerald-50/40"
+                        : "border-rose-300 bg-rose-50/40";
+                }
+                qCard.className = `border rounded-xl p-4 space-y-3 ${cardBorder}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-red-400 text-slate-800";
+                    let letterStyle = "bg-slate-100 text-slate-600";
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = "bg-amber-50 border-amber-500 text-slate-900 font-semibold ring-1 ring-amber-400";
+                            letterStyle = "bg-amber-400 text-red-950";
+                        }
+                    } else {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            letterStyle = "bg-emerald-500 text-white";
+                        } else if (isSelected && !opt.isCorrect) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                            letterStyle = "bg-rose-500 text-white";
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 text-xs font-mono-code ${letterStyle}">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    const grpObj = q.groupKey ? AUDIO_GROUPS[q.groupKey] : null;
+                    const scriptBlock = grpObj
+                        ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                                <span class="font-bold text-slate-900 block mb-1">Transcript (${grpObj.title}):</span>
+                                ${grpObj.scriptHTML}<br>
+                                <b>Narrator:</b> <i>${q.narratorQuestion}</i>
+                           </div>`
+                        : '';
+                    explanationHTML = `
+                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 text-xs space-y-2.5">
+                            ${scriptBlock}
+                            <div class="space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Pembahasan:</span>
+                                <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>`;
+                }
+
+                const hasNarratorQ = Boolean(q.narratorQuestion);
+                const isPlayingQ = playingQuestionId === q.id;
+
+                let statusBadge = '';
+                if (isSubmitted) {
+                    statusBadge = isCorrectAnswer
+                        ? `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">✓ Benar</span>`
+                        : `<span class="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">${isSelectedAny ? '✗ Salah' : '✗ Belum Dijawab'}</span>`;
+                }
+
+                const narratorPromptBox = hasNarratorQ ? `
+                    <div class="flex items-center justify-between gap-2.5">
+                        <div class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">
+                            <span>${q.question}</span>
+                        </div>
+                        <button type="button" data-audio-btn="${q.id}" onclick="playQuestionAudio(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${isPlayingQ ? 'bg-amber-400 text-red-950 border border-amber-500' : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-900'} shadow-xs cursor-pointer transition">
+                            ${isPlayingQ
+                                ? `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg><span>Stop</span>`
+                                : `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Audio</span>`}
+                        </button>
+                    </div>` : `<p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>`;
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-red-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    ${q.openingFocus ? `<p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5"><span class="font-bold">🎯 Fokus:</span> ${q.openingFocus}</p>` : ''}
+                    ${narratorPromptBox}
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+
+            updateProgressUI();
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            stopAudio();
+            isSubmitted = true;
+            score = 0;
+            const wrongNumbers = [];
+
+            quizQuestions.forEach((q, idx) => {
+                const selectedIdx = userAnswers[q.id];
+                if (selectedIdx !== undefined && q.options[selectedIdx].isCorrect) {
+                    score++;
+                } else {
+                    wrongNumbers.push(idx + 1);
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                if (wrongNumbers.length === 0) {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-emerald-50 border-emerald-300 text-emerald-900";
+                    summaryEl.innerHTML = `<b>Luar biasa!</b> Semua jawaban benar (${score}/${quizQuestions.length}).`;
+                } else {
+                    summaryEl.className = "rounded-xl p-3.5 border text-xs bg-rose-50 border-rose-300 text-rose-900";
+                    summaryEl.innerHTML = `<b>Hasil:</b> Benar <b>${score}</b> dari <b>${quizQuestions.length}</b> soal. Nomor yang salah / belum dijawab: <b>${wrongNumbers.join(', ')}</b>. Periksa transcript dan pembahasan di tiap soal.`;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.className = "bg-slate-300 text-slate-500 font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm cursor-not-allowed";
+                submitBtn.textContent = "Sudah Di-submit";
+            }
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            stopAudio();
+            hideTtsNotice();
+            userAnswers = {};
+            isSubmitted = false;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizQuestions.length}`;
+
+            const summaryEl = document.getElementById('result-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-quiz-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.className = "bg-red-900 hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-sm cursor-pointer transition";
+                submitBtn.textContent = "Submit Jawaban";
+            }
+
+            prepareQuiz();
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            prepareQuiz();
+            renderQuiz();
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>
