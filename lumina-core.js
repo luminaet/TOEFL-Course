@@ -241,10 +241,10 @@ function seedAdmin(){return {user:DEFAULT_ADMIN.user,name:DEFAULT_ADMIN.name,rol
 function validQ(q){return q&&typeof q.q==="string"&&Array.isArray(q.o)&&q.o.length>=2&&typeof q.a==="number";}
 function cleanQ(q){var o=q.o.map(String);return {id:q.id||uid("q"),q:q.q,o:o,a:(q.a>=0&&q.a<o.length)?q.a:0,e:String(q.e||""),topic:String(q.topic||""),ctx:String(q.ctx||"")};}
 function cleanQs(arr){return (Array.isArray(arr)?arr:[]).filter(validQ).map(cleanQ);}
-function emptySet(){return {passage:"",audioUrl:"",audioScript:"",minutes:10,questions:[]};}
+function emptySet(){return {passage:"",audioUrl:"",audioScript:"",audioPlays:0,minutes:10,questions:[]};}
 function cleanSet(s){
  s=(s&&typeof s==="object")?s:{};
- return {passage:String(s.passage||""),audioUrl:String(s.audioUrl||""),audioScript:String(s.audioScript||""),minutes:clamp(Math.round(Number(s.minutes))||10,1,180),questions:cleanQs(s.questions)};
+ return {passage:String(s.passage||""),audioUrl:String(s.audioUrl||""),audioScript:String(s.audioScript||""),audioPlays:clamp(Math.round(Number(s.audioPlays))||0,0,10),minutes:clamp(Math.round(Number(s.minutes))||10,1,180),questions:cleanQs(s.questions)};
 }
 function cleanPages(arr){
  return (Array.isArray(arr)?arr:[]).filter(function(p){return p&&p.label;}).map(function(p){
