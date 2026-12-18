@@ -75,8 +75,8 @@ h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0 3px;letter-spacing:.5px}
 .admin-form{display:grid;gap:12px}.admin-form label{display:grid;gap:6px;font-size:12px;font-weight:700;color:#536075}
 .admin-form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline-color:var(--red)}
 .hidden{display:none!important}
-footer{position:fixed;left:0;bottom:0;width:100%;height:45px;z-index:1000;text-align:center;background:#2d254e;color:white;padding:5px 12px}
-footer strong{font-size:9px;letter-spacing:1.2px}footer p{font-size:8px;color:#aeb8cc;margin:1px 0 0}
+footer{position:fixed;left:0;bottom:0;width:100%;height:auto;z-index:1000;text-align:center;background:#2d254e;color:white;padding:4px 12px;line-height:1.15;box-sizing:border-box}
+footer strong{font-size:9px;letter-spacing:1.2px;display:block}footer p{font-size:8px;color:#aeb8cc;margin:0}
 body.loading .shell,body.loading .hero,body.loading footer{visibility:hidden}
 body.loading{background:var(--bg)}
 body.loading::after{content:"";position:fixed;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:4px solid #98a1b133;border-top-color:var(--red);animation:spin .9s linear infinite;z-index:10}
@@ -762,35 +762,44 @@ R.pretest=function(){
 };
 
 /* ---------- MENGERJAKAN ---------- */
+let skAudio=null,skVoices=null;
+const skUnlimited=()=>!!me&&(me.role==="admin"||me.type==="tutor"||me.type==="plus");
+const skLeft=()=>{if(!run||!run.audio)return Infinity;const l=run.audio.lim;return(!l||skUnlimited())?Infinity:Math.max(0,l-run.plays);};
+function skUpdate(){
+ const el=document.getElementById("sk-left"),b=document.querySelector('#run-extra [data-act="tts"]');if(!run||!run.audio)return;
+ const l=skLeft();if(el)el.textContent=l===Infinity?"":"Plays left: "+l;if(b)b.disabled=l===0||!!run.audio.playing;
+}
 function stopAllAudio(){
+ if(skAudio){try{skAudio.stop();}catch(e){}skAudio=null;}if(run&&run.audio)run.audio.playing=false;
  if("speechSynthesis" in window)speechSynthesis.cancel();
  document.querySelectorAll("#run-extra audio").forEach(a=>a.pause());
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function fmtTime(sec){return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
 function startRun(cfg){
- let qs,title,sub,kicker,minutes,extra="",section="",origin,script="";
+ let qs,title,sub,kicker,minutes,extra="",section="",origin,script="",audio=null;
  if(cfg.kind==="skill"){
   const p=skills().find(s=>s.id===cfg.id);if(!p)return;
   const set=setOf(p.id);qs=set.questions.slice();
   title=p.label;section=p.section;origin="practice";kicker="SKILL PRACTICE · "+SEC[section].short.toUpperCase();
   sub="Choose the best answer for each question.";minutes=set.minutes;
   if(set.passage)extra+=`<div class="material" style="margin-bottom:16px"><h3>Reading passage</h3><div class="cm-body" style="margin-top:0">${L.sanitizeHTML(set.passage)}</div></div>`;
-  const url=L.safeUrl(set.audioUrl);
-  if(url)extra+=`<div class="audio-box"><b style="font-size:13px">Audio</b><p>You may replay the audio before submitting.</p><audio controls preload="none" src="${esc(url)}"></audio></div>`;
-  else if(set.audioScript){script=set.audioScript;extra+=`<div class="audio-box"><b style="font-size:13px">Audio</b><p>Press play to hear the conversation. You may replay it.</p><div class="row" style="margin-top:8px"><button class="btn small" data-act="tts">▶ Play conversation</button><button class="btn secondary small" data-act="tts-stop">■ Stop</button></div></div>`;}
+  const url=L.safeUrl(set.audioUrl),lim=Number(set.audioPlays)||0;
+  if(window.LuminaExam&&!skVoices)window.LuminaExam.fetchPublished().then(p=>{if(p&&p.settings)skVoices=p.settings.voices;});
+  if(url&&!lim)extra+=`<div class="audio-box"><b style="font-size:13px">Audio</b><p>You may replay the audio before submitting.</p><audio controls preload="none" src="${esc(url)}"></audio></div>`;
+  else if(url||set.audioScript){audio={url:url,script:set.audioScript||"",lim:lim,playing:false};script=set.audioScript||"";const lt=(lim&&!skUnlimited())?`The audio can be played at most <b>${lim}</b> time${lim>1?"s":""}.`:"You may replay the audio.";extra+=`<div class="audio-box"><b style="font-size:13px">Audio</b><p>${lt}</p><div class="row" style="margin-top:8px"><button class="btn small" data-act="tts">▶ Play audio</button><button class="btn secondary small" data-act="tts-stop">■ Stop</button><span class="sk-meta" id="sk-left"></span></div></div>`;}
  }else{
   const t=cms.pretest[cfg.level],v=LEVEL[cfg.level];
   qs=shuffle(t.questions);title="Pre-Test · "+v.name;kicker="TOEFL PRE-TEST";sub=v.desc;minutes=t.minutes;origin="pretest";
  }
  if(!qs.length){alert("No questions have been added yet.");return;}
- run={kind:cfg.kind,id:cfg.id||"",level:cfg.level||"",section,origin,questions:qs,minutes,total:minutes*60,remaining:minutes*60,done:false,timer:null,title,sub,kicker,extra,script};
+ run={kind:cfg.kind,id:cfg.id||"",level:cfg.level||"",section,origin,questions:qs,minutes,total:minutes*60,remaining:minutes*60,done:false,timer:null,title,sub,kicker,extra,script,audio,plays:0};
  showPage("run");
 }
 R.run=function(){
  if(!run)return;
  $("run-kicker").textContent=run.kicker;$("run-title").textContent=run.title;$("run-sub").textContent=run.sub;
- $("run-extra").innerHTML=run.extra;
+ $("run-extra").innerHTML=run.extra;skUpdate();
  $("run-questions").innerHTML=run.questions.map((item,i)=>`
   <article class="question" data-q="${i}">
    <div class="q-meta">Question ${i+1} of ${run.questions.length}${item.topic?" · "+esc(item.topic):""}</div>
@@ -862,8 +871,13 @@ document.addEventListener("click",e=>{
  else if(a==="run-retry"){if(run)startRun(run.kind==="skill"?{kind:"skill",id:run.id}:{kind:"pretest",level:run.level});}
  else if(a==="run-back"){const o=run?run.origin:"practice";showPage(o);}
  else if(a==="tts"){
-  if(!("speechSynthesis" in window)){alert("Speech synthesis is not supported by this browser.");return;}
-  stopAllAudio();const u=new SpeechSynthesisUtterance(run.script);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);
+  const au=run&&run.audio;if(!au||skLeft()===0)return;
+  const X=window.LuminaExam,done=()=>{if(run&&run.audio){run.audio.playing=false;}skAudio=null;skUpdate();};
+  if(!au.url&&!("speechSynthesis" in window)){alert("Speech playback is not supported on this device.");return;}
+  stopAllAudio();run.plays++;au.playing=true;skUpdate();
+  if(au.url){const a=new Audio(L.normalizeAudioUrl(au.url));skAudio={stop(){a.pause();}};a.onended=done;a.onerror=()=>{run.plays=Math.max(0,run.plays-1);alert("The audio could not be loaded. Your play was not counted.");done();};a.play().catch(()=>a.onerror());}
+  else if(X&&X.speakScript){const sc=au.script.replace(/[ \t]+(?=(?:Narrator|Woman|Man)\s*:)/g,"\n");skAudio=X.speakScript(sc,skVoices||X.DEF_VOICES,done);}
+  else{const u=new SpeechSynthesisUtterance(au.script);u.lang="en-US";u.rate=.88;u.onend=done;speechSynthesis.speak(u);}
  }
  else if(a==="tts-stop")stopAllAudio();
  else if(a==="dl-prog")downloadProgress();
@@ -971,7 +985,7 @@ window.addEventListener("lumina-restored",()=>{try{
 })();
 </script>
 <script src="lumina-exam.js?v=20261207"></script>
+<script src="lumina-pretest.js?v=20261207"></script>
 <script src="lumina-cam.js?v=20261209"></script>
-<script src="lumina-pretest.js?v=20261209"></script>
 </body>
 </html>
