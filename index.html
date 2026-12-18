@@ -958,7 +958,9 @@ function boot(fresh){
    if(me.role==="student"&&me.type!=="dummy")L.ensureProg(me.user,me.createdAt);
    renderMaterials();
    run=null;
-   showPage("home");
+   const hp=(location.hash.match(/^#(mat-(?:listening|swo|reading))$/)||[])[1];
+   if(hp){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
+   showPage(hp||"home");
    document.body.classList.remove("loading");
    if(delay){
     const sh=document.querySelector(".shell");
