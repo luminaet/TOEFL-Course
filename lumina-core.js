@@ -310,7 +310,7 @@ function normalize(d){
   Object.keys(d.skills).forEach(function(k){
    var s=d.skills[k]; if(!s||typeof s!=="object")return;
    var secs={}; if(s.sections&&typeof s.sections==="object")Object.keys(s.sections).forEach(function(sk){if(typeof s.sections[sk]==="string")secs[sk]=s.sections[sk];});
-   out.skills[k]={title:String(s.title||""),sections:secs,quiz:Array.isArray(s.quiz)?s.quiz:null,updated:Number(s.updated)||0};
+   out.skills[k]={title:String(s.title||""),sections:secs,quiz:Array.isArray(s.quiz)?s.quiz:null,widgets:cleanWidgets(s.widgets),updated:Number(s.updated)||0};
   });
  }
  out.accounts=[]; /* akun disimpan di server (Apps Script), bukan di lumina-data.json */
@@ -322,6 +322,27 @@ function normalize(d){
  return out;
 }
 
+/* soal interaktif hasil edit di halaman materi (Skill Editor v12): hanya bentuk data yang dikenal yang disimpan */
+function cleanWidgets(w){
+ var out={}; if(!w||typeof w!=="object")return out;
+ var str=function(v,n){return String(v==null?"":v).slice(0,n);};
+ Object.keys(w).slice(0,40).forEach(function(id){
+  var x=w[id]; if(!/^[\w-]{1,40}$/.test(id)||!x||typeof x!=="object"||!Array.isArray(x.items))return;
+  var items=x.items.slice(0,200).map(function(it){
+   if(!it||typeof it!=="object")return null;
+   var o={s:str(it.s,800),why:str(it.why,1500)};
+   if(Array.isArray(it.o)){o.o=it.o.slice(0,8).map(function(t){return str(t,300);});o.a=clamp(Math.round(Number(it.a))||0,0,Math.max(0,o.o.length-1));}
+   if(it.c!=null)o.c=str(it.c,20);
+   return o;
+  }).filter(Boolean);
+  if(!items.length)return;
+  var r={title:str(x.title,500),sub:str(x.sub,1000),items:items};
+  if(x.prompt!=null)r.prompt=str(x.prompt,400);
+  if(Array.isArray(x.cats))r.cats=x.cats.slice(0,12).map(function(c){return Array.isArray(c)?[str(c[0],20),str(c[1],60)]:null;}).filter(Boolean);
+  out[id]=r;
+ });
+ return out;
+}
 function allSkills(d){
  var out=[];
  MAT_SECTIONS.forEach(function(s){(d.materialPages[s]||[]).forEach(function(p,i){out.push({id:p.id,section:s,idx:i,label:p.label,file:p.file,color:p.color,bullet:p.bullet,desc:p.desc,descFmt:p.descFmt});});});

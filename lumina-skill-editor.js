@@ -1,9 +1,11 @@
-/* Lumina Skill Editor v2 — mengedit halaman materi (Skill 1–8) langsung pada tampilannya.
+/* Lumina Skill Editor v12 — mengedit halaman materi (Skill 1–8) langsung pada tampilannya.
    Pasang di halaman materi dengan dua baris sebelum </body>:
      <script src="lumina-core.js"></script>
      <script src="lumina-skill-editor.js"></script>
    Buka halaman dengan ?edit=1 (atau dari Content Manager) lalu masuk sebagai admin.
    v2: font (jenis/ukuran/warna), warna bebas, warna/ukuran/border/kolom kartu, undo/redo.
+   v12: tombol "🎯 Soal interaktif" (edit semua latihan interaktif halaman: Subject Spotter, drill pilihan ganda, dst.)
+        dan chip mengambang di bagian hero (tambah / gandakan / hapus / ganti warna). Wajib memakai lumina-core.js terbaru.
    Skrip ini juga menggantikan L.sanitizeRich agar gaya tersebut tidak terbuang saat disimpan/ditampilkan. */
 (function(){
 "use strict";
@@ -31,6 +33,66 @@ var FAM=[
 ];
 function esc(s){return L.esc(s);}
 function dec(s){var t=document.createElement("textarea");t.innerHTML=String(s==null?"":s);return t.value;}
+
+/* ---------- soal interaktif (mountPick / mountMcq / mount… milik halaman) ---------- */
+var WREG=[]; /* {id,name,fn,cfg,orig} — urutan = urutan tampil di halaman */
+function wClone(o){return JSON.parse(JSON.stringify(o));}
+function wSnap(cfg){
+ return {title:String(cfg.title==null?"":cfg.title),sub:String(cfg.sub==null?"":cfg.sub),prompt:cfg.prompt==null?null:String(cfg.prompt),
+  items:wClone(cfg.items||[]),cats:Array.isArray(cfg.cats)?cfg.cats.map(function(c){return [String(c[0]),dec(c[1])];}):null};
+}
+function wKind(rec){
+ var it=rec.cfg.items[0]||rec.orig.items[0];
+ if(it&&Array.isArray(it.o))return "mcq";
+ if(it&&typeof it.s==="string")return "pick";
+ return /Mcq/i.test(rec.name)?"mcq":"pick";
+}
+function wOverride(id){var s=cms&&cms.skills&&cms.skills[PID];return(s&&s.widgets&&s.widgets[id])||null;}
+/* bersihkan + samakan bentuk (dipakai saat simpan dan saat menerapkan data dari server) */
+function wNorm(d,rec){
+ var kind=wKind(rec),rich=function(x){return L.sanitizeRich(String(x==null?"":x));},oc=rec.orig.cats;
+ var r={title:rich(d.title),sub:rich(d.sub),prompt:null,items:[],cats:null};
+ if(kind==="pick")r.prompt=String(d.prompt==null?(rec.orig.prompt||""):d.prompt).replace(/[<>]/g,"").trim();
+ if(oc)r.cats=oc.map(function(c,i){var lb=d.cats&&d.cats[i]?String(d.cats[i][1]).replace(/[<>]/g,"").trim():"";return [c[0],lb||c[1]];});
+ (d.items||[]).forEach(function(it){
+  if(!it||typeof it!=="object")return;
+  if(kind==="pick"){r.items.push({s:String(it.s==null?"":it.s).replace(/[<>]/g,"").replace(/\s+/g," ").trim(),why:rich(it.why)});return;}
+  var o=Array.isArray(it.o)?it.o.map(function(t){return String(t==null?"":t).trim();}):["",""],a=Math.max(0,Math.min(o.length-1,Math.round(Number(it.a))||0)),x={s:rich(it.s),o:o,a:a,why:rich(it.why)};
+  if(oc){var ok=oc.some(function(c){return c[0]===it.c;});x.c=ok?it.c:oc[0][0];}
+  r.items.push(x);
+ });
+ return r;
+}
+function wSet(rec,d){
+ var c=rec.cfg;c.title=d.title;c.sub=d.sub;if(d.prompt!=null)c.prompt=d.prompt;
+ c.items.length=0;d.items.forEach(function(it){c.items.push(wClone(it));});
+ if(rec.orig.cats&&d.cats)c.cats=d.cats.map(function(x){return [x[0],esc(x[1])];});
+}
+function wRemount(rec){
+ var root=document.getElementById(rec.id);if(!root||!root.parentNode)return;
+ var f=root.cloneNode(false);root.parentNode.replaceChild(f,root); /* elemen baru = pendengar klik lama ikut hilang */
+ try{rec.fn.call(window,rec.id,rec.cfg);}catch(e){}
+}
+function wApply(rec,remount){
+ var ov=wOverride(rec.id),target=ov?wNorm(ov,rec):wClone(rec.orig),before=JSON.stringify(wSnap(rec.cfg));
+ wSet(rec,target);
+ if(remount&&JSON.stringify(wSnap(rec.cfg))!==before)wRemount(rec);
+}
+function wApplyAll(){WREG.forEach(function(r){try{wApply(r,true);}catch(e){}});}
+(function(){
+ Object.keys(window).filter(function(k){return /^mount[A-Z]\w*$/.test(k)&&typeof window[k]==="function"&&!window[k].__lw;}).forEach(function(name){
+  var orig=window[name];
+  var w=function(id,cfg){
+   if(typeof id==="string"&&cfg&&typeof cfg==="object"&&Array.isArray(cfg.items)){
+    var rec=null;WREG.forEach(function(r){if(r.id===id)rec=r;});
+    if(!rec){rec={id:id,name:name,fn:orig,cfg:cfg,orig:wSnap(cfg)};WREG.push(rec);}else rec.cfg=cfg;
+    if(cms){try{wApply(rec,false);}catch(e){}}
+   }
+   return orig.apply(this,arguments);
+  };
+  w.__lw=1;window[name]=w;
+ });
+})();
 
 /* ---------- penyaring HTML "kaya" (menggantikan L.sanitizeRich) ---------- */
 (function(){
@@ -105,7 +167,9 @@ css.textContent=[
 "#lum-bar .lbl{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}",
 "#lum-bar .pri{background:#14b8a6;color:#04201c;border-color:#14b8a6}",
 "#lum-bar .dng{background:#7f1d1d;border-color:#991b1b;color:#fecaca}",
-"#lum-r2,#lum-r3{background:#1b2a47;border-radius:9px;padding:4px 6px}",
+"#lum-r2,#lum-r3,#lum-r4{background:#1b2a47;border-radius:9px;padding:4px 6px}",
+"body.lum-edit .fchip{animation:none!important}",
+".lum-card .fld{display:grid;gap:4px;margin-bottom:10px}.lum-card .fl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569}.lum-card .fm button{padding:3px 9px;margin-left:4px}.lum-card select{border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:#fff;max-width:100%}",
 "#lum-fold{display:none}",
 "::highlight(lum-sel){background-color:rgba(59,130,246,.38);color:inherit}",
 "@media (max-width:700px),(pointer:coarse) and (max-width:1100px){#lum-bar{left:0;right:0;bottom:0;transform:none;width:100%;max-width:100%;box-sizing:border-box;max-height:23vh;border-radius:12px 12px 0 0;padding:3px 6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}#lum-bar .r{gap:3px;margin:2px 0;justify-content:flex-start}#lum-bar>.r:nth-child(2){padding-right:34px}#lum-bar button,#lum-bar select,#lum-bar input[type=number]{min-width:26px;height:26px;padding:0 6px;font-size:11px}#lum-bar input[type=number]{width:48px}#lum-bar .sw{min-width:18px;width:18px;height:18px;padding:0}#lum-fold{display:block;position:sticky;top:0;float:right;height:0;z-index:3;overflow:visible}#lum-fold button{width:30px;height:28px;font-size:15px;line-height:1;padding:0;background:#334155;border-color:#475569}#lum-bar.fold{max-height:none;overflow:hidden;min-height:34px}#lum-bar.fold>*:not(#lum-fold){display:none}#lum-bar.fold #lum-fold{float:none;height:auto;text-align:right}}",
@@ -158,7 +222,7 @@ function applySaved(){
   }
  }
  if(typeof renderQuiz==="function")renderQuiz();
- setScoreText();loadFonts(false);
+ setScoreText();loadFonts(false);wApplyAll();
 }
 
 /* ---------- login ---------- */
@@ -243,7 +307,7 @@ document.addEventListener("pointerdown",function(e){ /* klik di luar teks & tool
 },true);
 function onSelChange(){
  var s=getSelection();
- if(s.rangeCount&&secOf(s.anchorNode)){savedRange=s.getRangeAt(0).cloneRange();setCell(cellOf(s.anchorNode));if(editing){keepSelVisible();syncTx();}updateHl();}
+ if(s.rangeCount&&secOf(s.anchorNode)){savedRange=s.getRangeAt(0).cloneRange();setCell(cellOf(s.anchorNode));setChip(chipOf(s.anchorNode));if(editing){keepSelVisible();syncTx();}updateHl();}
 }
 
 /* ---------- kolom font/ukuran/warna ikut menampilkan format teks yang sedang diblok/kursor ---------- */
@@ -420,8 +484,13 @@ function buildBar(){
   '<button data-blk="parent" title="Pilih elemen pembungkus (mis. wadah kolom)">⤴ Induk</button><button data-blk="rst" title="Hapus semua gaya buatan editor pada elemen ini">Reset gaya</button>'+
  '</div>'+
  '<div class="r">'+
-  '<span class="lbl">Kartu</span><button data-blk="dup" title="Gandakan kartu/baris terpilih">⧉ Gandakan</button><button data-blk="up">↑</button><button data-blk="down">↓</button><button data-blk="del" class="dng">🗑 Hapus</button><button data-blk="note">＋ Catatan</button><button data-blk="box" title="Tambah kotak berisi teks">▢ ＋ Kotak teks</button><button data-blk="item" title="Tambah kotak bernomor (kotak di dalam kotak, seperti daftar 7 variasi). Dipilih/kursor di dalam satu kotak bernomor → kotak baru dibuat sesudahnya dan nomor otomatis diurutkan ulang">▣ ＋ Kotak bernomor</button><button data-blk="group" title="Tambah kotak pembungkus berjudul yang berisi beberapa kotak bernomor">▤ ＋ Kelompok kotak</button><button data-blk="sample" title="Tambah kotak contoh di dalam kotak bernomor yang sedang dipilih/kursor">▫ ＋ Contoh</button><button data-blk="text" title="Tambah paragraf teks (di dalam kotak terpilih, atau di bawah posisi kursor)">＋ Teks</button><button data-tb="new">▦ ＋ Tabel</button>'+
-  '<span class="sep"></span><button data-act="quiz">❓ Soal kuis</button><button data-act="save" class="pri">💾 Simpan</button><button data-act="reset" class="dng" title="Kembalikan ke tampilan asli">↺ Asli</button><button data-act="exit">Keluar</button>'+
+  '<span class="lbl">Kartu</span><button data-blk="dup" title="Gandakan kartu/baris terpilih">⧉ Gandakan</button><button data-blk="up">↑</button><button data-blk="down">↓</button><button data-blk="del" class="dng">🗑 Hapus</button><button data-blk="note">＋ Catatan</button><button data-blk="chip" title="Tambah chip mengambang di bagian atas penjelasan (kursor di dalam chip = warna sama dengan chip itu)">🎈 ＋ Chip mengambang</button><button data-blk="box" title="Tambah kotak berisi teks">▢ ＋ Kotak teks</button><button data-blk="item" title="Tambah kotak bernomor (kotak di dalam kotak, seperti daftar 7 variasi). Dipilih/kursor di dalam satu kotak bernomor → kotak baru dibuat sesudahnya dan nomor otomatis diurutkan ulang">▣ ＋ Kotak bernomor</button><button data-blk="group" title="Tambah kotak pembungkus berjudul yang berisi beberapa kotak bernomor">▤ ＋ Kelompok kotak</button><button data-blk="sample" title="Tambah kotak contoh di dalam kotak bernomor yang sedang dipilih/kursor">▫ ＋ Contoh</button><button data-blk="text" title="Tambah paragraf teks (di dalam kotak terpilih, atau di bawah posisi kursor)">＋ Teks</button><button data-tb="new">▦ ＋ Tabel</button>'+
+  '<span class="sep"></span><button data-act="quiz">❓ Soal kuis</button><button data-act="wid" title="Edit latihan interaktif di halaman ini (Subject Spotter, drill pilihan ganda, dll.)">🎯 Soal interaktif</button><button data-act="save" class="pri">💾 Simpan</button><button data-act="reset" class="dng" title="Kembalikan ke tampilan asli">↺ Asli</button><button data-act="exit">Keluar</button>'+
+ '</div>'+
+ '<div class="r" id="lum-r4" hidden>'+
+  '<b style="color:#fde68a">Chip mengambang</b><span class="lbl">Warna</span>'+CHIPC.map(function(c){return '<button type="button" class="sw" data-chipc="'+c[0]+'" style="background:'+c[1]+'" title="'+c[2]+'"></button>';}).join("")+
+  '<span class="lbl">Isi</span><input type="color" id="ch-bg" title="Warna latar chip bebas"><span class="lbl">Teks</span><input type="color" id="ch-fg" title="Warna huruf chip bebas"><button data-chip="reset" title="Kembali ke warna kelas bawaan">Warna asli</button><span class="sep"></span>'+
+  '<button data-chip="add">＋ Chip</button><button data-chip="dup">⧉ Gandakan</button><button data-chip="del" class="dng">🗑 Hapus chip</button><span class="lbl">Ketik langsung di chip untuk mengganti teksnya</span>'+
  '</div>'+
  '<div class="r" id="lum-r3" hidden>'+
   '<b style="color:#99f6e4">Tabel</b>'+
@@ -434,6 +503,8 @@ function buildBar(){
  bar.addEventListener("mousedown",function(e){if(e.target.closest("button"))e.preventDefault();});
  bar.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.chipc!==undefined){CHIP.color(b.dataset.chipc);return;}
+  if(b.dataset.chip){CHIP[b.dataset.chip]();return;}
   if(b.dataset.pal){openPalette(b.dataset.pal);return;}
   if(b.dataset.act){ACT[b.dataset.act]();return;}
   if(b.dataset.blk){BLK[b.dataset.blk]();return;}
@@ -475,6 +546,11 @@ function buildBar(){
  CPX=CP;
  function cp(e){var f=CP[e.target.id];if(!f||!selected)return;f(e.target.value);dirty=true;snapSoon();}
  bar.addEventListener("input",cp);bar.addEventListener("change",cp);
+ bar.addEventListener("input",function(e){
+  if(!curChip||(e.target.id!=="ch-bg"&&e.target.id!=="ch-fg"))return;
+  if(e.target.id==="ch-bg")curChip.style.backgroundColor=e.target.value;else curChip.style.color=e.target.value;
+  dirty=true;snapSoon();
+ });
 }
 function hex(c){var m=String(c).match(/[\d.]+/g);if(!m||m.length<3)return"#000000";return"#"+m.slice(0,3).map(function(x){return("0"+Math.round(+x).toString(16)).slice(-2);}).join("");}
 function sync(){
@@ -848,6 +924,174 @@ var TB={
  }
 };
 
+/* ---------- chip mengambang ---------- */
+var curChip=null;
+var CHIPC=[["fc-n","#ccfbf1","Teal"],["fc-pr","#cffafe","Cyan"],["fc-v","#e0e7ff","Indigo"],["fc-aj","#dcfce7","Hijau"],["fc-av","#fef3c7","Kuning"],["fc-cj","#ffedd5","Oranye"],["fc-pp","#fce7f3","Pink"],["fc-ij","#ede9fe","Ungu"]];
+function chipOf(node){if(!node)return null;if(node.nodeType===3)node=node.parentNode;var c=node.closest&&node.closest(".fchip");return(c&&secOf(c))?c:null;}
+function setChip(c){
+ curChip=c;var r=$("lum-r4");if(r)r.hidden=!c;
+ if(c&&$("ch-bg")){var cs=getComputedStyle(c);$("ch-bg").value=hex(cs.backgroundColor);$("ch-fg").value=hex(cs.color);}
+}
+var CHIP={
+ add:function(){
+  var c=(curChip&&curChip.isConnected)?curChip:null,n=document.createElement("span"),cls;
+  if(c){var m=(c.getAttribute("class")||"").match(/\bfc-[a-z]+\b/);cls=m?m[0]:"fc-n";}
+  else cls=CHIPC[Math.floor(Math.random()*CHIPC.length)][0];
+  n.className="fchip "+cls+" d"+(1+Math.floor(Math.random()*8));
+  n.textContent="teks baru";
+  if(c)c.after(document.createTextNode(" "),n);
+  else{
+   var any=null,sec0=null;
+   if(savedRange&&secOf(savedRange.startContainer))sec0=secOf(savedRange.startContainer);
+   if(!sec0)sec0=document.querySelector("main .tab-content:not(.hidden)");
+   any=sec0&&sec0.querySelector(".fchip");
+   if(any)any.parentNode.appendChild(n);
+   else{
+    var hero=sec0&&sec0.querySelector(".hero");
+    if(!hero){toast("Halaman ini belum punya kotak hero. Letakkan kursor di bagian atas penjelasan dulu.");return;}
+    var host=hero.querySelector(".relative")||hero,row=document.createElement("div");
+    row.className="flex flex-wrap gap-2 pt-1";row.appendChild(n);host.appendChild(row);
+   }
+  }
+  snap();BLK._focus(n);setChip(n);n.scrollIntoView({behavior:"smooth",block:"center"});
+ },
+ dup:function(){if(!curChip)return;var n=curChip.cloneNode(true);curChip.after(document.createTextNode(" "),n);snap();setChip(n);},
+ del:function(){if(!curChip)return;var c=curChip;setChip(null);c.remove();snap();},
+ color:function(cls){
+  if(!curChip)return;
+  Array.prototype.slice.call(curChip.classList).forEach(function(k){if(/^fc-/.test(k))curChip.classList.remove(k);});
+  if(cls)curChip.classList.add(cls);
+  curChip.style.removeProperty("background-color");curChip.style.removeProperty("color");
+  if(!curChip.getAttribute("style"))curChip.removeAttribute("style");
+  setChip(curChip);snap();
+ },
+ reset:function(){
+  if(!curChip)return;
+  curChip.style.removeProperty("background-color");curChip.style.removeProperty("color");
+  if(!curChip.getAttribute("style"))curChip.removeAttribute("style");
+  setChip(curChip);snap();
+ }
+};
+BLK.chip=function(){CHIP.add();};
+
+/* ---------- editor soal interaktif ---------- */
+function wLabel(rec){
+ var p=document.getElementById(rec.id),tab="";
+ while(p&&!(p.id&&/^w-/.test(p.id)))p=p.parentElement;
+ if(p){var b=document.getElementById("tab-"+p.id.slice(2)),sp=b&&b.querySelector("span");if(sp)tab=sp.textContent.trim();}
+ var t=dec(String(rec.cfg.title||rec.id).replace(/<[^>]*>/g,"")).trim();
+ return(tab?tab+" · ":"")+t;
+}
+function widgetModal(){
+ if(!WREG.length){alert("Halaman ini tidak punya latihan interaktif yang bisa diedit.");return;}
+ var MAXO=6,cur=0,data=WREG.map(function(r){return wSnap(r.cfg);});
+ var m=modal('<h3>🎯 Soal interaktif</h3><div class="fld"><div class="fl">Pilih latihan</div><select id="lw-sel"></select></div><div id="lw-body"></div><p class="lum-err" id="lw-err" style="display:none"></p><div style="display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:-20px;background:#fff;margin:6px -20px -20px;padding:10px 20px"><button class="b" id="lw-save" type="button">Simpan semua</button><button class="b s" id="lw-rst" type="button" title="Kembalikan latihan yang sedang dibuka ke isi asli halaman">↺ Asli (latihan ini)</button><button class="b s" id="lw-cancel" type="button">Batal</button></div>');
+ m.firstChild.style.maxWidth="860px";
+ var card=m.firstChild,sel=m.querySelector("#lw-sel"),body=m.querySelector("#lw-body"),err=m.querySelector("#lw-err");
+ function opts(){sel.innerHTML=WREG.map(function(r,i){return '<option value="'+i+'">'+(i+1)+". "+esc(wLabel(r))+" ("+data[i].items.length+" soal)</option>";}).join("");sel.value=String(cur);}
+ function blank(rec,d){
+  if(wKind(rec)==="pick")return {s:"",why:""};
+  var x={s:"",o:["","","",""],a:0,why:""};if(d.cats)x.c=d.cats[0][0];return x;
+ }
+ function fm(label){return '<div class="fl"><span>'+label+'</span><span class="fm"><button class="b s" type="button" data-fm="b"><b>B</b></button><button class="b s" type="button" data-fm="i"><i>I</i></button></span></div>';}
+ function itemCard(rec,d,it,i){
+  var kind=wKind(rec),h='<div class="lum-q lw-it"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Soal '+(i+1)+'</b><span style="display:flex;gap:6px"><button class="b s" type="button" data-wdup="'+i+'" title="Gandakan">⧉</button><button class="b s" type="button" data-wup="'+i+'">↑</button><button class="b s" type="button" data-wdn="'+i+'">↓</button><button class="b d" type="button" data-wdel="'+i+'">Hapus</button></span></div>';
+  if(kind==="pick"){
+   h+='<div class="fld"><div class="fl"><span>Kalimat — apit jawaban yang benar dengan [[ dan ]]  (contoh: To the students, the [[exam]] was difficult.)</span></div><textarea class="i-s" rows="2">'+esc(it.s)+'</textarea></div>';
+  }else{
+   h+='<div class="fld">'+fm("Soal — tulis ____ (empat garis bawah) untuk titik kosong")+'<textarea class="i-s" rows="2">'+esc(it.s)+'</textarea></div>';
+   h+='<div class="fl" style="margin-bottom:4px"><span>Pilihan (bulatan = jawaban benar)</span></div>';
+   h+=it.o.map(function(t,j){return '<div class="lum-opt"><input type="radio" name="wa'+i+'" '+(it.a===j?"checked":"")+'><b style="width:16px">'+"ABCDEF"[j]+'</b><input type="text" class="lw-o" value="'+esc(t)+'"><button class="b s" type="button" data-wod="'+i+','+j+'" title="Hapus pilihan">✕</button></div>';}).join("");
+   if(it.o.length<MAXO)h+='<button class="b s" type="button" data-woa="'+i+'" style="margin:2px 0 10px">＋ Pilihan</button>';
+   if(d.cats)h+='<div class="fld"><div class="fl"><span>Kategori</span></div><select class="i-c">'+d.cats.map(function(c){return '<option value="'+esc(c[0])+'"'+(it.c===c[0]?" selected":"")+'>'+esc(c[1])+'</option>';}).join("")+'</select></div>';
+  }
+  h+='<div class="fld">'+fm("Pembahasan")+'<textarea class="i-why" rows="3">'+esc(it.why)+'</textarea></div></div>';
+  return h;
+ }
+ function draw(){
+  var st=card.scrollTop,rec=WREG[cur],d=data[cur],kind=wKind(rec),h="";
+  h+='<div class="fld"><div class="fl"><span>Judul latihan</span></div><input type="text" class="w-title" value="'+esc(d.title)+'"></div>';
+  h+='<div class="fld"><div class="fl"><span>Petunjuk di bawah judul</span></div><textarea class="w-sub" rows="2">'+esc(d.sub)+'</textarea></div>';
+  if(kind==="pick")h+='<div class="fld"><div class="fl"><span>Perintah sebelum menjawab</span></div><input type="text" class="w-prompt" value="'+esc(d.prompt||"")+'"></div>';
+  if(d.cats)h+='<div class="fl" style="margin-bottom:4px"><span>Nama kategori (tombol filter)</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+d.cats.map(function(c,i){return '<input type="text" class="w-cat" data-i="'+i+'" value="'+esc(c[1])+'" style="width:150px">';}).join("")+'</div>';
+  h+='<div style="font-weight:800;margin:6px 0">Daftar soal ('+d.items.length+')</div>';
+  h+=d.items.map(function(it,i){return itemCard(rec,d,it,i);}).join("");
+  h+='<button class="b s" type="button" data-wadd>＋ Soal baru</button>';
+  body.innerHTML=h;opts();card.scrollTop=st;
+ }
+ function pull(){
+  if(!body.firstChild)return;
+  var d=data[cur],g=function(q){var e=body.querySelector(q);return e?e.value:null;};
+  d.title=g(".w-title");d.sub=g(".w-sub");var pr=g(".w-prompt");if(pr!==null)d.prompt=pr;
+  Array.prototype.forEach.call(body.querySelectorAll(".w-cat"),function(e){d.cats[+e.dataset.i][1]=e.value;});
+  Array.prototype.forEach.call(body.querySelectorAll(".lw-it"),function(c,i){
+   var it=d.items[i];if(!it)return;
+   it.s=c.querySelector(".i-s").value;it.why=c.querySelector(".i-why").value;
+   if(Array.isArray(it.o)){
+    var ts=c.querySelectorAll(".lw-o"),rs=c.querySelectorAll("input[type=radio]");
+    it.o=Array.prototype.map.call(ts,function(e){return e.value;});
+    it.a=0;Array.prototype.forEach.call(rs,function(r,j){if(r.checked)it.a=j;});
+    var cs=c.querySelector(".i-c");if(cs)it.c=cs.value;
+   }
+  });
+ }
+ function check(){
+  for(var w=0;w<data.length;w++){
+   var d=data[w],rec=WREG[w],kind=wKind(rec),pre=wLabel(rec)+" — ";
+   if(!String(d.title).trim())return {w:w,msg:pre+"judul latihan belum diisi."};
+   if(!d.items.length)return {w:w,msg:pre+"minimal satu soal."};
+   for(var i=0;i<d.items.length;i++){
+    var it=d.items[i],at=pre+"soal "+(i+1)+": ";
+    if(!String(it.s).trim())return {w:w,msg:at+"kalimat/soal belum diisi."};
+    if(kind==="pick"){
+     var o=(it.s.match(/\[\[/g)||[]).length,c=(it.s.match(/\]\]/g)||[]).length;
+     if(o<1||o!==c||!/\[\[[^\[\]]+\]\]/.test(it.s))return {w:w,msg:at+"apit bagian jawaban yang benar dengan [[ dan ]] (mis. the [[exam]] was)."};
+     if(/\[\[\s|\s\]\]/.test(it.s))return {w:w,msg:at+"jangan ada spasi tepat setelah [[ atau sebelum ]]."};
+    }else{
+     if(it.o.length<2||it.o.some(function(t){return !String(t).trim();}))return {w:w,msg:at+"isi semua pilihan (minimal dua)."};
+    }
+   }
+  }
+  return null;
+ }
+ sel.onchange=function(){pull();cur=+sel.value;err.style.display="none";draw();};
+ body.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.fm){
+   var ta=b.closest(".fld").querySelector("textarea"),s0=ta.selectionStart,e0=ta.selectionEnd,t=b.dataset.fm;
+   ta.setRangeText("<"+t+">"+ta.value.slice(s0,e0)+"</"+t+">",s0,e0,"end");ta.focus();return;
+  }
+  pull();var d=data[cur],rec=WREG[cur],i;
+  if(b.hasAttribute("data-wadd")){d.items.push(blank(rec,d));draw();var l=body.querySelectorAll(".lw-it");if(l.length)l[l.length-1].scrollIntoView({block:"center"});return;}
+  if(b.dataset.wdel!==undefined){if(d.items.length<=1){alert("Minimal harus ada satu soal.");return;}if(confirm("Hapus soal ini?")){d.items.splice(+b.dataset.wdel,1);draw();}return;}
+  if(b.dataset.wdup!==undefined){i=+b.dataset.wdup;d.items.splice(i+1,0,wClone(d.items[i]));draw();body.querySelectorAll(".lw-it")[i+1].scrollIntoView({block:"center"});return;}
+  if(b.dataset.wup!==undefined){i=+b.dataset.wup;if(i>0){var t=d.items[i];d.items[i]=d.items[i-1];d.items[i-1]=t;draw();}return;}
+  if(b.dataset.wdn!==undefined){i=+b.dataset.wdn;if(i<d.items.length-1){var t2=d.items[i];d.items[i]=d.items[i+1];d.items[i+1]=t2;draw();}return;}
+  if(b.dataset.wod){var pr=b.dataset.wod.split(",").map(Number),it=d.items[pr[0]];if(it.o.length<=2){alert("Minimal dua pilihan.");return;}it.o.splice(pr[1],1);if(it.a===pr[1])it.a=0;else if(it.a>pr[1])it.a--;draw();return;}
+  if(b.dataset.woa!==undefined){var it2=d.items[+b.dataset.woa];if(it2.o.length<MAXO){it2.o.push("");draw();}}
+ });
+ m.querySelector("#lw-cancel").onclick=function(){m.remove();};
+ m.querySelector("#lw-rst").onclick=function(){
+  if(!confirm("Kembalikan latihan ini ke isi asli halaman? (Berlaku setelah menekan Simpan semua.)"))return;
+  data[cur]=wClone(WREG[cur].orig);draw();
+ };
+ m.querySelector("#lw-save").onclick=function(){
+  pull();var bad=check();
+  if(bad){cur=bad.w;draw();err.textContent=bad.msg;err.style.display="block";return;}
+  var ok=persist(function(base){
+   var e=ensureEntry(base);e.widgets=e.widgets||{};
+   WREG.forEach(function(rec,i){
+    if(JSON.stringify(data[i])===JSON.stringify(rec.orig))delete e.widgets[rec.id];
+    else e.widgets[rec.id]=wNorm(data[i],rec);
+   });
+   e.updated=Date.now();
+  });
+  if(!ok)return;
+  wApplyAll();m.remove();toast("Soal interaktif tersimpan ✓ — unduh lumina-data.json di Content Manager untuk dipublikasikan");
+ };
+ draw();
+}
+
 /* ---------- simpan, kuis, keluar ---------- */
 function latestBase(){return L.loadLocal()||cms;}
 function persist(mutate){
@@ -942,7 +1186,7 @@ function keepSelVisible(){ /* seleksi teks jangan tertutup toolbar / header: gul
 var ACT={
  undo:function(){step(-1);},redo:function(){step(1);},
  fold:function(){var b=$("lum-bar");if(!b)return;var f=b.classList.toggle("fold"),x=$("lum-foldb");x.textContent=f?"▴":"▾";x.title=x.ariaLabel=f?"Buka toolbar":"Kecilkan toolbar";if(f){var p=$("lum-pal");if(p)p.remove();}fitBar();},
- save:saveAll,quiz:quizModal,
+ save:saveAll,quiz:quizModal,wid:widgetModal,
  reset:function(){
   if(!confirm("Kembalikan halaman ini ke tampilan asli? Semua hasil edit halaman ini akan hilang."))return;
   if(persist(function(base){delete base.skills[PID];}))location.href=location.pathname;
@@ -986,7 +1230,7 @@ function enterEdit(){
   sync();snapSoon();
  }
 });
- document.addEventListener("click",function(e){if(editing&&!e.target.closest("#lum-bar,.lum-modal"))setCell(cellOf(e.target));});
+ document.addEventListener("click",function(e){if(editing&&!e.target.closest("#lum-bar,.lum-modal")){setCell(cellOf(e.target));setChip(chipOf(e.target));}});
  document.addEventListener("keydown",function(e){
   if(!editing||!(e.ctrlKey||e.metaKey)||e.target.closest(".lum-modal"))return;
   var k=e.key.toLowerCase();
@@ -996,7 +1240,7 @@ function enterEdit(){
  });
  window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue="";}});
  snap();dirty=false;updUndo();
- toast("Mode edit aktif · editor v11");
+ toast("Mode edit aktif · editor v12");
 }
 /* ---------- catat aktivitas belajar siswa (untuk pembekuan otomatis di server) ----------
    Dihitung: membaca materi aktif ≥ 3 menit di halaman ini, atau menjawab soal kuis (walau satu).
