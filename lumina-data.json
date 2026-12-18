@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1797576494418,
+  "updatedAt": 1797630423539,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -310,6 +310,15 @@
         "color": "#bd7922",
         "bullet": "dot",
         "desc": "Inversi yang terjadi pada Subject dan Auxiliary-nya dalam Comparison.",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxtiqnzh75ir4",
+        "label": "ujimateri",
+        "file": "ujiskill2.html",
+        "color": "#495057",
+        "bullet": "dot",
+        "desc": "",
         "descFmt": "plain"
       }
     ],
@@ -4463,6 +4472,10 @@
     "routine": []
   },
   "skillPages": [
+    {
+      "label": "Materi Dasar",
+      "file": "basicmateri.html"
+    },
     {
       "label": "Skill 1: Subject & Verb",
       "file": "materiswoskill1.html"
