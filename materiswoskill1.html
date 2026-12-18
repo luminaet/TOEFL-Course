@@ -79,10 +79,13 @@
                     📘 4. Verb 
                 </button>
                 <button onclick="switchTab('decomposition')" id="tab-decomposition" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
-                    🧪 5. Clause Reduction
+                    📘 5. Agreement 
+                </button>
+                <button onclick="switchTab('agreement')" id="tab-agreement" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                    🧪 6. Clause Reduction
                 </button>
                 <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
-                    🎯 6. Practice
+                    🎯 7. Practice
                 </button>
             </nav>
         </div>
@@ -568,7 +571,88 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 5: CLAUSE REDUCTION LAB ==================== -->
+         <!-- ==================== TAB 5: Agreement ==================== -->
+        <section id="content-agreement" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Analisis Kesesuaian</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Subject-Verb Agreement</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">
+                        Pelajari bagaimana kata kerja tampak (V-ing / V3) terbentuk akibat proses pemangkasan (<em>reducing</em>) klausa penjelas.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Case 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Case 1: Reduced Adjective Clause (V-ing)</span>
+                            <span class="text-[11px] text-slate-500 font-mono-code">Active Reduction</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-lg font-mono-code text-xs">
+                            "The students <span class="text-amber-400 underline">studying</span> in the library <span class="text-teal-400 font-bold">are preparing</span> for the TOEFL test."
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">🔍 Identifikasi Verb:</span>
+                                <p>• <code class="text-amber-600 font-bold">studying</code> = Infinite Verb</p>
+                                <p>• <code class="text-teal-600 font-bold">are preparing</code> = Finite Verb Utama</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Asal-Usul:</span>
+                                <p class="text-slate-600">Asalnya: "The students <span class="text-rose-600 font-bold">[who are]</span> studying..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Case 2: Reduced Adverbial Clause (Having + V3)</span>
+                            <span class="text-[11px] text-slate-500 font-mono-code">Perfective Participle</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-lg font-mono-code text-xs">
+                            "<span class="text-amber-400 underline">Having completed</span> the research, the professor <span class="text-teal-400 font-bold">submitted</span> the article."
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">🔍 Identifikasi Verb:</span>
+                                <p>• <code class="text-amber-600 font-bold">Having completed</code> = Infinite Verb Phrase</p>
+                                <p>• <code class="text-teal-600 font-bold">submitted</code> = Finite Verb Utama (V2)</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Asal-Usul:</span>
+                                <p class="text-slate-600">Asalnya: "<span class="text-rose-600 font-bold">[After the professor had]</span> completed..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="bg-amber-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Case 3: Reduced Passive Adjective Clause (V3)</span>
+                            <span class="text-[11px] text-slate-500 font-mono-code">Passive Reduction</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-lg font-mono-code text-xs">
+                            "The book <span class="text-amber-400 underline">written</span> by the famous linguist <span class="text-teal-400 font-bold">has become</span> popular."
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">🔍 Identifikasi Verb:</span>
+                                <p>• <code class="text-amber-600 font-bold">written</code> = Infinite Verb</p>
+                                <p>• <code class="text-teal-600 font-bold">has become</code> = Finite Verb Utama</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900 block">💡 Asal-Usul:</span>
+                                <p class="text-slate-600">Asalnya: "The book <span class="text-rose-600 font-bold">[which was]</span> written..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== TAB 6: CLAUSE REDUCTION LAB ==================== -->
         <section id="content-decomposition" class="tab-content hidden space-y-5">
             <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
                 <div>
