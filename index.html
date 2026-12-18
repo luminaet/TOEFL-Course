@@ -699,7 +699,7 @@ function downloadProgress(){
 }
 
 /* ---------- MATERI (daftar skill) ---------- */
-function skExt(u){try{return /^https?:/i.test(u)&&new URL(u,location.href).origin!==location.origin;}catch(e){return /^https?:/i.test(u);}}   /* halaman di situs yang sama dibuka di tab yang sama agar sesi login tidak hilang */
+function skExt(u){try{if(window.matchMedia&&matchMedia("(max-width:820px), (pointer:coarse)").matches)return false;return /^https?:/i.test(u)&&new URL(u,location.href).origin!==location.origin;}catch(e){return false;}}   /* di HP selalu tab yang sama; halaman di situs yang sama dibuka di tab yang sama agar sesi login tidak hilang */
 function skillRow(p,i,sec){
  const u=p.file?L.safeUrl(p.file):"";
  const title=u?`<a class="sk-title sk-link" data-skill="${esc(p.id)}" href="${esc(u)}"${skExt(u)?' target="_blank" rel="noopener"':""}>${esc(p.label)}</a>`:`<span class="sk-title">${esc(p.label)}</span>`;
