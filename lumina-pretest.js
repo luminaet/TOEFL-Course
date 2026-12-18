@@ -147,8 +147,8 @@ function numberLines(){
 window.addEventListener("resize",function(){if(ex&&!ex.done)numberLines();});
 function curUnit(){return ex.flat.units[ex.idx];}
 function answeredCount(sc){return ex.flat.qs.filter(function(q){return (!sc||q.section===sc)&&ex.answers[q.id]!=null;}).length;}
-function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{seed:ex.seed,answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:baseIdx(),startedAt:ex.startedAt,endAt:ex.endAt});}
-function discardEx(){try{window.LuminaBoard&&LuminaBoard.reset();}catch(e){}if(window.LuminaCam)LuminaCam.stop("dibatalkan");if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
+function persist(){if(ex.preview||ex.done)return;X.saveRun(ex.user,ex.level,{seed:ex.seed,answers:ex.answers,flags:ex.flags,plays:ex.plays,idx:ex.idx,startedAt:ex.startedAt,endAt:ex.endAt});}
+function discardEx(){if(window.LuminaCam)LuminaCam.stop("dibatalkan");if(ex){clearInterval(ex.timer);stopAudio();}ex=null;}
 
 /* ---------- beranda Pre-Test ---------- */
 R.pretest=function(){
@@ -208,40 +208,10 @@ function buildEx(level,saved){
  ex={level:level,cfg:cfg,flat:flat,seed:seed,perm:perm,answers:{},flags:{},plays:{},idx:0,startedAt:now,endAt:now+cfg.settings.totalMinutes*60000,preview:preview,done:false,user:me?me.user:"",timer:null,audio:null,playing:false,result:null};
  if(saved){ex.answers=saved.answers||{};ex.flags=saved.flags||{};ex.plays=saved.plays||{};ex.idx=Math.min(Number(saved.idx)||0,Math.max(0,flat.units.length-1));ex.startedAt=saved.startedAt||now;ex.endAt=saved.endAt||ex.endAt;}
 }
-/* Mode Tutor: soal tampil urut asli (tanpa acak); setelah mode mati kembali ke urutan acak milik akun ini.
-   Jawaban memakai id soal & indeks pilihan asli, jadi tidak terpengaruh. Seed asli tetap tersimpan. */
-function unitOf(flat,qid){for(var i=0;i<flat.units.length;i++){var qs=flat.units[i].qs;for(var j=0;j<qs.length;j++)if(qs[j].id===qid)return i;}return 0;}
-function baseIdx(){
- if(!ex||!ex.tview||!ex.base)return ex?ex.idx:0;
- var u=ex.flat.units[ex.idx],q=u&&u.qs[0];return q?unitOf(ex.base.flat,q.id):0;
-}
-function teachOrder(on){
- if(!ex||ex.done||ex.submitting)return;
- if(!ex.seed){ex.tview=on;return;}            /* sudah urutan asli (admin / akun mengajar) */
- var u=ex.flat.units[ex.idx],q=u&&u.qs[0],qid=q&&q.id;
- if(on){
-  ex.base={flat:ex.flat,perm:ex.perm};
-  ex.flat=X.flatten(ex.cfg.levels[ex.level]);ex.perm={};ex.tview=true;
- }else if(ex.base){
-  ex.flat=ex.base.flat;ex.perm=ex.base.perm;ex.base=null;ex.tview=false;
- }else{ex.tview=false;}
- ex.idx=qid?unitOf(ex.flat,qid):0;
- if($("ex-main")&&view==="run")renderUnit();
-}
 function startTimer(){clearInterval(ex.timer);ex.timer=setInterval(tick,1000);tick();}
 function tick(){
  if(!ex||ex.done){return;}
  if(!me||me.user!==ex.user){discardEx();return;}
- var T=window.LuminaTeach,tn=Date.now(),tOn=!!(T&&T.on());
- if(tOn&&ex._lt){ex.endAt+=tn-ex._lt;persist();}   /* Mode Tutor: waktu berhenti */
- ex._lt=tn;
- if(tOn!==!!ex.tview)teachOrder(tOn);
- if(T&&T.mine&&!T.mine()&&T.follow()){   /* layar diikat: pindah ke soal tutor */
-  var pp=T.pos(),cu=curUnit(),has=cu&&cu.qs.some(function(q){return q.id===pp;});
-  if(pp&&!has&&$("ex-main")&&view==="run"){var ni=unitOf(ex.flat,pp);if(ni!==ex.idx){ex._fj=1;go(ni);ex._fj=0;}}
- }
- if(T&&T.mine&&T.mine()&&view==="run"){var cu2=curUnit(),f2=cu2&&cu2.qs[0];if(f2)T.pos(f2.id);}
- var lk=navLocked();if(lk!==!!ex._lk){ex._lk=lk;if($("ex-main")&&view==="run")renderUnit();}
  var rem=Math.max(0,Math.ceil((ex.endAt-Date.now())/1000)),t=$("ex-timer");
  if(t){t.textContent=fmtClock(rem);t.classList.toggle("low",rem<=600);t.classList.toggle("blink",rem<=300);}
  if(rem<=0)submitExam(true);
@@ -282,8 +252,6 @@ function renderUnit(){
  h+='<div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn secondary" data-xact="prev"'+(ex.idx===0?" disabled":"")+'>← Previous</button>'+(last?'<button class="btn" data-xact="submit">Review &amp; submit</button>':'<button class="btn" data-xact="next">Next →</button>')+'</div>';
  $("ex-main").innerHTML=h;
  updatePlays();renderNav();numberLines();setTimeout(numberLines,250);
- if(navLocked()){[].forEach.call(document.querySelectorAll('#ex-main [data-xact=prev],#ex-main [data-xact=next]'),function(b){b.disabled=true;b.title="Layar diikat oleh tutor";});}
- if(window.LuminaTeach&&LuminaTeach.mine&&LuminaTeach.mine()){var fq=un.qs&&un.qs[0];if(fq)LuminaTeach.pos(fq.id);}
 }
 /* ---------- kunci jawaban akun mengajar ---------- */
 function tkHTML(it){
@@ -316,27 +284,20 @@ function renderNav(){
  $("ex-nav").innerHTML=h+'<div class="ex-legend"><span><i style="background:#e6f5f0"></i>Answered</span><span><i style="background:#fff"></i>Not answered</span><span><i style="background:#e0243f"></i>Flagged</span></div>';
  var tot=ex.flat.qs.length,pr=$("ex-prog"),an=answeredCount();if(pr)pr.innerHTML='<span class="pg-long">· answered '+an+' of '+tot+'</span><span class="pg-short">'+an+'/'+tot+'</span>';
 }
-function navLocked(){var T=window.LuminaTeach;return !!(T&&T.on()&&T.follow()&&!T.mine());}
-function go(i){if(i<0||i>=ex.flat.units.length)return;if(navLocked()&&!ex._fj)return;ex.idx=i;persist();renderUnit();window.scrollTo({top:0,behavior:"smooth"});}
+function go(i){if(i<0||i>=ex.flat.units.length)return;ex.idx=i;persist();renderUnit();window.scrollTo({top:0,behavior:"smooth"});}
 
 /* ---------- audio ---------- */
 function stopAudio(){if(ex&&ex.audio){try{ex.audio.stop();}catch(e){}ex.audio=null;}ex&&(ex.playing=false);if(window.speechSynthesis)speechSynthesis.cancel();updatePlays();}
-function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max||isTeach()||(me&&(me.type==="plus"||me.type==="tutor"||me.role==="admin"))||(window.LuminaTeach&&LuminaTeach.on()&&LuminaTeach.mine()))return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
+function playsLeft(u){var max=ex.cfg.settings.audioPlays;if(ex.preview||!max||isTeach()||(me&&me.type==="plus"))return Infinity;return Math.max(0,max-(ex.plays[u.id]||0));}
 function updatePlays(){
  if(!ex||ex.done||!curUnit())return;
  var u=curUnit().unit,el=$("ex-plays"),b=$("ex-play");if(!el||!b)return;
  var left=playsLeft(u);
  el.textContent=left===Infinity?"Unlimited plays":("Plays left: "+left);
- b.disabled=(ex.playing&&left!==Infinity)||left===0;b.textContent=ex.playing?(left===Infinity?"↻ Replay":"Playing…"):"▶ Play audio";
+ b.disabled=ex.playing||left===0;b.textContent=ex.playing?"Playing…":"▶ Play audio";
 }
-/* transcript untuk tombol "+" di papan (tutor/admin) */
-(function(){var prev=window.LuminaTrOf;window.LuminaTrOf=function(c){
- if(!c||!c.closest||!c.closest("#exam"))return prev?prev(c):null;
- if(!ex)return null;var u=curUnit().unit;if(!u||!u.script)return null;
- return {key:u.id,segs:X.parseScript(u.script).filter(function(it){return it.role!=="pause";}).map(function(it){return {label:(it.role==="narrator"&&!it.sp)?"":it.role.charAt(0).toUpperCase()+it.role.slice(1),text:it.text};})};
-};})();
 function playAudio(){
- var u=curUnit().unit;if((ex.playing&&playsLeft(u)!==Infinity)||playsLeft(u)===0)return;
+ var u=curUnit().unit;if(ex.playing||playsLeft(u)===0)return;
  stopAudio();ex.plays[u.id]=(ex.plays[u.id]||0)+1;persist();ex.playing=true;updatePlays();
  var unitId=u.id,done=function(){if(ex&&curUnit().unit.id===unitId){ex.playing=false;ex.audio=null;updatePlays();}};
  var url=L.safeUrl(L.normalizeAudioUrl(u.audioUrl));
@@ -345,8 +306,8 @@ function playAudio(){
   a.onended=done;a.onerror=function(){ex.plays[unitId]=Math.max(0,(ex.plays[unitId]||1)-1);persist();alert("The audio could not be loaded. Your play was not counted.");done();};
   a.play().catch(function(){a.onerror();});
  }else if(u.script){
-  if(!window.speechSynthesis){alert("Browser ini tidak mendukung suara TTS (speech playback). Buka dengan Chrome/Edge/Safari terbaru, bukan dari browser di dalam aplikasi lain.");ex.plays[unitId]--;done();return;}
-  ex.audio=X.speakScript(u.script,ex.cfg.settings.voices,done,function(k,ci){if(window.LuminaBoard)LuminaBoard.trProg(unitId,k,ci);});
+  if(!window.speechSynthesis){alert("This browser does not support speech playback.");ex.plays[unitId]--;done();return;}
+  ex.audio=X.speakScript(u.script,ex.cfg.settings.voices,done);
  }else done();
 }
 
@@ -360,7 +321,7 @@ function submitExam(auto){
  res.level=ex.level;res.ts=Date.now();res.auto=!!auto;res.usedSec=Math.min(ex.cfg.settings.totalMinutes*60,Math.round((Date.now()-ex.startedAt)/1000));
  finishExam(ex,res);
 }
-function finishExam(E,res){try{window.LuminaBoard&&LuminaBoard.reset();}catch(e){}
+function finishExam(E,res){
  if(window.LuminaCam)LuminaCam.stop("tes selesai");
  if(!E.preview&&E.user){
   X.saveResult(E.user,res);X.clearRun(E.user,E.level);
@@ -375,7 +336,7 @@ function submitRemote(auto){
  var E=ex;E.submitting=true;E.failed=null;clearInterval(E.timer);
  var pg=$("exam");
  if(pg&&!pg.classList.contains("hidden")){document.body.classList.remove("exam-mode");$("exam-body").innerHTML='<div class="empty">Submitting and grading your test… please wait.</div>';}
- L.api("gradeExam",{level:E.level,answers:E.answers,secs:Math.round((Date.now()-E.startedAt)/1000)}).then(function(j){
+ L.api("gradeExam",{level:E.level,answers:E.answers}).then(function(j){
   var res=j.result;res.level=E.level;res.ts=Date.now();res.auto=!!auto;
   res.usedSec=Math.min(E.cfg.settings.totalMinutes*60,Math.round((Date.now()-E.startedAt)/1000));
   E.review=j.review||null;E.done=true;E.submitting=false;
