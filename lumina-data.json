@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1797630423539,
+  "updatedAt": 1797892580348,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -324,11 +324,128 @@
     ],
     "reading": [
       {
-        "id": "reading-skill1",
-        "label": "Reading Skill 1",
-        "file": "",
-        "color": "#7952b5",
-        "bullet": "number",
+        "id": "p-mxxsnyb0h04ok",
+        "label": "Pra-skill Reading",
+        "file": "praskill-reading.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsrck8530ua",
+        "label": "Skill1: Main Idea",
+        "file": "reading-skill-1.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsse1vnb698",
+        "label": "Skill 2: Organization of Ideas",
+        "file": "reading-skill-2.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxstsmdnzm5j",
+        "label": "Skill 3: Stated Detail",
+        "file": "reading-skill-3.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsup2m1otzl",
+        "label": "Skill 4: Unstated Detail",
+        "file": "reading-skill-4.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsw2orc5xvx",
+        "label": "Skill 5: Pronoun Referents",
+        "file": "reading-skill-5.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxswux2lgcxl",
+        "label": "Skill 6: Implied Detail",
+        "file": "reading-skill-6.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsxjkv4r6nl",
+        "label": "Skill 7: Transition",
+        "file": "reading-skill-7.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsyalsmdd6u",
+        "label": "Skill 8: Strutural Clues",
+        "file": "reading-skill-8.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxsz4k1bcee5",
+        "label": "Skill 9: Word Parts",
+        "file": "reading-skill-9.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxunw6grbcrb",
+        "label": "Skill 10: Answer Question Correctly",
+        "file": "reading-skill-10.html",
+        "color": "#bd7922",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxuqlox28s01",
+        "label": "Skill 11: Context Clues",
+        "file": "reading-skill-11.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxus3jdkz3jc",
+        "label": "Skill 12: Where Specific Info",
+        "file": "reading-skill-12.html",
+        "color": "#e8590c",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
+        "id": "p-mxxutlgydvij0",
+        "label": "Skill 13: Tone, Purpose, and Course",
+        "file": "reading-skill-13.html",
+        "color": "#e8590c",
+        "bullet": "dot",
         "desc": "",
         "descFmt": "plain"
       }
@@ -549,71 +666,6 @@
           ],
           "a": 1,
           "e": "[*Whether* the new policy will improve educational quality] merupakan noun clause yang berfungsi sebagai subject. Noun clause tersebut diikuti verb singular remains. Konjungsi *if* tidak boleh mengawali sebuah noun clause karena pembaca akan mengartikan sebagai pengandaian.",
-          "topic": "",
-          "ctx": ""
-        }
-      ]
-    },
-    "reading-skill1": {
-      "passage": "<p>Urban trees provide benefits that extend beyond their appearance. Their leaves can provide shade, reducing the amount of heat absorbed by streets and buildings. Trees also help manage rainwater: some water is intercepted by leaves, while roots can improve the soil's ability to absorb rainfall. In addition, urban vegetation creates habitats for birds and insects. However, planting trees in cities requires careful planning. Species must be selected according to local climate, available space, and maintenance needs. A tree that grows well in a park may not be suitable for a narrow sidewalk where roots could damage pavement or underground pipes. Therefore, successful urban forestry depends not simply on planting more trees, but on choosing appropriate species and caring for them over time.</p>",
-      "audioUrl": "",
-      "audioScript": "",
-      "audioPlays": 0,
-      "minutes": 10,
-      "questions": [
-        {
-          "id": "q-mwgh8pv1b8sth",
-          "q": "What is the main idea of the passage?",
-          "o": [
-            "Why cities should remove old trees",
-            "The benefits of urban trees and the need for careful planning",
-            "How birds migrate through cities",
-            "Why all tree species grow well on sidewalks"
-          ],
-          "a": 1,
-          "e": "The passage describes several benefits and explains why tree selection and maintenance matter.",
-          "topic": "",
-          "ctx": ""
-        },
-        {
-          "id": "q-mwgh8pv1fcvzy",
-          "q": "According to the passage, how can trees help manage rainwater?",
-          "o": [
-            "By preventing all rainfall",
-            "By making streets wider",
-            "By intercepting water and improving soil absorption",
-            "By directing water into buildings"
-          ],
-          "a": 2,
-          "e": "The passage states that leaves intercept some water and roots can improve soil absorption.",
-          "topic": "",
-          "ctx": ""
-        },
-        {
-          "id": "q-mwgh8pv18bvip",
-          "q": "The word 'intercepted' is closest in meaning to _____.",
-          "o": [
-            "collected or caught",
-            "heated",
-            "destroyed",
-            "measured"
-          ],
-          "a": 0,
-          "e": "In context, leaves catch or hold some of the rainwater.",
-          "topic": "",
-          "ctx": ""
-        },
-        {
-          "id": "q-mwgh8pv1u59gw",
-          "q": "Why might a tree be unsuitable for a narrow sidewalk?",
-          "o": [
-            "It may attract too many birds",
-            "Its roots may damage pavement or pipes",
-            "It cannot receive sunlight",
-            "It may stop all traffic"
-          ],
-          "a": 1,
-          "e": "The passage specifically mentions possible damage from roots.",
           "topic": "",
           "ctx": ""
         }
@@ -4539,6 +4591,10 @@
     {
       "label": "Skill 17 : Inversion in Comparison",
       "file": "materiswoskill17.html"
+    },
+    {
+      "label": "ujimateri",
+      "file": "ujiskill2.html"
     }
   ],
   "skills": {
@@ -4552,6 +4608,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Practice Quiz: Skill 4 &amp; 5</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Appositive, posisi, variasi bentuk, serta Subject-Verb Agreement.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795308577441
     },
     "materiswoskill1": {
@@ -4565,6 +4622,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Practice Quiz: Skill 1</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda tentang penentuan Subject &amp; Verb dengan pembahasan langsung.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 5</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1797555654701
     },
     "materiswoskill2": {
@@ -4577,6 +4635,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Practice Quiz: Skill 2</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Preposition, Objek Preposisi, Subject-Verb Agreement, dan Prep vs Conjunction.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795089875911
     },
     "materiswoskill45": {
@@ -4589,6 +4648,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Quiz: Skill 4 &amp; 5</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Present/Past Participle, Reduced Adjective Clause, dan Subject-Verb Agreement.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795214683050
     },
     "materiswoskill6": {
@@ -4601,6 +4661,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz: Skill 6&nbsp;</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai FANBOYS, parallel structure (noun, adj, gerund, to-infinitive), aturan tanda baca koma, dan pola inversi Nor.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795096245243
     },
     "materiswoskill9": {
@@ -4613,6 +4674,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz: Skill 9 (10 Soal)</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Noun Clause, posisi dalam kalimat, variasi konjungsi, aturan Subjunctive, hingga hidden rules tingkat lanjut.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795186665405
     },
     "materiswoskill10": {
@@ -4625,6 +4687,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz (20 Soal)</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">Bagian 1: 12 soal Error Analysis. Bagian 2: 8 soal Blank. Tingkat kesulitan: 30% mudah, 40% sedang, 30% sulit.</p>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        \n                        <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                            <span>Score: </span><span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 20</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795186974335
     },
     "materiswoskill7": {
@@ -4636,6 +4699,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz: Skill 7 (10 Soal)</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Subordinating Conjunction, posisi Adverbial Clause, aturan koma, dan clause reduction matrix.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795262806853
     },
     "materiswoskill8": {
@@ -4647,6 +4711,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz: Skill 8 (10 Soal)</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">\n                            Uji pemahaman Anda mengenai Correlative Conjunction, paralelisme elemen, aturan proximity verb, dan inversi klausa.\n                        </p>\n                    </div>\n                    <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                        <span>Score: </span>\n                        <span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                    </div>\n                </div>\n\n                \n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795324682850
     },
     "materiswoskill11": {
@@ -4659,6 +4724,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Uji Mandiri</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Diagnostic Practice Quiz (20 Soal)</h2>\n                        <p class=\"text-slate-600 text-xs md:text-sm\">Bagian 1: 12 soal Error Analysis. Bagian 2: 8 soal Blank. Tingkat kesulitan: 30% mudah, 40% sedang, 30% sulit.</p>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        \n                        <div class=\"bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs\">\n                            <span>Score: </span><span class=\"text-teal-400 font-bold text-sm\" id=\"quiz-score\">0 / 20</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1795308214868
     },
     "listening2": {
@@ -4670,6 +4736,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Latihan</span></div>\n                    <div class=\"flex flex-wrap items-center gap-2\">\n                        \n                        \n                        <div class=\"bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800\">\n                            <span>Score: </span><span class=\"text-amber-300 font-bold text-sm\" id=\"quiz-score\">0 / 15</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs\"></div>\n                <div class=\"hidden rounded-xl p-3.5 border text-xs\"></div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n                <div class=\"pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3\">\n                    <span class=\"text-xs text-slate-600 font-medium\">Terjawab: 0 / 15</span>\n                    \n                </div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1797500155805
     },
     "listening3": {
@@ -4681,6 +4748,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Latihan</span></div>\n                    <div class=\"flex flex-wrap items-center gap-2\">\n                        \n                        \n                        <div class=\"bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800\">\n                            <span>Score: </span><span class=\"text-amber-300 font-bold text-sm\" id=\"quiz-score\">0 / 15</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs\"></div>\n                <div class=\"hidden rounded-xl p-3.5 border text-xs\"></div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n                <div class=\"pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3\">\n                    <span class=\"text-xs text-slate-600 font-medium\">Terjawab: 0 / 15</span>\n                    \n                </div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1797500337799
     },
     "listening1": {
@@ -4692,6 +4760,7 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Latihan Konseptual Listening</span></div>\n                    <div class=\"flex flex-wrap items-center gap-2\">\n                        \n                        \n                        <div class=\"bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800\">\n                            <span>Score: </span><span class=\"text-amber-300 font-bold text-sm\" id=\"quiz-score\">0 / 10</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs\"></div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1797500402223
     },
     "listening4": {
@@ -4703,7 +4772,157 @@
         "content-practice": "\n            <div class=\"bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4\">\n                <div class=\"flex flex-col md:flex-row md:items-center justify-between gap-3\">\n                    <div>\n                        <span class=\"bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider\">Latihan</span>\n                        <h2 class=\"text-xl font-bold text-slate-900 mt-1.5\">Latihan</h2>\n                    </div>\n                    <div class=\"flex flex-wrap items-center gap-2\">\n                        \n                        \n                        <div class=\"bg-red-950 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs border border-red-800\">\n                            <span>Score: </span><span class=\"text-amber-300 font-bold text-sm\" id=\"quiz-score\">0 / 15</span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2 text-xs\"></div>\n                <div class=\"hidden rounded-xl p-3.5 border text-xs\"></div>\n                <div class=\"space-y-4\" id=\"quiz-container\"></div>\n                <div class=\"pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3\">\n                    <span class=\"text-xs text-slate-600 font-medium\">Terjawab: 0 / 15</span>\n                    \n                </div>\n            </div>\n        "
       },
       "quiz": null,
+      "widgets": {},
       "updated": 1797500554698
+    },
+    "ujiskill2": {
+      "title": "",
+      "sections": {},
+      "quiz": null,
+      "widgets": {
+        "lab-a": {
+          "title": "⚖️ Preposition atau Conjunction?",
+          "sub": "Kata tercetak tebal: tentukan kelasnya dari apa yang mengikutinya.",
+          "items": [
+            {
+              "s": "<b><span style=\"color:rgb(13, 148, 136)\">After</span></b> dressing up, I left.",
+              "why": "Diikuti gerund tanpa subject: preposisi.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "<b>After</b> I dressed up, I left.",
+              "why": "Diikuti S + V (<i>I dressed</i>): conjunction.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "<b>Before</b> the exam, we reviewed the notes.",
+              "why": "Diikuti noun phrase: preposisi.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "<b>Before</b> the exam started, we reviewed the notes.",
+              "why": "Diikuti klausa <i>the exam started</i>: conjunction.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "We stayed home <b>because of</b> the rain.",
+              "why": "<i>because of</i> + noun phrase: preposisi majemuk.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "We stayed home <b>because</b> it rained.",
+              "why": "<i>because</i> + klausa: conjunction.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "<b>Despite</b> his illness, he came.",
+              "why": "<i>Despite</i> selalu preposisi.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "<b>Although</b> he was ill, he came.",
+              "why": "<i>Although</i> selalu conjunction.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "She has worked here <b>since</b> 2018.",
+              "why": "<i>since</i> + titik waktu (noun).",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "She has worked here <b>since</b> she graduated.",
+              "why": "<i>since</i> + klausa.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "<b><span style=\"color:rgb(13, 148, 136)\">During</span></b> the lecture, he slept.",
+              "why": "<i>During</i> selalu preposisi (+ noun).",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "<b>While</b> the lecturer spoke, he slept.",
+              "why": "<i>While</i> + klausa: conjunction.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "I waited <b>until</b> midnight.",
+              "why": "<i>until</i> + noun <i>midnight</i>.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            },
+            {
+              "s": "I waited <b>until</b> the bus came.",
+              "why": "<i>until</i> + klausa.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 1
+            },
+            {
+              "s": "He left <b>without</b> saying goodbye.",
+              "why": "<i>without</i> + gerund: preposisi.",
+              "o": [
+                "Preposition",
+                "Conjunction"
+              ],
+              "a": 0
+            }
+          ]
+        }
+      },
+      "updated": 1797636836948
     }
   },
   "accounts": [],
