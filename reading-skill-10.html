@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Reading Mastery: Skill 10 — Answer Questions Correctly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fefce8; }
+        ::-webkit-scrollbar-thumb { background: #fcd34d; border-radius: 4px; }
+        main { zoom: 0.9; }
+        .ok { color: #047857; font-weight: 600; }
+        .box { border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #fefce8; border-color: #fde047; } .orig-1 .orig-tag { background: #ca8a04; }
+        .orig-2 { background: #fff7ed; border-color: #fdba74; } .orig-2 .orig-tag { background: #ea580c; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #1c1917; color: #fde047; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #fde68a; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #fefce8; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #fefce8; border-color: #facc15; color: #713f12; }
+        .co-key  { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+        .hero { background: linear-gradient(120deg, #1c1917, #451a03, #78350f, #1c1917); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #fef08a; color: #713f12; } .fc-pr { background: #fde68a; color: #78350f; } .fc-v { background: #ffedd5; color: #9a3412; }
+        .fc-aj { background: #ecfccb; color: #365314; } .fc-av { background: #fef3c7; color: #92400e; } .fc-cj { background: #e0e7ff; color: #3730a3; }
+        .stepcard { background: #fff; border: 1px solid #fde68a; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(120,53,15,.35); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #1c1917; color: #facc15; font-weight: 800; font-size: 12px; }
+
+        /* HEADER KUNING HIDUP (CAHAYA BERGESER) */
+        .hdr { position: relative; overflow: hidden; background: linear-gradient(115deg, #fde047 0%, #facc15 28%, #eab308 55%, #f59e0b 82%, #fde047 100%); background-size: 260% 260%; animation: yflow 11s ease-in-out infinite; }
+        @keyframes yflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hdr::before {
+            content: ""; position: absolute; inset: -20% -35%; pointer-events: none;
+            background: radial-gradient(360px 150px at 18% 20%, rgba(255,255,255,.68), transparent 68%),
+                        radial-gradient(420px 170px at 78% 85%, rgba(254,249,195,.55), transparent 72%),
+                        linear-gradient(105deg, transparent 35%, rgba(255,255,255,.42) 50%, transparent 65%);
+            background-size: 100% 100%, 100% 100%, 220% 100%;
+            animation: ybeam 7.5s ease-in-out infinite alternate, ysweep 9s linear infinite;
+            mix-blend-mode: screen;
+        }
+        .hdr::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(251,146,60,.18), transparent 35%, rgba(255,255,255,.22) 65%, rgba(217,119,6,.20));
+            background-size: 240% 100%; animation: ydrift 12s ease-in-out infinite;
+        }
+        @keyframes ybeam { 0% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: .72; } 50% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 1; } 100% { transform: translate3d(10%, -3%, 0) scale(1); opacity: .78; } }
+        @keyframes ysweep { 0% { background-position: -60% 0; } 100% { background-position: 160% 0; } }
+        @keyframes ydrift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .hdr > div { position: relative; z-index: 1; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fde047; background: linear-gradient(135deg, #1c1917, #451a03); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(28,25,23,.45); } 70% { box-shadow: 0 0 0 10px rgba(28,25,23,0); } 100% { box-shadow: 0 0 0 0 rgba(28,25,23,0); } }
+        .badge-top { background: rgba(28,25,23,.12); color: #1c1917; border: 1px solid rgba(28,25,23,.25); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(185,28,28,.12); color: #7f1d1d; border: 1px solid rgba(185,28,28,.28); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(28,25,23,.90); border: 1px solid rgba(28,25,23,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #e7e5e4; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #e7e5e4; } 8%, 22% { background: #facc15; color: #1c1917; } }
+        .parr { color: #a8a29e; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #1c1917; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #451a03; transition: all .2s; }
+        .tab-btn:hover { color: #1c1917; background: rgba(28,25,23,.10); }
+        .tab-btn .ti { flex-shrink:0; color:#78350f; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#facc15; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#1c1917; }
+        .tab-btn.on { color: #fde047; background: #1c1917; border-color: #1c1917; box-shadow: 0 4px 14px -4px rgba(28,25,23,.55); }
+        .hbar { height: 4px; background: rgba(28,25,23,.18); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1c1917, #78350f, #ea580c, #1c1917); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+        .wcard { background: #fff; border: 1px solid #fcd34d; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(180,83,9,.45); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #eab308; color: #854d0e; background: #fefce8; }
+        .wbtn.on { background: #1c1917; color: #fde047; border-color: #1c1917; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #fffbeb; border: 1px dashed #fbbf24; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr, .hdr::before, .hdr::after, .logo, .badge-live i, .pstep, #hbar-fill, .pop { animation: none !important; } }
+        .wg{margin-top:1.25rem}.wg.hidden{display:none}
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-stone-950">
+    <header class="hdr text-stone-950 sticky top-0 z-50 border-b border-amber-600/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="logo">S10</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="badge-top">TOEFL Reading Skill 10</span>
+                            <span class="badge-live"><i></i>Belajar interaktif</span>
+                        </div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-stone-950 leading-tight mt-0.5">Answer Questions Correctly</h1>
+                        <div class="text-[11px] text-amber-950/85 font-semibold tracking-wide mt-0.5">Integrated TOEFL Reading Execution, Pacing & Final Checklist</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Classify Type</span><span class="parr">→</span><span class="pstep s2">Anchor Proof</span><span class="parr">→</span><span class="pstep s3">Eliminate Traps</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-stone-950/15 pt-1.5 pb-1.5">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Gambaran &amp; Bentuk Soal</span></button>
+                <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Strategi Utama</span></button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Jebakan &amp; Tips</span></button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-amber-500/40 shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-[10px] font-semibold border border-yellow-400/40">Kategori IV: Synthesis & Mastery (Penutup Rangkaian Reading)</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Skill 10: <span class="text-yellow-300">Answer Questions Correctly</span></h2>
+                    <p class="text-amber-50/90 text-xs md:text-sm leading-relaxed">Skill 10 merangkum eksekusi terpadu seluruh tipe soal TOEFL Reading: memetakan tipe pertanyaan, mengatur waktu, menyaring pengecoh, dan menjaga akurasi di bawah tekanan waktu.</p>
+                    <div class="flex flex-wrap gap-2 pt-1"><span class="fchip fc-n d1">Type Routing</span> <span class="fchip fc-n d2">Evidence First</span> <span class="fchip fc-n d3">Trap Elimination</span> <span class="fchip fc-n d4">Pacing</span> <span class="fchip fc-n d5">Final Audit</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="stepcard space-y-1.5"><div class="flex items-center gap-2"><span class="stepno">1</span><b class="text-sm text-slate-900">ROUTE QUESTION</b></div><p class="text-xs text-slate-600 leading-relaxed">Bedakan soal eksplisit (Skill 1–5) vs inferensi/struktur (Skill 6–9).</p></div>
+                <div class="stepcard space-y-1.5"><div class="flex items-center gap-2"><span class="stepno">2</span><b class="text-sm text-slate-900">ANCHOR & PARAPHRASE</b></div><p class="text-xs text-slate-600 leading-relaxed">Buktikan jawaban pada kalimat rujukan sebelum membaca opsi.</p></div>
+                <div class="stepcard space-y-1.5"><div class="flex items-center gap-2"><span class="stepno">3</span><b class="text-sm text-slate-900">AUDIT ELIMINATION</b></div><p class="text-xs text-slate-600 leading-relaxed">Buang opsi ekstrem, di luar teks, atau salah arah transisi.</p></div>
+            </div>
+            <div class="box space-y-3">
+                <div class="flex flex-wrap items-center gap-2 border-b border-amber-200 pb-2">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">How to Identify the Question</span>
+                    <span class="cons">Bentuk Pertanyaan TOEFL ITP</span>
+                </div>
+                <div class="tbl-wrap"><table class="cmp"><tr><th>Rumpun Soal</th><th>Strategi Tercepat</th><th>Kesalahan Paling Sering</th></tr><tr><td><b>Explicit Detail &amp; Vocab</b></td><td>Scanning + konteks kalimat sekitar.</td><td>Memilih arti kamus yang tidak sesuai konteks.</td></tr><tr><td><b>Inference, Transition &amp; Tone</b></td><td>Inferensi minimal, cek kalimat batas, kalibrasi sikap.</td><td>Over-generalization atau lupa arah sebelum/sesudah.</td></tr></table></div>
+            </div>
+            <div class="callout co-key"><b class="ttl">🔑 Aturan Kunci Skill 10</b>Jangan pernah membiarkan satu soal sulit memakan 3+ menit; tandai, pilih kandidat paling logis, dan lanjutkan agar semua soal terjawab.</div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"></div>
+
+        <section id="content-strategy" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Penerapan</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Kerangka Eksekusi Terpadu</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="orig orig-1"><span class="orig-tag">Pola 1: 60–80s Rule</span><br>Jaga ritme per soal agar passage akhir tetap terbaca.</div><div class="orig orig-2"><span class="orig-tag">Pola 2: Proof-First</span><br>Tentukan bukti teks sebelum menguji A/B/C/D.</div><div class="orig orig-3"><span class="orig-tag">Pola 3: Contrast Guard</span><br>Waspadai <i>however, yet, although</i> yang membalik makna.</div><div class="orig orig-4"><span class="orig-tag">Pola 4: Zero-Blank</span><br>Selalu isi semua nomor dengan eliminasi terbaik.</div></div>
+                <div class="box space-y-3">
+                    <h3 class="text-sm font-bold text-slate-900">📖 Contoh Analisis</h3>
+                    <div class="ex text-xs leading-relaxed">Passage synthesis: identify main idea → map paragraph roles → verify exact evidence for detail/inference → eliminate extreme distractors.</div>
+                    <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-400 text-xs font-semibold"><span class="ok">• Fokus Jawaban:</span> Disiplin <b>Proof-First + Elimination</b> menaikkan akurasi secara konsisten.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-strategy" class="wg hidden space-y-4"></div>
+
+        <section id="content-traps" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trap Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Khas &amp; Tips</h2>
+                </div>
+                <div class="tbl-wrap"><table class="cmp"><tr><th>Jebakan</th><th>Ciri</th><th>Solusi</th></tr><tr><td><b>Time Sink</b></td><td>Membaca ulang seluruh teks untuk 1 detail kecil.</td><td>Gunakan kata kunci &amp; nomor baris/paragraf.</td></tr><tr><td><b>Second-Guessing</b></td><td>Mengganti jawaban berbukti tanpa alasan logis.</td><td>Ubah hanya jika menemukan bukti teks baru.</td></tr></table></div>
+                <div class="callout co-tip"><b class="ttl">💡 Tips Eksekusi</b>Tinjau ulang Skill 6 (inferensi) dan Skill 7 (transisi) sebagai latihan pemanasan sebelum simulasi penuh.</div>
+            </div>
+        </section>
+        <div id="w-traps" class="wg hidden space-y-4"></div>
+
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Skill 10 Practice Quiz</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">Latihan 5 soal bergaya TOEFL ITP. Kunci jawaban, jumlah benar, dan pembahasan muncul setelah submit.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-amber-200 py-1.5 text-center text-[8px] text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Reading Skill 10: Answer Questions Correctly</div>
+    </footer>
+
+    <script>
+        const TABS = ['overview', 'strategy', 'traps', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_rs10_visited') || '{}') || {}; } catch (e) { visited = {}; }
+        function updateProgress() {
+            let n = 0; TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const ac = document.getElementById('content-' + tabId); if (ac) ac.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId); if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_rs10_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        const $id = s => document.getElementById(s);
+        function mountLab() {
+            const root = $id('w-strategy'); if (!root) return;
+            const cases = [{"label": "Kasus 1", "passage": "Soal: 'What probably preceded this passage?'", "options": [{"t": "Cek kalimat 1 (Skill 7)", "ok": true, "note": "Tepat: preceding selalu bertumpu pada kalimat pembuka."}, {"t": "Hitung jumlah kata", "ok": false, "note": "Salah: tidak relevan."}]}, {"label": "Kasus 2", "passage": "Soal: 'It can be inferred that...'", "options": [{"t": "Inferensi minimal + tolak 'always/never'", "ok": true, "note": "Tepat: disiplin inti Skill 6."}, {"t": "Pakai opini pribadi", "ok": false, "note": "Salah: memicu jebakan luar teks."}]}];
+            let idx = 0, picked = null;
+            root.innerHTML = `<div class="wcard space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="wtitle">🎮 Integrated Triage Lab</div><div class="wsub">Uji pemahaman strategi sebelum masuk ke kuis.</div></div><div class="flex gap-1.5" id="lab-tabs"></div></div><div class="box font-mono-code text-xs md:text-sm leading-relaxed" id="lab-p"></div><div class="space-y-1.5" id="lab-o"></div><div class="wout" id="lab-out">Pilih salah satu opsi.</div></div>`;
+            function draw() {
+                const c = cases[idx];
+                $id('lab-tabs').innerHTML = cases.map((x, i) => `<button class="wbtn ${i === idx ? 'on' : ''}" data-c="${i}">${x.label}</button>`).join('');
+                $id('lab-p').textContent = c.passage;
+                $id('lab-o').innerHTML = c.options.map((o, i) => `<button class="wbtn w-full text-left ${picked === i ? 'on' : ''}" data-o="${i}">${o.t}</button>`).join('');
+                const out = $id('lab-out');
+                if (picked === null) { out.className = 'wout'; out.textContent = 'Pilih salah satu opsi untuk melihat evaluasi.'; }
+                else { const ch = c.options[picked]; out.className = ch.ok ? 'wout good pop' : 'wout badx pop'; out.innerHTML = `<b>${ch.ok ? '✓ Tepat!' : '✗ Kurang tepat.'}</b> ${ch.note}`; }
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.c !== undefined) { idx = +b.dataset.c; picked = null; draw(); }
+                if (b.dataset.o !== undefined) { picked = +b.dataset.o; draw(); }
+            });
+            draw();
+        }
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const quizQuestions = [{"id": 1, "passage": "A question asks what can be inferred from a cause-and-effect sentence.", "question": "Which habit best prevents errors?", "options": [{"text": "Selecting a qualified inference grounded in the premise", "isCorrect": true}, {"text": "Adding outside anecdotes", "isCorrect": false}, {"text": "Picking the longest option", "isCorrect": false}, {"text": "Ignoring contrast words", "isCorrect": false}], "explanation": "Benar: inferensi terbaik tetap terikat pada premis teks."}, {"id": 2, "passage": "A question asks what would follow the final paragraph.", "question": "Where should you look first?", "options": [{"text": "The concluding sentence and its topic shift", "isCorrect": true}, {"text": "The footnote copyright", "isCorrect": false}, {"text": "Only the title", "isCorrect": false}, {"text": "Random middle lines", "isCorrect": false}], "explanation": "Benar: following bergantung pada kalimat penutup."}, {"id": 3, "passage": "Two options remain after eliminating extremes; one repeats a single word without proof.", "question": "Which one should you favor?", "options": [{"text": "The option accurately paraphrasing the proven logic", "isCorrect": true}, {"text": "The literal echo trap", "isCorrect": false}, {"text": "Always D", "isCorrect": false}, {"text": "Leave blank", "isCorrect": false}], "explanation": "Benar: parafrase berbukti mengalahkan echo trap."}, {"id": 4, "passage": "You have 4 minutes left for the final 5 questions.", "question": "What is the optimal pacing decision?", "options": [{"text": "Answer all 5 using targeted scanning and elimination", "isCorrect": true}, {"text": "Spend all 4 minutes on 1 question", "isCorrect": false}, {"text": "Stop reading", "isCorrect": false}, {"text": "Erase prior answers", "isCorrect": false}], "explanation": "Benar: maksimalkan jumlah soal terjawab dengan eliminasi cepat."}, {"id": 5, "passage": "An academic passage reports neutral experimental findings.", "question": "Which tone choice is most defensible?", "options": [{"text": "Objective / analytical", "isCorrect": true}, {"text": "Outraged", "isCorrect": false}, {"text": "Satirical", "isCorrect": false}, {"text": "Melodramatic", "isCorrect": false}], "explanation": "Benar: nada standar wacana ilmiah TOEFL adalah objektif/analitis."}];
+        let userAnswers = {}, submitted = false, score = 0;
+        function recount() { score = 0; quizQuestions.forEach(q => { if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]]?.isCorrect) score++; }); }
+        function renderQuiz() {
+            const c = document.getElementById('quiz-container'); if (!c) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            c.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = "flex flex-col gap-2";
+            bar.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total} · ${submitted ? 'Sudah Disubmit' : 'Belum Disubmit'}</div><div class="flex items-center gap-2"><button onclick="submitQuiz()" ${submitted ? 'disabled' : ''} class="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-stone-950 px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Submit Jawaban</button><button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button><div class="bg-stone-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Benar: </span><span id="quiz-score" class="text-yellow-300 font-bold text-sm">${submitted ? score + ' / ' + total : '- / ' + total}</span></div></div></div><div id="quiz-feedback" class="text-xs text-slate-600"></div><div class="h-1.5 rounded-full bg-amber-100 overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-400 to-amber-600" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            c.appendChild(bar);
+            quizQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-3";
+                const sel = userAnswers[q.id];
+                let opts = '';
+                q.options.forEach((opt, oi) => {
+                    const isSel = sel === oi;
+                    let cls = "bg-white border-slate-200 hover:border-amber-400 text-slate-800", badge = "";
+                    if (submitted) {
+                        if (opt.isCorrect) { cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold"; badge = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>'; }
+                        else if (isSel) { cls = "bg-rose-50 border-rose-400 text-rose-900"; badge = '<span class="ml-auto text-[11px] font-bold text-rose-700">Pilihan Anda</span>'; }
+                        else cls = "bg-white border-slate-200 text-slate-400 opacity-60";
+                    } else if (isSel) { cls = "bg-yellow-50 border-amber-500 text-amber-950 font-semibold ring-1 ring-amber-400"; badge = '<span class="ml-auto text-[11px] font-bold text-amber-800">Dipilih</span>'; }
+                    opts += `<button onclick="handleSelectOption(${q.id},${oi})" ${submitted ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${cls}"><span class="w-5 h-5 rounded bg-amber-100 flex items-center justify-center font-bold shrink-0 text-amber-900 text-xs">${LETTERS[oi]}</span><span>${opt.text}</span>${badge}</button>`;
+                });
+                let exp = '';
+                if (submitted) {
+                    const ok = sel !== undefined && q.options[sel]?.isCorrect;
+                    const kl = LETTERS[q.options.findIndex(o => o.isCorrect)];
+                    exp = `<div class="bg-white border ${ok ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1"><span class="font-bold text-slate-900 block">${sel === undefined ? '⚠️ Tidak dijawab.' : (ok ? '✅ Tepat!' : '❌ Belum tepat.')} Kunci: (${kl}) · 💡 Trap Analysis:</span><p class="text-slate-600 leading-relaxed">${q.explanation}</p></div>`;
+                }
+                card.innerHTML = `<div class="flex flex-wrap items-center gap-2"><span class="bg-stone-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded">Soal ${idx + 1}</span></div><div class="ex text-xs leading-relaxed text-slate-700">${q.passage}</div><p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p><div class="space-y-1.5">${opts}</div>${exp}`;
+                c.appendChild(card);
+            });
+        }
+        function handleSelectOption(qId, oi) { if (!submitted) { userAnswers[qId] = oi; renderQuiz(); } }
+        function submitQuiz() {
+            if (submitted) return;
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            submitted = true; renderQuiz();
+            const fb = document.getElementById('quiz-feedback');
+            if (fb) {
+                fb.className = ans < total ? "text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2" : "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2";
+                fb.textContent = ans < total ? `Anda baru menjawab ${ans} dari ${total} soal. Kunci jawaban, jumlah benar (${score}/${total}), dan pembahasan kini ditampilkan.` : `Kuis selesai disubmit! Jumlah benar: ${score} dari ${total} soal.`;
+            }
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; renderQuiz(); }
+        window.onload = function () {
+            mountLab(); renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>
