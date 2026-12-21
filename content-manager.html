@@ -950,7 +950,7 @@ const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).hr
 const clsBan=()=>({t:"KELAS TUTOR",c:"#1d6fd0"});
 /* nama tutor mengikuti kolom nama di daftar akun (bukan salinan lama dari server) */
 const tName=c=>{const t=(ACC||[]).find(a=>a.user===c.tutor&&a.type==="tutor");return (t&&t.name)?t.name:(c.tutorName||c.tutor);};
-let CLSSTALE=false;
+let CLSSTALE=false,clsTutor="",clsShowAll=false,clsNameTmp="";
 const clsLabel=c=>tName(c)+" · "+c.name;
 function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc()]).then(r=>{CLS=r[0].classes;clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
 function vClasses(){
@@ -959,7 +959,10 @@ function vClasses(){
  if(CLSSTALE&&!clsBusy){CLSSTALE=false;loadCls().then(()=>{if(tab==="classes")vClasses();});}   /* segarkan di latar belakang tiap kali tab dibuka */
  const tutors=ACC.filter(a=>a.type==="tutor"),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
  const m2c={};CLS.forEach(c=>c.members.forEach(m=>{m2c[m.user]=c.name;}));
- const cards=CLS.map(c=>{
+ /* tutor terpilih = akun yang sedang login (jika tutor), jika tidak tutor pertama; daftar kelas hanya milik tutor terpilih */
+ if(!tutors.some(t=>t.user===clsTutor)){const me=(L.getSession()||{}).user;clsTutor=tutors.some(t=>t.user===me)?me:(tutors[0]?tutors[0].user:"");}
+ const selT=tutors.find(t=>t.user===clsTutor),vis=clsShowAll?CLS:CLS.filter(c=>c.tutor===clsTutor);
+ const cards=vis.map(c=>{
   const shown=!!qrShown[c.code],made=qrMade(c.code);
   return `<div class="box cls-card ${c.active?"":"off"}" data-code="${esc(c.code)}">
   <div class="boxhead"><h3><span class="tag tutor">🎓 TUTOR: ${esc(tName(c))}</span> ${esc(c.name)} <span class="tag ${c.active?"ok":"bad"}">${c.active?"Dibuka":"Ditutup"}</span></h3><div class="row"><span class="hint">${c.count} mahasiswa</span></div></div>
@@ -970,9 +973,10 @@ function vClasses(){
     <div style="margin-top:8px"><input readonly placeholder="🔍 Cari nama atau username mahasiswa…" data-act="clsPick" data-id="${esc(c.code)}" style="width:100%;cursor:pointer"></div>
    </div></div></div>`;}).join("");
  $("#view").innerHTML=head+
- `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}">${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" style="min-width:200px"></label><button class="btn" data-act="clsMake">＋ Buat kelas &amp; QR</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
+ `<div class="box"><h3>Buat kelas untuk tutor</h3>${tutors.length?`<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Tutor<select id="cl-tutor">${tutors.map(t=>`<option value="${esc(t.user)}"${t.user===clsTutor?" selected":""}>${esc(t.name)} (${esc(t.user)})</option>`).join("")}</select></label><label style="display:grid;gap:4px;font-size:12px;font-weight:700">Nama kelas<input id="cl-name" maxlength="40" placeholder="mis. PIBI A (3)" value="${esc(clsNameTmp)}" style="min-width:200px"></label><button class="btn" data-act="clsMake">＋ Buat kelas &amp; QR</button></div>`:'<p class="hint">Belum ada akun Tutor. Buat di tab Akun &amp; login (jenis akun: Tutor), atau ubah jenis akun yang sudah ada lewat Kelola.</p>'}
   <p class="hint">QR kelas diberi pita biru <b>KELAS TUTOR</b>, QR pendaftaran umum berpita abu-abu <b>PENDAFTARAN UMUM</b>, dan QR login tutor berpita biru <b>LOGIN AKUN TUTOR</b>, supaya tidak tertukar.</p></div>`+
- (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+(cards||'<div class="note">Belum ada kelas.</div>');
+ (clsErr?`<div class="note" style="background:#fff3f4;color:#8f2234">⚠️ ${esc(clsErr)} <button class="btn small" data-act="clsReload">Coba lagi</button></div>`:"")+`<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0"><span class="hint">${clsShowAll?`Menampilkan kelas <b>semua tutor</b> (${CLS.length})`:`Menampilkan kelas milik <b>${esc(selT?selT.name:"-")}</b> (${vis.length} kelas)`}</span><button class="btn secondary small" data-act="clsToggleAll">${clsShowAll?"Hanya tutor terpilih":"Tampilkan semua tutor"}</button></div>`+(cards||`<div class="note">${clsShowAll?"Belum ada kelas.":"Tutor ini belum punya kelas."}</div>`);
+ const ct=$("#cl-tutor");if(ct)ct.onchange=()=>{clsTutor=ct.value;clsShowAll=false;clsNameTmp=($("#cl-name")||{}).value||"";vClasses();};
  document.querySelectorAll("#view .cls-card").forEach(card=>{const c=CLS.find(x=>x.code===card.dataset.code);if(!c||!qrShown[c.code])return;try{const cv=qrCanvas(clsUrl(c.code),clsLabel(c),clsBan());cv.style.cssText="width:170px;max-width:100%;border:2px solid #1d6fd0;border-radius:10px;display:block";card.querySelector(".cls-qr").appendChild(cv);}catch(e){}});
 }
 const clsDo=(a,p,msg)=>L.api(a,p).then(()=>loadCls()).then(()=>{toast(msg);if(tab==="classes")vClasses();}).catch(e=>alert(e.message));
@@ -1111,7 +1115,8 @@ const A={
  topReload(){TOP=null;vRecap();},
  topLv(id){TOPLV=id;vRecap();},
  clsReload(){CLS=null;clsErr="";vClasses();},
- clsMake(){const t=$("#cl-tutor").value,n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsDo("clsSave",{tutor:t,name:n},"Kelas dibuat ✓");},
+ clsToggleAll(){clsShowAll=!clsShowAll;vClasses();},
+ clsMake(){const t=$("#cl-tutor").value,n=$("#cl-name").value.trim();if(n.length<2){alert("Isi nama kelas (min. 2 karakter).");return;}clsNameTmp="";clsDo("clsSave",{tutor:t,name:n},"Kelas dibuat ✓");},
  clsToggle(id){const c=CLS.find(x=>x.code===id);if(c)clsDo("clsSave",{code:id,active:!c.active},c.active?"Pendaftaran ditutup":"Pendaftaran dibuka");},
  clsRename(id){const c=CLS.find(x=>x.code===id),n=prompt("Nama kelas baru:",c?c.name:"");if(n&&n.trim().length>=2)clsDo("clsSave",{code:id,name:n.trim()},"Nama diubah ✓");},
  clsCopy(id){const u=clsUrl(id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Tautan disalin ✓")).catch(()=>prompt("Salin tautan ini:",u));},
