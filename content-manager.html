@@ -323,7 +323,7 @@ function renderBanner(){
 function buildTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}" class="${t[0]===tab?"active":""}"><span>${t[1]}</span>${t[2]}</button>`).join("");}
 function go(t){
  autoSaveSet();
- tab=t;if(t==="classes")CLSSTALE=true;matEdit=null;qEdit=null;qImport=false;if(t!=="practice")pracSkill=null;
+ tab=t;if(t==="classes"){CLSSTALE=true;clsTutor="";clsShowAll=false;}matEdit=null;qEdit=null;qImport=false;if(t!=="practice")pracSkill=null;
  buildTabs();render();window.scrollTo({top:0,behavior:"smooth"});
  try{history.replaceState(null,"","#"+t);}catch(e){}
 }
@@ -949,7 +949,7 @@ const ckVals=(cls,code,visible)=>[...document.querySelectorAll("input."+cls+'[da
 const clsUrl=c=>new URL("daftar.html?k="+encodeURIComponent(c),location.href).href;
 const clsBan=()=>({t:"KELAS TUTOR",c:"#1d6fd0"});
 /* nama tutor mengikuti kolom nama di daftar akun (bukan salinan lama dari server) */
-const tName=c=>{const t=(ACC||[]).find(a=>a.user===c.tutor&&a.type==="tutor");return (t&&t.name)?t.name:(c.tutorName||c.tutor);};
+const tName=c=>{const t=(ACC||[]).find(a=>a.user===c.tutor&&(a.type==="tutor"||a.role==="admin"));return (t&&t.name)?t.name:(c.tutorName||c.tutor);};
 let CLSSTALE=false,clsTutor="",clsShowAll=false,clsNameTmp="";
 const clsLabel=c=>tName(c)+" · "+c.name;
 function loadCls(){clsBusy=true;return Promise.all([L.api("clsList"),loadAcc()]).then(r=>{CLS=r[0].classes;clsErr="";}).catch(e=>{clsErr=e.message||"Gagal memuat.";CLS=CLS||[];}).then(()=>{clsBusy=false;});}
@@ -957,10 +957,15 @@ function vClasses(){
  const head=title("TUTOR & KELAS","Tutor &amp; kelas","Setiap kelas milik satu tutor dan punya QR pendaftaran sendiri. Mahasiswa yang mendaftar lewat QR kelas otomatis masuk daftar kelas tutornya. Tutor juga bisa membuat kelas sendiri dari halaman tutor.");
  if(CLS===null){$("#view").innerHTML=head+'<div class="note">Memuat…</div>';if(!clsBusy)loadCls().then(()=>{if(tab==="classes")vClasses();});return;}
  if(CLSSTALE&&!clsBusy){CLSSTALE=false;loadCls().then(()=>{if(tab==="classes")vClasses();});}   /* segarkan di latar belakang tiap kali tab dibuka */
- const tutors=ACC.filter(a=>a.type==="tutor"),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
+ const owners=new Set(CLS.map(c=>c.tutor));
+ const tutors=ACC.filter(a=>a.type==="tutor"||(a.role==="admin"&&owners.has(a.user))),studs=ACC.filter(a=>a.role!=="admin"&&a.type!=="tutor"&&a.type!=="dummy");
  const m2c={};CLS.forEach(c=>c.members.forEach(m=>{m2c[m.user]=c.name;}));
  /* tutor terpilih = akun yang sedang login (jika tutor), jika tidak tutor pertama; daftar kelas hanya milik tutor terpilih */
- if(!tutors.some(t=>t.user===clsTutor)){const me=(L.getSession()||{}).user;clsTutor=tutors.some(t=>t.user===me)?me:(tutors[0]?tutors[0].user:"");}
+  if(!tutors.some(t=>t.user===clsTutor)){
+  const me=(L.getSession()||{}).user,isAf=t=>/^m\.?\s*afif\s+sholahudin$/i.test(String(t.name||"").trim());
+  const pick=tutors.find(isAf)||tutors.find(t=>t.user===me)||tutors.find(t=>/afif/i.test(String(t.name||"")))||tutors[0];
+  clsTutor=pick?pick.user:"";
+ }
  const selT=tutors.find(t=>t.user===clsTutor),vis=clsShowAll?CLS:CLS.filter(c=>c.tutor===clsTutor);
  const cards=vis.map(c=>{
   const shown=!!qrShown[c.code],made=qrMade(c.code);
