@@ -1397,7 +1397,7 @@ $("#login-form").addEventListener("submit",e=>{
   showErr(err.message);
  }).finally(()=>{btn.disabled=false;});
 });
-$("#logout").addEventListener("click",()=>{L.setSession(null);showLogin();});
+$("#logout").addEventListener("click",()=>{location.href="index.html";});
 /* admin: lihat web sebagai jenis akun lain (hanya tampilan; tidak mengubah akun, tidak mengirim progres) */
 $("#va-open").addEventListener("click",()=>{
  const types=L.TYPE_KEYS;
