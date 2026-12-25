@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 9 - Noun Clause</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali" title="Kembali">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="logo">S9</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 9: Noun Clause</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">Fungsi, Konjungsi, Hidden Rules &amp; Subjunctive</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Conj</span><span class="parr">→</span><span class="pstep s2">Subject</span><span class="parr">→</span><span class="pstep s3">Verb</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('pattern')" id="tab-pattern" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2"/></svg><span>Pola &amp; Konjungsi</span></button>
+<button onclick="switchTab('positions')" id="tab-positions" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span>Empat Posisi</span></button>
+<button onclick="switchTab('hidden')" id="tab-hidden" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hidden Rules</span></button>
+<button onclick="switchTab('subjunctive')" id="tab-subjunctive" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Subjunctive</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Noun clause berfungsi <span class="text-teal-300">sama dengan noun</span> dalam kalimat.</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+                        Noun clause (NC) adalah klausa yang bertindak sebagai benda. Ia dapat menjadi <b>subject</b>, <b>object</b>, <b>object of preposition</b>, atau <b>subject complement</b>, dengan pola dasar <b>Conj + S + V</b> (urutan pernyataan). Aturan lanjutan seperti <i>if vs whether</i>, reduksi, appositive, dan subjunctive sering menjadi jebakan TOEFL.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-cj d1">I know</span><span class="fchip fc-av d2">where</span><span class="fchip fc-n d3">Hasfa</span><span class="fchip fc-v d4">is</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Urutan Statement, Bukan Pertanyaan</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Setelah conjunction, subject dulu baru verb.</p>
+                        <div class="ex mt-1.5">I wonder <span class="cj">where</span> <span class="nn">the library</span> <span class="vb">is</span>.</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Pilih That, If/Whether, atau WH</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5"><i>That</i> untuk fakta, <i>if/whether</i> untuk yes/no, WH untuk informasi. <i>Whether</i> wajib setelah preposisi dan sebelum <i>or not</i>.</p>
+                        <div class="ex mt-1.5">unsure <span class="cj">whether</span> he will come <span class="cj">or not</span></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Subjunctive: V1 setelah Kata Penunjuk</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Setelah <i>demand, recommend, require</i> (juga noun seperti <i>suggestion</i>) pakai V1, bukan <i>-s</i> atau past.</p>
+                        <div class="ex mt-1.5">She demanded that he <span class="vb">leave</span>.</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">04</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Noun Clause Berfungsi Seperti Noun</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Ia bisa menjadi subject, object, object of preposition, atau complement.</p>
+                        <div class="ex mt-1.5"><span class="sx">What he said</span> <span class="vb">surprised</span> us.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Noun Clause vs Klausa Lain</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis klausa</th><th>Fungsi</th><th>Contoh</th></tr>
+                    <tr><td>Noun clause</td><td>menggantikan noun</td><td class="font-mono-code">I know <b>that she is right</b>.</td></tr>
+                    <tr><td>Adjective clause</td><td>menjelaskan noun</td><td class="font-mono-code">The book <b>that she recommended</b> is useful.</td></tr>
+                    <tr><td>Adverbial clause</td><td>waktu, sebab, kontras, syarat</td><td class="font-mono-code">We stayed <b>because it rained</b>.</td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Uji pengganti</b>Bila klausa bisa diganti dengan <i>it</i> atau <i>something</i> dan kalimat tetap benar, klausa itu adalah noun clause. <i>I know <b>it</b>.</i> ✓</div>
+            </div>
+
+                        <div class="space-y-2.5">
+                <h3 class="text-base font-bold text-slate-900">⚠️ PITFALL</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #1</span><span class="text-[11px] font-semibold text-rose-600">Inverted Order Trap in NC</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Menggunakan susunan tanya (Inverted S-V) di dalam Noun Clause padahal posisinya di tengah kalimat.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <span class="text-[10px] font-sans font-bold text-slate-400 block">Contoh Jebakan:</span>
+                            <p>❌ Salah: I do not know where <span class="rm">is Hasfa</span>.</p>
+                            <p>✓ Benar: I do not know where <span class="gn">Hasfa is</span>.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Di dalam Noun Clause, susunan kata wajib berupa <b>Subject + Verb</b> (statement order), bukan <b>Verb + Subject</b>.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #2</span><span class="text-[11px] font-semibold text-rose-600">Subjunctive Agreement Violation</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Mengikuti kaidah subject-verb agreement standar pada <i>that</i>-clause yang menuntut bentuk Subjunctive.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <span class="text-[10px] font-sans font-bold text-slate-400 block">Contoh Jebakan:</span>
+                            <p>❌ Salah: It is vital that every student <span class="rm">passes</span> the test.</p>
+                            <p>✓ Benar: It is vital that every student <span class="gn">pass</span> the test.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Meskipun subjek (student) tunggal, kata sifat penunjuk penting/saran mewajibkan verb dasar (V1).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #3</span><span class="text-[11px] font-semibold text-rose-600">That dan what tertukar</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Memakai <i>that</i> padahal klausa kehilangan object, atau sebaliknya.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">I understand that he said.</span></p>
+                            <p>✓ <span class="ok">I understand what he said.</span></p>
+                            <p>✓ <span class="ok">I understand that he spoke.</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Setelah <i>that</i> klausa harus lengkap. <i>what</i> menggantikan unsur yang hilang (<i>what he said</i>).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #4</span><span class="text-[11px] font-semibold text-rose-600">If di tempat yang salah</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Memakai <i>if</i> setelah preposisi, sebagai subject, atau sebelum to-infinitive.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">They argued about if to revise it.</span></p>
+                            <p>❌ <span class="rm">If he will come is unclear.</span></p>
+                            <p>✓ <span class="ok">Whether he will come is unclear.</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Pada situasi itu gunakan <i>whether</i>.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #5</span><span class="text-[11px] font-semibold text-rose-600">Subject ganda</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Menulis subject dua kali: noun clause lalu pronoun.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">What he said it shocked everyone.</span></p>
+                            <p>✓ <span class="ok">What he said shocked everyone.</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Noun clause sudah menjadi subject. Jangan tambahkan <i>it / he</i> di depan verb.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #6</span><span class="text-[11px] font-semibold text-rose-600">That + to-infinitive</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Meringkas noun clause <i>that</i> menjadi to-infinitive.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">She did not know that to do.</span></p>
+                            <p>✓ <span class="ok">She did not know what to do.</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Hanya wh-word dan <i>whether</i> yang dapat diikuti to-infinitive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: POLA & KONJUNGSI ==================== -->
+        <section id="content-pattern" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Conjunction Matrix</span>
+                    <h2 class="text-lg font-bold text-slate-900">Konjungsi Noun Clause</h2>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Konjungsi</th><th>Makna</th><th>Peran di dalam klausa</th><th>Contoh</th></tr>
+                    <tr><td><b>that</b></td><td>bahwa</td><td>tidak ada (hanya penghubung)</td><td class="font-mono-code">She said <b>that</b> the grant was approved.</td></tr>
+                    <tr><td><b>whether / if</b></td><td>apakah</td><td>tidak ada</td><td class="font-mono-code">She asked <b>whether</b> the lab was open.</td></tr>
+                    <tr><td><b>who, whom, whose</b></td><td>siapa</td><td>subject / object / pemilik</td><td class="font-mono-code">I know <b>who</b> called.</td></tr>
+                    <tr><td><b>what, which</b></td><td>apa, yang mana</td><td>subject / object</td><td class="font-mono-code"><b>What</b> he said shocked everyone.</td></tr>
+                    <tr><td><b>when, where, why, how</b></td><td>kapan, di mana, mengapa, bagaimana</td><td>adverb</td><td class="font-mono-code">Tell me <b>when</b> the meeting starts.</td></tr>
+                    <tr><td><b>how much / many / long / often</b></td><td>seberapa</td><td>adverb</td><td class="font-mono-code">I wonder <b>how long</b> it will take.</td></tr>
+                    <tr><td><b>whoever, whatever, whichever</b></td><td>siapa pun, apa pun</td><td>subject / object</td><td class="font-mono-code"><b>Whoever</b> wins will receive a scholarship.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-key"><b class="ttl">🔑 That tidak punya fungsi, what punya</b>Setelah <i>that</i> klausanya lengkap (S + V). Setelah <i>what</i> ada satu unsur yang hilang: <i>What he said</i> (object <i>said</i> hilang).</div>
+                    <div class="callout co-tip"><b class="ttl">💡 That boleh dihilangkan</b>Bila NC berupa object atau complement: <i>I know (that) she is right.</i> Tidak boleh dihilangkan bila NC menjadi subject kalimat: <i>That she is right is clear.</i></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Urutan Kata: Dari Pertanyaan ke Noun Clause</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pertanyaan langsung</th><th>Noun clause (urutan pernyataan)</th></tr>
+                    <tr><td class="font-mono-code">Where is Hasfa?</td><td class="font-mono-code">I know where <b>Hasfa is</b>.</td></tr>
+                    <tr><td class="font-mono-code">What do you need?</td><td class="font-mono-code">She asked what <b>you need</b>.</td></tr>
+                    <tr><td class="font-mono-code">When does the meeting start?</td><td class="font-mono-code">Tell me when <b>the meeting starts</b>.</td></tr>
+                    <tr><td class="font-mono-code">Why did the system fail?</td><td class="font-mono-code">We do not know why <b>the system failed</b>.</td></tr>
+                    <tr><td class="font-mono-code">Is the lab open?</td><td class="font-mono-code">She asked whether <b>the lab was open</b>.</td></tr>
+                    <tr><td class="font-mono-code">Who called?</td><td class="font-mono-code">She is not sure who <b>called</b>. (who = subject, tidak berubah)</td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Tiga langkah</b>(1) Hapus <i>do / does / did</i>. (2) Susun <b>subject + verb</b> setelah kata tanya. (3) Sesuaikan tense verb: <i>does start → starts</i>, <i>did fail → failed</i>.</div>
+            </div>
+        </section>
+        <div id="w-pattern" class="wg hidden space-y-4"><div id="pat-a"></div><div id="pat-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: EMPAT POSISI ==================== -->
+        <section id="content-positions" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Function Lab</span>
+                    <h2 class="text-lg font-bold text-slate-900">Empat Posisi Noun Clause</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>1. Subject</h4>
+                        <p class="font-mono-code">[Conj + S + V] + V</p>
+                        <div class="ex mt-1.5"><span class="nn">What he said about the policy</span> shocked everyone.<br><span class="nn">That the economy is recovering</span> is obvious.<br><span class="nn">Whether the seminar will be held</span> remains unclear.</div>
+                        <p class="mt-1.5">Verb utama biasanya <b>tunggal</b>.</p>
+                    </div>
+                    <div class="rule r2">
+                        <h4>2. Object</h4>
+                        <p class="font-mono-code">S + V + [Conj + S + V]</p>
+                        <div class="ex mt-1.5">I do not know <span class="nn">where Hasfa is</span>.<br>I know <span class="nn">(that) UIN Gusdur is in Pekalongan</span>.<br>She asked <span class="nn">whether the grant was approved</span>.</div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>3. Subject complement</h4>
+                        <p class="font-mono-code">S + to be + [Conj + S + V]</p>
+                        <div class="ex mt-1.5">The core issue is <span class="nn">why the traditions are forbidden</span>.<br>My assumption was <span class="nn">that the data were accurate</span>.<br>The question is <span class="nn">whether the committee will approve it</span>.</div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>4. Object of preposition</h4>
+                        <p class="font-mono-code">S + V + Prep + [Conj + S + V]</p>
+                        <div class="ex mt-1.5">The film focuses on <span class="nn">who is behind the deforestation</span>.<br>They argued about <span class="nn">whether the policy should be revised</span>.<br>We were shocked by <span class="nn">what he announced</span>.</div>
+                        <p class="mt-1.5">Setelah preposisi pakai wh-word atau <b>whether</b>, bukan <i>that</i> atau <i>if</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Subject Panjang: Pakai It Sebagai Subject Sementara</h3>
+                <div class="ex">That the economy is recovering is obvious.<br><span class="ok">It is obvious that the economy is recovering.</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-tip"><b class="ttl">💡 Pola umum</b><i>It is + adjective/noun + NC</i>: <i>It is clear that ...</i>, <i>It is unclear whether ...</i>, <i>It is a pity that ...</i></div>
+                    <div class="callout co-trap"><b class="ttl">⚠️ Jangan ganda</b><span class="rm">It that the economy is recovering is obvious.</span> Pilih satu: NC di awal, atau <i>it</i> di awal.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-positions" class="wg hidden space-y-4"><div id="pos-a"></div><div id="pos-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: HIDDEN RULES ==================== -->
+        <section id="content-hidden" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Advanced Nuances</span>
+                    <h2 class="text-lg font-bold text-slate-900">Aturan Tersembunyi</h2>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">1. If vs Whether</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Keduanya berarti <i>apakah</i>, tetapi <b>whether</b> wajib dipakai pada situasi berikut:</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Situasi</th><th>Benar</th><th>Salah</th></tr>
+                    <tr><td>Setelah preposisi</td><td class="font-mono-code">argued about <b>whether</b> the plan works</td><td class="font-mono-code"><span class="rm">argued about if</span> the plan works</td></tr>
+                    <tr><td>Sebelum to-infinitive</td><td class="font-mono-code">decide <b>whether to</b> accept</td><td class="font-mono-code"><span class="rm">decide if to</span> accept</td></tr>
+                    <tr><td>Sebelum or not langsung</td><td class="font-mono-code"><b>whether or not</b> he comes</td><td class="font-mono-code"><span class="rm">if or not</span> he comes</td></tr>
+                    <tr><td>NC sebagai subject</td><td class="font-mono-code"><b>Whether</b> he will come is unclear.</td><td class="font-mono-code"><span class="rm">If</span> he will come is unclear.</td></tr>
+                    <tr><td>Setelah noun (the question of)</td><td class="font-mono-code">the question of <b>whether</b> it is legal</td><td class="font-mono-code"><span class="rm">the question of if</span> it is legal</td></tr>
+                </table>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 If hanya setelah verb</b><i>if</i> boleh dipakai sebagai pengganti <i>whether</i> hanya setelah verb seperti <i>ask, wonder, know, see, let me know</i>.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">2. Reduced Noun Clause: Wh-word + To-Infinitive</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">NC object atau complement dapat diringkas bila subject klausa itu sama dengan subject (atau pelaku) kalimat utama. Verb menjadi <i>to + V1</i>.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Penuh</th><th>Reduksi</th></tr>
+                    <tr><td class="font-mono-code">She did not know what she should do.</td><td class="font-mono-code">She did not know <b>what to do</b>.</td></tr>
+                    <tr><td class="font-mono-code">He asked how he could operate the machine.</td><td class="font-mono-code">He asked <b>how to operate</b> the machine.</td></tr>
+                    <tr><td class="font-mono-code">They have not decided where they will hold the conference.</td><td class="font-mono-code">They have not decided <b>where to hold</b> the conference.</td></tr>
+                    <tr><td class="font-mono-code">I cannot decide whether I should accept the offer.</td><td class="font-mono-code">I cannot decide <b>whether to accept</b> the offer.</td></tr>
+                </table>
+                </div>
+                <div class="callout co-trap"><b class="ttl">⚠️ Tidak bisa direduksi</b>Klausa dengan <i>that</i> tidak dapat diringkas: <span class="rm">She knew that to do.</span> Dan <i>if</i> tidak muncul sebelum to-infinitive: <span class="rm">decide if to go</span>.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">3. Noun Clause vs Appositive Clause</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Appositive clause dimulai dengan <i>that</i> setelah noun abstrak (<i>fact, idea, belief, rumor, news, claim, evidence, possibility</i>) dan menjelaskan isi noun itu.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Appositive (klausa lengkap)</h4>
+                        <div class="ex mt-1.5">The fact <span class="nn">that he passed the exam</span> surprised everyone.</div>
+                        <p class="mt-1.5">Setelah <i>that</i>: S + V lengkap, tidak ada yang hilang.</p>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Adjective clause (ada yang hilang)</h4>
+                        <div class="ex mt-1.5">The book <span class="nn">that he read</span> was long.</div>
+                        <p class="mt-1.5"><i>read</i> kehilangan object, jadi <i>that</i> mewakili <i>the book</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">4. -ever dan What yang Berarti "Hal yang"</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r3">
+                        <h4>whoever, whatever, whichever</h4>
+                        <div class="ex mt-1.5"><span class="nn">Whoever finishes first</span> will receive the prize.<br>You may choose <span class="nn">whichever you prefer</span>.</div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>what = the thing that</h4>
+                        <div class="ex mt-1.5">I understand <span class="nn">what he said</span>. (= the thing that he said)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-hidden" class="wg hidden space-y-4"><div id="hid-a"></div><div id="hid-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: SUBJUNCTIVE ==================== -->
+        <section id="content-subjunctive" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Subjunctive</span>
+                    <h2 class="text-lg font-bold text-slate-900">Verb Dasar Setelah Kata Penunjuk Penting</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Setelah kata yang menyatakan keharusan, usulan, atau permintaan, verb di dalam <i>that</i>-clause memakai <b>bentuk dasar (V1)</b>, apa pun subject dan tense kalimat utama.</p>
+                <div class="ex">It is vital that every student <span class="vb">pass</span> the test.<br>The board demanded that the report <span class="vb">be</span> revised.<br>It is crucial that data <span class="vb">not be</span> altered.</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rule r1">
+                        <h4>Rumus</h4>
+                        <p class="font-mono-code">trigger + that + S + V1</p>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Negatif</h4>
+                        <p>Tambahkan <i>not</i> sebelum V1, tanpa <i>do</i>.</p>
+                        <div class="ex mt-1.5">that he <span class="vb">not attend</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Pasif</h4>
+                        <p>Pakai <i>be + V3</i>.</p>
+                        <div class="ex mt-1.5">that it <span class="vb">be preserved</span></div>
+                    </div>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Should boleh disisipkan</b>Dalam British English: <i>It is crucial that he <b>should attend</b></i>. Bentuk <i>attends</i> dan <i>attended</i> salah.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Kata Pemicu</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rule r1">
+                        <h4>Adjective (it is ... that)</h4>
+                        <p class="font-mono-code text-[11px]">important, vital, essential, mandatory, necessary, crucial, imperative, urgent, advisable, desirable</p>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Verb</h4>
+                        <p class="font-mono-code text-[11px]">demand, insist, require, request, ask, suggest, propose, recommend, advise, urge, command, order</p>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Noun</h4>
+                        <p class="font-mono-code text-[11px]">demand, requirement, request, suggestion, proposal, recommendation, insistence</p>
+                        <div class="ex mt-1.5">the recommendation that he <span class="vb">resign</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Kapan Tidak Memakai Subjunctive</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed"><i>insist</i> dan <i>suggest</i> hanya memicu subjunctive bila bermakna <b>menuntut / mengusulkan</b>. Bila bermakna <b>menyatakan fakta / menunjukkan</b>, verb mengikuti agreement biasa.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r4">
+                        <h4>Menuntut → V1</h4>
+                        <div class="ex mt-1.5">He insisted that she <span class="vb">apologize</span>.<br>She suggested that he <span class="vb">see</span> a doctor.</div>
+                    </div>
+                    <div class="rule r5">
+                        <h4>Menyatakan fakta → biasa</h4>
+                        <div class="ex mt-1.5">He insisted that she <span class="vb">was</span> innocent.<br>The data suggest that the drug <span class="vb">is</span> effective.</div>
+                    </div>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 Tense kalimat utama tidak berpengaruh</b><span class="ok">The committee demanded that he attend.</span> <span class="rm">The committee demanded that he attended.</span></div>
+            </div>
+        </section>
+        <div id="w-subjunctive" class="wg hidden space-y-4"><div id="sub-a"></div><div id="sub-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 6: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Practice Quiz: Skill 9</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda tentang noun clause, konjungsi, posisi, hidden rules, dan subjunctive. Kunci jawaban dan pembahasan muncul setelah Anda menekan Kirim Jawaban.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 9: Noun Clause</div>
+    </footer>
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            location.href = (window.LUM_BASE || '') + 'index.html#mat-swo';
+        }
+
+        const TABS = ['overview', 'pattern', 'positions', 'hidden', 'subjunctive', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_s9_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_s9_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+        /* ===================== DATA LATIHAN ===================== */
+        const CJ_ITEMS = [
+            { s: 'I do not know [[where]] Hasfa is.', why: '<i>where</i> membuka noun clause (object dari <i>know</i>).' },
+            { s: 'She said [[that]] the grant was approved.', why: '<i>that</i> membuka noun clause (object dari <i>said</i>).' },
+            { s: 'The committee asked [[whether]] the data were reliable.', why: '<i>whether</i> = apakah.' },
+            { s: '[[What]] he said shocked everyone.', why: 'NC sebagai subject.' },
+            { s: 'Nobody understands [[why]] the system failed.', why: 'NC sebagai object.' },
+            { s: 'The question is [[how]] the policy will be funded.', why: 'NC sebagai complement.' },
+            { s: 'She wondered [[if]] the lab was open.', why: '<i>if</i> = apakah, setelah verb <i>wondered</i>.' },
+            { s: 'He believes [[that]] the book which I lent him is useful.', why: 'Noun clause dibuka <i>that</i>. <i>which</i> membuka adjective clause, bukan noun clause.' },
+            { s: '[[Whoever]] finishes first will receive the prize.', why: '<i>whoever</i> membentuk NC subject.' },
+            { s: 'They argued about [[whether]] the policy should be revised.', why: 'Setelah preposisi dipakai <i>whether</i>.' }
+        ];
+        const NC_OPTS = ['Noun clause', 'Bukan noun clause'];
+        const NC_ITEMS = [
+  {
+    "s": "I know <b>that she is right</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "Bisa diganti <i>it</i>: <i>I know it.</i>"
+  },
+  {
+    "s": "The book <b>that she recommended</b> is useful.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adjective clause: menjelaskan <i>the book</i>."
+  },
+  {
+    "s": "<b>What he said</b> surprised us.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC subject."
+  },
+  {
+    "s": "We stayed home <b>because it rained</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adverbial clause sebab."
+  },
+  {
+    "s": "She asked <b>whether the lab was open</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC object."
+  },
+  {
+    "s": "He is the man <b>who won the prize</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adjective clause."
+  },
+  {
+    "s": "The problem is <b>why the system failed</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC complement."
+  },
+  {
+    "s": "I will call you <b>when the results arrive</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adverbial clause waktu."
+  },
+  {
+    "s": "They disagreed about <b>who should lead</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC object of preposition."
+  },
+  {
+    "s": "The student <b>whose essay won</b> is here.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adjective clause."
+  },
+  {
+    "s": "I wonder <b>how long it will take</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC object."
+  },
+  {
+    "s": "Although <b>it was late</b>, he kept working.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adverbial clause kontras."
+  },
+  {
+    "s": "She remembers <b>that he called</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC object dari <i>remembers</i>."
+  },
+  {
+    "s": "This is the house <b>where my grandfather was born</b>.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 1,
+    "why": "Adjective clause: menerangkan <i>the house</i>."
+  },
+  {
+    "s": "<b>Whether she will attend</b> is still unknown.",
+    "o": [
+      "Noun clause",
+      "Bukan noun clause"
+    ],
+    "a": 0,
+    "why": "NC subject."
+  }
+];
+        const PATA_ITEMS = [
+  {
+    "s": "Scientists are still investigating ____ triggered the sudden climate anomaly.",
+    "o": [
+      "what",
+      "that",
+      "if",
+      "whether"
+    ],
+    "a": 0,
+    "why": "<i>what</i> berfungsi sebagai subject dari <i>triggered</i>."
+  },
+  {
+    "s": "He could not explain ____ the semantic shift occurred so quickly.",
+    "o": [
+      "how",
+      "what",
+      "which",
+      "whom"
+    ],
+    "a": 0,
+    "why": "<i>how</i> menanyakan cara/alasan."
+  },
+  {
+    "s": "The committee has not decided ____ the grant will be renewed.",
+    "o": [
+      "whether",
+      "what",
+      "which",
+      "who"
+    ],
+    "a": 0,
+    "why": "Pilihan ya/tidak → <b>whether</b>."
+  },
+  {
+    "s": "Please tell me ____ the library closes.",
+    "o": [
+      "when",
+      "what",
+      "which",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Menanyakan waktu → <b>when</b>."
+  },
+  {
+    "s": "____ wins the competition will receive a scholarship.",
+    "o": [
+      "Whoever",
+      "Whomever",
+      "However",
+      "Wherever"
+    ],
+    "a": 0,
+    "why": "Subject dari <i>wins</i> → <b>Whoever</b>."
+  },
+  {
+    "s": "She is curious about ____ the experiment failed.",
+    "o": [
+      "why",
+      "what",
+      "which",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Menanyakan alasan → <b>why</b>."
+  },
+  {
+    "s": "It is obvious ____ the economy is recovering.",
+    "o": [
+      "that",
+      "what",
+      "whether",
+      "which"
+    ],
+    "a": 0,
+    "why": "Pernyataan fakta → <b>that</b>."
+  },
+  {
+    "s": "The reporter asked the minister ____ the budget would be approved.",
+    "o": [
+      "whether",
+      "that",
+      "what",
+      "which"
+    ],
+    "a": 0,
+    "why": "Ya/tidak → <b>whether</b>."
+  },
+  {
+    "s": "The report describes ____ much the project will cost.",
+    "o": [
+      "how",
+      "what",
+      "that",
+      "which"
+    ],
+    "a": 0,
+    "why": "<b>how much</b>."
+  },
+  {
+    "s": "The tutor is not sure ____ the students understand the rule or not.",
+    "o": [
+      "whether",
+      "that",
+      "what",
+      "which"
+    ],
+    "a": 0,
+    "why": "<i>or not</i> menuntut <b>whether</b>."
+  },
+  {
+    "s": "We were surprised by ____ the committee decided.",
+    "o": [
+      "what",
+      "that",
+      "whether",
+      "if"
+    ],
+    "a": 0,
+    "why": "Setelah preposisi, <i>that</i> tidak dipakai. <i>what</i> = hal yang diputuskan."
+  },
+  {
+    "s": "Nobody knows ____ the manuscript was written.",
+    "o": [
+      "when",
+      "what",
+      "whom",
+      "which"
+    ],
+    "a": 0,
+    "why": "Menanyakan waktu → <b>when</b>."
+  },
+  {
+    "s": "The students are discussing ____ should chair the meeting.",
+    "o": [
+      "who",
+      "whom",
+      "that",
+      "if"
+    ],
+    "a": 0,
+    "why": "<i>who</i> berfungsi sebagai subject dari <i>should chair</i>."
+  },
+  {
+    "s": "It remains uncertain ____ the new law will reduce unemployment.",
+    "o": [
+      "whether",
+      "what",
+      "who",
+      "which"
+    ],
+    "a": 0,
+    "why": "Ya/tidak → <b>whether</b>."
+  },
+  {
+    "s": "Researchers have not determined ____ the virus spreads so rapidly.",
+    "o": [
+      "why",
+      "who",
+      "whom",
+      "which"
+    ],
+    "a": 0,
+    "why": "Menanyakan alasan → <b>why</b>."
+  }
+];
+        const PATB_ITEMS = [
+  {
+    "s": "Pilih kalimat yang benar: <i>Saya tidak tahu di mana Hasfa berada.</i>",
+    "o": [
+      "I do not know where Hasfa is.",
+      "I do not know where is Hasfa.",
+      "I do not know where does Hasfa be.",
+      "I do not know where Hasfa does."
+    ],
+    "a": 0,
+    "why": "Urutan pernyataan: <i>where + S + V</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Dia bertanya apa yang kamu butuhkan.</i>",
+    "o": [
+      "She asked what you need.",
+      "She asked what do you need.",
+      "She asked what you do need to.",
+      "She asked what need you."
+    ],
+    "a": 0,
+    "why": "Hapus <i>do</i>, susun <i>you need</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Tolong beri tahu kapan rapat dimulai.</i>",
+    "o": [
+      "Please tell me when the meeting starts.",
+      "Please tell me when does the meeting start.",
+      "Please tell me when starts the meeting.",
+      "Please tell me when the meeting starting."
+    ],
+    "a": 0,
+    "why": "<i>when + S + V</i> dengan verb disesuaikan."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Kami tidak tahu mengapa sistem itu gagal.</i>",
+    "o": [
+      "We do not know why the system failed.",
+      "We do not know why did the system fail.",
+      "We do not know why failed the system.",
+      "We do not know why the system did failed."
+    ],
+    "a": 0,
+    "why": "<i>did fail</i> menjadi <i>failed</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Dia bertanya apakah laboratorium buka.</i>",
+    "o": [
+      "She asked whether the laboratory was open.",
+      "She asked was the laboratory open.",
+      "She asked whether was the laboratory open.",
+      "She asked if was the laboratory open."
+    ],
+    "a": 0,
+    "why": "<i>whether + S + V</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Dia tidak yakin siapa yang menelepon.</i>",
+    "o": [
+      "She is not sure who called.",
+      "She is not sure who does called.",
+      "She is not sure did who call.",
+      "She is not sure who calling."
+    ],
+    "a": 0,
+    "why": "<i>who</i> adalah subject, jadi langsung diikuti verb."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Saya ingin tahu berapa lama proyek itu akan berlangsung.</i>",
+    "o": [
+      "I wonder how long the project will take.",
+      "I wonder how long will the project take.",
+      "I wonder how long the project will to take.",
+      "I wonder how the project long will take."
+    ],
+    "a": 0,
+    "why": "<i>how long + S + V</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Dia menjelaskan bagaimana mesin itu bekerja.</i>",
+    "o": [
+      "He explained how the machine works.",
+      "He explained how does the machine work.",
+      "He explained how works the machine.",
+      "He explained how the machine working."
+    ],
+    "a": 0,
+    "why": "Urutan pernyataan."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Saya penasaran mengapa dia pergi.</i>",
+    "o": [
+      "I am curious why she left.",
+      "I am curious why did she leave.",
+      "I am curious why left she.",
+      "I am curious why she did left."
+    ],
+    "a": 0,
+    "why": "Urutan pernyataan: <i>why + S + V</i>."
+  },
+  {
+    "s": "Pilih kalimat yang benar: <i>Dia tidak ingat di mana dia meletakkan kuncinya.</i>",
+    "o": [
+      "He cannot remember where he put his keys.",
+      "He cannot remember where did he put his keys.",
+      "He cannot remember where put he his keys.",
+      "He cannot remember where he to put his keys."
+    ],
+    "a": 0,
+    "why": "<i>where + S + V</i>, bukan susunan tanya."
+  }
+];
+        const FN_OPTS = ['Subject', 'Object', 'Complement', 'Object of preposition'];
+        const POSA_ITEMS = [
+  {
+    "s": "<b>What he said</b> shocked everyone.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 0,
+    "why": "NC di depan verb <i>shocked</i>."
+  },
+  {
+    "s": "I do not know <b>where Hasfa is</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 1,
+    "why": "NC setelah verb <i>know</i>."
+  },
+  {
+    "s": "The core issue is <b>why the tradition is forbidden</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 2,
+    "why": "NC setelah <i>to be</i>."
+  },
+  {
+    "s": "The documentary focuses on <b>who is behind the deforestation</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 3,
+    "why": "NC setelah preposisi <i>on</i>."
+  },
+  {
+    "s": "<b>That the economy is recovering</b> is obvious.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 0,
+    "why": "NC sebagai subject."
+  },
+  {
+    "s": "She asked <b>whether the grant was approved</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 1,
+    "why": "Object dari <i>asked</i>."
+  },
+  {
+    "s": "My assumption was <b>that the data were accurate</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 2,
+    "why": "Complement setelah <i>was</i>."
+  },
+  {
+    "s": "They are arguing about <b>whether the policy should be revised</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 3,
+    "why": "Setelah preposisi <i>about</i>."
+  },
+  {
+    "s": "We believe <b>that education reduces poverty</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 1,
+    "why": "Object dari <i>believe</i>."
+  },
+  {
+    "s": "<b>Whether the seminar will be held</b> remains unclear.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 0,
+    "why": "NC sebagai subject."
+  },
+  {
+    "s": "The question is <b>how the budget will be spent</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 2,
+    "why": "Complement."
+  },
+  {
+    "s": "Everyone was shocked by <b>what the politician announced</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 3,
+    "why": "Setelah preposisi <i>by</i>."
+  },
+  {
+    "s": "The reality is <b>that funding is limited</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 2,
+    "why": "Complement setelah <i>is</i>."
+  },
+  {
+    "s": "The study is concerned with <b>how children acquire language</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 3,
+    "why": "Setelah preposisi <i>with</i>."
+  },
+  {
+    "s": "She cannot remember <b>where she left her keys</b>.",
+    "o": [
+      "Subject",
+      "Object",
+      "Complement",
+      "Object of preposition"
+    ],
+    "a": 1,
+    "why": "Object dari <i>remember</i>."
+  }
+];
+        const POSB_ITEMS = [
+  {
+    "s": "____ the rare manuscript survived the fire is remarkable.",
+    "o": [
+      "That",
+      "What",
+      "If",
+      "Which"
+    ],
+    "a": 0,
+    "why": "NC subject berisi klausa lengkap → <b>That</b>."
+  },
+  {
+    "s": "____ the committee will approve tomorrow has not been revealed.",
+    "o": [
+      "What",
+      "Whether",
+      "If",
+      "That"
+    ],
+    "a": 0,
+    "why": "<i>approve</i> kehilangan object → <b>What</b>."
+  },
+  {
+    "s": "The reason is ____ the equipment was outdated.",
+    "o": [
+      "that",
+      "what",
+      "who",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Complement berisi klausa lengkap → <b>that</b>."
+  },
+  {
+    "s": "She is interested in ____ the new curriculum will improve scores.",
+    "o": [
+      "whether",
+      "that",
+      "if",
+      "what"
+    ],
+    "a": 0,
+    "why": "Setelah preposisi → <b>whether</b>."
+  },
+  {
+    "s": "It is well known ____ vitamin C prevents scurvy.",
+    "o": [
+      "that",
+      "what",
+      "whether",
+      "which"
+    ],
+    "a": 0,
+    "why": "Fakta → <b>that</b>."
+  },
+  {
+    "s": "The teacher told the class ____ was on the exam.",
+    "o": [
+      "what",
+      "that",
+      "whether",
+      "if"
+    ],
+    "a": 0,
+    "why": "<i>was</i> butuh subject → <b>what</b>."
+  },
+  {
+    "s": "Success depends on ____ the team cooperates.",
+    "o": [
+      "how well",
+      "that",
+      "whether well",
+      "which"
+    ],
+    "a": 0,
+    "why": "<b>how well</b> sebagai adverb."
+  },
+  {
+    "s": "____ you study determines how well you perform.",
+    "o": [
+      "How much",
+      "That much",
+      "Whether much",
+      "Which much"
+    ],
+    "a": 0,
+    "why": "<b>How much</b> membuka NC subject."
+  },
+  {
+    "s": "My belief is ____ every child deserves a good education.",
+    "o": [
+      "that",
+      "what",
+      "if",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Complement berisi klausa lengkap."
+  },
+  {
+    "s": "____ she was promoted surprised no one.",
+    "o": [
+      "That",
+      "What",
+      "Whom",
+      "Which"
+    ],
+    "a": 0,
+    "why": "NC subject berisi klausa lengkap."
+  }
+];
+        const HIDA_ITEMS = [
+            { s: 'They argued about ____ to revise the policy.', o: ['whether', 'if', 'that', 'what'], a: 0, why: 'Setelah preposisi dan sebelum infinitive.' },
+            { s: 'She decided ____ to accept the grant.', o: ['whether', 'if', 'that', 'which'], a: 0, why: '<i>whether to</i>; <i>if to</i> tidak dipakai.' },
+            { s: '____ the grant is approved or not will be announced Friday.', o: ['Whether', 'If', 'That', 'Which'], a: 0, why: 'NC subject dengan <i>or not</i>.' },
+            { s: 'The question of ____ the law is constitutional remains open.', o: ['whether', 'if', 'that', 'what'], a: 0, why: 'Setelah noun + of.' },
+            { s: 'I wonder ____ it will rain tomorrow.', o: ['if', 'what', 'who', 'whom'], a: 0, why: '<i>if</i> = apakah setelah <i>wonder</i>.' },
+            { s: 'We have not decided ____ we will hire a new tutor or extend the contract.', o: ['whether', 'that', 'what', 'which'], a: 0, why: 'Dua alternatif → <b>whether</b>.' },
+            { s: 'He asked ____ or not the report was ready.', o: ['whether', 'if', 'that', 'what'], a: 0, why: '<i>whether or not</i>; <i>if or not</i> tidak dipakai.' },
+            { s: 'There is some doubt ____ the plan will succeed.', o: ['whether', 'what', 'who', 'whom'], a: 0, why: 'Setelah noun <i>doubt</i>.' },
+            { s: 'The issue is ____ to postpone the exam or hold it as scheduled.', o: ['whether', 'if', 'that', 'which'], a: 0, why: 'Sebelum to-infinitive.' },
+            { s: 'Please let me know ____ you can attend.', o: ['if', 'what', 'which', 'whom'], a: 0, why: '<i>if</i> = apakah setelah verb.' }
+        ];
+        const HIDB_ITEMS = [
+            { s: 'She did not know what ____.', o: ['to do', 'doing', 'done', 'did'], a: 0, why: '<i>what she should do</i> → <i>what to do</i>.' },
+            { s: 'He asked me how ____ the machine.', o: ['to operate', 'operating', 'operate', 'operated'], a: 0, why: '<i>how to + V1</i>.' },
+            { s: 'They have not decided where ____ the conference.', o: ['to hold', 'holding', 'hold', 'held'], a: 0, why: '<i>where to hold</i>.' },
+            { s: 'I cannot decide whether ____ the offer.', o: ['to accept', 'accepting', 'accept', 'accepted'], a: 0, why: '<i>whether to accept</i>.' },
+            { s: 'The tutor showed us how ____ the rule.', o: ['to apply', 'applying', 'apply', 'applied'], a: 0, why: '<i>how to apply</i>.' },
+            { s: 'Nobody told her when ____ the form.', o: ['to submit', 'submitting', 'submit', 'submitted'], a: 0, why: '<i>when to submit</i>.' },
+            { s: 'We wondered which route ____.', o: ['to take', 'taking', 'take', 'taken'], a: 0, why: '<i>which route to take</i>.' },
+            { s: 'He explained what ____ in case of fire.', o: ['to do', 'doing', 'done', 'did'], a: 0, why: '<i>what to do</i>.' },
+            { s: 'Klausa mana yang tidak bisa diringkas menjadi wh-word + to-infinitive?', o: ['that she is right', 'what she should say', 'where she should go', 'whether she should stay'], a: 0, why: 'Klausa dengan <i>that</i> tidak dapat direduksi.' },
+            { s: 'She told him ____ to say.', o: ['what', 'that', 'if', 'which'], a: 0, why: '<i>what to say</i>.' }
+        ];
+        const SUB_OPTS = ['Subjunctive (V1)', 'Verb biasa'];
+        const SUBA_ITEMS = [
+  {
+    "s": "It is essential that every researcher ____ strict ethical standards.",
+    "o": [
+      "maintain",
+      "maintains",
+      "maintained",
+      "is maintaining"
+    ],
+    "a": 0,
+    "why": "Setelah <i>essential</i> → V1."
+  },
+  {
+    "s": "The professor demanded that the students ____ their assignments on time.",
+    "o": [
+      "submit",
+      "submits",
+      "submitted",
+      "submitting"
+    ],
+    "a": 0,
+    "why": "Setelah <i>demand</i> → V1."
+  },
+  {
+    "s": "It is vital that the archives ____ preserved in digital format.",
+    "o": [
+      "be",
+      "are",
+      "were",
+      "is"
+    ],
+    "a": 0,
+    "why": "Pasif subjunctive: <i>be + V3</i>."
+  },
+  {
+    "s": "The committee recommended that she ____ the proposal.",
+    "o": [
+      "revise",
+      "revises",
+      "revised",
+      "will revise"
+    ],
+    "a": 0,
+    "why": "Setelah <i>recommend</i> → V1."
+  },
+  {
+    "s": "It is necessary that he ____ present at the meeting.",
+    "o": [
+      "be",
+      "is",
+      "was",
+      "being"
+    ],
+    "a": 0,
+    "why": "<i>be</i> adalah V1 dari to be."
+  },
+  {
+    "s": "The regulation requires that every applicant ____ a valid ID.",
+    "o": [
+      "have",
+      "has",
+      "had",
+      "having"
+    ],
+    "a": 0,
+    "why": "Meski <i>applicant</i> tunggal, tetap V1."
+  },
+  {
+    "s": "It is crucial that the data ____ altered.",
+    "o": [
+      "not be",
+      "is not",
+      "were not",
+      "does not be"
+    ],
+    "a": 0,
+    "why": "Negatif subjunctive: <i>not + be</i>."
+  },
+  {
+    "s": "She recommended that he ____ a doctor.",
+    "o": [
+      "see",
+      "sees",
+      "saw",
+      "seeing"
+    ],
+    "a": 0,
+    "why": "Setelah <i>recommend</i> → V1."
+  },
+  {
+    "s": "The coach demanded that the team ____ every morning.",
+    "o": [
+      "practice",
+      "practices",
+      "practiced",
+      "practicing"
+    ],
+    "a": 0,
+    "why": "<i>demand</i> bermakna menuntut → V1."
+  },
+  {
+    "s": "It is important that every student ____ the TOEFL test.",
+    "o": [
+      "pass",
+      "passes",
+      "passed",
+      "passing"
+    ],
+    "a": 0,
+    "why": "Setelah <i>important</i> → V1."
+  },
+  {
+    "s": "The board asked that the report ____ revised before Friday.",
+    "o": [
+      "be",
+      "is",
+      "was",
+      "being"
+    ],
+    "a": 0,
+    "why": "<i>ask that</i> → subjunctive pasif."
+  },
+  {
+    "s": "It is mandatory that all participants ____ the consent form.",
+    "o": [
+      "sign",
+      "signs",
+      "signed",
+      "signing"
+    ],
+    "a": 0,
+    "why": "Setelah <i>mandatory</i> → V1."
+  },
+  {
+    "s": "The doctor urged that the patient ____ smoking immediately.",
+    "o": [
+      "stop",
+      "stops",
+      "stopped",
+      "stopping"
+    ],
+    "a": 0,
+    "why": "Setelah <i>urge</i> → V1."
+  },
+  {
+    "s": "It is imperative that the room ____ cleaned before the exam.",
+    "o": [
+      "be",
+      "is",
+      "was",
+      "being"
+    ],
+    "a": 0,
+    "why": "Pasif subjunctive: <i>be + V3</i>."
+  },
+  {
+    "s": "The university requires that each candidate ____ two recommendation letters.",
+    "o": [
+      "submit",
+      "submits",
+      "submitted",
+      "submitting"
+    ],
+    "a": 0,
+    "why": "Meski <i>candidate</i> tunggal, tetap V1."
+  }
+];
+        const SUBB_ITEMS = [
+  {
+    "s": "It is essential that every researcher ____ ethics.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "Adjective pemicu <i>essential</i>."
+  },
+  {
+    "s": "The professor demanded that the students ____ the rules.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>demand</i> memicu V1."
+  },
+  {
+    "s": "He insisted that he ____ innocent.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>insist</i> = menyatakan fakta: <i>was</i>."
+  },
+  {
+    "s": "The doctor recommended that she ____ more rest.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>recommend</i> memicu V1."
+  },
+  {
+    "s": "The data suggest that the drug ____ effective.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>suggest</i> = menunjukkan: <i>is</i>."
+  },
+  {
+    "s": "It is obvious that the economy ____ recovering.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>obvious</i> bukan pemicu."
+  },
+  {
+    "s": "The committee proposed that the deadline ____ extended.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>propose</i> memicu V1: <i>be extended</i>."
+  },
+  {
+    "s": "It is a fact that the earth ____ round.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "Fakta: <i>is</i>."
+  },
+  {
+    "s": "The law requires that every driver ____ a license.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>require</i> memicu V1."
+  },
+  {
+    "s": "She believes that the plan ____ work.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>believe</i> bukan pemicu: <i>will work</i>."
+  },
+  {
+    "s": "It is imperative that the report ____ submitted today.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>imperative</i> memicu V1: <i>be submitted</i>."
+  },
+  {
+    "s": "I heard that he ____ the exam.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>hear</i> bukan pemicu: <i>passed</i>."
+  },
+  {
+    "s": "The court ordered that the company ____ the fine.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>order</i> memicu V1: <i>pay</i>."
+  },
+  {
+    "s": "It is true that the museum ____ closed on Mondays.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 1,
+    "why": "<i>true</i> bukan pemicu: <i>is</i>."
+  },
+  {
+    "s": "The manual advises that every user ____ the password regularly.",
+    "o": [
+      "Subjunctive (V1)",
+      "Verb biasa"
+    ],
+    "a": 0,
+    "why": "<i>advise</i> memicu V1: <i>change</i>."
+  }
+];
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            ov: ['Overview &amp; Pitfalls', 'overview'], pt: ['Pola &amp; Konjungsi', 'pattern'], ps: ['Empat Posisi', 'positions'],
+            hd: ['Hidden Rules', 'hidden'], sj: ['Subjunctive', 'subjunctive']
+        };
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            bq('Which sentence contains a noun clause?', 'I wonder where the library is.', ['The library where I study is quiet.', 'We studied because the exam was near.', 'She left after the lecture ended.'], 'ov', '<i>where the library is</i> adalah object dari <i>wonder</i> (noun clause). <i>The library where I study</i> adalah adjective clause; <i>because…</i> dan <i>after…</i> adalah adverbial clause.'),
+            bq('Scientists are still investigating _____ triggered the sudden climate anomaly in 1998.', 'what', ['that', 'if', 'whether'], 'pt', 'Klausa butuh subject untuk <i>triggered</i>. Hanya <b>what</b> yang berfungsi sebagai subject dan sekaligus penghubung.'),
+            bq('_____ the rare manuscript survived the fire is remarkable.', 'That', ['What', 'If', 'Which'], 'ps', 'Klausa setelah kosongan lengkap (S + V), sehingga memakai <b>That</b>. <i>If</i> tidak dipakai sebagai subject.'),
+            bq('They are arguing about _____ the policy should be revised or kept intact.', 'whether', ['if', 'that', 'what'], 'hd', 'Setelah preposisi dan dengan dua alternatif, dipakai <b>whether</b>.'),
+            bq('It is essential that every researcher _____ strict ethical standards during fieldwork.', 'maintain', ['maintains', 'maintained', 'is maintaining'], 'sj', 'Setelah <i>essential</i> verb berbentuk dasar (V1), walaupun subject tunggal.'),
+            bq('Which sentence is correct?', 'I do not know where Hasfa is.', ['I do not know where is Hasfa.', 'I do not know where does Hasfa stay.', 'I do not know Hasfa where is.'], 'ov', 'Di dalam noun clause, urutan adalah subject + verb (<i>Hasfa is</i>), bukan susunan tanya.'),
+            bq('Please tell me _____ the library closes.', 'when', ['what', 'which', 'whom'], 'pt', 'Menanyakan waktu → <b>when</b>.'),
+            bq('The core issue is _____ the government will implement the new policy or postpone it.', 'whether', ['what', 'who', 'which'], 'ps', '<i>or postpone it</i> menandai dua alternatif, sehingga dipakai <b>whether</b> pada complement.'),
+            bq('She did not know what _____.', 'to do', ['doing', 'done', 'did'], 'hd', 'Reduced noun clause: <i>what she should do</i> → <b>what to do</b>.'),
+            bq('It is vital that the historical archives _____ preserved in digital format.', 'be', ['are', 'were', 'is'], 'sj', 'Subjunctive pasif: <i>be + V3</i>.'),
+            bq('_____ wins the competition will receive a scholarship.', 'Whoever', ['Whomever', 'However', 'Wherever'], 'pt', '<i>wins</i> membutuhkan subject orang → <b>Whoever</b>.'),
+            bq('Everyone was shocked by _____ the politician announced during the press conference.', 'what', ['that', 'if', 'whether'], 'ps', 'Setelah preposisi <i>by</i> dipakai wh-word. <i>announced</i> butuh object → <b>what</b>.'),
+            bq('The fact _____ the research data was accurate convinced the review board.', 'that', ['whether', 'if', 'what'], 'hd', 'Appositive clause setelah noun abstrak <i>fact</i> memakai <b>that</b>.'),
+            bq('The professor demanded that every student _____ the rules.', 'follow', ['follows', 'followed', 'following'], 'sj', '<i>demand</i> bermakna menuntut → V1.'),
+            bq('Which sentence is correct?', 'She asked whether the lab was open.', ['She asked was the lab open.', 'She asked whether was the lab open.', 'She asked if was the lab open.'], 'ov', 'Gunakan <i>whether/if</i> + urutan pernyataan (<i>the lab was open</i>).'),
+            bq('He could not explain _____ the semantic shift occurred so quickly.', 'how', ['what', 'which', 'whom'], 'pt', 'Menanyakan cara/proses → <b>how</b>.'),
+            bq('The documentary focuses on _____ is behind the deforestation.', 'who', ['that', 'whether', 'if'], 'ps', 'Setelah preposisi <i>on</i> dipakai wh-word. <i>who</i> menjadi subject dari <i>is</i>.'),
+            bq('Which noun clause CANNOT be shortened to a question word + to-infinitive?', 'that she is right', ['what she should say', 'where she should go', 'whether she should stay'], 'hd', 'Klausa dengan <i>that</i> tidak dapat direduksi menjadi to-infinitive.'),
+            bq('Which sentence is correct?', 'The committee recommended that she revise the proposal.', ['The committee recommended that she revises the proposal.', 'The committee recommended that she revised the proposal.', 'The committee recommended that she will revising the proposal.'], 'sj', 'Setelah <i>recommend</i> verb berbentuk dasar: <i>she revise</i>.'),
+            bq('Which sentence is correct?', 'He asked whether or not the report was ready.', ['He asked if or not the report was ready.', 'He asked that or not the report was ready.', 'He asked what or not the report was ready.'], 'hd', '<i>or not</i> yang langsung mengikuti konjungsi hanya dipakai dengan <b>whether</b>.')
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+
+        let submitted = false;
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        window.onload = function () {
+            mountPick('ov-a', { mode: 'single', title: '🎯 Noun Clause Finder', sub: 'Ketuk kata penghubung yang membuka noun clause. Kata lain bukan pembuka noun clause.', prompt: 'Ketuk konjungsi noun clause-nya.', items: CJ_ITEMS });
+            mountMcq('ov-b', { title: '🧱 Noun Clause atau Bukan?', sub: 'Periksa fungsi klausa bercetak tebal.', items: NC_ITEMS, fixed: true });
+            mountMcq('pat-a', { title: '🔗 Pilih Konjungsi', sub: 'Pilih penghubung noun clause yang tepat.', items: PATA_ITEMS });
+            mountMcq('pat-b', { title: '🔄 Susunan Kata yang Benar', sub: 'Pilih terjemahan dengan urutan pernyataan.', items: PATB_ITEMS });
+            mountMcq('pos-a', { title: '📍 Apa Fungsinya?', sub: 'Tentukan fungsi noun clause bercetak tebal.', items: POSA_ITEMS, fixed: true });
+            mountMcq('pos-b', { title: '🧩 Lengkapi Kalimat', sub: 'Pilih konjungsi yang cocok dengan posisi noun clause.', items: POSB_ITEMS });
+            mountMcq('hid-a', { title: '⚖️ If atau Whether?', sub: 'Pilih konjungsi yang tepat.', items: HIDA_ITEMS });
+            mountMcq('hid-b', { title: '✂️ Reduksi Noun Clause', sub: 'Pilih bentuk reduksi atau jawaban yang benar.', items: HIDB_ITEMS });
+            mountMcq('sub-a', { title: '⚡ Pilih Verb Subjunctive', sub: 'Gunakan bentuk dasar setelah kata pemicu.', items: SUBA_ITEMS });
+            mountMcq('sub-b', { title: '🔎 Subjunctive atau Biasa?', sub: 'Tentukan apakah kalimat menuntut verb dasar.', items: SUBB_ITEMS, fixed: true });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script>(function(){var P='';try{if(location.protocol!=='file:'){var x=new XMLHttpRequest();x.open('HEAD','lumina-core.js',false);x.send();if(x.status!==200)P='../';}}catch(e){P='../';}window.LUM_BASE=P;document.write('<script src="'+P+'lumina-core.js"><\/script><script src="'+P+'lumina-skill-editor.js"><\/script>');})();</script>
+</body>
+</html>

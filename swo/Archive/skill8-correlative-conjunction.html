@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 8 - Correlative Conjunction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 6px 11px 6px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 6px 11px 6px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali ke daftar materi" title="Kembali ke daftar materi">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Daftar Materi</span>
+                    </button>
+                    <div class="logo">S8</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 8: Correlative Conjunction</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">Pasangan Konjungsi, Paralelisme &amp; Inversi</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Pasangan</span><span class="parr">→</span><span class="pstep s2">Paralel</span><span class="parr">→</span><span class="pstep s3">Verb</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('pairs')" id="tab-pairs" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span>Pasangan Utama</span></button>
+<button onclick="switchTab('parallel')" id="tab-parallel" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Paralel &amp; Posisi</span></button>
+<button onclick="switchTab('agreement')" id="tab-agreement" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/></svg><span>Agreement</span></button>
+<button onclick="switchTab('inversion')" id="tab-inversion" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Inversi</span></button>
+<button onclick="switchTab('others')" id="tab-others" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg><span>Pasangan Lain</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Correlative conjunction adalah <span class="text-teal-300">pasangan</span> kata hubung yang bekerja bersama.</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+                        Empat pasangan utama: <b>both ... and</b>, <b>either ... or</b>, <b>neither ... nor</b>, <b>not only ... but also</b>. Kata pertama dan kedua tidak boleh tertukar, unsur di kedua sisi harus <b>paralel</b>, dan verb mengikuti aturan <b>agreement</b> (atau <b>inversi</b> bila pasangan dibuka dengan klausa).
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-cj d1">Both</span><span class="fchip fc-n d2">the tutor</span><span class="fchip fc-cj d3">and</span><span class="fchip fc-n d4">the students</span><span class="fchip fc-v d5">are</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">1</span><b class="text-sm text-slate-900">Ciri Utama</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Selalu berpasangan dan menghubungkan elemen yang setara.</p>
+                    <div class="ex mt-2">both <span class="nn">cheap</span> and <span class="nn">durable</span></div>
+                </div>
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">2</span><b class="text-sm text-slate-900">Both ... and ...</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Verb selalu berbentuk jamak (plural).</p>
+                    <div class="ex mt-2">Both Rina and Dian <span class="vb">are</span> ready.</div>
+                </div>
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">3</span><b class="text-sm text-slate-900">Proximity Rule</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Verb mengikuti subject terdekat (either, neither, not only).</p>
+                    <div class="ex mt-2">Neither Rina nor her sisters <span class="vb">are</span> home.</div>
+                </div>
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">4</span><b class="text-sm text-slate-900">Inversi Klausa</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Wajib inversi jika not only di awal diikuti klausa.</p>
+                    <div class="ex mt-2">Not only <span class="vb">did</span> he arrive late, ...</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Empat Pasangan Utama</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pasangan</th><th>Makna</th><th>Verb</th><th>Contoh</th></tr>
+                    <tr><td><b>both ... and</b></td><td>keduanya</td><td>selalu plural</td><td class="font-mono-code">Both Rina and Dian <b>are</b> ready.</td></tr>
+                    <tr><td><b>either ... or</b></td><td>salah satu dari dua</td><td>subject terdekat</td><td class="font-mono-code">Either Rina or Dian <b>is</b> ready.</td></tr>
+                    <tr><td><b>neither ... nor</b></td><td>tidak keduanya</td><td>subject terdekat</td><td class="font-mono-code">Neither Rina nor Dian <b>is</b> ready.</td></tr>
+                    <tr><td><b>not only ... but also</b></td><td>tidak hanya ... tetapi juga</td><td>subject terdekat</td><td class="font-mono-code">Not only Rina but also Dian <b>is</b> ready.</td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Tiga hal yang selalu diuji</b>(1) pasangan yang benar, (2) paralelisme kedua sisi, (3) verb: agreement atau inversi.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Jebakan yang Sering Muncul</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r4">
+                        <h4>1. Pasangan tertukar</h4>
+                        <div class="ex mt-1.5"><span class="rm">either ... nor</span> · <span class="rm">neither ... or</span> · <span class="rm">both ... or</span><br><span class="ok">either ... or</span> · <span class="ok">neither ... nor</span> · <span class="ok">both ... and</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>2. Tidak paralel</h4>
+                        <div class="ex mt-1.5"><span class="rm">He wants both to study and working.</span><br><span class="ok">He wants both to study and to work.</span></div>
+                    </div>
+                    <div class="rule r1">
+                        <h4>3. Salah posisi</h4>
+                        <div class="ex mt-1.5"><span class="rm">She not only speaks English but also French.</span><br><span class="ok">She speaks not only English but also French.</span></div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>4. Verb tidak cocok</h4>
+                        <div class="ex mt-1.5"><span class="rm">Either the teacher or the students is late.</span><br><span class="ok">Either the teacher or the students are late.</span></div>
+                    </div>
+                    <div class="rule r5">
+                        <h4>5. Not only di awal tanpa inversi</h4>
+                        <div class="ex mt-1.5"><span class="rm">Not only he arrived late, but ...</span><br><span class="ok">Not only did he arrive late, but ...</span></div>
+                    </div>
+                    <div class="rule r6">
+                        <h4>6. Negatif ganda</h4>
+                        <div class="ex mt-1.5"><span class="rm">She did not neither call nor write.</span><br><span class="ok">She neither called nor wrote.</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: PASANGAN UTAMA ==================== -->
+        <section id="content-pairs" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Correlative Matrix</span>
+                    <h2 class="text-lg font-bold text-slate-900">Empat Pasangan dan Unsur yang Dihubungkan</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Setiap pasangan dapat menghubungkan kata, frasa, atau klausa, asalkan kedua sisinya setara.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>both ... and (keduanya)</h4>
+                        <div class="ex mt-1.5"><span class="cj">Both</span> <span class="nn">the dean</span> <span class="cj">and</span> <span class="nn">the lecturers</span> attended. (noun)<br>The laptop is <span class="cj">both</span> <span class="nn">cheap</span> <span class="cj">and</span> <span class="nn">durable</span>. (adjective)<br>He can <span class="cj">both</span> <span class="nn">read</span> <span class="cj">and</span> <span class="nn">write</span> Arabic. (verb)</div>
+                        <p class="mt-1.5">Hanya untuk <b>dua</b> unsur. <span class="rm">both A, B, and C</span></p>
+                    </div>
+                    <div class="rule r2">
+                        <h4>either ... or (salah satu)</h4>
+                        <div class="ex mt-1.5">You may pay <span class="cj">either</span> <span class="nn">by cash</span> <span class="cj">or</span> <span class="nn">by card</span>. (prep phrase)<br><span class="cj">Either</span> <span class="nn">you submit it on time</span>, <span class="cj">or</span> <span class="nn">you will lose the chance</span>. (klausa)</div>
+                        <p class="mt-1.5">Menyatakan dua pilihan. Pasangannya <b>or</b>, bukan nor.</p>
+                    </div>
+                    <div class="rule r3">
+                        <h4>neither ... nor (tidak keduanya)</h4>
+                        <div class="ex mt-1.5">He is <span class="cj">neither</span> <span class="nn">rich</span> <span class="cj">nor</span> <span class="nn">famous</span>. (adjective)<br>He washed <span class="cj">neither</span> <span class="nn">his hands</span> <span class="cj">nor</span> <span class="nn">his face</span>. (object)</div>
+                        <p class="mt-1.5">Sudah bermakna negatif. Jangan tambah <i>not, never, n't</i>.</p>
+                    </div>
+                    <div class="rule r4">
+                        <h4>not only ... but also (tidak hanya ... juga)</h4>
+                        <div class="ex mt-1.5">The course is <span class="cj">not only</span> <span class="nn">practical</span> <span class="cj">but also</span> <span class="nn">affordable</span>. (adjective)<br>She works <span class="cj">not only</span> <span class="nn">in Jakarta</span> <span class="cj">but also</span> <span class="nn">in Bandung</span>. (prep phrase)</div>
+                        <p class="mt-1.5"><i>also</i> boleh dihilangkan: <i>not only practical but affordable</i>. Pasangannya <b>but</b>, bukan and.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Pasangan Valid dan Tidak Valid</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Valid</th><th>Tidak valid</th></tr>
+                    <tr><td class="font-mono-code"><span class="ok">both ... and</span></td><td class="font-mono-code"><span class="rm">both ... or</span> · <span class="rm">both ... as well as</span> · <span class="rm">both ... nor</span></td></tr>
+                    <tr><td class="font-mono-code"><span class="ok">either ... or</span></td><td class="font-mono-code"><span class="rm">either ... nor</span> · <span class="rm">either ... and</span></td></tr>
+                    <tr><td class="font-mono-code"><span class="ok">neither ... nor</span></td><td class="font-mono-code"><span class="rm">neither ... or</span> · <span class="rm">neither ... and</span></td></tr>
+                    <tr><td class="font-mono-code"><span class="ok">not only ... but also</span></td><td class="font-mono-code"><span class="rm">not only ... and also</span> · <span class="rm">not only ... or also</span></td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-trap"><b class="ttl">⚠️ Neither ... nor sudah negatif</b><span class="rm">He did not see neither of them.</span> → <span class="ok">He saw neither of them.</span> atau <span class="ok">He did not see either of them.</span></div>
+                    <div class="callout co-tip"><b class="ttl">💡 As well as bukan correlative</b><i>both</i> tidak dipasangkan dengan <i>as well as</i>. Pakai <i>both ... and</i>.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-pairs" class="wg hidden space-y-4"><div id="pr-a"></div><div id="pr-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: PARALEL & POSISI ==================== -->
+        <section id="content-parallel" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Parallel Structure</span>
+                    <h2 class="text-lg font-bold text-slate-900">Dua Sisi Harus Setara</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Apa pun yang mengikuti kata pertama harus berbentuk sama dengan yang mengikuti kata kedua.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis</th><th>Paralel</th><th>Tidak paralel</th></tr>
+                    <tr><td>Noun phrase</td><td class="font-mono-code">both <b>the speed</b> and <b>the accuracy</b></td><td class="font-mono-code">both the speed and <span class="rm">accurate</span></td></tr>
+                    <tr><td>Adjective</td><td class="font-mono-code">not only <b>practical</b> but also <b>affordable</b></td><td class="font-mono-code">not only practical but also <span class="rm">affordability</span></td></tr>
+                    <tr><td>Adverb</td><td class="font-mono-code">either <b>quickly</b> or <b>carefully</b></td><td class="font-mono-code">either quickly or <span class="rm">with care</span></td></tr>
+                    <tr><td>Infinitive</td><td class="font-mono-code">both <b>to study</b> and <b>to work</b></td><td class="font-mono-code">both to study and <span class="rm">working</span></td></tr>
+                    <tr><td>Gerund</td><td class="font-mono-code">neither <b>reading</b> nor <b>writing</b></td><td class="font-mono-code">neither reading nor <span class="rm">to write</span></td></tr>
+                    <tr><td>Prepositional phrase</td><td class="font-mono-code">either <b>by phone</b> or <b>by email</b></td><td class="font-mono-code">either by phone or <span class="rm">emailing</span></td></tr>
+                    <tr><td>Klausa</td><td class="font-mono-code">not only <b>did he arrive late</b>, but <b>he also forgot</b> the notes</td><td class="font-mono-code">not only did he arrive late, but also <span class="rm">forgetting</span> the notes</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Posisi Correlative: Letakkan Tepat Sebelum Unsur Paralel</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Not only di depan unsur yang tepat</h4>
+                        <div class="ex mt-1.5"><span class="rm">She not only speaks English but also French.</span><br><span class="ok">She speaks not only English but also French.</span><br><span class="ok">She not only speaks English but also speaks French.</span></div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Either di depan unsur yang tepat</h4>
+                        <div class="ex mt-1.5"><span class="ok">She will either call or write.</span> (verb dengan verb)<br><span class="rm">We can either leave now or tomorrow.</span><br><span class="ok">We can leave either now or tomorrow.</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Both sebelum unsur pertama</h4>
+                        <div class="ex mt-1.5"><span class="rm">He both reads poetry and writes.</span><br><span class="ok">He reads both poetry and prose.</span><br><span class="ok">He both reads and writes poetry.</span></div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>Ulangi preposisi bila perlu</h4>
+                        <div class="ex mt-1.5"><span class="ok">neither at home nor at the office</span><br><span class="rm">neither at home nor the office</span></div>
+                    </div>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Uji hapus</b>Hapus kata pertama dan kedua, lalu bacalah tiap sisi dengan kata sebelum pasangan. Bila kedua kalimat benar, struktur paralel. <i>We can leave now. / We can leave tomorrow.</i> → benar, sehingga <i>either</i> harus ditempatkan sebelum <i>now</i>.</div>
+            </div>
+        </section>
+        <div id="w-parallel" class="wg hidden space-y-4"><div id="par-a"></div><div id="par-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: AGREEMENT ==================== -->
+        <section id="content-agreement" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Subject-Verb Agreement</span>
+                    <h2 class="text-lg font-bold text-slate-900">Both = Plural, yang Lain = Subject Terdekat</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>both ... and: selalu plural</h4>
+                        <p>Dua subject digabung menjadi jamak, walaupun masing-masing tunggal.</p>
+                        <div class="ex mt-1.5">Both the dean and the secretary <span class="vb">are</span> absent.</div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>either/neither/not only: proximity</h4>
+                        <p>Verb mengikuti subject yang <b>paling dekat</b> dengan verb.</p>
+                        <div class="ex mt-1.5">Either the teacher or <span class="nn">the students</span> <span class="vb">are</span> late.<br>Either the students or <span class="nn">the teacher</span> <span class="vb">is</span> late.</div>
+                    </div>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pola</th><th>Subject terdekat</th><th>Verb</th></tr>
+                    <tr><td class="font-mono-code">Neither the dean nor the <b>faculty members</b> ...</td><td>jamak</td><td class="font-mono-code"><b>are</b> willing</td></tr>
+                    <tr><td class="font-mono-code">Neither the faculty members nor the <b>dean</b> ...</td><td>tunggal</td><td class="font-mono-code"><b>is</b> willing</td></tr>
+                    <tr><td class="font-mono-code">Not only the manager but also the <b>employees</b> ...</td><td>jamak</td><td class="font-mono-code"><b>have</b> attended</td></tr>
+                    <tr><td class="font-mono-code">Not only the employees but also the <b>manager</b> ...</td><td>tunggal</td><td class="font-mono-code"><b>has</b> attended</td></tr>
+                    <tr><td class="font-mono-code">Either you or <b>I</b> ...</td><td>I</td><td class="font-mono-code"><b>am</b> responsible</td></tr>
+                    <tr><td class="font-mono-code">Neither he nor <b>they</b> ...</td><td>they</td><td class="font-mono-code"><b>were</b> informed</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Detail Tambahan</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r3">
+                        <h4>Either of / neither of</h4>
+                        <p><i>either of</i> dan <i>neither of</i> + noun jamak memakai verb tunggal dalam bahasa baku.</p>
+                        <div class="ex mt-1.5">Neither of the answers <span class="vb">is</span> correct.</div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>As well as bukan correlative</h4>
+                        <p>Verb mengikuti subject <b>pertama</b>, bukan yang terdekat.</p>
+                        <div class="ex mt-1.5">The teacher, as well as the students, <span class="vb">is</span> late.</div>
+                    </div>
+                    <div class="rule r5">
+                        <h4>Every/each dalam pasangan</h4>
+                        <p><i>Every</i> dan <i>each</i> membuat subject tunggal.</p>
+                        <div class="ex mt-1.5">Every teacher and student <span class="vb">is</span> required to register.</div>
+                    </div>
+                    <div class="rule r6">
+                        <h4>Susun agar terdengar wajar</h4>
+                        <p>Letakkan subject jamak paling dekat dengan verb bila bisa.</p>
+                        <div class="ex mt-1.5">Neither the dean nor the lecturers <span class="vb">are</span> ready.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-agreement" class="wg hidden space-y-4"><div id="agr-a"></div><div id="agr-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: INVERSI ==================== -->
+        <section id="content-inversion" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Inversion</span>
+                    <h2 class="text-lg font-bold text-slate-900">Not Only di Awal Kalimat</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Bila <i>not only</i> membuka kalimat dan diikuti <b>klausa</b>, auxiliary mendahului subject. Klausa kedua (<i>but ... also</i>) tetap berurutan biasa.</p>
+                <div class="ex"><span class="cj">Not only</span> <span class="vb">did</span> <span class="nn">he</span> arrive late, <span class="cj">but</span> <span class="nn">he</span> <span class="vb">also</span> forgot the notes.</div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Tense</th><th>Contoh</th></tr>
+                    <tr><td>Simple past</td><td class="font-mono-code">Not only <b>did he arrive</b> late, but he also forgot the notes.</td></tr>
+                    <tr><td>Simple present</td><td class="font-mono-code">Not only <b>does she speak</b> French, but she also writes poetry.</td></tr>
+                    <tr><td>Present perfect</td><td class="font-mono-code">Not only <b>has the team finished</b> the report, but it has also revised the budget.</td></tr>
+                    <tr><td>To be</td><td class="font-mono-code">Not only <b>was the report</b> accurate, but it was also concise.</td></tr>
+                    <tr><td>Modal</td><td class="font-mono-code">Not only <b>can he swim</b>, but he can also dive.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-trap"><b class="ttl">⚠️ Verb tetap bentuk dasar setelah did/does</b><span class="rm">Not only did he arrived late, ...</span> → <span class="ok">Not only did he arrive late, ...</span></div>
+                    <div class="callout co-trap"><b class="ttl">⚠️ Jangan membalik klausa kedua</b><span class="rm">..., but also did he forget the notes.</span> → <span class="ok">..., but he also forgot the notes.</span></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Kapan Tidak Ada Inversi?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Diikuti kata/frasa, bukan klausa</h4>
+                        <div class="ex mt-1.5">Not only <span class="nn">Rina</span> but also <span class="nn">Dian</span> passed the test.</div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Not only di tengah kalimat</h4>
+                        <div class="ex mt-1.5">He <span class="cj">not only</span> arrived late <span class="cj">but also</span> forgot the notes.</div>
+                    </div>
+                </div>
+                <h3 class="text-base font-bold text-slate-900 pt-1">Neither ... nor dengan Dua Klausa</h3>
+                <div class="ex">Neither <span class="vb">was</span> <span class="nn">the report</span> accurate, nor <span class="vb">was</span> <span class="nn">it</span> complete.<br>Neither <span class="vb">did</span> <span class="nn">he</span> call, nor <span class="vb">did</span> <span class="nn">he</span> write.</div>
+                <div class="callout co-key"><b class="ttl">🔑 Rumus</b>Not only + <b>aux + S + V</b>, but + S + also + V. Neither + <b>aux + S + V</b>, nor + <b>aux + S + V</b>. Pada neither/nor, kedua klausa diinversi.</div>
+            </div>
+        </section>
+        <div id="w-inversion" class="wg hidden space-y-4"><div id="inv-a"></div><div id="inv-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 6: PASANGAN LAIN ==================== -->
+        <section id="content-others" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">More Pairs</span>
+                    <h2 class="text-lg font-bold text-slate-900">Pasangan Lain yang Sering Diuji</h2>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pasangan</th><th>Makna</th><th>Contoh</th></tr>
+                    <tr><td><b>whether ... or (not)</b></td><td>apakah ... atau</td><td class="font-mono-code">Whether you agree <b>or</b> not, the rule applies.</td></tr>
+                    <tr><td><b>no sooner ... than</b></td><td>begitu ... segera</td><td class="font-mono-code">No sooner <b>had she left</b> <b>than</b> the phone rang.</td></tr>
+                    <tr><td><b>hardly / scarcely ... when (before)</b></td><td>baru saja ... ketika</td><td class="font-mono-code">Hardly <b>had the lecture begun</b> <b>when</b> the power failed.</td></tr>
+                    <tr><td><b>would rather ... than</b></td><td>lebih suka ... daripada</td><td class="font-mono-code">She would rather study than watch TV.</td></tr>
+                    <tr><td><b>the more ... the more</b></td><td>semakin ... semakin</td><td class="font-mono-code">The more you practice, <b>the better</b> you become.</td></tr>
+                    <tr><td><b>not ... but</b></td><td>bukan ... melainkan</td><td class="font-mono-code">She is not a teacher <b>but</b> a researcher.</td></tr>
+                    <tr><td><b>as ... as</b></td><td>sama ... dengan</td><td class="font-mono-code">The test was as difficult <b>as</b> the pretest.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>No sooner ... than, hardly ... when</h4>
+                        <p>Dibuka dengan inversi memakai <b>had + S + V3</b>. Kejadian kedua memakai simple past.</p>
+                        <div class="ex mt-1.5"><span class="rm">No sooner had she left when the phone rang.</span><br><span class="rm">Hardly had the lecture begun than the power failed.</span></div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Whether, bukan if</h4>
+                        <p>Sebelum <i>or (not)</i> dan sebelum <i>to</i>-infinitive, gunakan <i>whether</i>.</p>
+                        <div class="ex mt-1.5"><span class="rm">If you agree or not, ...</span><br><span class="ok">Whether you agree or not, ...</span><br><span class="ok">decide whether to stay or to leave</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Would rather ... than</h4>
+                        <p>Diikuti bentuk dasar verb di kedua sisi.</p>
+                        <div class="ex mt-1.5"><span class="rm">She would rather to study than watching TV.</span><br><span class="ok">She would rather study than watch TV.</span></div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>The more ... the more</h4>
+                        <p>Dua bentuk komparatif, masing-masing didahului <i>the</i>.</p>
+                        <div class="ex mt-1.5"><span class="rm">The more you practice, more better you become.</span><br><span class="ok">The more you practice, the better you become.</span></div>
+                    </div>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Hafal pasangan dan bentuk verb-nya</b>Beberapa pasangan menuntut bentuk verb khusus: <i>had + V3</i> (no sooner, hardly), V1 (would rather), komparatif (the more).</div>
+            </div>
+        </section>
+        <div id="w-others" class="wg hidden space-y-4"><div id="oth-a"></div><div id="oth-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 7: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Practice Quiz: Skill 8</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda tentang pasangan correlative, paralelisme, agreement, inversi, dan pasangan lain. Kunci jawaban dan pembahasan muncul setelah Anda menekan Kirim Jawaban.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 8: Correlative Conjunction</div>
+    </footer>
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            try {
+                if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { history.back(); return; }
+            } catch (e) {}
+            location.href = 'index.html';
+        }
+
+        const TABS = ['overview', 'pairs', 'parallel', 'agreement', 'inversion', 'others', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_s8_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_s8_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+        /* ===================== DATA LATIHAN ===================== */
+        const CJ_ITEMS = [
+            { s: '[[Both]] the tutor [[and]] the students arrived early and sat down.', why: '<i>both ... and</i> adalah pasangan. <i>and sat down</i> hanya penghubung biasa.' },
+            { s: 'The report was [[neither]] accurate [[nor]] complete.', why: 'Pasangan <i>neither ... nor</i> menghubungkan dua adjective.' },
+            { s: 'You can [[either]] call the office [[or]] send an email.', why: 'Pasangan <i>either ... or</i> menghubungkan dua frasa verb.' },
+            { s: 'She speaks [[not]] [[only]] English [[but]] [[also]] French.', why: '<i>not only ... but also</i> terdiri dari empat kata.' },
+            { s: 'The experiment was [[both]] expensive [[and]] time-consuming.', why: '<i>both ... and</i> menghubungkan dua adjective.' },
+            { s: '[[Neither]] the manager [[nor]] the employees were informed, and nobody complained.', why: '<i>neither ... nor</i> adalah pasangan. <i>and nobody</i> hanya penghubung biasa.' },
+            { s: 'The scholarship covers [[both]] tuition [[and]] housing costs.', why: '<i>both ... and</i> menghubungkan dua noun.' },
+            { s: 'The tutor explained the rule, and the students practiced [[either]] orally [[or]] in writing.', why: '<i>either ... or</i> adalah pasangan. <i>and the students</i> hanya penghubung biasa.' },
+            { s: 'The study was [[not]] [[only]] thorough [[but]] [[also]] original.', why: '<i>not only ... but also</i> menghubungkan dua adjective.' }
+        ];
+        const PAIR_ITEMS = [
+            { s: 'Both the dean ____ the lecturers attended the ceremony.', o: ['and', 'or', 'nor', 'but also'], a: 0, why: 'Pasangan <b>both ... and</b>.' },
+            { s: 'Neither the printer ____ the scanner was working.', o: ['nor', 'or', 'and', 'but'], a: 0, why: 'Pasangan <b>neither ... nor</b>.' },
+            { s: 'The course is not only practical ____ also affordable.', o: ['but', 'and', 'or', 'nor'], a: 0, why: 'Pasangan <b>not only ... but also</b>.' },
+            { s: 'You can either pay online ____ pay at the counter.', o: ['or', 'nor', 'and', 'but also'], a: 0, why: 'Pasangan <b>either ... or</b>.' },
+            { s: 'He is neither rich ____ famous.', o: ['nor', 'or', 'and', 'but'], a: 0, why: 'Pasangan <b>neither ... nor</b>.' },
+            { s: 'Both the introduction ____ the conclusion need revision.', o: ['and', 'or', 'nor', 'as well'], a: 0, why: 'Pasangan <b>both ... and</b>.' },
+            { s: 'She wants to either study abroad ____ work in Jakarta.', o: ['or', 'nor', 'and', 'but'], a: 0, why: 'Pasangan <b>either ... or</b>.' },
+            { s: 'The experiment was not only expensive ____ also time-consuming.', o: ['but', 'and', 'or', 'nor'], a: 0, why: 'Pasangan <b>not only ... but also</b>.' },
+            { s: 'The audience was both surprised ____ delighted.', o: ['and', 'or', 'nor', 'but also'], a: 0, why: 'Pasangan <b>both ... and</b>.' },
+            { s: 'Neither the results ____ the method convinced the reviewers.', o: ['nor', 'or', 'and', 'but'], a: 0, why: 'Pasangan <b>neither ... nor</b>.' }
+        ];
+        const PRA_ITEMS = [
+            { s: 'Pilih kalimat yang benar: dia dokter <i>atau</i> pengacara.', o: ['She is either a doctor or a lawyer.', 'She is either a doctor nor a lawyer.', 'She is neither a doctor or a lawyer.', 'She is both a doctor or a lawyer.'], a: 0, why: '<i>either</i> berpasangan dengan <i>or</i>.' },
+            { s: 'Pilih kalimat yang benar: laptop itu murah sekaligus tahan lama.', o: ['The laptop is both cheap and durable.', 'The laptop is both cheap or durable.', 'The laptop is either cheap and durable.', 'The laptop is not only cheap and also durable.'], a: 0, why: '<i>both</i> berpasangan dengan <i>and</i>.' },
+            { s: 'Pilih kalimat yang benar: dia tidak menelepon maupun menulis surat.', o: ['He neither called nor wrote a letter.', 'He neither called or wrote a letter.', 'He did not neither call nor write a letter.', 'He neither called, but wrote a letter.'], a: 0, why: '<i>neither</i> berpasangan dengan <i>nor</i>, tanpa negasi tambahan.' },
+            { s: 'Pilih kalimat yang benar: tidak hanya cepat tetapi juga akurat.', o: ['The system is not only fast but also accurate.', 'The system is not only fast and also accurate.', 'The system is not only fast or also accurate.', 'The system is not fast only but also accurate.'], a: 0, why: 'Pasangan <i>not only ... but also</i>.' },
+            { s: 'Pilih kalimat yang benar: kamu boleh membayar tunai atau kartu.', o: ['You may pay either by cash or by card.', 'You may pay either by cash nor by card.', 'You may pay neither by cash or by card.', 'You may pay either by cash and by card.'], a: 0, why: '<i>either ... or</i>.' },
+            { s: 'Pilih kalimat yang benar: baik dekan maupun dosen hadir.', o: ['Both the dean and the lecturers attended.', 'Both the dean or the lecturers attended.', 'Either the dean and the lecturers attended.', 'Both the dean, the lecturers attended.'], a: 0, why: '<i>both ... and</i>.' },
+            { s: 'Pilih kalimat yang benar: dia tidak lapar dan tidak haus.', o: ['She is neither hungry nor thirsty.', 'She is not neither hungry nor thirsty.', 'She is neither hungry or thirsty.', 'She is neither hungry but thirsty.'], a: 0, why: '<i>neither ... nor</i> sudah negatif.' },
+            { s: 'Pilih kalimat yang benar: entah di Jakarta atau di Bandung.', o: ['The seminar will be held either in Jakarta or in Bandung.', 'The seminar will be held either in Jakarta nor in Bandung.', 'The seminar will be held neither in Jakarta or in Bandung.', 'The seminar will be held both in Jakarta or in Bandung.'], a: 0, why: '<i>either ... or</i>.' }
+        ];
+        const TF_OPTS = ['Benar', 'Salah'];
+        const PRB_ITEMS = [
+            { s: 'Neither the plan nor the budget was approved.', o: TF_OPTS, a: 0, why: 'Pasangan benar dan verb mengikuti <i>the budget</i> (tunggal).' },
+            { s: 'He is either tired nor sick.', o: TF_OPTS, a: 1, why: 'Harus <i>either tired or sick</i>.' },
+            { s: 'Both the engineer and the technician is ready.', o: TF_OPTS, a: 1, why: '<i>both ... and</i> memakai verb plural: <i>are</i>.' },
+            { s: 'The course is not only difficult but also rewarding.', o: TF_OPTS, a: 0, why: 'Pasangan dan paralelisme benar.' },
+            { s: 'She neither agreed or refused.', o: TF_OPTS, a: 1, why: 'Harus <i>neither agreed nor refused</i>.' },
+            { s: 'Both Rina, Dian, and Salma passed the test.', o: TF_OPTS, a: 1, why: '<i>both</i> hanya untuk dua unsur.' },
+            { s: 'You can either walk or take the bus.', o: TF_OPTS, a: 0, why: 'Verb dengan verb, paralel.' },
+            { s: 'Not only the students but also the tutor was surprised.', o: TF_OPTS, a: 0, why: 'Subject terdekat <i>the tutor</i> → <i>was</i>.' },
+            { s: 'She did not neither call nor write.', o: TF_OPTS, a: 1, why: 'Negatif ganda. Cukup <i>She neither called nor wrote.</i>' },
+            { s: 'The report was both concise and comprehensive.', o: TF_OPTS, a: 0, why: 'Dua adjective paralel.' },
+            { s: 'Either the students or the tutor have the key.', o: TF_OPTS, a: 1, why: 'Subject terdekat <i>the tutor</i> (tunggal) → <i>has</i>.' },
+            { s: 'The device is both lightweight or durable.', o: TF_OPTS, a: 1, why: 'Harus <i>both lightweight and durable</i>.' }
+        ];
+        const PARA_ITEMS = [
+            { s: 'He wants both to study abroad and ____ in Jakarta.', o: ['to work', 'working', 'worked', 'works'], a: 0, why: 'Infinitive dengan infinitive.' },
+            { s: 'The tutor is both experienced and ____.', o: ['patient', 'patiently', 'patience', 'to be patient'], a: 0, why: 'Adjective dengan adjective.' },
+            { s: 'The study examines not only the causes of inflation but also ____.', o: ['its consequences', 'how consequences', 'consequential', 'to consider consequences'], a: 0, why: 'Noun phrase dengan noun phrase.' },
+            { s: 'You can reach us either by phone or ____.', o: ['by email', 'email addresses', 'emailing', 'to email'], a: 0, why: 'Prepositional phrase dengan prepositional phrase.' },
+            { s: 'Neither reading the manual nor ____ the video helped him.', o: ['watching', 'to watch', 'watched', 'watch'], a: 0, why: 'Gerund dengan gerund.' },
+            { s: 'She is not only intelligent but also ____.', o: ['hardworking', 'works hard', 'working hard', 'to work hard'], a: 0, why: 'Adjective dengan adjective.' },
+            { s: 'The company wants either to hire new staff or ____ the existing team.', o: ['to train', 'training', 'trained', 'trains'], a: 0, why: 'Infinitive dengan infinitive.' },
+            { s: 'Both the speed of the processor and ____ affect performance.', o: ['the size of the memory', 'memory is large', 'how large the memory', 'the memory sizing is'], a: 0, why: 'Noun phrase dengan noun phrase.' },
+            { s: 'He is famous not only for his research but also ____.', o: ['for his teaching', 'he teaches', 'teaching skillfully', 'because teaching'], a: 0, why: 'Prepositional phrase dengan prepositional phrase.' },
+            { s: 'The applicants must either submit a portfolio or ____ an interview.', o: ['attend', 'attending', 'attended', 'to attending'], a: 0, why: 'Verb dasar dengan verb dasar setelah <i>must</i>.' }
+        ];
+        const PARB_ITEMS = [
+            { s: 'Pilih kalimat yang benar: dia tidak hanya bicara bahasa Inggris tetapi juga Prancis.', o: ['She speaks not only English but also French.', 'She not only speaks English but also French.', 'She speaks not only English but also speaks French.', 'She speaks English not only but also French.'], a: 0, why: '<i>not only</i> tepat sebelum noun <i>English</i>.' },
+            { s: 'Pilih kalimat yang benar: dia akan menelepon atau menulis.', o: ['She will either call or write.', 'She either will call or write.', 'She will call either or write.', 'Either she will call or write.'], a: 0, why: '<i>either</i> sebelum verb pertama yang diparalelkan.' },
+            { s: 'Pilih kalimat yang benar: dia membaca dan menulis puisi.', o: ['He both reads and writes poetry.', 'He both reads poetry and writes.', 'Both he reads and writes poetry.', 'He reads both and writes poetry.'], a: 0, why: '<i>both</i> sebelum <i>reads</i>, sejajar dengan <i>writes</i>.' },
+            { s: 'Pilih kalimat yang benar: dia tidak di rumah maupun di kantor.', o: ['He is neither at home nor at the office.', 'He neither is at home nor at the office.', 'He is neither at home nor the office.', 'He is not neither at home nor at the office.'], a: 0, why: 'Frasa preposisi diparalelkan dengan frasa preposisi.' },
+            { s: 'Pilih kalimat yang benar: kita bisa pergi sekarang atau besok.', o: ['We can leave either now or tomorrow.', 'We can either leave now or tomorrow.', 'We either can leave now or tomorrow.', 'We can leave now either or tomorrow.'], a: 0, why: '<i>now</i> dan <i>tomorrow</i> yang paralel, bukan <i>leave</i>.' },
+            { s: 'Pilih kalimat yang benar: dia menjawab bukan hanya cepat tapi juga tepat.', o: ['She answered not only quickly but also correctly.', 'She not only answered quickly but also correctly.', 'She answered not only quickly but correctly also.', 'She answered quickly not only but also correctly.'], a: 0, why: 'Adverb dengan adverb.' },
+            { s: 'Pilih kalimat yang benar: dia membeli baik buku maupun pensil.', o: ['She bought both books and pencils.', 'She both bought books and pencils.', 'She bought books both and pencils.', 'Both she bought books and pencils.'], a: 0, why: '<i>both</i> sebelum noun pertama.' },
+            { s: 'Pilih kalimat yang benar: dia tidak suka kopi maupun teh.', o: ['He likes neither coffee nor tea.', 'He neither likes coffee nor tea.', 'He does not like neither coffee nor tea.', 'He likes neither coffee or tea.'], a: 0, why: '<i>neither</i> sebelum noun yang diparalelkan.' }
+        ];
+        const AGRA_ITEMS = [
+            { s: 'Both the professor and her assistants ____ attending the conference.', o: ['are', 'is', 'was', 'has'], a: 0, why: '<i>both ... and</i> → plural.' },
+            { s: 'Not only the archives but also the manuscript ____ damaged by the flood.', o: ['was', 'were', 'are', 'have been'], a: 0, why: 'Subject terdekat <i>the manuscript</i> (tunggal).' },
+            { s: 'Either the department head or the committee members ____ going to review the proposal.', o: ['are', 'is', 'was', 'has been'], a: 0, why: 'Subject terdekat <i>members</i> (jamak).' },
+            { s: 'Neither the faculty members nor the dean ____ willing to compromise.', o: ['is', 'are', 'were', 'have been'], a: 0, why: 'Subject terdekat <i>the dean</i> (tunggal).' },
+            { s: 'Both the speed and the accuracy of the system ____ important.', o: ['are', 'is', 'was', 'has been'], a: 0, why: '<i>both ... and</i> → plural.' },
+            { s: 'Neither the students nor the instructor ____ able to solve the problem.', o: ['was', 'were', 'are', 'have been'], a: 0, why: 'Subject terdekat <i>the instructor</i> (tunggal, past).' },
+            { s: 'Not only the manager but also the employees ____ attended the workshop.', o: ['have', 'has', 'is', 'was'], a: 0, why: 'Subject terdekat <i>employees</i> → <i>have</i>.' },
+            { s: 'Either you or I ____ responsible for the error.', o: ['am', 'are', 'is', 'were'], a: 0, why: 'Subject terdekat <i>I</i> → <i>am</i>.' },
+            { s: 'Neither the report nor the charts ____ complete.', o: ['were', 'was', 'is', 'has been'], a: 0, why: 'Subject terdekat <i>the charts</i> (jamak).' },
+            { s: 'Not only the instructors but also the program coordinator ____ responsible for scheduling.', o: ['is', 'are', 'were', 'have been'], a: 0, why: 'Subject terdekat <i>the program coordinator</i> (tunggal).' }
+        ];
+        const SP_OPTS = ['Singular (is, was, has)', 'Plural (are, were, have)'];
+        const AGRB_ITEMS = [
+            { s: 'Both the printer and the scanner ____ new.', o: SP_OPTS, a: 1, why: '<i>both ... and</i> selalu plural.' },
+            { s: 'Either the teacher or the students ____ late.', o: SP_OPTS, a: 1, why: 'Terdekat: <i>students</i>.' },
+            { s: 'Either the students or the teacher ____ late.', o: SP_OPTS, a: 0, why: 'Terdekat: <i>teacher</i>.' },
+            { s: 'Neither the director nor the managers ____ available.', o: SP_OPTS, a: 1, why: 'Terdekat: <i>managers</i>.' },
+            { s: 'Neither the managers nor the director ____ available.', o: SP_OPTS, a: 0, why: 'Terdekat: <i>director</i>.' },
+            { s: 'Not only the tutor but also the students ____ happy.', o: SP_OPTS, a: 1, why: 'Terdekat: <i>students</i>.' },
+            { s: 'Not only the students but also the tutor ____ happy.', o: SP_OPTS, a: 0, why: 'Terdekat: <i>tutor</i>.' },
+            { s: 'Both the tutor and the student ____ prepared.', o: SP_OPTS, a: 1, why: 'Keduanya tunggal, tetapi <i>both ... and</i> tetap plural.' },
+            { s: 'Neither Rina nor her sisters ____ at home.', o: SP_OPTS, a: 1, why: 'Terdekat: <i>her sisters</i>.' },
+            { s: 'Either my brothers or my father ____ driving.', o: SP_OPTS, a: 0, why: 'Terdekat: <i>my father</i>.' }
+        ];
+        const INVA_ITEMS = [
+            { s: 'Not only ____ late, but he also forgot the documents.', o: ['did he arrive', 'he arrived', 'arrived he', 'he did arrive'], a: 0, why: 'Auxiliary <i>did</i> + subject + V1.' },
+            { s: 'Not only ____ intelligent, but she is also diligent.', o: ['is she', 'she is', 'she does', 'does she'], a: 0, why: 'To be mendahului subject.' },
+            { s: 'Not only ____ the exam, but they also won a scholarship.', o: ['did the students pass', 'the students passed', 'passed the students', 'the students did pass'], a: 0, why: 'Inversi dengan <i>did</i>.' },
+            { s: 'Not only ____ the report, but the team has also revised the budget.', o: ['has the team finished', 'the team has finished', 'finished the team has', 'did the team finished'], a: 0, why: 'Present perfect: <i>has + S + V3</i>.' },
+            { s: 'Not only ____ swim, but he can also dive.', o: ['can he', 'he can', 'does he', 'he does'], a: 0, why: 'Modal mendahului subject.' },
+            { s: 'Not only ____ accurate, but the data were also complete.', o: ['were the results', 'the results were', 'did the results', 'the results did'], a: 0, why: 'To be <i>were</i> mendahului subject.' },
+            { s: 'Not only ____ the lecture, but she also took detailed notes.', o: ['did she attend', 'she attended', 'she did attended', 'attended she'], a: 0, why: '<i>did</i> + she + attend.' },
+            { s: 'Neither ____ the invitation, nor did he reply.', o: ['did he accept', 'he accepted', 'accepted he', 'he did accept'], a: 0, why: 'Klausa setelah <i>neither</i> diinversi.' },
+            { s: 'Not only ____ a new method, but they also tested it.', o: ['did they develop', 'they developed', 'developed they', 'they did develop'], a: 0, why: 'Inversi dengan <i>did</i>.' },
+            { s: 'Not only ____ for the exam, but she also helped her friends.', o: ['did she prepare', 'she prepared', 'prepared she', 'she did prepared'], a: 0, why: 'Inversi, verb tetap bentuk dasar.' }
+        ];
+        const INV_OPTS = ['Inversi', 'Tanpa inversi'];
+        const INVB_ITEMS = [
+            { s: 'Not only <b>Rina but also Dian</b> passed the test.', o: INV_OPTS, a: 1, why: 'Diikuti subject (kata benda), bukan klausa.' },
+            { s: 'Not only <b>he forgot the notes</b>, but he also missed the bus.', o: INV_OPTS, a: 0, why: 'Klausa lengkap: <i>did he forget</i>.' },
+            { s: 'He <b>not only</b> forgot the notes but also missed the bus.', o: INV_OPTS, a: 1, why: 'Not only di tengah kalimat.' },
+            { s: 'Not only <b>the manager but also the employees</b> were invited.', o: INV_OPTS, a: 1, why: 'Subject majemuk, bukan klausa.' },
+            { s: 'Not only <b>the report was late</b>, but it was also incomplete.', o: INV_OPTS, a: 0, why: 'Klausa lengkap: <i>was the report late</i>.' },
+            { s: 'Neither <b>the dean nor the lecturers</b> attended.', o: INV_OPTS, a: 1, why: 'Subject majemuk.' },
+            { s: 'Neither <b>the proposal was convincing</b>, nor the budget was realistic.', o: INV_OPTS, a: 0, why: 'Klausa lengkap: <i>was the proposal convincing</i>.' },
+            { s: 'The students <b>not only</b> read the text but also summarized it.', o: INV_OPTS, a: 1, why: 'Not only di tengah kalimat.' },
+            { s: 'Not only <b>she studied hard</b>, but she also helped others.', o: INV_OPTS, a: 0, why: 'Klausa lengkap: <i>did she study hard</i>.' },
+            { s: 'Not only <b>tuition but also housing</b> is covered.', o: INV_OPTS, a: 1, why: 'Dua noun dihubungkan, tanpa inversi.' }
+        ];
+        const OTHA_ITEMS = [
+            { s: 'No sooner had she left ____ the phone rang.', o: ['than', 'when', 'that', 'then'], a: 0, why: '<b>no sooner ... than</b>.' },
+            { s: 'Hardly had the lecture begun ____ the power failed.', o: ['when', 'than', 'that', 'then'], a: 0, why: '<b>hardly ... when</b>.' },
+            { s: 'Scarcely had they arrived ____ it started to rain.', o: ['before', 'than', 'that', 'while'], a: 0, why: '<b>scarcely ... before / when</b>.' },
+            { s: '____ you agree or not, the rule applies to everyone.', o: ['Whether', 'If', 'Although', 'Either'], a: 0, why: '<b>whether ... or not</b>.' },
+            { s: 'She would rather study at the library ____ stay at home.', o: ['than', 'then', 'that', 'to'], a: 0, why: '<b>would rather ... than</b>.' },
+            { s: 'The more you practice, ____ you become.', o: ['the better', 'better', 'the best', 'more better'], a: 0, why: '<b>the more ... the + komparatif</b>.' },
+            { s: 'The report was as detailed ____ the first one.', o: ['as', 'than', 'that', 'like'], a: 0, why: '<b>as ... as</b>.' },
+            { s: 'She is not a teacher ____ a researcher.', o: ['but', 'and', 'or', 'nor'], a: 0, why: '<b>not ... but</b>.' },
+            { s: 'The committee must decide ____ to approve the plan or to reject it.', o: ['whether', 'if', 'that', 'which'], a: 0, why: '<b>whether</b> dipakai sebelum infinitive.' },
+            { s: 'No sooner ____ the announcement than the crowd cheered.', o: ['had they heard', 'they heard', 'did they heard', 'they had heard'], a: 0, why: 'Inversi: <i>had + S + V3</i>.' },
+            { s: 'Hardly ____ the hall when the speech started.', o: ['had we entered', 'we had entered', 'did we entered', 'we entered'], a: 0, why: 'Inversi: <i>had + S + V3</i>.' }
+        ];
+        const OTHB_ITEMS = [
+            { s: 'Perbaiki: <i>No sooner had she left when the phone rang.</i>', o: ['No sooner had she left than the phone rang.', 'No sooner she had left than the phone rang.', 'No sooner had she left that the phone rang.', 'No sooner did she left than the phone rang.'], a: 0, why: 'Pasangannya <i>than</i>, dengan inversi <i>had she left</i>.' },
+            { s: 'Perbaiki: <i>Hardly had the lecture begun than the power failed.</i>', o: ['Hardly had the lecture begun when the power failed.', 'Hardly the lecture had begun when the power failed.', 'Hardly did the lecture begun when the power failed.', 'Hardly had the lecture begun, than the power failed.'], a: 0, why: 'Pasangannya <i>when</i>.' },
+            { s: 'Perbaiki: <i>She would rather to study than watch television.</i>', o: ['She would rather study than watch television.', 'She would rather studying than watch television.', 'She would rather to study than to watch television.', 'She would rather study then watch television.'], a: 0, why: 'Setelah <i>would rather</i> dipakai bentuk dasar.' },
+            { s: 'Perbaiki: <i>The more you practice, the more better you become.</i>', o: ['The more you practice, the better you become.', 'The more you practice, the most better you become.', 'More you practice, the better you become.', 'The more you practice, better you become.'], a: 0, why: '<i>better</i> sudah komparatif.' },
+            { s: 'Perbaiki: <i>Whether you agree and not, the rule applies.</i>', o: ['Whether you agree or not, the rule applies.', 'If you agree and not, the rule applies.', 'Whether you agree nor not, the rule applies.', 'Whether do you agree or not, the rule applies.'], a: 0, why: '<i>whether ... or not</i>.' },
+            { s: 'Perbaiki: <i>The new test is as difficult than the old one.</i>', o: ['The new test is as difficult as the old one.', 'The new test is so difficult than the old one.', 'The new test is as difficult like the old one.', 'The new test is difficult as than the old one.'], a: 0, why: '<i>as ... as</i>.' },
+            { s: 'Perbaiki: <i>He is not a doctor and a nurse.</i> (maksudnya: bukan dokter, melainkan perawat)', o: ['He is not a doctor but a nurse.', 'He is not a doctor and but a nurse.', 'He not is a doctor but a nurse.', 'He is not a doctor or but a nurse.'], a: 0, why: '<i>not ... but</i>.' },
+            { s: 'Perbaiki: <i>Scarcely had they arrived that it started to rain.</i>', o: ['Scarcely had they arrived when it started to rain.', 'Scarcely they had arrived when it started to rain.', 'Scarcely had they arrived than it started to rain.', 'Scarcely did they arrive when it started to rain.'], a: 0, why: '<i>scarcely ... when</i>, dengan inversi <i>had they arrived</i>.' }
+        ];
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            ov: ['Overview &amp; Pitfalls', 'overview'], pr: ['Pasangan Utama', 'pairs'], pa: ['Paralel &amp; Posisi', 'parallel'],
+            ag: ['Agreement', 'agreement'], iv: ['Inversi', 'inversion'], ot: ['Pasangan Lain', 'others']
+        };
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            bq('The research requires both accurate linguistic data _____ thorough pragmatic analysis.', 'and', ['or', 'nor', 'but'], 'ov', 'Pasangan <b>both ... and</b>.'),
+            bq('Both the director and the secretary _____ absent today.', 'are', ['is', 'was', 'has'], 'ag', '<i>both ... and</i> selalu plural.'),
+            bq('Which sentence is correct?', 'She speaks not only English but also French.', ['She not only speaks English but also French.', 'She speaks English not only but also French.', 'Not only she speaks English but also French.'], 'pa', '<i>not only</i> diletakkan tepat sebelum unsur yang diparalelkan (<i>English</i> dan <i>French</i>).'),
+            bq('Not only _____ the experiment, but they also published the findings.', 'did they conduct', ['they conducted', 'conducted they', 'they did conduct'], 'iv', '<i>Not only</i> di awal diikuti klausa → inversi: <i>did they conduct</i>.'),
+            bq('Which of the following is a correlative conjunction?', 'not only ... but also', ['because ... therefore', 'although ... but', 'if ... so'], 'ov', 'Correlative conjunction selalu berpasangan: <i>not only ... but also</i>. Pilihan lain bukan pasangan correlative.'),
+            bq('The proposal was not only innovative _____ also cost-effective.', 'but', ['and', 'or', 'nor'], 'pr', 'Pasangannya <b>but also</b>.'),
+            bq('Neither reading the manual nor _____ the video helped him.', 'watching', ['to watch', 'watched', 'watch'], 'pa', 'Gerund <i>reading</i> diparalelkan dengan gerund <i>watching</i>.'),
+            bq('Either the manager or the technicians _____ going to inspect the machine.', 'are', ['is', 'was', 'has been'], 'ag', 'Subject terdekat <i>the technicians</i> (jamak).'),
+            bq('No sooner had the meeting started _____ the alarm rang.', 'than', ['when', 'that', 'then'], 'ot', 'Pasangan <b>no sooner ... than</b>.'),
+            bq('Which sentence is correct?', 'She has neither called nor written to us.', ['She has not neither called nor written to us.', 'She has neither called or written to us.', 'She neither has called nor written to us.'], 'pr', '<i>neither ... nor</i> sudah negatif. Pilihan 2 negatif ganda, pilihan 3 salah pasangan, pilihan 4 tidak paralel.'),
+            bq('He wants both to study abroad and _____ in Jakarta.', 'to work', ['working', 'worked', 'works'], 'pa', 'Infinitive <i>to study</i> diparalelkan dengan <i>to work</i>.'),
+            bq('Not only the teachers but also the principal _____ present at the ceremony.', 'was', ['were', 'are', 'have been'], 'ag', 'Subject terdekat <i>the principal</i> (tunggal).'),
+            bq('Not only _____ finished, but the slides were also ready.', 'was the report', ['the report was', 'did the report', 'the report did'], 'iv', 'To be mendahului subject: <i>was the report</i>.'),
+            bq('Hardly had she entered the room _____ everyone stood up.', 'when', ['than', 'that', 'then'], 'ot', 'Pasangan <b>hardly ... when</b>.'),
+            bq('The tutor is not only experienced but also _____.', 'patient', ['patiently', 'patience', 'to be patient'], 'pa', 'Adjective diparalelkan dengan adjective.'),
+            bq('Neither Rina nor her cousins _____ attending the workshop.', 'are', ['is', 'was', 'has been'], 'ag', 'Subject terdekat <i>her cousins</i> (jamak).'),
+            bq('Which sentence is correct?', 'Not only did she win the prize, but she also donated the money.', ['Not only she won the prize, but she also donated the money.', 'Not only did she win the prize, but also did she donate the money.', 'Not only she did win the prize, but she also donated the money.'], 'iv', 'Inversi hanya pada klausa pertama. Klausa kedua tetap berurutan biasa.'),
+            bq('Neither the printer _____ the scanner was working.', 'nor', ['or', 'and', 'but'], 'pr', 'Pasangan <b>neither ... nor</b>.'),
+            bq('Either you submit the manuscript on time, _____ you will not be included in the journal.', 'or', ['nor', 'and', 'but'], 'ov', 'Pasangan <b>either ... or</b>.'),
+            bq('The more you read, _____ your vocabulary becomes.', 'the richer', ['richer', 'the richest', 'more rich'], 'ot', 'Pola <b>the more ... the + komparatif</b>.')
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+
+        let submitted = false;
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        window.onload = function () {
+            mountPick('ov-a', { mode: 'multi', title: '🎯 Correlative Finder', sub: 'Ketuk semua kata yang membentuk pasangan correlative, lalu tekan Periksa. Penghubung biasa tidak dipilih.', prompt: 'Ketuk seluruh kata pasangannya.', items: CJ_ITEMS });
+            mountMcq('ov-b', { title: '🔗 Lengkapi Pasangannya', sub: 'Pilih kata kedua yang berpasangan dengan kata pertama.', items: PAIR_ITEMS });
+            mountMcq('pr-a', { title: '✅ Pilih Kalimat yang Benar', sub: 'Pilih terjemahan dengan pasangan konjungsi yang tepat.', items: PRA_ITEMS });
+            mountMcq('pr-b', { title: '🔎 Benar atau Salah?', sub: 'Periksa pasangan, bentuk, dan verb pada kalimat berikut.', items: PRB_ITEMS, fixed: true });
+            mountMcq('par-a', { title: '🧩 Lengkapi Secara Paralel', sub: 'Pilih bentuk yang setara dengan unsur di sisi lain pasangan.', items: PARA_ITEMS });
+            mountMcq('par-b', { title: '📍 Posisi yang Tepat', sub: 'Pilih kalimat dengan penempatan correlative yang benar.', items: PARB_ITEMS });
+            mountMcq('agr-a', { title: '🤝 Pilih Verb yang Cocok', sub: 'Gunakan aturan both = plural dan subject terdekat.', items: AGRA_ITEMS });
+            mountMcq('agr-b', { title: '⚖️ Singular atau Plural?', sub: 'Tentukan bentuk verb yang dibutuhkan.', items: AGRB_ITEMS, fixed: true });
+            mountMcq('inv-a', { title: '🔁 Pilih Bentuk Inversi', sub: 'Pilih susunan yang benar setelah Not only atau Neither.', items: INVA_ITEMS });
+            mountMcq('inv-b', { title: '❓ Perlu Inversi?', sub: 'Lihat bagian bercetak tebal: klausa lengkap atau bukan?', items: INVB_ITEMS, fixed: true });
+            mountMcq('oth-a', { title: '🧷 Pilih Pasangan Lain', sub: 'Lengkapi pasangan seperti no sooner ... than dan whether ... or.', items: OTHA_ITEMS });
+            mountMcq('oth-b', { title: '🛠️ Perbaiki Kalimat', sub: 'Pilih perbaikan yang tepat.', items: OTHB_ITEMS });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

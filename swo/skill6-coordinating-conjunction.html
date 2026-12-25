@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 6 - Coordinating Conjunction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali" title="Kembali">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="logo">S6</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 6: Coordinating Conjunction</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">FANBOYS, Parallel Structure &amp; Punctuation</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Unit A</span><span class="parr">→</span><span class="pstep s2">FANBOYS</span><span class="parr">→</span><span class="pstep s3">Unit B</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('blueprint')" id="tab-blueprint" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>FANBOYS &amp; Koma</span></button>
+<button onclick="switchTab('parallel')" id="tab-parallel" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Parallelism</span></button>
+<button onclick="switchTab('inversion')" id="tab-inversion" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Nor &amp; Agreement</span></button>
+<button onclick="switchTab('splice')" id="tab-splice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-3 18M19 3l-3 18M3 9h18M2 15h18"/></svg><span>Comma Splice &amp; Run-on</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Coordinating conjunction menghubungkan dua unsur yang <span class="text-teal-300">setara</span>.</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+                        Tujuh kata, disingkat <b>FANBOYS</b>: <i>for, and, nor, but, or, yet, so</i>. Unsur di kiri dan kanan harus <b>sama jenisnya</b> (kata dengan kata, frasa dengan frasa, klausa dengan klausa) dan <b>sama bentuk gramatikalnya</b> (parallel structure). Saat menghubungkan dua klausa utuh, koma wajib ada sebelum konjungsi.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">The test was hard</span><span class="fchip fc-cj d2">, but</span><span class="fchip fc-n d3">the students passed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">FANBOYS Menghubungkan Elemen Setara</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Kiri dan kanan konjungsi harus sama bentuk (kata–kata, frasa–frasa, klausa–klausa) dan paralel.</p>
+                        <div class="ex mt-1.5"><span class="rm">to read and writing</span> → to <span class="ad">read</span> and <span class="ad">write</span></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Koma di Antara Dua Klausa</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Dua klausa utuh dihubungkan dengan koma + FANBOYS.</p>
+                        <div class="ex mt-1.5">He called<span class="cons">,</span> <span class="cj">but</span> she was out.</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Satu Konektor untuk Dua Klausa</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5"><i>But however</i> adalah double connector. Kata transisi (<i>however, therefore</i>) butuh titik koma atau titik, bukan koma saja.</p>
+                        <div class="ex mt-1.5"><span class="rm">but however</span> → <span class="gn">but</span></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">04</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Nor Memicu Inversi</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Setelah <i>nor</i>, auxiliary mendahului subject.</p>
+                        <div class="ex mt-1.5">He didn't call, <span class="cj">nor</span> <span class="vb">did</span> he write.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">FANBOYS: Makna dan Daya Hubung</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Konjungsi</th><th>Makna</th><th>Menghubungkan</th><th>Contoh</th></tr>
+                    <tr><td><b>F</b>or</td><td>karena (formal)</td><td>klausa saja</td><td class="font-mono-code">He left early, <b>for</b> he had a meeting.</td></tr>
+                    <tr><td><b>A</b>nd</td><td>tambahan</td><td>kata, frasa, klausa</td><td class="font-mono-code">tea <b>and</b> coffee</td></tr>
+                    <tr><td><b>N</b>or</td><td>tambahan negatif</td><td>kata, frasa, klausa (klausa → inversi)</td><td class="font-mono-code">He did not call, <b>nor</b> did he write.</td></tr>
+                    <tr><td><b>B</b>ut</td><td>kontras</td><td>kata, frasa, klausa</td><td class="font-mono-code">small <b>but</b> comfortable</td></tr>
+                    <tr><td><b>O</b>r</td><td>pilihan</td><td>kata, frasa, klausa</td><td class="font-mono-code">online <b>or</b> at the counter</td></tr>
+                    <tr><td><b>Y</b>et</td><td>kontras tak terduga</td><td>kata, frasa, klausa</td><td class="font-mono-code">innovative, <b>yet</b> complex</td></tr>
+                    <tr><td><b>S</b>o</td><td>akibat</td><td>klausa saja</td><td class="font-mono-code">It rained, <b>so</b> we stayed in.</td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Hanya for dan so yang selalu menghubungkan klausa</b>Konjungsi lain (and, but, or, yet, nor) bisa menghubungkan kata atau frasa juga. <i>For</i> dan <i>so</i> selalu diikuti klausa lengkap dengan subject dan verb.</div>
+            </div>
+
+                        <div class="space-y-2.5">
+                <h3 class="text-base font-bold text-slate-900">⚠️ PITFALL</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #1</span><span class="text-[11px] font-semibold text-rose-600">Parallelism Mismatch Trap</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Menghubungkan dua unsur berbeda jenis (misalnya Gerund dengan To-Infinitive).</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <span class="text-[10px] font-sans font-bold text-slate-400 block">Contoh Jebakan:</span>
+                            <p>❌ Salah: He wants <span class="rm">to listen</span> or <span class="rm">singing</span> on the stage.</p>
+                            <p>✓ Benar: He wants <span class="gn">to listen</span> or <span class="gn">to sing</span> on the stage.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Unsur sebelum dan sesudah konjungsi harus setara secara gramatikal (sama-sama to-infinitive atau gerund).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #2</span><span class="text-[11px] font-semibold text-rose-600">Nor Inversion Failure</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Gagal melakukan inversi (pembalikan posisi auxiliary dan subjek) setelah konjungsi <i>nor</i>.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <span class="text-[10px] font-sans font-bold text-slate-400 block">Contoh Jebakan:</span>
+                            <p>❌ Salah: Motorola is not familiar anymore, nor <span class="rm">Siemens is</span>.</p>
+                            <p>✓ Benar: Motorola is not familiar anymore, nor <span class="gn">is Siemens</span>.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Setelah <i>nor</i>, struktur kalimat wajib mengalami inversi (auxiliary <i>is</i> mendahului subjek <i>Siemens</i>).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #3</span><span class="text-[11px] font-semibold text-rose-600">Dua klausa hanya dihubungkan koma</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Dua klausa utuh digabung hanya dengan koma (comma splice).</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">She studied hard, she passed.</span> (comma splice)</p>
+                            <p>✓ She studied hard<span class="ok">, so</span> she passed.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Tambahkan FANBOYS setelah koma, atau pakai titik koma atau titik.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #4</span><span class="text-[11px] font-semibold text-rose-600">Kata yang tampak seperti FANBOYS</span></div>
+                        <p class="text-xs font-semibold text-slate-900"><i>however, therefore, moreover</i> bukan FANBOYS. <i>because, although</i> adalah subordinating conjunction. <i>for</i> bisa preposisi, <i>so</i> bisa adverb.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ <span class="rm">..., however he left.</span> → ✓ <span class="ok">; however, he left.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: FANBOYS & KOMA ==================== -->
+        <section id="content-blueprint" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Blueprint</span>
+                    <h2 class="text-lg font-bold text-slate-900">Aturan Koma dengan FANBOYS</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Tanda baca ditentukan oleh <b>apa yang dihubungkan</b>, bukan oleh konjungsinya.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Yang dihubungkan</th><th>Koma sebelum konjungsi?</th><th>Contoh</th></tr>
+                    <tr><td>Dua kata atau frasa</td><td>Tidak</td><td class="font-mono-code">My father <b>and</b> I go.</td></tr>
+                    <tr><td>Dua verb dengan subject sama (compound predicate)</td><td>Tidak</td><td class="font-mono-code">The committee reviewed the plan <b>and</b> approved the budget.</td></tr>
+                    <tr><td>Tiga unsur atau lebih (rincian)</td><td>Ya, pisahkan semua unsur</td><td class="font-mono-code">My father<b>,</b> Luna<b>,</b> and I go.</td></tr>
+                    <tr><td>Dua klausa utuh (S + V di kedua sisi)</td><td>Ya, sebelum konjungsi</td><td class="font-mono-code">I am writing the letter<b>,</b> and you will send it.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-trap"><b class="ttl">⚠️ Koma bukan setelah konjungsi</b><span class="rm">She was tired, but, she kept working.</span> → She was tired<span class="ok">, but</span> she kept working.</div>
+                    <div class="callout co-tip"><b class="ttl">💡 Satu subject, dua verb</b>Tanpa subject baru setelah konjungsi, tidak ada klausa baru. <span class="rm">He studied for hours, and failed.</span> → He studied for hours <span class="ok">and failed</span>.</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rule r1">
+                    <h4>For · alasan (formal)</h4>
+                    <p>Sinonim <i>because</i>, tetapi hanya menghubungkan klausa dan tidak boleh di awal kalimat. Bedakan dari preposisi <i>for</i>.</p>
+                    <div class="ex mt-1.5">He stayed home, <span class="cj">for</span> he was ill. <span class="cons">konjungsi</span><br>He waited <span class="pp">for</span> the bus. <span class="cons">preposisi</span></div>
+                </div>
+                <div class="rule r2">
+                    <h4>So · akibat</h4>
+                    <p>Menghubungkan sebab dan akibat. Jangan tertukar dengan <i>so that</i> (tujuan), yang merupakan subordinating.</p>
+                    <div class="ex mt-1.5">It rained, <span class="cj">so</span> we stayed in.<br>He studied <span class="sx">so that</span> he could pass.</div>
+                </div>
+                <div class="rule r3">
+                    <h4>Yet · kontras tak terduga</h4>
+                    <p>Setara dengan <i>but</i>. Boleh menghubungkan dua adjective, koma opsional.</p>
+                    <div class="ex mt-1.5">innovative<span class="cj">, yet</span> complex<br>She is young<span class="cj">, yet</span> she is experienced.</div>
+                </div>
+                <div class="rule r4">
+                    <h4>Nor · tambahan negatif</h4>
+                    <p>Klausa pertama harus negatif. Setelah nor, urutan dibalik (lihat tab Nor &amp; Agreement).</p>
+                    <div class="ex mt-1.5">She did not call, <span class="cj">nor</span> <span class="vb">did she</span> write.<br><span class="rm">She called, nor did she write.</span></div>
+                </div>
+            </div>
+            <div class="callout co-key"><b class="ttl">🔑 Koma dan makna</b>Pada klausa pendek, koma sebelum <i>and / but / so</i> kadang boleh dihilangkan. Di soal TOEFL, anggap koma <b>wajib</b> untuk dua klausa dan <b>tidak boleh</b> untuk compound predicate.</div>
+        </section>
+        <div id="w-blueprint" class="wg hidden space-y-4"><div id="bp-a"></div><div id="bp-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: PARALLELISM ==================== -->
+        <section id="content-parallel" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Parallel Structure</span>
+                    <h2 class="text-lg font-bold text-slate-900">Setara dalam Jenis dan Bentuk</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Unsur yang dihubungkan harus memiliki fungsi dan bentuk gramatikal yang sama. Dua unsur berpasangan (<span class="nn">Unsur 1</span> + <span class="cj">konjungsi</span> + <span class="nn">Unsur 2</span>) harus bisa saling menggantikan.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis</th><th>Contoh paralel</th><th>Tidak paralel</th></tr>
+                    <tr><td>Noun phrase</td><td class="font-mono-code">collected <b>phonological data</b> and <b>syntactic records</b></td><td class="font-mono-code">data and <span class="rm">collecting records</span></td></tr>
+                    <tr><td>Adjective</td><td class="font-mono-code">was <b>innovative</b>, yet <b>complex</b></td><td class="font-mono-code">innovative yet <span class="rm">complexity</span></td></tr>
+                    <tr><td>Adverb</td><td class="font-mono-code">spoke <b>slowly</b> and <b>clearly</b></td><td class="font-mono-code">slowly and <span class="rm">with clear</span></td></tr>
+                    <tr><td>Gerund</td><td class="font-mono-code">enjoys <b>analyzing</b> manuscripts or <b>teaching</b> semantics</td><td class="font-mono-code">analyzing or <span class="rm">to teach</span></td></tr>
+                    <tr><td>Infinitive</td><td class="font-mono-code">aims <b>to preserve</b> dialects and <b>(to) publish</b> dictionaries</td><td class="font-mono-code">to preserve and <span class="rm">publishing</span></td></tr>
+                    <tr><td>Verb (tense)</td><td class="font-mono-code">She <b>opened</b> the lab and <b>collected</b> samples</td><td class="font-mono-code">opened and <span class="rm">collects</span></td></tr>
+                    <tr><td>Klausa</td><td class="font-mono-code">He said <b>that it was late</b> and <b>that we should go</b></td><td class="font-mono-code">that it was late and <span class="rm">to go</span></td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Unsur yang Boleh Dilesapkan (Ellipsis)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>to pada infinitive</h4>
+                        <p><i>to</i> kedua boleh dihilangkan, tetapi bentuk verb harus V1.</p>
+                        <div class="ex mt-1.5">aims <span class="gn">to preserve</span> and <span class="gn">(to) publish</span><br><span class="rm">to preserve and publishing</span></div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Auxiliary yang sama</h4>
+                        <p>Auxiliary boleh dibagi bila bentuknya sama.</p>
+                        <div class="ex mt-1.5">He <span class="vb">is</span> waving his arms and <span class="vb">(is)</span> shouting.<br><span class="rm">He is waving and shouted.</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Preposisi dan artikel</h4>
+                        <p>Ulang preposisi bila berbeda atau agar jelas.</p>
+                        <div class="ex mt-1.5">by mail or <span class="pp">through</span> the website<br>in Jakarta and <span class="pp">in</span> Bandung</div>
+                    </div>
+                    <div class="rule r4">
+                        <h4>Aktif dan pasif tidak dicampur</h4>
+                        <div class="ex mt-1.5">The report was <span class="gn">written</span> by Rina and <span class="gn">reviewed</span> by Ali.<br><span class="rm">written by Rina and Ali reviewed it</span></div>
+                    </div>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Uji lipat</b>Hilangkan unsur pertama, lalu baca konjungsi + unsur kedua dengan kata sebelum unsur pertama. Bila kalimat tetap benar, kedua unsur paralel.</div>
+            </div>
+        </section>
+        <div id="w-parallel" class="wg hidden space-y-4"><div id="par-a"></div><div id="par-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: NOR & AGREEMENT ==================== -->
+        <section id="content-inversion" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Advanced Rules</span>
+                    <h2 class="text-lg font-bold text-slate-900">Inversi Nor</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Saat <i>nor</i> menghubungkan dua klausa, klausa kedua dibalik: <b>nor + auxiliary + subject + verb</b>. Klausa pertama harus negatif.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Benar</div>
+                        <div class="ex">Motorola is not familiar, nor <span class="vb">is</span> <span class="nn">Siemens</span>.</div>
+                        <div class="ex">He did not call, nor <span class="vb">did</span> <span class="nn">he</span> write.</div>
+                        <div class="ex">She cannot swim, nor <span class="vb">can</span> <span class="nn">she</span> dive.</div>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Salah</div>
+                        <div class="ex"><span class="rm">Motorola is not familiar, nor Siemens is.</span></div>
+                        <div class="ex"><span class="rm">He did not call, nor he wrote.</span></div>
+                        <div class="ex"><span class="rm">She called, nor did she write.</span> <span class="cons">klausa pertama positif</span></div>
+                    </div>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 Tidak ada auxiliary?</b>Gunakan <i>do / does / did</i>: <i>He did not call, nor <b>did he write</b></i>. Verb utama kembali ke V1.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Subject-Verb Agreement dengan Subject Majemuk</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pola</th><th>Aturan</th><th>Contoh</th></tr>
+                    <tr><td class="font-mono-code">A <b>and</b> B</td><td>Jamak</td><td class="font-mono-code">Salma and Nadia <b>need</b> to go.</td></tr>
+                    <tr><td class="font-mono-code">A and B (satu kesatuan)</td><td>Tunggal</td><td class="font-mono-code">Bread and butter <b>is</b> a common breakfast.</td></tr>
+                    <tr><td class="font-mono-code">Every / Each + A and B</td><td>Tunggal</td><td class="font-mono-code">Every teacher and student <b>is</b> required to register.</td></tr>
+                    <tr><td class="font-mono-code">A <b>or</b> B</td><td>Mengikuti subject terdekat</td><td class="font-mono-code">Salma or Nadia <b>needs</b> to go.</td></tr>
+                    <tr><td class="font-mono-code">A <b>nor</b> B (neither A nor B)</td><td>Mengikuti subject terdekat</td><td class="font-mono-code">Neither the tutor nor the students <b>were</b> ready.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="ex">Salma or her <span class="nn">friends</span> <span class="vb">are</span> going.</div>
+                        <div class="ex">Her friends or <span class="nn">Salma</span> <span class="vb">is</span> going.</div>
+                    </div>
+                    <div class="callout co-trap"><b class="ttl">⚠️ Letakkan subject jamak di dekat verb</b>Aturan kedekatan benar secara gramatikal, tetapi kalimat dengan subject jamak di belakang terdengar lebih wajar. <i>No teacher nor students</i> tidak lazim, gunakan <i>Neither the teacher nor the students were present</i>.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-inversion" class="wg hidden space-y-4"><div id="inv-a"></div><div id="inv-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: COMMA SPLICE & RUN-ON ==================== -->
+        <section id="content-splice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-pink-100 text-pink-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Sentence Boundary</span>
+                    <h2 class="text-lg font-bold text-slate-900">Comma Splice &amp; Run-on</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Dua klausa utuh tidak boleh hanya dipisahkan koma (<b>comma splice</b>) atau tidak dipisahkan apa pun (<b>run-on / fused sentence</b>). Harus ada penghubung yang tepat.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Comma splice</div>
+                        <div class="ex"><span class="rm">She studied hard, she passed.</span></div>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Run-on</div>
+                        <div class="ex"><span class="rm">She studied hard she passed.</span></div>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Benar</div>
+                        <div class="ex">She studied hard<span class="ok">, so</span> she passed.</div>
+                    </div>
+                </div>
+                <h3 class="text-base font-bold text-slate-900 pt-1">Lima Cara Memperbaiki</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Cara</th><th>Hasil</th></tr>
+                    <tr><td>1. Koma + FANBOYS</td><td class="font-mono-code">The exam was hard<b>, so</b> many students failed.</td></tr>
+                    <tr><td>2. Titik koma</td><td class="font-mono-code">The exam was hard<b>;</b> many students failed.</td></tr>
+                    <tr><td>3. Titik (dua kalimat)</td><td class="font-mono-code">The exam was hard<b>.</b> Many students failed.</td></tr>
+                    <tr><td>4. Subordinating conjunction</td><td class="font-mono-code"><b>Because</b> the exam was hard, many students failed.</td></tr>
+                    <tr><td>5. Titik koma + conjunctive adverb</td><td class="font-mono-code">The exam was hard<b>; therefore,</b> many students failed.</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Tiga Jenis Penghubung yang Sering Tertukar</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis</th><th>Contoh kata</th><th>Pola</th></tr>
+                    <tr><td>Coordinating (FANBOYS)</td><td class="font-mono-code">for, and, nor, but, or, yet, so</td><td class="font-mono-code">Klausa<b>, and</b> klausa</td></tr>
+                    <tr><td>Subordinating</td><td class="font-mono-code">because, although, when, if, while, since</td><td class="font-mono-code"><b>Although</b> klausa, klausa</td></tr>
+                    <tr><td>Conjunctive adverb</td><td class="font-mono-code">however, therefore, moreover, consequently, nevertheless, thus</td><td class="font-mono-code">Klausa<b>; however,</b> klausa</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-trap"><b class="ttl">⚠️ However bukan konjungsi</b><span class="rm">The report was late, however the director accepted it.</span> → The report was late<span class="ok">; however,</span> the director accepted it.</div>
+                    <div class="callout co-key"><b class="ttl">🔑 Satu penghubung untuk satu pasang klausa</b><span class="rm">Although the exam was hard, but many students passed.</span> Pilih salah satu: <i>Although</i> atau <i>but</i>.</div>
+                </div>
+            
+                <div class="box space-y-2">
+                    <h3 class="text-sm font-bold text-slate-900">🔗 Kata Transisi (Conjunctive Adverb) dan Tanda Baca</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">Kata transisi (<i>however, therefore, moreover</i>) bukan konjungsi. Ia <b>tidak boleh menyambung dua klausa hanya dengan koma</b>. Itu disebut comma splice. Gunakan titik koma atau titik.</p>
+                    <div class="tbl-wrap"><table class="cmp"><tr><th>Fungsi</th><th>Kata transisi</th></tr><tr><td><b>Penambahan</b></td><td>moreover, furthermore, in addition, besides, also</td></tr><tr><td><b>Kontras</b></td><td>however, nevertheless, nonetheless, on the other hand, in contrast, instead</td></tr><tr><td><b>Akibat</b></td><td>therefore, thus, consequently, as a result, hence, accordingly</td></tr><tr><td><b>Urutan</b></td><td>first, next, then, finally, meanwhile, afterward</td></tr><tr><td><b>Contoh dan penegasan</b></td><td>for example, for instance, in fact, indeed</td></tr><tr><td><b>Alternatif / syarat</b></td><td>otherwise, if not, instead</td></tr></table></div>
+                    <div class="tbl-wrap"><table class="cmp"><tr><th>Pola tanda baca</th><th>Benar</th><th>Salah</th></tr><tr><td>Klausa 1<b>;</b> transisi<b>,</b> klausa 2</td><td>It was late<b>;</b> however<b>,</b> we continued.</td><td>It was late<u>,</u> however we continued.</td></tr><tr><td>Klausa 1<b>.</b> Transisi<b>,</b> klausa 2</td><td>It was late. <b>However,</b> we continued.</td><td>It was late<u>, however</u> we continued.</td></tr><tr><td>Transisi di tengah klausa, diapit koma</td><td>Her sister<b>, in contrast,</b> prefers coffee.</td><td>Her sister in contrast, prefers coffee.</td></tr><tr><td>Koma + conjunction koordinatif</td><td>It was late<b>, but</b> we continued.</td><td>It was late, <u>but however</u> we continued.</td></tr></table></div>
+                    <div class="tbl-wrap"><table class="cmp"><tr><th>Fungsi</th><th>Conjunction koordinatif</th><th>Conjunction subordinatif</th><th>Transisi</th></tr><tr><td>Kontras</td><td><i>but, yet</i></td><td><i>although, though, whereas</i></td><td><i>however, nevertheless</i></td></tr><tr><td>Akibat</td><td><i>so</i></td><td><i>so … that</i></td><td><i>therefore, as a result</i></td></tr><tr><td>Penambahan</td><td><i>and</i></td><td>—</td><td><i>moreover, in addition</i></td></tr><tr><td>Pilihan</td><td><i>or</i></td><td><i>unless</i></td><td><i>otherwise</i></td></tr></table></div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed"><i>in addition to</i>, <i>besides</i>, dan <i>instead of</i> di depan noun atau V-ing adalah preposition. Contoh: <i>In addition to her salary, she earns bonuses</i>. Sebaliknya <i>In addition,</i> berdiri sendiri sebagai transisi. Preposition sebab dan kontras (<i>because of, despite</i>) dibahas di Skill 7.</p>
+                </div>
+            </div>
+        </section>
+        <div id="w-splice" class="wg hidden space-y-4"><div id="spl-a"></div><div id="spl-b" class="mt-4"></div><div id="spl-c" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 6: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Practice Quiz: Skill 6</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda tentang FANBOYS, aturan koma, parallel structure, inversi nor, agreement, dan comma splice, lengkap dengan pembahasan. Setelah selesai, kuis menunjukkan topik yang perlu diulang.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 6: Coordinating Conjunction</div>
+    </footer>
+
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            location.href = (window.LUM_BASE || '') + 'index.html#mat-swo';
+        }
+
+        const TABS = ['overview', 'blueprint', 'parallel', 'inversion', 'splice', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_s6_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_s6_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+
+        /* ===================== DATA LATIHAN ===================== */
+        const CJ_ITEMS = [
+            { s: 'The class was difficult, [[but]] the students passed because they studied.', why: '<i>but</i> menghubungkan dua klausa. <i>because</i> adalah subordinating.' },
+            { s: 'She waited for the bus, [[and]] it never came.', why: '<i>and</i> menghubungkan dua klausa. <i>for</i> di sini preposisi.' },
+            { s: 'He studied for hours [[yet]] failed the exam.', why: '<i>yet</i> menghubungkan dua verb (compound predicate), tanpa koma.' },
+            { s: 'The test was cancelled, [[so]] the students went home.', why: '<i>so</i> menyatakan akibat, menghubungkan dua klausa.' },
+            { s: 'She could not attend, [[for]] she was ill.', why: '<i>for</i> = because, diikuti klausa lengkap.' },
+            { s: 'You can pay now [[or]] pay at the counter.', why: '<i>or</i> menghubungkan dua pilihan.' },
+            { s: 'He did not apply, [[nor]] did he ask for help.', why: '<i>nor</i> diikuti inversi <i>did he</i>.' },
+            { s: 'Although the exam was hard, the tutor was optimistic, [[and]] the students stayed calm.', why: '<i>and</i> menghubungkan dua klausa utama. <i>Although</i> subordinating.' },
+            { s: 'He was tired, [[yet]] he continued working.', why: 'Kontras tak terduga antar klausa.' },
+            { s: 'The lecture ended early, [[so]] we left.', why: 'Akibat dari kuliah yang selesai lebih cepat.' }
+        ];
+        const MEAN_ITEMS = [
+  {
+    "s": "The exam was difficult, ____ the students passed.",
+    "o": [
+      "yet",
+      "so",
+      "for",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Kontras tak terduga → <b>yet</b>."
+  },
+  {
+    "s": "She was ill, ____ she stayed home.",
+    "o": [
+      "so",
+      "but",
+      "or",
+      "yet"
+    ],
+    "a": 0,
+    "why": "Akibat → <b>so</b>."
+  },
+  {
+    "s": "He stayed home, ____ he was ill.",
+    "o": [
+      "for",
+      "so",
+      "but",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Alasan → <b>for</b>."
+  },
+  {
+    "s": "You can take the test now, ____ you can wait until July.",
+    "o": [
+      "or",
+      "so",
+      "for",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Pilihan → <b>or</b>."
+  },
+  {
+    "s": "He did not study, ____ did he attend the review session.",
+    "o": [
+      "nor",
+      "and",
+      "but",
+      "or"
+    ],
+    "a": 0,
+    "why": "Negatif + inversi → <b>nor</b>."
+  },
+  {
+    "s": "The room was small ____ comfortable.",
+    "o": [
+      "but",
+      "so",
+      "for",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Kontras antar adjective → <b>but</b>."
+  },
+  {
+    "s": "The tutor explained the rule ____ gave several examples.",
+    "o": [
+      "and",
+      "but",
+      "so",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Tambahan antar verb → <b>and</b>."
+  },
+  {
+    "s": "I wanted to join the course, ____ I did not have enough money.",
+    "o": [
+      "but",
+      "so",
+      "for",
+      "and"
+    ],
+    "a": 0,
+    "why": "Kontras → <b>but</b>."
+  },
+  {
+    "s": "He is tired, ____ he keeps working.",
+    "o": [
+      "yet",
+      "or",
+      "for",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Kontras tak terduga → <b>yet</b>."
+  },
+  {
+    "s": "The server crashed, ____ all the data were lost.",
+    "o": [
+      "so",
+      "for",
+      "yet",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Akibat → <b>so</b>."
+  },
+  {
+    "s": "Please bring a pen ____ a calculator.",
+    "o": [
+      "and",
+      "nor",
+      "so",
+      "yet"
+    ],
+    "a": 0,
+    "why": "Tambahan antar noun → <b>and</b>."
+  },
+  {
+    "s": "The tutor was strict, ____ she was always fair.",
+    "o": [
+      "yet",
+      "so",
+      "or",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Kontras tak terduga → <b>yet</b>."
+  },
+  {
+    "s": "We can study in the library ____ at home.",
+    "o": [
+      "or",
+      "so",
+      "nor",
+      "yet"
+    ],
+    "a": 0,
+    "why": "Pilihan → <b>or</b>."
+  },
+  {
+    "s": "The printer ran out of ink, ____ we could not print the handouts.",
+    "o": [
+      "so",
+      "for",
+      "yet",
+      "or"
+    ],
+    "a": 0,
+    "why": "Akibat → <b>so</b>."
+  },
+  {
+    "s": "Rina is shy ____ very friendly.",
+    "o": [
+      "but",
+      "so",
+      "for",
+      "nor"
+    ],
+    "a": 0,
+    "why": "Kontras antar adjective → <b>but</b>."
+  }
+];
+        const COMMA_OPTS = ['Perlu koma', 'Tanpa koma'];
+        const COMMA_ITEMS = [
+  {
+    "s": "The tutor explained the rule <b>and</b> gave several examples.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Compound predicate (satu subject): tanpa koma."
+  },
+  {
+    "s": "The tutor explained the rule <b>and</b> the students practiced it right away.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa utuh: koma sebelum <i>and</i>."
+  },
+  {
+    "s": "She likes tea <b>and</b> coffee.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Dua noun: tanpa koma."
+  },
+  {
+    "s": "The test was long <b>and</b> the students were exhausted by the end.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa utuh: koma sebelum <i>and</i>."
+  },
+  {
+    "s": "He studied for hours <b>yet</b> failed the exam.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Satu subject, dua verb: tanpa koma."
+  },
+  {
+    "s": "He studied for hours <b>yet</b> he failed the exam.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa: koma."
+  },
+  {
+    "s": "The test was cancelled <b>so</b> the students went home.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa: koma sebelum <i>so</i>."
+  },
+  {
+    "s": "The room was small <b>but</b> comfortable.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Dua adjective: tanpa koma."
+  },
+  {
+    "s": "You can pay online <b>or</b> at the counter.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Dua frasa: tanpa koma."
+  },
+  {
+    "s": "You can pay online <b>or</b> you can pay at the counter.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa: koma."
+  },
+  {
+    "s": "She could not attend <b>for</b> she was ill.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "<i>for</i> selalu menghubungkan klausa: koma."
+  },
+  {
+    "s": "He did not apply <b>nor</b> did he ask for help.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa dengan <i>nor</i>: koma."
+  },
+  {
+    "s": "The students read the article <b>and</b> wrote a summary.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Compound predicate (satu subject): tanpa koma."
+  },
+  {
+    "s": "I wanted to attend <b>but</b> I had no time.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 0,
+    "why": "Dua klausa utuh: koma sebelum <i>but</i>."
+  },
+  {
+    "s": "The report is short <b>yet</b> informative.",
+    "o": [
+      "Perlu koma",
+      "Tanpa koma"
+    ],
+    "a": 1,
+    "why": "Dua adjective: tanpa koma."
+  }
+];
+        const PUNC_ITEMS = [
+  {
+    "s": "Pilih kalimat compound predicate yang benar.",
+    "o": [
+      "The committee reviewed the plan and approved the budget.",
+      "The committee reviewed the plan, and approved the budget.",
+      "The committee reviewed the plan and, approved the budget.",
+      "The committee reviewed, the plan and approved the budget."
+    ],
+    "a": 0,
+    "why": "Satu subject dengan dua verb: tanpa koma."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>so</i> yang benar.",
+    "o": [
+      "The test was cancelled, so the students went home.",
+      "The test was cancelled so, the students went home.",
+      "The test was cancelled so the students, went home.",
+      "The test was cancelled, so, the students went home."
+    ],
+    "a": 0,
+    "why": "Koma sebelum <i>so</i>, tidak sesudahnya."
+  },
+  {
+    "s": "Pilih rincian tiga unsur yang benar.",
+    "o": [
+      "He studied syntax, semantics, and phonology.",
+      "He studied syntax, semantics and, phonology.",
+      "He studied, syntax, semantics, and phonology.",
+      "He studied syntax semantics, and phonology."
+    ],
+    "a": 0,
+    "why": "Koma memisahkan unsur, bukan memisahkan verb dari objek."
+  },
+  {
+    "s": "Pilih kalimat dengan dua adjective yang benar.",
+    "o": [
+      "The theory is innovative and complex.",
+      "The theory is innovative, and complex.",
+      "The theory, is innovative and complex.",
+      "The theory is, innovative and complex."
+    ],
+    "a": 0,
+    "why": "Dua unsur setara: tanpa koma."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>yet</i> yang benar.",
+    "o": [
+      "She is young, yet she is very experienced.",
+      "She is young yet, she is very experienced.",
+      "She is young yet she, is very experienced.",
+      "She is young, yet, she is very experienced."
+    ],
+    "a": 0,
+    "why": "Koma sebelum <i>yet</i>."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>for</i> yang benar.",
+    "o": [
+      "He left early, for he had a meeting.",
+      "He left early for, he had a meeting.",
+      "He left early for he, had a meeting.",
+      "He left early, for, he had a meeting."
+    ],
+    "a": 0,
+    "why": "Koma sebelum <i>for</i>."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>or</i> yang benar.",
+    "o": [
+      "You can reply now, or you can reply tomorrow.",
+      "You can reply now or, you can reply tomorrow.",
+      "You can reply, now or you can reply tomorrow.",
+      "You can reply now or you can, reply tomorrow."
+    ],
+    "a": 0,
+    "why": "Koma sebelum <i>or</i> pada dua klausa."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>nor</i> yang benar.",
+    "o": [
+      "She did not call, nor did she write.",
+      "She did not call nor, did she write.",
+      "She did not call, nor she did write.",
+      "She did not call, nor she wrote."
+    ],
+    "a": 0,
+    "why": "Koma + nor + inversi."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>and</i> yang benar.",
+    "o": [
+      "The students read the article, and they wrote a summary.",
+      "The students read the article and, they wrote a summary.",
+      "The students read the article, and they, wrote a summary.",
+      "The students read, the article and they wrote a summary."
+    ],
+    "a": 0,
+    "why": "Dua klausa utuh: koma sebelum <i>and</i>, tidak sesudahnya."
+  },
+  {
+    "s": "Pilih kalimat dengan <i>but</i> yang benar.",
+    "o": [
+      "The room was small but comfortable.",
+      "The room was small, but, comfortable.",
+      "The room, was small but comfortable.",
+      "The room was small but, comfortable."
+    ],
+    "a": 0,
+    "why": "Dua adjective setara: tanpa koma."
+  }
+];
+        const PA_ITEMS = [
+  {
+    "s": "She enjoys swimming, hiking, and ____.",
+    "o": [
+      "cycling",
+      "to cycle",
+      "cycled",
+      "she cycles"
+    ],
+    "a": 0,
+    "why": "Gerund diparalelkan dengan gerund."
+  },
+  {
+    "s": "The new curriculum is practical, interesting, and ____.",
+    "o": [
+      "effective",
+      "effectively",
+      "effect",
+      "effectiveness"
+    ],
+    "a": 0,
+    "why": "Adjective setara."
+  },
+  {
+    "s": "The tutor asked us to read the passage, underline key words, and ____ the answer.",
+    "o": [
+      "choose",
+      "chose",
+      "choosing",
+      "to choosing"
+    ],
+    "a": 0,
+    "why": "Rangkaian verb bentuk dasar setelah <i>to</i>."
+  },
+  {
+    "s": "Rina wants to study linguistics and ____ in Europe.",
+    "o": [
+      "live",
+      "living",
+      "lived",
+      "lives"
+    ],
+    "a": 0,
+    "why": "<i>to study ... and (to) live</i>."
+  },
+  {
+    "s": "The study examined the causes of the problem and ____.",
+    "o": [
+      "its effects",
+      "the effecting",
+      "to effect",
+      "it affects"
+    ],
+    "a": 0,
+    "why": "Noun phrase diparalelkan dengan noun phrase."
+  },
+  {
+    "s": "She spoke slowly and ____.",
+    "o": [
+      "clearly",
+      "clear",
+      "clearness",
+      "with clear"
+    ],
+    "a": 0,
+    "why": "Adverb diparalelkan dengan adverb."
+  },
+  {
+    "s": "The report was well written and ____ organized.",
+    "o": [
+      "carefully",
+      "careful",
+      "care",
+      "caring"
+    ],
+    "a": 0,
+    "why": "Adverb yang memodifikasi participle."
+  },
+  {
+    "s": "The students were told that the exam would be difficult and ____.",
+    "o": [
+      "that they should prepare early",
+      "prepare early",
+      "to prepare early",
+      "preparing early"
+    ],
+    "a": 0,
+    "why": "That-clause diparalelkan dengan that-clause."
+  },
+  {
+    "s": "The manuscript was discovered in 1990 and ____ in 2010.",
+    "o": [
+      "restored",
+      "restoring",
+      "restores",
+      "restore"
+    ],
+    "a": 0,
+    "why": "Dua participle pasif setelah <i>was</i>."
+  },
+  {
+    "s": "Our goal is to reduce costs and ____ quality.",
+    "o": [
+      "improve",
+      "improving",
+      "improved",
+      "improvement of"
+    ],
+    "a": 0,
+    "why": "<i>to reduce ... and (to) improve</i>."
+  },
+  {
+    "s": "The form can be submitted by mail or ____ the website.",
+    "o": [
+      "through",
+      "visit",
+      "visiting",
+      "to visit"
+    ],
+    "a": 0,
+    "why": "Frasa preposisi diparalelkan dengan frasa preposisi."
+  },
+  {
+    "s": "He decided to resign, move to Bandung, and ____ a small business.",
+    "o": [
+      "start",
+      "starting",
+      "started",
+      "to starting"
+    ],
+    "a": 0,
+    "why": "Tiga infinitive paralel."
+  },
+  {
+    "s": "The professor is respected for her research, her teaching, and her ____.",
+    "o": [
+      "kindness",
+      "kind",
+      "kindly",
+      "kinder"
+    ],
+    "a": 0,
+    "why": "Tiga noun phrase."
+  },
+  {
+    "s": "The manager is responsible for hiring staff, training interns, and ____ the budget.",
+    "o": [
+      "managing",
+      "manage",
+      "to manage",
+      "managed"
+    ],
+    "a": 0,
+    "why": "Gerund setelah preposisi <i>for</i>, diparalelkan."
+  },
+  {
+    "s": "The hotel offers free breakfast, a swimming pool, and ____.",
+    "o": [
+      "a shuttle service",
+      "to shuttle guests",
+      "shuttling",
+      "they shuttle"
+    ],
+    "a": 0,
+    "why": "Noun phrase diparalelkan dengan noun phrase."
+  }
+];
+        const NP_OPTS = ['(A)', '(B)', '(C)', 'Semuanya paralel'];
+        const PB_ITEMS = [
+            { s: 'She enjoys <b>(A) hiking</b>, <b>(B) swimming</b>, and <b>(C) to ride</b> bicycles.', o: NP_OPTS, a: 2, why: 'Dua gerund lalu <i>to ride</i>. Seharusnya <i>riding</i>.' },
+            { s: 'The proposal is <b>(A) detailed</b>, <b>(B) realistic</b>, and <b>(C) with cost savings</b>.', o: NP_OPTS, a: 2, why: 'Dua adjective lalu frasa preposisi. Seharusnya <i>cost-effective</i>.' },
+            { s: 'He wants <b>(A) to finish</b> the thesis, <b>(B) to graduate</b> on time, and <b>(C) to find</b> a job.', o: NP_OPTS, a: 3, why: 'Semuanya to-infinitive.' },
+            { s: 'The course teaches students <b>(A) how to write</b> essays, <b>(B) analyzing</b> data, and <b>(C) how to present</b> findings.', o: NP_OPTS, a: 1, why: 'Seharusnya <i>how to analyze</i>.' },
+            { s: 'The tutor was <b>(A) patient</b>, <b>(B) friendly</b>, and <b>(C) a good explainer</b>.', o: NP_OPTS, a: 2, why: 'Dua adjective lalu noun phrase. Seharusnya <i>helpful</i> atau <i>clear</i>.' },
+            { s: 'Students must <b>(A) submit</b> the form, <b>(B) pay</b> the fee, and <b>(C) attending</b> the orientation.', o: NP_OPTS, a: 2, why: 'Setelah <i>must</i> semuanya V1: <i>attend</i>.' },
+            { s: 'The report was <b>(A) written</b> by Rina, <b>(B) reviewed</b> by Ali, and <b>(C) approved</b> by the director.', o: NP_OPTS, a: 3, why: 'Tiga participle pasif.' },
+            { s: 'The research examined <b>(A) the causes</b> of the problem, <b>(B) its effects</b>, and <b>(C) how to solve it</b>.', o: NP_OPTS, a: 2, why: 'Dua noun phrase lalu klausa. Seharusnya <i>possible solutions</i>.' },
+            { s: 'Yesterday she <b>(A) opened</b> the lab, <b>(B) collects</b> the samples, and <b>(C) wrote</b> the report.', o: NP_OPTS, a: 1, why: 'Tense tidak konsisten: <i>collected</i>.' },
+            { s: 'He is known for <b>(A) his honesty</b>, <b>(B) his hard work</b>, and <b>(C) being generous</b>.', o: NP_OPTS, a: 2, why: 'Noun phrase lalu gerund. Seharusnya <i>his generosity</i>.' }
+        ];
+        const NOR_ITEMS = [
+            { s: 'The lab does not allow visitors, nor ____ photography.', o: ['does it permit', 'it permits', 'permits it', 'it does permit'], a: 0, why: 'Nor + do/does + subject + V1.' },
+            { s: 'Motorola is not familiar anymore, nor ____.', o: ['is Siemens', 'Siemens is', 'does Siemens', 'Siemens does'], a: 0, why: 'Nor + auxiliary + subject.' },
+            { s: 'He did not submit the report, nor ____ for an extension.', o: ['did he ask', 'he asked', 'asked he', 'he did ask'], a: 0, why: 'Nor + did + subject + V1.' },
+            { s: 'The results were not clear, nor ____ the methods convincing.', o: ['were', 'was', 'did', 'are'], a: 0, why: 'Subject <i>the methods</i> (plural) → <b>were</b>.' },
+            { s: 'Rina has not finished the draft, nor ____ the references.', o: ['has she checked', 'she has checked', 'she checked', 'checked she'], a: 0, why: 'Nor + has + subject + V3.' },
+            { s: 'They had not prepared, nor ____ any support.', o: ['did they receive', 'they received', 'received they', 'they did receive'], a: 0, why: 'Nor + did + subject + V1.' },
+            { s: 'Pilih kalimat yang benar.', o: ['She never apologized, nor did she explain.', 'She apologized, nor did she explain.', 'She never apologized, nor she did explain.', 'She never apologized, nor explained she.'], a: 0, why: 'Klausa pertama negatif dan klausa kedua terinversi.' },
+            { s: 'The museum is not open on Sundays, nor ____ it open on holidays.', o: ['is', 'are', 'does', 'has'], a: 0, why: 'Nor + is + it.' },
+            { s: 'The tutor will not attend, nor ____ the assistant.', o: ['will', 'is', 'does', 'has'], a: 0, why: 'Mengulang auxiliary <i>will</i>.' },
+            { s: 'He cannot swim, nor ____ dive.', o: ['can he', 'he can', 'does he', 'he does'], a: 0, why: 'Nor + can + subject.' }
+        ];
+        const AGR_ITEMS = [
+  {
+    "s": "Salma and Nadia ____ going to attend the seminar.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "A and B → jamak."
+  },
+  {
+    "s": "Salma or Nadia ____ going to attend the seminar.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>Nadia</i> (tunggal)."
+  },
+  {
+    "s": "Salma or her friends ____ going to attend the seminar.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>friends</i> (jamak)."
+  },
+  {
+    "s": "Her friends or Salma ____ going to attend the seminar.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>Salma</i> (tunggal)."
+  },
+  {
+    "s": "Bread and butter ____ a common breakfast.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "Satu kesatuan: tunggal."
+  },
+  {
+    "s": "Every teacher and student ____ required to register.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "<i>Every</i> membuat subject tunggal."
+  },
+  {
+    "s": "Neither the tutor nor the students ____ ready.",
+    "o": [
+      "were",
+      "was"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>students</i>."
+  },
+  {
+    "s": "Either the director or the committee members ____ responsible.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>members</i>."
+  },
+  {
+    "s": "The laptop and the projector ____ on the table.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "A and B → jamak."
+  },
+  {
+    "s": "The tea or the coffee ____ free of charge.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>coffee</i>."
+  },
+  {
+    "s": "Neither the interns nor the supervisor ____ aware of the change.",
+    "o": [
+      "was",
+      "were"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>supervisor</i>."
+  },
+  {
+    "s": "The principal and the teachers ____ in the meeting room.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "A and B → jamak."
+  },
+  {
+    "s": "Neither the director nor the manager ____ available today.",
+    "o": [
+      "is",
+      "are"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>manager</i> (tunggal)."
+  },
+  {
+    "s": "My friend or my cousins ____ picking me up.",
+    "o": [
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "Subject terdekat <i>cousins</i> (jamak)."
+  },
+  {
+    "s": "Each student and teacher ____ a badge.",
+    "o": [
+      "has",
+      "have"
+    ],
+    "a": 0,
+    "why": "<i>Each</i> membuat subject tunggal."
+  }
+];
+        const SP_OPTS = ['Benar', 'Comma splice', 'Run-on (tanpa tanda baca)'];
+        const SPA_ITEMS = [
+  {
+    "s": "She studied hard, she passed the exam.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 1,
+    "why": "Dua klausa hanya dipisahkan koma."
+  },
+  {
+    "s": "She studied hard, so she passed the exam.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Koma + FANBOYS."
+  },
+  {
+    "s": "She studied hard she passed the exam.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 2,
+    "why": "Tidak ada penghubung."
+  },
+  {
+    "s": "She studied hard; she passed the exam.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Titik koma menghubungkan dua klausa."
+  },
+  {
+    "s": "The report was late, however the director accepted it.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 1,
+    "why": "<i>however</i> bukan konjungsi."
+  },
+  {
+    "s": "The report was late; however, the director accepted it.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Titik koma + conjunctive adverb + koma."
+  },
+  {
+    "s": "It was raining we stayed inside.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 2,
+    "why": "Dua klausa tanpa penghubung."
+  },
+  {
+    "s": "Because the lecture ended, the students left.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Subordinating conjunction."
+  },
+  {
+    "s": "He wanted to join, but he had no money.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Koma + but."
+  },
+  {
+    "s": "He wanted to join, he had no money.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 1,
+    "why": "Hanya koma."
+  },
+  {
+    "s": "The data were incomplete the team repeated the test.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 2,
+    "why": "Tanpa penghubung."
+  },
+  {
+    "s": "The data were incomplete, therefore the team repeated the test.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 1,
+    "why": "<i>therefore</i> bukan konjungsi; perlu titik koma."
+  },
+  {
+    "s": "The film was long, the audience stayed until the end.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 1,
+    "why": "Dua klausa hanya dipisahkan koma."
+  },
+  {
+    "s": "The film was long, yet the audience stayed until the end.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 0,
+    "why": "Koma + FANBOYS."
+  },
+  {
+    "s": "The deadline passed nobody submitted the form.",
+    "o": [
+      "Benar",
+      "Comma splice",
+      "Run-on (tanpa tanda baca)"
+    ],
+    "a": 2,
+    "why": "Dua klausa tanpa penghubung."
+  }
+];
+        const SPB_ITEMS = [
+  {
+    "s": "Perbaiki: <i>The exam was hard, many students failed.</i>",
+    "o": [
+      "The exam was hard, so many students failed.",
+      "The exam was hard so, many students failed.",
+      "The exam was hard, therefore many students failed.",
+      "The exam was hard many students failed."
+    ],
+    "a": 0,
+    "why": "Koma + FANBOYS."
+  },
+  {
+    "s": "Perbaiki: <i>She likes linguistics, she wants to become a professor.</i>",
+    "o": [
+      "She likes linguistics; she wants to become a professor.",
+      "She likes linguistics, she wants, to become a professor.",
+      "She likes linguistics she wants to become a professor.",
+      "She likes linguistics, however she wants to become a professor."
+    ],
+    "a": 0,
+    "why": "Titik koma."
+  },
+  {
+    "s": "Perbaiki: <i>The tutor was late the class started anyway.</i>",
+    "o": [
+      "The tutor was late, but the class started anyway.",
+      "The tutor was late, the class started anyway.",
+      "The tutor was late but, the class started anyway.",
+      "The tutor was late, however the class started anyway."
+    ],
+    "a": 0,
+    "why": "Koma + but."
+  },
+  {
+    "s": "Perbaiki: <i>We can leave now, we can wait for them.</i>",
+    "o": [
+      "We can leave now, or we can wait for them.",
+      "We can leave now or, we can wait for them.",
+      "We can leave now we can wait for them.",
+      "We can leave now, then we can wait for them."
+    ],
+    "a": 0,
+    "why": "Koma + or. <i>then</i> bukan konjungsi."
+  },
+  {
+    "s": "Pilih kalimat dengan conjunctive adverb yang benar.",
+    "o": [
+      "The data were incomplete; therefore, the team repeated the test.",
+      "The data were incomplete, therefore, the team repeated the test.",
+      "The data were incomplete therefore the team repeated the test.",
+      "The data were incomplete; therefore the team, repeated the test."
+    ],
+    "a": 0,
+    "why": "Titik koma sebelum, koma sesudah."
+  },
+  {
+    "s": "Perbaiki dengan subordinating conjunction: <i>He was tired, he kept working.</i>",
+    "o": [
+      "Although he was tired, he kept working.",
+      "Although he was tired he, kept working.",
+      "He was tired although, he kept working.",
+      "Although, he was tired, he kept working."
+    ],
+    "a": 0,
+    "why": "Klausa dependen di depan diikuti koma."
+  },
+  {
+    "s": "Perbaiki: <i>The proposal was rejected, the committee gave no reason.</i>",
+    "o": [
+      "The proposal was rejected, and the committee gave no reason.",
+      "The proposal was rejected and, the committee gave no reason.",
+      "The proposal was rejected, the committee, gave no reason.",
+      "The proposal was rejected the committee gave no reason."
+    ],
+    "a": 0,
+    "why": "Koma + and."
+  },
+  {
+    "s": "Mana yang BUKAN perbaikan valid untuk: <i>It was late, we went home.</i>",
+    "o": [
+      "It was late, we went home quickly.",
+      "It was late, so we went home.",
+      "It was late; we went home.",
+      "Because it was late, we went home."
+    ],
+    "a": 0,
+    "why": "Pilihan pertama masih comma splice."
+  },
+  {
+    "s": "Perbaiki: <i>The lab was closed, the students studied in the library.</i>",
+    "o": [
+      "The lab was closed, so the students studied in the library.",
+      "The lab was closed so, the students studied in the library.",
+      "The lab was closed, the students, studied in the library.",
+      "The lab was closed, thus the students studied in the library."
+    ],
+    "a": 0,
+    "why": "Koma + FANBOYS. <i>thus</i> bukan konjungsi."
+  },
+  {
+    "s": "Perbaiki: <i>She was nervous she spoke confidently.</i>",
+    "o": [
+      "She was nervous, yet she spoke confidently.",
+      "She was nervous yet, she spoke confidently.",
+      "She was nervous, she spoke confidently.",
+      "She was nervous, nevertheless she spoke confidently."
+    ],
+    "a": 0,
+    "why": "Koma + yet. <i>nevertheless</i> bukan konjungsi."
+  }
+];
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            ov: ['FANBOYS &amp; Maknanya', 'overview'], cm: ['Aturan Koma', 'blueprint'], pa: ['Parallelism', 'parallel'],
+            nr: ['Nor &amp; Agreement', 'inversion'], sp: ['Comma Splice &amp; Run-on', 'splice']
+        };
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            bq('The linguistics professor delivered an engaging lecture, _____ the students took detailed notes.', 'so', ['because', 'although', 'during'], 'ov', 'Dua klausa dengan hubungan akibat: koma + <b>so</b>. <i>because / although</i> adalah subordinating, <i>during</i> preposisi.'),
+            bq('The committee reviewed the proposal carefully _____ approved the funding for the research project.', 'and', ['yet', 'for', 'nor'], 'cm', 'Satu subject dengan dua verb (<i>reviewed</i>, <i>approved</i>): tidak memerlukan koma. <i>for</i> hanya menghubungkan klausa.'),
+            bq('He stayed home, _____ he was ill.', 'for', ['so', 'but', 'nor'], 'ov', 'Klausa kedua adalah alasan → <b>for</b>.'),
+            bq('She wanted to pursue graduate studies abroad, _____ she lacked financial support.', 'but', ['and', 'so', 'or'], 'ov', 'Kontras antara keinginan dan keterbatasan → <b>but</b>.'),
+            bq('Which sentence is punctuated correctly?', 'The tutor explained the rule and gave several examples.', ['The tutor explained the rule, and gave several examples.', 'The tutor, explained the rule and gave several examples.', 'The tutor explained the rule and, gave several examples.'], 'cm', 'Compound predicate tidak memakai koma sebelum <i>and</i>.'),
+            bq('The kit contains a ruler, a compass, _____ a protractor.', 'and', ['so', 'for', 'yet'], 'cm', 'Rincian tiga unsur ditutup dengan <b>and</b>.'),
+            bq('The primary objective of the workshop is to refine academic writing skills and _____ TOEFL structure strategies.', 'master', ['mastering', 'mastered', 'masters'], 'pa', '<i>to refine ... and (to) master</i>: infinitive diparalelkan dengan infinitive.'),
+            bq('She enjoys swimming, hiking, and _____.', 'cycling', ['to cycle', 'cycled', 'she cycles'], 'pa', 'Dua gerund sebelumnya, maka yang ketiga juga gerund.'),
+            bq('The new curriculum is practical, interesting, and _____.', 'effective', ['effectively', 'effect', 'effectiveness'], 'pa', 'Adjective diparalelkan dengan adjective.'),
+            bq('Which sentence is parallel?', 'Students must submit the form, pay the fee, and attend the orientation.', ['Students must submit the form, pay the fee, and attending the orientation.', 'Students must submit the form, paying the fee, and attend the orientation.', 'Students must submit the form, to pay the fee, and attended the orientation.'], 'pa', 'Setelah <i>must</i>, ketiga verb berbentuk V1.'),
+            bq('He is known for his honesty, his hard work, and _____.', 'his generosity', ['being generous', 'to be generous', 'he is generous'], 'pa', 'Dua noun phrase sebelumnya → noun phrase.'),
+            bq('The research laboratory does not allow unauthorized personnel inside, nor _____ access granted to the public.', 'is', ['access is', 'it is', 'was'], 'nr', 'Setelah <i>nor</i> terjadi inversi: auxiliary <i>is</i> mendahului subject <i>access</i>.'),
+            bq('He did not submit the report, nor _____ for an extension.', 'did he ask', ['he asked', 'asked he', 'he did ask'], 'nr', 'Nor + did + subject + V1.'),
+            bq('Salma or her friends _____ going to attend the seminar.', 'are', ['is', 'was', 'has'], 'nr', 'Subject terdekat dengan verb adalah <i>friends</i> (jamak).'),
+            bq('Salma or Nadia _____ going to attend the seminar.', 'is', ['are', 'were', 'have been'], 'nr', 'Subject terdekat <i>Nadia</i> (tunggal).'),
+            bq('Every teacher and student _____ required to register.', 'is', ['are', 'were', 'have been'], 'nr', '<i>Every</i> membuat subject majemuk menjadi tunggal.'),
+            bq('Which sentence is correct?', 'She studied hard, so she passed the exam.', ['She studied hard, she passed the exam.', 'She studied hard she passed the exam.', 'She studied hard, therefore she passed the exam.'], 'sp', 'Koma + FANBOYS. Tiga pilihan lain: comma splice atau run-on.'),
+            bq('The report was late _____ the director accepted it.', '; however,', [', however,', 'however', 'and however'], 'sp', '<i>however</i> adalah conjunctive adverb: titik koma sebelum dan koma sesudahnya.'),
+            bq('Fix the comma splice: "The exam was hard, many students failed."', 'The exam was hard, so many students failed.', ['The exam was hard, therefore many students failed.', 'The exam was hard, many students, failed.', 'The exam was hard so, many students failed.'], 'sp', 'Koma + <i>so</i> adalah perbaikan yang valid.'),
+            bq('Which of the following is a coordinating conjunction?', 'yet', ['however', 'although', 'therefore'], 'ov', '<i>yet</i> termasuk FANBOYS. <i>however / therefore</i> adalah conjunctive adverb dan <i>although</i> subordinating.')
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+        let submitted = false;
+
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        const TRANS_Q = [
+  {
+    "s": "It was raining heavily ____ we cancelled the trip.",
+    "o": [
+      "; therefore,",
+      "therefore",
+      "; but therefore",
+      "and, therefore"
+    ],
+    "a": 0,
+    "why": "Transisi di antara dua klausa memakai titik koma sebelumnya dan koma sesudahnya."
+  },
+  {
+    "s": "The test was difficult, ____ most students passed.",
+    "o": [
+      "but",
+      "however",
+      "therefore",
+      "moreover"
+    ],
+    "a": 0,
+    "why": "Koma + conjunction koordinatif (<i>but</i>). <i>however</i> dengan koma saja menjadi comma splice."
+  },
+  {
+    "s": "She studied hard. ____, she passed the exam.",
+    "o": [
+      "As a result",
+      "Because",
+      "Although",
+      "So that"
+    ],
+    "a": 0,
+    "why": "Setelah titik, kalimat baru dibuka transisi <i>as a result</i>."
+  },
+  {
+    "s": "The plan is cheap; ____, it is effective.",
+    "o": [
+      "moreover",
+      "but",
+      "because",
+      "although"
+    ],
+    "a": 0,
+    "why": "Penambahan setelah titik koma: <i>moreover</i>."
+  },
+  {
+    "s": "He is rich. ____ he is not happy.",
+    "o": [
+      "However,",
+      "Although",
+      "Because",
+      "Despite"
+    ],
+    "a": 0,
+    "why": "Pertentangan setelah titik: <i>However,</i>."
+  },
+  {
+    "s": "____ the heavy rain, the match continued.",
+    "o": [
+      "Despite",
+      "However",
+      "Therefore",
+      "Although"
+    ],
+    "a": 0,
+    "why": "Frasa noun diawali preposition <i>despite</i>."
+  },
+  {
+    "s": "I wanted to go; ____, I had no money.",
+    "o": [
+      "however",
+      "and",
+      "although",
+      "because"
+    ],
+    "a": 0,
+    "why": "Setelah titik koma dipakai transisi: <i>however,</i>."
+  },
+  {
+    "s": "We missed the bus, ____ we walked.",
+    "o": [
+      "so",
+      "therefore",
+      "consequently",
+      "thus"
+    ],
+    "a": 0,
+    "why": "Hanya conjunction koordinatif (<i>so</i>) yang boleh memakai koma saja."
+  },
+  {
+    "s": "He didn't study. ____, he failed.",
+    "o": [
+      "Consequently",
+      "Because",
+      "Since",
+      "Whereas"
+    ],
+    "a": 0,
+    "why": "Akibat setelah titik: <i>Consequently,</i>."
+  },
+  {
+    "s": "She likes tea; her sister, ____, prefers coffee.",
+    "o": [
+      "in contrast",
+      "whereas",
+      "although",
+      "but"
+    ],
+    "a": 0,
+    "why": "Transisi bisa disisipkan di tengah klausa dengan dua koma."
+  },
+  {
+    "s": "The tickets were expensive. ____, we bought them.",
+    "o": [
+      "Nevertheless",
+      "Because",
+      "Unless",
+      "Whereas"
+    ],
+    "a": 0,
+    "why": "Kontras setelah titik: <i>Nevertheless,</i>."
+  },
+  {
+    "s": "Finish your homework; ____, you cannot go out.",
+    "o": [
+      "otherwise",
+      "because",
+      "although",
+      "moreover"
+    ],
+    "a": 0,
+    "why": "<i>otherwise</i> = jika tidak."
+  },
+  {
+    "s": "First, mix the flour. ____, add the eggs.",
+    "o": [
+      "Next",
+      "Because",
+      "Although",
+      "However"
+    ],
+    "a": 0,
+    "why": "Urutan: <i>Next,</i>."
+  },
+  {
+    "s": "____ his salary, he earns bonuses.",
+    "o": [
+      "In addition to",
+      "In addition",
+      "Besides of",
+      "Additionally to"
+    ],
+    "a": 0,
+    "why": "<i>in addition to</i> diikuti noun phrase. <i>in addition</i> berdiri sendiri."
+  },
+  {
+    "s": "The roads were closed. ____, the buses were delayed.",
+    "o": [
+      "Therefore",
+      "Because",
+      "Since",
+      "Although"
+    ],
+    "a": 0,
+    "why": "Akibat setelah titik: <i>Therefore,</i>."
+  }
+];
+
+        window.onload = function () {
+            mountPick('ov-a', { mode: 'single', title: '🎯 Conjunction Finder', sub: 'Ketuk coordinating conjunction yang menghubungkan unsur utama. Kata lain bukan FANBOYS atau bukan penghubung.', prompt: 'Ketuk coordinating conjunction-nya.', items: CJ_ITEMS });
+            mountMcq('ov-b', { title: '🔗 Pilih Konjungsi', sub: 'Pilih FANBOYS yang tepat berdasarkan makna.', items: MEAN_ITEMS });
+            mountMcq('bp-a', { title: '✏️ Perlu Koma?', sub: 'Tentukan apakah perlu koma sebelum konjungsi bercetak tebal.', items: COMMA_ITEMS, fixed: true });
+            mountMcq('bp-b', { title: '🩺 Comma Doctor', sub: 'Pilih kalimat dengan tanda baca yang benar.', items: PUNC_ITEMS });
+            mountMcq('par-a', { title: '🧩 Lengkapi Secara Paralel', sub: 'Pilih bentuk yang paralel dengan unsur sebelumnya.', items: PA_ITEMS });
+            mountMcq('par-b', { title: '🔎 Mana yang Tidak Paralel?', sub: 'Tentukan bagian yang menyalahi paralelisme.', items: PB_ITEMS, fixed: true });
+            mountMcq('inv-a', { title: '🔁 Nor Inversion', sub: 'Pilih bentuk yang benar setelah nor.', items: NOR_ITEMS });
+            mountMcq('inv-b', { title: '🤝 Agreement Subject Majemuk', sub: 'Pilih verb yang cocok dengan A and B, A or B, atau neither A nor B.', items: AGR_ITEMS });
+            mountMcq('spl-a', { title: '🚦 Benar, Splice, atau Run-on?', sub: 'Klasifikasikan kalimat berikut.', items: SPA_ITEMS, fixed: true });
+            mountMcq('spl-b', { title: '🛠️ Perbaiki Kalimat', sub: 'Pilih perbaikan yang tepat.', items: SPB_ITEMS });
+            mountMcq('spl-c', { title: "🔗 Transisi atau Konjungsi?", sub: "Pilih kata dan tanda baca yang tepat.", items: TRANS_Q });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script>(function(){var P='';try{if(location.protocol!=='file:'){var x=new XMLHttpRequest();x.open('HEAD','lumina-core.js',false);x.send();if(x.status!==200)P='../';}}catch(e){P='../';}window.LUM_BASE=P;document.write('<script src="'+P+'lumina-core.js"><\/script><script src="'+P+'lumina-skill-editor.js"><\/script>');})();</script>
+</body>
+</html>

@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 10 - Adjective Clause</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali" title="Kembali">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="logo">S10</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 10: Adjective Clause</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">Relative Pronoun, Adverb, Whose &amp; Reduksi</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Head</span><span class="parr">→</span><span class="pstep s2">Relative</span><span class="parr">→</span><span class="pstep s3">Clause</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('pronouns')" id="tab-pronouns" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4"/></svg><span>RPS &amp; RPO</span></button>
+<button onclick="switchTab('adverbs')" id="tab-adverbs" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Adverbs &amp; Whose</span></button>
+<button onclick="switchTab('reduction')" id="tab-reduction" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Reduksi</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Adjective clause (AC) berfungsi <span class="text-teal-300">menerangkan head</span> (noun / pronoun).</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">AC bertindak sebagai kata sifat dalam bentuk klausa yang diletakkan langsung setelah noun, indefinite pronoun, demonstrative pronoun, atau personal pronoun yang diterangkannya.</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">The man</span><span class="fchip fc-cj d2">whom</span><span class="fchip fc-n d3">I</span><span class="fchip fc-v d4">met</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Relative Pronoun Mengikuti Fungsi dan Noun</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5"><i>Who</i> untuk orang, <i>which</i> untuk benda, <i>whose</i> untuk kepemilikan. Cek apakah ia subject atau object di dalam klausa.</p>
+                        <div class="ex mt-1.5">the man <span class="cj">who</span> ... · the car <span class="cj">which</span> ...</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Klausa Menempel pada Noun yang Diterangkan</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Letakkan tepat setelah noun-nya. Verb di dalam klausa mengikuti noun itu.</p>
+                        <div class="ex mt-1.5">the <span class="nn">students</span> who <span class="vb">are</span> waiting</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Jangan Mengulang Subject atau Object</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Relative pronoun sudah mewakili noun. <i>Where, when, why</i> dipakai untuk tempat, waktu, alasan.</p>
+                        <div class="ex mt-1.5">the man who <span class="rm">he</span> lives ✗<br>the city <span class="cj">where</span> I was born ✓</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">04</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">That Tidak Dipakai setelah Koma atau Preposisi</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Gunakan <i>who/which</i> pada klausa non-defining dan <i>preposition + which/whom</i>.</p>
+                        <div class="ex mt-1.5">Ali<span class="cons">,</span> <span class="cj">who</span> is my friend, ...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Head &amp; Pilihan Penghubung</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Head adalah kata yang diterangkan: <b>noun</b> (<i>the man</i>), <b>indefinite pronoun</b> (<i>someone, anything</i>), <b>demonstrative pronoun</b> (<i>those</i>), atau <b>personal pronoun</b> (<i>he who...</i>). Penghubung dipilih berdasarkan jenis head dan fungsinya dalam klausa.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Head</th><th>Fungsi dalam klausa</th><th>Penghubung</th><th>Contoh</th></tr>
+                    <tr><td>Orang</td><td>Subject (RPS)</td><td>who / that</td><td class="font-mono-code">The man <b>who speaks</b> ...</td></tr>
+                    <tr><td>Orang</td><td>Object (RPO)</td><td>whom / that / ∅</td><td class="font-mono-code">The man <b>whom I met</b> ...</td></tr>
+                    <tr><td>Benda</td><td>Subject / Object</td><td>which / that</td><td class="font-mono-code">The book <b>which I read</b> ...</td></tr>
+                    <tr><td>Orang / benda</td><td>Kepemilikan</td><td>whose</td><td class="font-mono-code">The writer <b>whose book</b> ...</td></tr>
+                    <tr><td>Tempat</td><td>Keterangan tempat</td><td>where</td><td class="font-mono-code">the city <b>where I lived</b></td></tr>
+                    <tr><td>Waktu</td><td>Keterangan waktu</td><td>when</td><td class="font-mono-code">the day <b>when she left</b></td></tr>
+                    <tr><td>Alasan</td><td>Keterangan alasan</td><td>why</td><td class="font-mono-code">the reason <b>why he left</b></td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Uji klausa</b>Bila klausa menerangkan noun di depannya dan dapat dihapus tanpa merusak kalimat utama, itu adjective clause. Bandingkan: <i>The book <b>that she recommended</b> is useful</i> (AC) dengan <i>I know <b>that she is right</b></i> (noun clause).</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Restrictive vs Non-restrictive</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r4">
+                        <h4>Restrictive (tanpa koma)</h4>
+                        <p>Klausa membatasi head dan <b>wajib</b> ada. Boleh memakai <i>that</i>; RPO boleh dihilangkan.</p>
+                        <div class="ex mt-1.5">The students <span class="hs">who studied</span> passed.<br>The book <span class="ho">that I read</span> is Madilog.</div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>Non-restrictive (diapit koma)</h4>
+                        <p>Klausa hanya memberi info tambahan. <b>Tidak</b> boleh <i>that</i>; RP tidak dihilangkan.</p>
+                        <div class="ex mt-1.5">Jakarta, <span class="hs">which is the capital</span>, is crowded.<br>Ferry, <span class="hs">who spoke</span>, left early.</div>
+                    </div>
+                </div>
+                <div class="callout co-trap"><b class="ttl">⚠️ Nama diri</b>Head berupa nama diri (<i>Jakarta, Ferry Irwandi</i>) hampir selalu non-restrictive, sehingga memakai koma dan <i>which / who</i>, bukan <i>that</i>.</div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h3 class="text-base font-bold text-slate-900">⚠️ PITFALL</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #1</span><span class="text-[11px] font-semibold text-rose-600">Redundant Pronoun Trap</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Menulis ulang pronoun objek (him, it, them) setelah relative pronoun.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ The man whom I met <span class="rm">him</span> is Ferry.</p>
+                            <p>✓ The man whom I met is Ferry.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Relative pronoun sudah menggantikan noun tersebut, jadi pronoun tambahan tidak diperlukan.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #2</span><span class="text-[11px] font-semibold text-rose-600">Who vs. Whom</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Memakai whom saat klausa membutuhkan subjek, atau sebaliknya.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ The boy <span class="rm">whom</span> helped her ...</p>
+                            <p>✓ The boy <span class="gn">who</span> helped her ...</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Setelah relative pronoun ada verb → who (subject). Setelah relative pronoun ada subjek baru → whom (object).</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #3</span><span class="text-[11px] font-semibold text-rose-600">Subject-Verb Agreement di dalam AC</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Pada RPS, verb mengikuti <u>head noun</u>, bukan noun terdekat.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ The books that <span class="rm">is</span> on the shelf are mine.</p>
+                            <p>✓ The books that <span class="gn">are</span> on the shelf are mine.</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Pada RPO, verb justru mengikuti subjek baru: "The books that <b>she</b> writes ..."</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #4</span><span class="text-[11px] font-semibold text-rose-600">Reduksi yang Salah Bentuk</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Memakai V-ing / V3 setelah ordinal number, superlative, atau the only; atau meninggalkan sisa "who/which" di klausa tereduksi.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ She is the first woman <span class="rm">winning</span> the prize.</p>
+                            <p>✓ She is the first woman <b class="gn">to win</b> the prize.</p>
+                            <p>❌ Students <span class="rm">who studying</span> here ...</p>
+                            <p>✓ Students <span class="gn">studying</span> here ... / who <span class="gn">are studying</span> here ...</p>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #5</span><span class="text-[11px] font-semibold text-rose-600">That setelah Koma atau Preposisi</span></div>
+                        <p class="text-xs font-semibold text-slate-900"><i>That</i> tidak dipakai pada klausa non-restrictive (diapit koma) dan tidak boleh langsung mengikuti preposisi.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ Jakarta, <span class="rm">that</span> is the capital, is crowded.</p>
+                            <p>✓ Jakarta, <span class="gn">which</span> is the capital, is crowded.</p>
+                            <p>❌ The professor to <span class="rm">that</span> I spoke ...</p>
+                            <p>✓ The professor to <span class="gn">whom</span> I spoke ...</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Setelah koma pakai <i>which / who</i>. Setelah preposisi hanya <i>whom / which</i>.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #6</span><span class="text-[11px] font-semibold text-rose-600">Where untuk Klausa Tidak Lengkap</span></div>
+                        <p class="text-xs font-semibold text-slate-900"><i>Where / when / why</i> hanya dipakai bila klausa sesudahnya sudah lengkap (S + V).</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ The city <span class="rm">where</span> I visited last week ...</p>
+                            <p>✓ The city <span class="gn">which</span> I visited last week ...</p>
+                            <p>✓ The city <span class="gn">where</span> I lived ...</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600"><i>Visited</i> membutuhkan objek, jadi relative pronoun harus <i>which/that</i>. <i>Lived</i> sudah lengkap, sehingga <i>where</i> tepat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: RPS & RPO ==================== -->
+        <section id="content-pronouns" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Relative Pronouns</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">RPS (Subject) dan RPO (Object)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Perbedaan utamanya: apa yang ada <b>tepat setelah</b> relative pronoun. Jika verb, itu RPS. Jika subjek baru, itu RPO.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
+                        <span class="bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">RPS: Relative Pronoun as Subject</span>
+                        <span class="cons">Noun + [who / which / that + <b>Verb</b> ...]</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">Relative pronoun langsung diikuti <b>verb</b>. RP tidak boleh dihilangkan. Verb mengikuti <b>head noun</b>. Pilihan RP: <b>who</b> / that (orang), <b>which</b> / that (benda).</p>
+                    <div>
+                        <div class="ex"><span class="cons">Noun + who + V</span><br>The man <span class="hs">who speaks</span> is Ferry Irwandi.</div>
+                        <div class="ex"><span class="cons">Noun + which + V</span><br>I like Gus Ulil's delivery <span class="hs">which keeps us engaged</span>.</div>
+                        <div class="ex"><span class="cons">Noun + that + modal + V</span><br>Yusuf is a boy <span class="hs">that can speak Arabic</span>.</div>
+                        <div class="ex"><span class="cons">Noun + who + be + V-ing</span><br>The students <span class="hs">who are waiting</span> outside are nervous.</div>
+                        <div class="ex"><span class="cons">Noun + which + be + V3 (pasif)</span><br>The manuscript <span class="hs">which was reviewed</span> by Nur Hayati is accepted.</div>
+                        <div class="ex"><span class="cons">Plural head → verb plural</span><br>The books <span class="hs">that are</span> on the shelf belong to Sinta.</div>
+                        <div class="ex"><span class="cons">Indefinite / demonstrative + who + V</span><br>Anyone <span class="hs">who cheats</span> will be disqualified. / Those <span class="hs">who arrive</span> late must wait.</div>
+                        <div class="ex"><span class="cons">one of the + plural + who + verb plural</span><br>She is one of the students <span class="hs">who have won</span> the olympiad.</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
+                        <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">RPO: Relative Pronoun as Object</span>
+                        <span class="cons">Noun + [whom / which / that / ∅ + <b>Subject + Verb</b> ...]</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">Relative pronoun diikuti <b>subjek baru</b> dan verb. Verb mengikuti subjek baru itu, bukan head noun. Pilihan RP: <b>whom</b> / that (orang), <b>which</b> / that (benda), atau <b>dihilangkan</b> (zero pronoun).</p>
+                    <div>
+                        <div class="ex"><span class="cons">Noun + whom + S + V</span><br>The man <span class="ho">whom I met</span> is Ferry Irwandi.</div>
+                        <div class="ex"><span class="cons">Noun + that + S + V</span><br>The book <span class="ho">that I read</span> is Madilog.</div>
+                        <div class="ex"><span class="cons">Noun + which + S + V</span><br>The software <span class="ho">which we installed</span> is free.</div>
+                        <div class="ex"><span class="cons">Noun + ∅ + S + V (RP dihilangkan)</span><br>I have something <span class="ho">you like</span>. / The book <span class="ho">I read</span> is Madilog.</div>
+                        <div class="ex"><span class="cons">Subjek baru lebih panjang</span><br>The theory <span class="ho">which the author explained in chapter two</span> is controversial.</div>
+                        <div class="ex"><span class="cons">Verb mengikuti subjek baru</span><br>The books <span class="ho">that she writes</span> are popular.</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Perbedaan Struktur dalam Satu Lihat</h3>
+                    <div class="text-xs font-mono-code space-y-1.5">
+                        <p>RPS : The man <span class="hs">who saw</span> me ... <span class="text-slate-500">(RP + verb)</span></p>
+                        <p>RPO : The man <span class="ho">whom I saw</span> ... <span class="text-slate-500">(RP + subjek + verb)</span></p>
+                    </div>
+                    <p class="text-xs text-slate-700">RPS tidak bisa dihilangkan; RPO bisa (<i>The man I saw</i>).</p>
+                </div>
+
+                <div class="callout co-key"><b class="ttl">🔑 Pilihan penghubung</b><i>That</i> menggantikan who / whom / which pada klausa restrictive. Setelah <i>all, everything, nothing, the only</i> dan superlative, <i>that</i> lebih lazim daripada <i>which</i>: <i>Everything <b>that</b> he said was true.</i></div>
+            </div>
+        </section>
+        <div id="w-pronouns" class="wg hidden space-y-4"><div id="pr-a"></div><div id="pr-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: ADVERBS & WHOSE ==================== -->
+        <section id="content-adverbs" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Relative Adverbs &amp; Possessive</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Relative Adverbs (Where, When, Why) &amp; Whose</h2>
+                </div>
+
+                <div class="box space-y-3">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Relative Adverbs</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">Setelah <b>where / when / why</b>, klausa harus <b>lengkap</b> (S + V). Konstruksi: <span class="cons">Noun + where / when / why + S + V</span></p>
+                    <div class="space-y-2.5">
+                        <div>
+                            <p class="text-xs font-bold text-amber-800">WHERE <span class="font-normal text-slate-600">(= in / at / on which)</span> bisa dihubungkan dengan:</p>
+                            <p class="text-xs text-slate-700">place, city, country, house, building, area, region, situation</p>
+                            <div class="ex mt-1">Demak is the city <span class="ho">where</span> Raden Patah established the sultanate.</div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-amber-800">WHEN <span class="font-normal text-slate-600">(= in / on / during which)</span> bisa dihubungkan dengan:</p>
+                            <p class="text-xs text-slate-700">time, day, year, moment, period, season, century, era</p>
+                            <div class="ex mt-1">I remember the moment <span class="ho">when</span> Gus Dur was impeached.</div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-amber-800">WHY <span class="font-normal text-slate-600">(= for which)</span> bisa dihubungkan dengan:</p>
+                            <p class="text-xs text-slate-700">reason</p>
+                            <div class="ex mt-1">Many people know the reason <span class="ho">why</span> the movie was blocked.</div>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+                        <p class="font-bold text-slate-900">Where atau which?</p>
+                        <div class="ex">The city <span class="ho">where</span> I lived is Kudus. <span class="ok">✓</span> <span class="text-slate-400">(klausa lengkap)</span></div>
+                        <div class="ex">The city <span class="ho">which</span> I visited is Kudus. <span class="ok">✓</span> <span class="text-slate-400">(visited butuh objek)</span></div>
+                        <div class="ex"><span class="bad">❌</span> The city where I visited last week ...</div>
+                    </div>
+                    <div class="callout co-tip"><b class="ttl">💡 Boleh dihilangkan</b>Pada <i>when</i> dan <i>why</i>, penghubung sering dihilangkan: <i>the reason (why) he left</i>, <i>the day (when) she graduated</i>. <i>Where</i> biasanya tetap ditulis.</div>
+                </div>
+
+                <div class="box space-y-3">
+                    <span class="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Possessive: Whose</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">Menyatakan kepemilikan (his/her/its/their). Konstruksi: <span class="cons">Noun + whose + Noun (tanpa article) + V</span></p>
+                    <div>
+                        <div class="ex">I met the writer <span class="ho">whose book</span> is very famous.</div>
+                        <div class="ex">The researcher <span class="ho">whose book I reviewed</span> is a professor. <span class="text-slate-400">(whose + noun + S + V)</span></div>
+                        <div class="ex">The building <span class="ho">whose roof</span> collapsed was old. <span class="text-slate-400">(head benda)</span></div>
+                        <div class="ex"><span class="bad">❌</span> whose <u>the</u> book / who's book / whose his book</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <span class="bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Preposition + Whom / Which</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">Preposisi boleh di depan RP (formal, hanya whom/which) atau tetap di akhir klausa.</p>
+                    <div>
+                        <div class="ex">The professor <span class="ho">to whom</span> I spoke is from Leiden.</div>
+                        <div class="ex">The professor <span class="ho">(whom) I spoke to</span> is from Leiden.</div>
+                        <div class="ex">The method <span class="ho">by which</span> the data were analyzed is described in Chapter 3.</div>
+                        <div class="ex"><span class="bad">❌</span> The professor to that I spoke ... / The professor whom I spoke ...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-adverbs" class="wg hidden space-y-4"><div id="ad-a"></div><div id="ad-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: REDUKSI ==================== -->
+        <section id="content-reduction" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Adjective Clause Reduction</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Reduksi Adjective Clause</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Reduksi dengan V-ing, V3, dan phrase hanya untuk <b>RPS</b>. Pada RPO, konjungsi (RP) cukup dihilangkan.</p>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">1. Menjadi V-ing (aktif)</span>
+                    <p class="text-xs text-slate-700">Buang RP + be, atau buang RP lalu ubah verb (present) menjadi V-ing.</p>
+                    <div>
+                        <div class="ex">The man <span class="rm">who is</span> <span class="ad">speaking</span> is my professor.</div>
+                        <div class="ex">Participants <span class="rm">who are</span> <span class="ad">not attending</span> the session will be contacted.</div>
+                        <div class="ex">A policy <span class="rm">which</span> <span class="ad">affecting</span> millions of workers was approved. <span class="text-slate-400">(which affects → affecting)</span></div>
+                        <div class="ex">Anyone <span class="rm">who</span> <span class="ad">wishing</span> to join must register. <span class="text-slate-400">(who wishes → wishing)</span></div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-indigo-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">2. Menjadi V3 / Past Participle (pasif)</span>
+                    <p class="text-xs text-slate-700">Buang RP + be, sisakan V3.</p>
+                    <div>
+                        <div class="ex">The manuscript <span class="rm">which was</span> <span class="ad">reviewed</span> by Nur Hayati is accepted.</div>
+                        <div class="ex">The bridge <span class="rm">which is</span> <span class="ad">being built</span> will open soon.</div>
+                        <div class="ex">The candidates <span class="rm">who have been</span> <span class="ad">selected</span> will be notified.</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-purple-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">3. Menjadi Prepositional / Adjective Phrase / Appositive</span>
+                    <p class="text-xs text-slate-700">Jika predikat berupa be + PP / adjective / noun, buang RP + be. Noun phrase menjadi appositive dengan koma.</p>
+                    <div>
+                        <div class="ex"><span class="cons">be + PP</span><br>The book <span class="rm">which is</span> <span class="ad">on the table</span> is mine.</div>
+                        <div class="ex"><span class="cons">be + adjective phrase</span><br>The students <span class="rm">who are</span> <span class="ad">eager to learn</span> improved quickly.</div>
+                        <div class="ex"><span class="cons">be + single adjective (pindah ke depan noun)</span><br>The people <span class="rm">who are</span> diligent succeed. → The <span class="ad">diligent</span> people succeed.</div>
+                        <div class="ex"><span class="cons">be + noun (appositive)</span><br>Jakarta, <span class="rm">which is</span> <span class="ad">the capital of Indonesia</span>, is a megacity.</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-sky-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">4. Menjadi With / Having</span>
+                    <p class="text-xs text-slate-700">Verb have/has diganti <b>with</b> (paling natural) atau <b>having</b>.</p>
+                    <div>
+                        <div class="ex">A house <span class="rm">which has</span> <span class="ad">with</span> three bedrooms is for sale.</div>
+                        <div class="ex">Students <span class="rm">who have</span> <span class="ad">having</span> completed the course may take the exam.</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <span class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">5. Menjadi To Infinitive</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">Dipakai setelah head tertentu. Bentuk: <b>to + V</b> (aktif), <b>to be + V3</b> (pasif), <b>not to + V</b> (negatif). RP dan modal dibuang. Setelah head ini, V-ing salah (<span class="bad">the first man walking</span>).</p>
+                    <div>
+                        <p class="text-xs font-bold text-rose-800 mb-1">Ordinal number <span class="font-normal text-slate-500">(the first, second, third, next, last)</span></p>
+                        <div class="ex">Neil Armstrong was the first man <span class="rm">who walked</span> <span class="ad">to walk</span> on the moon.</div>
+                        <div class="ex">She was the second woman <span class="rm">who was</span> <span class="ad">to be elected</span> as rector.</div>
+                        <div class="ex">The next train <span class="rm">that will</span> <span class="ad">to arrive</span> at platform 2 is express.</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-rose-800 mb-1">Superlative <span class="font-normal text-slate-500">(the best, the most important, the youngest, the largest)</span></p>
+                        <div class="ex">She is the youngest student <span class="rm">who has</span> <span class="ad">to win</span> the olympiad.</div>
+                        <div class="ex">This is the best way <span class="rm">that we can</span> <span class="ad">to learn</span> vocabulary.</div>
+                        <div class="ex">It is the tallest building <span class="rm">that has ever been</span> <span class="ad">ever built</span> in the city. <span class="text-slate-400">(pasif + ever → ever V3)</span></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-rose-800 mb-1">The only <span class="font-normal text-slate-500">(the only person / one / way / thing)</span></p>
+                        <div class="ex">Rina was the only candidate <span class="rm">who passed</span> <span class="ad">to pass</span> all the tests.</div>
+                        <div class="ex">The only thing <span class="rm">that can be</span> <span class="ad">to be done</span> is to wait.</div>
+                        <div class="ex">She was the only one <span class="rm">who did</span> <span class="ad">not to complain</span>.</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-rose-800 mb-1">Indefinite pronoun <span class="font-normal text-slate-500">(something, anything, nothing, someone, anyone, no one)</span></p>
+                        <div class="ex">I need someone <span class="rm">who can</span> <span class="ad">to help</span> me.</div>
+                        <div class="ex">She has nothing <span class="rm">that she can</span> <span class="ad">to wear</span>.</div>
+                        <div class="ex">He has no one <span class="rm">whom he can</span> <span class="ad">to talk to</span>. <span class="text-slate-400">(preposisi tetap ada)</span></div>
+                        <div class="ex">She wants something interesting <span class="ad">to read</span>. <span class="text-slate-400">(adjective sebelum to V)</span></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-rose-800 mb-1">Indefinite quantity <span class="font-normal text-slate-500">(much, many, little, few, a lot of, plenty of, enough, several)</span></p>
+                        <div class="ex">There is a lot of work <span class="rm">that we have</span> <span class="ad">to do</span>.</div>
+                        <div class="ex">She has little time <span class="rm">that she can</span> <span class="ad">to spare</span>.</div>
+                        <div class="ex">There are many problems <span class="rm">that must be</span> <span class="ad">to be solved</span>.</div>
+                        <div class="ex">We have enough money <span class="ad">to buy</span> a laptop.</div>
+                    </div>
+                    <p class="text-[11px] text-slate-600 bg-white border border-slate-200 rounded-lg p-2.5">💡 Bedakan makna: <i>someone <b>to help</b> me</i> = yang dapat membantu; <i>someone <b>helping</b> me</i> = yang sedang membantu.</p>
+                </div>
+
+                <div class="border border-rose-200 rounded-xl p-4 bg-rose-50/50 space-y-2">
+                    <span class="bg-rose-600 text-white text-[12px] font-bold px-2 py-0.5 rounded">Yang Tidak Bisa Direduksi</span>
+                    <div>
+                        <div class="ex"><span class="cons">RPO (ada subjek baru) → hanya RP dihilangkan</span><br><span class="bad">The man met is Ferry.</span> → The man <span class="rm">whom</span> I met is Ferry.</div>
+                        <div class="ex"><span class="cons">Simple past aktif → makna bergeser</span><br><span class="bad">The man stealing the bag was arrested.</span> → The man who stole the bag was arrested.</div>
+                        <div class="ex"><span class="cons">Whose</span><br><span class="bad">The writer book is famous.</span> → The writer whose book is famous.</div>
+                        <div class="ex"><span class="cons">Preposition + whom/which</span><br><span class="bad">The method with analyzing ...</span> → The method with which we analyzed ...</div>
+                        <div class="ex"><span class="cons">Where / when / why</span><br>the reason <span class="rm">why</span> he left → the reason he left</div>
+                        <div class="ex"><span class="cons">Modal di luar special head</span><br><span class="bad">A tool can detecting plagiarism</span> → A tool which can detect plagiarism</div>
+                    </div>
+                </div>
+
+                <div class="callout co-key"><b class="ttl">🔑 Alur cepat reduksi</b>1) Ada subjek baru setelah RP? Hanya buang RP. 2) RP + be? Buang keduanya. 3) RP + verb biasa aktif? Ubah ke V-ing. 4) Head ordinal / superlative / the only / indefinite? Pakai to-infinitive.</div>
+            </div>
+        </section>
+        <div id="w-reduction" class="wg hidden space-y-4"><div id="rd-a"></div><div id="rd-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Diagnostic Practice Quiz: Skill 10</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda: 12 soal Error Analysis (pilih bagian bergaris bawah yang salah) dan 8 soal Blank. Kunci jawaban dan pembahasan muncul setelah Anda menekan Kirim Jawaban.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 10: Adjective Clause</div>
+    </footer>
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            location.href = (window.LUM_BASE || '') + 'index.html#mat-swo';
+        }
+
+        const TABS = ['overview', 'pronouns', 'adverbs', 'reduction', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_sa10_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_sa10_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+
+
+        /* ===================== DATA LATIHAN ===================== */
+        const OV_A = [
+  {
+    "s": "The [[man]] whom I met is Ferry.",
+    "why": "Klausa <i>whom I met</i> menerangkan <i>man</i>."
+  },
+  {
+    "s": "[[Anyone]] who cheats will be disqualified.",
+    "why": "Head berupa indefinite pronoun <i>anyone</i>."
+  },
+  {
+    "s": "I need [[someone]] who can help me.",
+    "why": "Head berupa indefinite pronoun <i>someone</i>."
+  },
+  {
+    "s": "The [[books]] that she writes are popular.",
+    "why": "<i>that she writes</i> menerangkan <i>books</i>."
+  },
+  {
+    "s": "[[Those]] who arrive late must wait.",
+    "why": "Head berupa demonstrative pronoun <i>those</i>."
+  },
+  {
+    "s": "She met the [[writer]] whose book is famous.",
+    "why": "<i>whose book is famous</i> menerangkan <i>writer</i>."
+  },
+  {
+    "s": "Demak is the [[city]] where Raden Patah established the sultanate.",
+    "why": "<i>where ...</i> menerangkan <i>city</i> (tempat)."
+  },
+  {
+    "s": "I remember the [[moment]] when Gus Dur was impeached.",
+    "why": "<i>when ...</i> menerangkan <i>moment</i> (waktu)."
+  },
+  {
+    "s": "The [[reason]] why she resigned is unclear.",
+    "why": "<i>why ...</i> menerangkan <i>reason</i> (alasan)."
+  },
+  {
+    "s": "I know the [[woman]] who lives next door.",
+    "why": "<i>who lives next door</i> menerangkan <i>woman</i>."
+  }
+];
+        const OV_B = [
+            { c: 'jn', s: 'The book <b>that she recommended</b> is useful.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 0, why: 'Menerangkan noun <i>book</i>.' },
+            { c: 'jn', s: 'I know <b>that she is right</b>.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 1, why: 'Menjadi objek dari <i>know</i> dan dapat diganti <i>it</i>.' },
+            { c: 'jn', s: 'We stayed home <b>because it rained</b>.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 2, why: 'Menjelaskan alasan kegiatan, bukan noun.' },
+            { c: 'jn', s: 'The man <b>who is speaking</b> is my professor.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 0, why: 'Menerangkan <i>man</i>.' },
+            { c: 'jn', s: '<b>What he said</b> surprised us.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 1, why: 'Noun clause sebagai subject.' },
+            { c: 'jn', s: 'The city <b>where I lived</b> is Kudus.', o: ['Adjective clause', 'Noun clause', 'Adverbial clause'], a: 0, why: 'Menerangkan noun <i>city</i>.' },
+            { c: 'cm', s: 'Jakarta, ____ is the capital of Indonesia, is crowded.', o: ['which', 'that', 'whom', 'where'], a: 0, why: 'Klausa non-restrictive (diapit koma) tidak memakai <i>that</i>.' },
+            { c: 'cm', s: 'The students ____ studied hard passed the exam.', o: ['who', 'whom', 'whose', 'where'], a: 0, why: 'Head orang, langsung diikuti verb: <i>who</i>.' },
+            { c: 'cm', s: 'Ferry Irwandi, ____ spoke at the forum, left early.', o: ['who', 'that', 'whom', 'which'], a: 0, why: 'Nama diri dengan koma memakai <i>who</i>, bukan <i>that</i>.' },
+            { c: 'cm', s: 'Everything ____ he said was true.', o: ['that', 'what', 'whom', 'where'], a: 0, why: 'Setelah <i>everything</i> dipakai <i>that</i>.' }
+        ];
+        const PR_A = [
+  {
+    "c": "rps",
+    "s": "The man ____ speaks at the podium is Ferry Irwandi.",
+    "o": [
+      "who",
+      "whom",
+      "whose",
+      "where"
+    ],
+    "a": 0,
+    "why": "Head orang, langsung diikuti verb <i>speaks</i> (RPS)."
+  },
+  {
+    "c": "rps",
+    "s": "I like the delivery ____ makes us feel engaged.",
+    "o": [
+      "which",
+      "whom",
+      "whose",
+      "when"
+    ],
+    "a": 0,
+    "why": "Head benda, diikuti verb <i>makes</i> (RPS)."
+  },
+  {
+    "c": "rps",
+    "s": "Yusuf is a boy ____ can speak Arabic.",
+    "o": [
+      "that",
+      "whom",
+      "whose",
+      "where"
+    ],
+    "a": 0,
+    "why": "RPS diikuti modal <i>can</i>: <i>that</i> (atau <i>who</i>)."
+  },
+  {
+    "c": "rps",
+    "s": "Anyone ____ cheats will be disqualified.",
+    "o": [
+      "who",
+      "whom",
+      "whose",
+      "which"
+    ],
+    "a": 0,
+    "why": "Head orang + verb <i>cheats</i>: <i>who</i>."
+  },
+  {
+    "c": "rps",
+    "s": "The manuscript ____ was reviewed by Nur Hayati is accepted.",
+    "o": [
+      "which",
+      "whom",
+      "whose",
+      "who"
+    ],
+    "a": 0,
+    "why": "Head benda + verb pasif: <i>which</i>."
+  },
+  {
+    "c": "rpo",
+    "s": "The man ____ I met yesterday is Ferry Irwandi.",
+    "o": [
+      "whom",
+      "whose",
+      "where",
+      "when"
+    ],
+    "a": 0,
+    "why": "Diikuti subjek baru <i>I</i> (RPO), head orang: <i>whom</i>."
+  },
+  {
+    "c": "rpo",
+    "s": "The software ____ we installed is free.",
+    "o": [
+      "which",
+      "who",
+      "whose",
+      "where"
+    ],
+    "a": 0,
+    "why": "Head benda + subjek baru <i>we</i>: <i>which</i>."
+  },
+  {
+    "c": "rpo",
+    "s": "The theory ____ the author explained in chapter two is controversial.",
+    "o": [
+      "which",
+      "who",
+      "whose",
+      "where"
+    ],
+    "a": 0,
+    "why": "Subjek baru <i>the author</i> (RPO), head benda: <i>which</i>."
+  },
+  {
+    "c": "rpo",
+    "s": "The researcher ____ the committee interviewed is a professor.",
+    "o": [
+      "whom",
+      "whose",
+      "which",
+      "where"
+    ],
+    "a": 0,
+    "why": "Subjek baru <i>the committee</i>, head orang: <i>whom</i>."
+  },
+  {
+    "c": "rpo",
+    "s": "The film ____ we watched last night won an award.",
+    "o": [
+      "which",
+      "who",
+      "whose",
+      "when"
+    ],
+    "a": 0,
+    "why": "Head benda + subjek baru <i>we</i> (RPO): <i>which</i>."
+  }
+];
+        const PR_B = [
+  {
+    "c": "sv",
+    "s": "The books that ____ on the shelf belong to Sinta.",
+    "o": [
+      "are",
+      "is",
+      "has",
+      "does"
+    ],
+    "a": 0,
+    "why": "RPS: verb mengikuti head <i>books</i> (plural)."
+  },
+  {
+    "c": "sv",
+    "s": "The books that she ____ are popular.",
+    "o": [
+      "writes",
+      "write",
+      "written",
+      "writing"
+    ],
+    "a": 0,
+    "why": "RPO: verb mengikuti subjek baru <i>she</i> (tunggal)."
+  },
+  {
+    "c": "sv",
+    "s": "The students who ____ waiting outside are nervous.",
+    "o": [
+      "are",
+      "is",
+      "was",
+      "be"
+    ],
+    "a": 0,
+    "why": "RPS: verb mengikuti head <i>students</i> (plural)."
+  },
+  {
+    "c": "sv",
+    "s": "The theory that the author ____ in chapter two is controversial.",
+    "o": [
+      "explains",
+      "explain",
+      "explaining",
+      "to explain"
+    ],
+    "a": 0,
+    "why": "RPO: verb mengikuti <i>the author</i> (tunggal)."
+  },
+  {
+    "c": "sv",
+    "s": "She is one of the students who ____ won the olympiad.",
+    "o": [
+      "have",
+      "has",
+      "is",
+      "was"
+    ],
+    "a": 0,
+    "why": "<i>who</i> merujuk pada <i>students</i> (plural): <i>have won</i>."
+  },
+  {
+    "c": "ty",
+    "s": "The man <b>who saw</b> me ...",
+    "o": [
+      "RPS (RP + verb)",
+      "RPO (RP + subjek + verb)"
+    ],
+    "a": 0,
+    "why": "Setelah <i>who</i> langsung ada verb <i>saw</i>."
+  },
+  {
+    "c": "ty",
+    "s": "The man <b>whom I saw</b> ...",
+    "o": [
+      "RPS (RP + verb)",
+      "RPO (RP + subjek + verb)"
+    ],
+    "a": 1,
+    "why": "Setelah <i>whom</i> ada subjek baru <i>I</i>."
+  },
+  {
+    "c": "ty",
+    "s": "The book <b>that I read</b> is Madilog.",
+    "o": [
+      "RPS (RP + verb)",
+      "RPO (RP + subjek + verb)"
+    ],
+    "a": 1,
+    "why": "Setelah <i>that</i> ada subjek baru <i>I</i>."
+  },
+  {
+    "c": "ty",
+    "s": "The book <b>that changed my life</b> is Madilog.",
+    "o": [
+      "RPS (RP + verb)",
+      "RPO (RP + subjek + verb)"
+    ],
+    "a": 0,
+    "why": "Setelah <i>that</i> langsung ada verb <i>changed</i>."
+  },
+  {
+    "c": "zr",
+    "s": "Kalimat mana yang benar setelah RP dihilangkan?",
+    "o": [
+      "The man I saw is Ferry.",
+      "The man saw me is Ferry.",
+      "The man speaks is Ferry.",
+      "The man is Ferry whom."
+    ],
+    "a": 0,
+    "why": "Hanya RPO yang boleh dihilangkan. <i>I saw</i> memuat subjek baru."
+  },
+  {
+    "c": "zr",
+    "s": "Pada <i>The book I read is Madilog</i>, RP apa yang dihilangkan?",
+    "o": [
+      "that / which (RPO)",
+      "who (RPS)",
+      "whose",
+      "where"
+    ],
+    "a": 0,
+    "why": "Setelah <i>book</i> ada subjek baru <i>I</i>, jadi RPO yang hilang."
+  },
+  {
+    "c": "sv",
+    "s": "The documents that ____ missing were important.",
+    "o": [
+      "are",
+      "is",
+      "has",
+      "does"
+    ],
+    "a": 0,
+    "why": "RPS: verb mengikuti head <i>documents</i> (plural)."
+  },
+  {
+    "c": "sv",
+    "s": "The film that the students ____ was boring.",
+    "o": [
+      "watched",
+      "watch",
+      "watching",
+      "to watch"
+    ],
+    "a": 0,
+    "why": "RPO: <i>the students</i> adalah subjek baru; verb dalam bentuk lampau mengikuti konteks."
+  },
+  {
+    "c": "ty",
+    "s": "The woman <b>who lives</b> next door ...",
+    "o": [
+      "RPS (RP + verb)",
+      "RPO (RP + subjek + verb)"
+    ],
+    "a": 0,
+    "why": "Setelah <i>who</i> langsung ada verb <i>lives</i>."
+  },
+  {
+    "c": "zr",
+    "s": "Kalimat mana yang benar setelah RP dihilangkan?",
+    "o": [
+      "The film we watched won an award.",
+      "The film watched won an award we.",
+      "The film won we watched an award.",
+      "The film is won an award which."
+    ],
+    "a": 0,
+    "why": "Hanya RPO yang boleh dihilangkan. <i>we watched</i> memuat subjek baru."
+  }
+];
+        const AD_A = [
+  {
+    "s": "Demak is the city ____ Raden Patah established the sultanate.",
+    "o": [
+      "where",
+      "which",
+      "when",
+      "why"
+    ],
+    "a": 0,
+    "why": "Klausa setelahnya lengkap dan head tempat."
+  },
+  {
+    "s": "The city ____ I visited is Kudus.",
+    "o": [
+      "which",
+      "where",
+      "when",
+      "why"
+    ],
+    "a": 0,
+    "why": "<i>visited</i> membutuhkan objek, jadi <i>which</i>."
+  },
+  {
+    "s": "I remember the moment ____ Gus Dur was impeached.",
+    "o": [
+      "when",
+      "where",
+      "why",
+      "whose"
+    ],
+    "a": 0,
+    "why": "Head waktu dan klausa lengkap."
+  },
+  {
+    "s": "Many people know the reason ____ the movie was blocked.",
+    "o": [
+      "why",
+      "when",
+      "where",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Head <i>reason</i> memakai <i>why</i>."
+  },
+  {
+    "s": "The house ____ we lived in last year was sold.",
+    "o": [
+      "which",
+      "where",
+      "when",
+      "why"
+    ],
+    "a": 0,
+    "why": "<i>lived in</i> masih membutuhkan objek, jadi <i>which</i> (atau <i>where we lived</i> tanpa <i>in</i>)."
+  },
+  {
+    "s": "The year ____ the war ended was 1945.",
+    "o": [
+      "when",
+      "where",
+      "why",
+      "which"
+    ],
+    "a": 0,
+    "why": "Head waktu dan klausa lengkap."
+  },
+  {
+    "s": "The day ____ she graduated was unforgettable.",
+    "o": [
+      "when",
+      "which",
+      "where",
+      "why"
+    ],
+    "a": 0,
+    "why": "Head waktu dan klausa lengkap: <i>when</i>."
+  },
+  {
+    "s": "The reason ____ he left was personal.",
+    "o": [
+      "why",
+      "when",
+      "where",
+      "whom"
+    ],
+    "a": 0,
+    "why": "Head <i>reason</i>; <i>why</i> juga boleh dihilangkan."
+  },
+  {
+    "s": "The village ____ my parents grew up is in Central Java.",
+    "o": [
+      "where",
+      "which",
+      "when",
+      "why"
+    ],
+    "a": 0,
+    "why": "Head tempat dan klausa setelahnya lengkap: <i>where</i>."
+  },
+  {
+    "s": "The festival ____ we attended last year was held in Solo.",
+    "o": [
+      "which",
+      "where",
+      "when",
+      "why"
+    ],
+    "a": 0,
+    "why": "<i>attended</i> membutuhkan objek, jadi <i>which</i>."
+  }
+];
+        const AD_B = [
+  {
+    "c": "ws",
+    "s": "I met the writer ____ book is very famous.",
+    "o": [
+      "whose",
+      "who",
+      "whom",
+      "which"
+    ],
+    "a": 0,
+    "why": "Kepemilikan: <i>whose + noun</i>."
+  },
+  {
+    "c": "ws",
+    "s": "The building ____ roof collapsed was old.",
+    "o": [
+      "whose",
+      "which",
+      "that",
+      "where"
+    ],
+    "a": 0,
+    "why": "Kepemilikan atas benda: <i>whose roof</i>."
+  },
+  {
+    "c": "ws",
+    "s": "Manakah bentuk whose yang benar?",
+    "o": [
+      "the writer whose book is famous",
+      "the writer whose the book is famous",
+      "the writer who's book is famous",
+      "the writer whose his book is famous"
+    ],
+    "a": 0,
+    "why": "Setelah <i>whose</i> tidak ada article dan tidak ada possessive ganda."
+  },
+  {
+    "c": "pp",
+    "s": "The professor ____ I spoke is from Leiden.",
+    "o": [
+      "to whom",
+      "to that",
+      "whom",
+      "who to"
+    ],
+    "a": 0,
+    "why": "Preposisi di depan RP hanya dengan <i>whom / which</i>."
+  },
+  {
+    "c": "pp",
+    "s": "The method ____ the data were analyzed is described in Chapter 3.",
+    "o": [
+      "by which",
+      "which",
+      "that",
+      "by that"
+    ],
+    "a": 0,
+    "why": "<i>analyzed by</i> memerlukan preposisi: <i>by which</i>."
+  },
+  {
+    "c": "pp",
+    "s": "Manakah bentuk preposisi yang benar?",
+    "o": [
+      "The professor (whom) I spoke to is from Leiden.",
+      "The professor to that I spoke is from Leiden.",
+      "The professor whom I spoke is from Leiden.",
+      "The professor to who I spoke is from Leiden."
+    ],
+    "a": 0,
+    "why": "Preposisi boleh tetap di akhir klausa; <i>whom</i> boleh dihilangkan."
+  },
+  {
+    "c": "om",
+    "s": "Manakah kalimat yang benar setelah why dihilangkan?",
+    "o": [
+      "The reason he left was personal.",
+      "The reason left was personal.",
+      "The reason he left why was personal.",
+      "The reason whom he left was personal."
+    ],
+    "a": 0,
+    "why": "<i>Why</i> boleh dihilangkan, tetapi subjek dan verb tetap ada."
+  },
+  {
+    "c": "ws",
+    "s": "The author ____ novel won the prize is my neighbor.",
+    "o": [
+      "whose",
+      "who",
+      "whom",
+      "which"
+    ],
+    "a": 0,
+    "why": "Kepemilikan: <i>whose + noun</i>."
+  },
+  {
+    "c": "pp",
+    "s": "The company ____ she works is based in Bandung.",
+    "o": [
+      "for which",
+      "which",
+      "that",
+      "for that"
+    ],
+    "a": 0,
+    "why": "<i>works for</i> memerlukan preposisi: <i>for which</i>."
+  },
+  {
+    "c": "om",
+    "s": "Manakah kalimat yang benar setelah when dihilangkan?",
+    "o": [
+      "The day she graduated was unforgettable.",
+      "The day graduated she was unforgettable.",
+      "The day when she graduated when was unforgettable.",
+      "The day whom she graduated was unforgettable."
+    ],
+    "a": 0,
+    "why": "<i>When</i> boleh dihilangkan, tetapi subjek dan verb tetap ada."
+  }
+];
+        const RD_A = [
+  {
+    "c": "vi",
+    "s": "The man who is speaking is my professor. → The man ____ is my professor.",
+    "o": [
+      "speaking",
+      "spoken",
+      "to speak",
+      "who speaking"
+    ],
+    "a": 0,
+    "why": "Buang <i>who is</i>, sisakan V-ing."
+  },
+  {
+    "c": "vi",
+    "s": "Participants who are not attending the session will be contacted. → Participants ____ the session will be contacted.",
+    "o": [
+      "not attending",
+      "not attended",
+      "not to attend",
+      "who not attending"
+    ],
+    "a": 0,
+    "why": "Buang <i>who are</i>, sisakan <i>not attending</i>."
+  },
+  {
+    "c": "v3",
+    "s": "The manuscript which was reviewed by Nur Hayati is accepted. → The manuscript ____ by Nur Hayati is accepted.",
+    "o": [
+      "reviewed",
+      "reviewing",
+      "to review",
+      "was reviewing"
+    ],
+    "a": 0,
+    "why": "Pasif: buang <i>which was</i>, sisakan V3."
+  },
+  {
+    "c": "v3",
+    "s": "The candidates who have been selected will be notified. → The candidates ____ will be notified.",
+    "o": [
+      "selected",
+      "selecting",
+      "to select",
+      "have selecting"
+    ],
+    "a": 0,
+    "why": "Buang <i>who have been</i>, sisakan V3."
+  },
+  {
+    "c": "ph",
+    "s": "The book which is on the table is mine. → The book ____ is mine.",
+    "o": [
+      "on the table",
+      "which on the table",
+      "that on the table",
+      "to on the table"
+    ],
+    "a": 0,
+    "why": "Buang <i>which is</i>, sisakan prepositional phrase."
+  },
+  {
+    "c": "ph",
+    "s": "Jakarta, which is the capital of Indonesia, is a megacity. → Jakarta, ____, is a megacity.",
+    "o": [
+      "the capital of Indonesia",
+      "which the capital of Indonesia",
+      "being capital Indonesia",
+      "capital that of Indonesia"
+    ],
+    "a": 0,
+    "why": "Buang <i>which is</i>; noun phrase menjadi appositive."
+  },
+  {
+    "c": "to",
+    "s": "Neil Armstrong was the first man who walked on the moon. → ... the first man ____ on the moon.",
+    "o": [
+      "to walk",
+      "walking",
+      "walked",
+      "who walking"
+    ],
+    "a": 0,
+    "why": "Setelah ordinal number: to-infinitive."
+  },
+  {
+    "c": "to",
+    "s": "She has nothing that she can wear. → She has nothing ____.",
+    "o": [
+      "to wear",
+      "wearing",
+      "worn",
+      "who wear"
+    ],
+    "a": 0,
+    "why": "Setelah indefinite pronoun: to-infinitive."
+  },
+  {
+    "c": "to",
+    "s": "It is the tallest building that has ever been built. → ... the tallest building ever ____.",
+    "o": [
+      "built",
+      "building",
+      "to build",
+      "be built"
+    ],
+    "a": 0,
+    "why": "Superlative + <i>ever</i> pasif menjadi <i>ever built</i>."
+  },
+  {
+    "c": "v3",
+    "s": "The cars which are parked outside belong to the staff. → The cars ____ belong to the staff.",
+    "o": [
+      "parked outside",
+      "parking outside",
+      "to park outside",
+      "which parked outside"
+    ],
+    "a": 0,
+    "why": "Pasif: buang <i>which are</i>, sisakan V3."
+  }
+];
+        const RD_B = [
+  {
+    "s": "The man [[who]] [[is]] speaking is my professor",
+    "why": "Buang <i>who is</i>, sisakan <i>speaking</i>."
+  },
+  {
+    "s": "The manuscript [[which]] [[was]] reviewed by Nur Hayati is accepted",
+    "why": "Buang <i>which was</i>, sisakan <i>reviewed</i>."
+  },
+  {
+    "s": "The book [[which]] [[is]] on the table is mine",
+    "why": "Buang <i>which is</i>, sisakan <i>on the table</i>."
+  },
+  {
+    "s": "The book [[that]] I read is Madilog",
+    "why": "RPO: hanya RP yang dibuang; <i>I read</i> tetap."
+  },
+  {
+    "s": "The students [[who]] [[are]] eager to learn improved quickly",
+    "why": "Buang <i>who are</i>, sisakan <i>eager to learn</i>."
+  },
+  {
+    "s": "The candidates [[who]] [[have]] [[been]] selected will be notified",
+    "why": "Buang <i>who have been</i>, sisakan <i>selected</i>."
+  },
+  {
+    "s": "The cars [[which]] [[are]] parked outside belong to the staff",
+    "why": "Buang <i>which are</i>, sisakan <i>parked outside</i>."
+  },
+  {
+    "s": "The woman [[who]] [[is]] standing near the door is my aunt",
+    "why": "Buang <i>who is</i>, sisakan <i>standing near the door</i>."
+  },
+  {
+    "s": "The film [[that]] we watched last night won an award",
+    "why": "RPO: hanya RP yang dibuang; <i>we watched</i> tetap."
+  },
+  {
+    "s": "Bandung, [[which]] [[is]] the capital of West Java, is cooler than Jakarta",
+    "why": "Buang <i>which is</i>; noun phrase menjadi appositive."
+  }
+];
+
+        /* ===================== KUIS ===================== */
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            ov: ['Overview &amp; Pitfalls', 'overview'], pr: ['RPS &amp; RPO', 'pronouns'],
+            ad: ['Adverbs &amp; Whose', 'adverbs'], rd: ['Reduksi', 'reduction']
+        };
+        // Error Analysis: 4 segmen digaris bawahi ditandai [ ... ]; correct = indeks segmen yang salah (0-3).
+        function ea(text, correct, topic, explanation) {
+            const segs = [];
+            const html = text.replace(/\[([^\]]+)\]/g, (m, s) => {
+                const idx = segs.length;
+                segs.push(s);
+                return `<span class='underline decoration-2 decoration-slate-500 underline-offset-4'>${s}</span><span class='text-slate-500 text-[11px] font-bold'>(${LETTERS[idx]})</span>`;
+            });
+            return { topic, question: `Identify the error: '${html}'`, options: segs.map((s, i) => ({ text: s, isCorrect: i === correct })), explanation };
+        }
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            ea("The man [whom] helped me [yesterday] is [a senior researcher] at the university in [Central Java].", 0, 'pr', "'Whom' langsung diikuti verb 'helped', jadi RP berfungsi sebagai subjek (RPS) dan harus 'who'."),
+            ea("The book [that] I [bought] [it] yesterday was [written] by Tan Malaka.", 2, 'ov', "'That' sudah menggantikan objek 'bought'. Pronoun tambahan 'it' berlebihan (redundant pronoun)."),
+            ea("Tourists often enjoy the historic [city] [where] I [visited] [last week].", 1, 'ad', "'Visited' masih membutuhkan objek, jadi klausa belum lengkap. 'Where' hanya dipakai bila klausa sudah lengkap; di sini harus 'which/that'."),
+            ea("The [students] [who studying] in the [library] are [preparing] for the TOEFL.", 1, 'rd', "Setelah 'who' harus ada verb lengkap ('who are studying'), atau RP + be dibuang menjadi 'studying'. 'Who studying' tidak valid."),
+            ea("[The books] that are on the shelf [belongs] to Sinta, [who] [donated] them last year.", 1, 'ov', "Verb utama mengikuti subjek kalimat utama 'The books' (plural), sehingga 'belong', bukan 'belongs'."),
+            ea("The conference [invited] a researcher [whose the book] [became] a [bestseller].", 1, 'ad', "Setelah 'whose', noun tidak boleh didahului article. Seharusnya 'whose book'."),
+            ea("[Awards] were given to the [scientists] [which] [conducted] the experiment in Stockholm.", 2, 'pr', "'Which' tidak dipakai untuk orang. Head 'scientists' membutuhkan 'who' atau 'that'."),
+            ea("In 2025, Dewi became [the first] woman in her [field] [winning] the national [prize].", 2, 'rd', "Setelah ordinal number ('the first'), reduksi memakai infinitive: 'to win', bukan V-ing."),
+            ea("Many [students] use a tool [which] [can detecting] plagiarism [for free].", 2, 'rd', "Modal 'can' harus diikuti verb dasar: 'which can detect'. Modal tidak dapat diikuti V-ing."),
+            ea("The theories [that] the author of the two recent studies [explain] in chapter two [are] widely [criticized] by scholars.", 1, 'pr', "Pada RPO, verb mengikuti subjek barunya, yaitu 'the author' (tunggal), bukan 'studies' (noun terdekat) atau 'theories' (head). Seharusnya 'explains'."),
+            ea("The candidate [whom] the committee believed [was] the best [qualified] [for] the position will be announced.", 0, 'ov', "'The committee believed' hanyalah sisipan. 'Was' membutuhkan subjek, sehingga RP berfungsi sebagai subjek dan harus 'who', bukan 'whom'."),
+            ea("She is one of the [students] [who] [has] won the [national] olympiad.", 2, 'pr', "Pada pola 'one of the + plural noun + who', RP merujuk ke noun plural ('students'), sehingga verb harus plural: 'have won'."),
+            bq("The linguistics professor _____ delivered the keynote speech is an expert in Javanese semantics.", "who", ["whom", "which", "whose"], 'pr', "Merujuk pada orang dan langsung diikuti verb 'delivered' (RPS), sehingga 'who'."),
+            bq("I met the researcher _____ book on sociolinguistics became a national bestseller.", "whose", ["who", "whom", "which"], 'ad', "Menunjukkan kepemilikan buku oleh sang peneliti, sehingga 'whose'."),
+            bq("The student _____ the committee interviewed yesterday demonstrated profound knowledge of TOEFL structure.", "whom", ["whose", "which", "where"], 'pr', "Head orang dan RP diikuti subjek baru 'the committee' (RPO), sehingga 'whom'."),
+            bq("Demak is the historical city _____ Raden Patah established the first Islamic sultanate in Java.", "where", ["when", "why", "which"], 'ad', "Head tempat dan klausa setelahnya sudah lengkap (S + V + O), sehingga 'where'."),
+            bq("Jakarta, _____ of Indonesia, is a megacity facing serious traffic problems.", "the capital", ["which capital", "capital that", "who is capital"], 'rd', "'Which is the capital of Indonesia' direduksi menjadi appositive 'the capital of Indonesia'."),
+            bq("The method _____ the data were analyzed is described in detail in Chapter 3.", "by which", ["which", "that", "by that"], 'ad', "'The data were analyzed' membutuhkan preposisi 'by'. Di depan RP hanya whom/which yang boleh: 'by which'. 'By that' tidak valid, sedangkan 'which/that' saja meninggalkan preposisi."),
+            bq("This is the tallest building ever _____ in the city.", "built", ["building", "to build", "builds"], 'rd', "Superlative + 'ever' bermakna pasif ('that has ever been built') direduksi menjadi 'ever built'."),
+            bq("She has no one _____ about her problems.", "to talk to", ["to talk", "talks to", "talking to"], 'rd', "Indefinite pronoun + infinitive. Preposisi 'to' dari 'talk to' tidak boleh hilang: 'no one to talk to about her problems'.")
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+
+        let submitted = false;
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        window.onload = function () {
+            mountPick('ov-a', { mode: 'single', title: '🎯 Temukan Head', sub: 'Ketuk noun atau pronoun yang diterangkan adjective clause.', prompt: 'Ketuk head-nya.', items: OV_A });
+            mountMcq('ov-b', { title: '🧱 Jenis Klausa &amp; Koma', sub: 'Bedakan klausa dan pilih penghubung yang tepat.', items: OV_B, cats: [['jn', 'Jenis Klausa'], ['cm', 'Koma &amp; That']] });
+            mountMcq('pr-a', { title: '🔗 Pilih Relative Pronoun', sub: 'Lihat apa yang mengikuti blank: verb atau subjek baru.', items: PR_A, cats: [['rps', 'RPS'], ['rpo', 'RPO']] });
+            mountMcq('pr-b', { title: '⚖️ Agreement &amp; Struktur', sub: 'Cocokkan verb, kenali RPS/RPO, dan zero pronoun.', items: PR_B, cats: [['sv', 'Agreement'], ['ty', 'RPS vs RPO'], ['zr', 'RP Dihilangkan']] });
+            mountMcq('ad-a', { title: '📍 Where, When, Why atau Which?', sub: 'Periksa apakah klausa sesudahnya lengkap.', items: AD_A });
+            mountMcq('ad-b', { title: '🔎 Whose &amp; Preposisi + RP', sub: 'Pilih bentuk yang benar.', items: AD_B, cats: [['ws', 'Whose'], ['pp', 'Preposisi + RP'], ['om', 'Dihilangkan']] });
+            mountMcq('rd-a', { title: '✂️ Pilih Bentuk Reduksi', sub: 'Tentukan hasil reduksi klausa.', items: RD_A, cats: [['vi', 'V-ing'], ['v3', 'V3'], ['ph', 'Phrase'], ['to', 'To Infinitive']] });
+            mountPick('rd-b', { mode: 'multi', title: '🧹 Apa yang Dibuang?', sub: 'Ketuk kata yang dibuang saat klausa direduksi, lalu tekan Periksa.', prompt: 'Ketuk kata yang dibuang.', items: RD_B });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script>(function(){var P='';try{if(location.protocol!=='file:'){var x=new XMLHttpRequest();x.open('HEAD','lumina-core.js',false);x.send();if(x.status!==200)P='../';}}catch(e){P='../';}window.LUM_BASE=P;document.write('<script src="'+P+'lumina-core.js"><\/script><script src="'+P+'lumina-skill-editor.js"><\/script>');})();</script>
+</body>
+</html>

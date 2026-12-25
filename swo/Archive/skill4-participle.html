@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 4 - Participle Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 6px 11px 6px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 6px 11px 6px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali ke daftar materi" title="Kembali ke daftar materi">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Daftar Materi</span>
+                    </button>
+                    <div class="logo">S4</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 4: Participle Analysis</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">Present &amp; Past Participle, Reduced Clauses</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Head</span><span class="parr">→</span><span class="pstep s2">Participle</span><span class="parr">→</span><span class="pstep s3">Verb</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('blueprint')" id="tab-blueprint" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Participle Variations</span></button>
+<button onclick="switchTab('positions')" id="tab-positions" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Pre-M vs Post-M Lab</span></button>
+<button onclick="switchTab('reduce')" id="tab-reduce" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span>Reduksi Klausa</span></button>
+<button onclick="switchTab('gerund')" id="tab-gerund" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg><span>Participle vs Gerund</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Participle adalah verb yang bekerja sebagai <span class="text-teal-300">adjective</span>, bukan predikat.</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+                        V-ing (present participle) atau V3 (past participle) yang berdiri sendiri, tanpa auxiliary, hanya menjelaskan noun. Ia sering muncul sebagai frasa reduksi dari <i>who / which + verb</i>. Karena itu, <b>satu klausa tetap membutuhkan satu finite verb utama</b>, dan verb itu mengikuti head noun.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">The students</span><span class="fchip fc-aj d2">protesting outside</span><span class="fchip fc-v d3">are</span><span class="fchip fc-n d4">demanding lower fees</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">1</span><b class="text-sm text-slate-900">Temukan head noun</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Cari noun yang menjadi inti subject.</p>
+                    <div class="ex mt-2">The <span class="nn">students</span> protesting outside ...</div>
+                </div>
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">2</span><b class="text-sm text-slate-900">Coret participle phrase</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">V-ing atau V3 beserta pelengkapnya hanyalah modifier.</p>
+                    <div class="ex mt-2">The students <span class="sx">protesting outside</span> ...</div>
+                </div>
+                <div class="stepcard">
+                    <div class="flex items-center gap-2 mb-1"><span class="stepno">3</span><b class="text-sm text-slate-900">Temukan finite verb</b></div>
+                    <p class="text-[12px] text-slate-600 leading-relaxed">Verb yang tersisa dan cocok dengan head noun.</p>
+                    <div class="ex mt-2"><span class="nn">The students</span> <span class="vb">are</span> demanding ...</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Finite Verb atau Participle?</h3>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Bentuk</th><th>Peran</th><th>Contoh</th></tr>
+                    <tr><td>Finite verb</td><td>Predikat: punya subject dan tense</td><td class="font-mono-code">The students <b>protest</b>. / <b>are protesting</b>. / <b>protested</b>.</td></tr>
+                    <tr><td>V-ing tanpa auxiliary</td><td>Modifier aktif (present participle)</td><td class="font-mono-code">the students <b>protesting</b> outside</td></tr>
+                    <tr><td>V3 tanpa auxiliary</td><td>Modifier pasif atau selesai (past participle)</td><td class="font-mono-code">the manuscripts <b>discovered</b> in the cave</td></tr>
+                    <tr><td>be / have + V-ing atau V3</td><td>Kembali menjadi bagian dari finite verb</td><td class="font-mono-code">are <b>protesting</b>, were <b>discovered</b>, have <b>discovered</b></td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Jebakan yang Sering Muncul</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r4">
+                        <h4>1. Participle bukan verb utama</h4>
+                        <p>Kalimat dengan participle saja tetap kekurangan predikat (fragment).</p>
+                        <div class="ex mt-1.5"><span class="rm">The report submitted yesterday.</span><br>The report submitted yesterday <span class="vb">is</span> incomplete. <span class="ok">✓</span></div>
+                    </div>
+                    <div class="rule r3">
+                        <h4>2. Dua finite verb tanpa penghubung</h4>
+                        <p>Verb kedua yang tidak diawali <i>who / which</i> harus menjadi participle.</p>
+                        <div class="ex mt-1.5"><span class="rm">The man talks to the director is my uncle.</span><br>The man <span class="gn">talking to the director</span> <span class="vb">is</span> my uncle. <span class="ok">✓</span></div>
+                    </div>
+                    <div class="rule r1">
+                        <h4>3. Verb mengikuti head noun</h4>
+                        <p>Noun di dalam participle phrase tidak memengaruhi verb utama.</p>
+                        <div class="ex mt-1.5">The <span class="nn">book</span> <span class="sx">written by two authors</span> <span class="vb">is</span> popular. <span class="rm">are</span></div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>4. Past participle di tengah kalimat</h4>
+                        <p>V3 setelah noun bukan predikat bila sudah ada verb lain setelahnya.</p>
+                        <div class="ex mt-1.5">The activist <span class="gn">murdered in 2004</span> <span class="vb">was</span> Munir.</div>
+                    </div>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 Aturan emas</b>Satu klausa utama = satu finite verb. Kalau ada V-ing atau V3 <b>tanpa</b> be/have di depannya, ia adalah participle. Cari verb lain yang mengikuti subject.</div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: PARTICIPLE VARIATIONS ==================== -->
+        <section id="content-blueprint" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Blueprint</span>
+                    <h2 class="text-lg font-bold text-slate-900">Present &amp; Past Participle</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Participle dibentuk dari verb tetapi berfungsi sebagai adjective yang menjelaskan noun.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Present Participle · V-ing</h4>
+                        <p>Aktif: noun melakukan atau menyebabkan sesuatu.</p>
+                        <div class="ex mt-1.5">the <span class="gn">protesting</span> students (students yang sedang protes)<br>a <span class="gn">rising</span> price, <span class="gn">boiling</span> water</div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Past Participle · V3</h4>
+                        <p>Pasif atau selesai: noun menerima tindakan.</p>
+                        <div class="ex mt-1.5">the <span class="gn">hidden</span> evidence (bukti yang disembunyikan)<br>a <span class="gn">broken</span> window, a <span class="gn">used</span> car</div>
+                    </div>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 Past participle dari verb intransitif bermakna aktif</b>Verb intransitif tidak punya bentuk pasif, jadi V3-nya bermakna selesai: <i>fallen leaves</i> (daun yang telah jatuh), <i>a retired teacher</i>, <i>the vanished manuscripts</i>.</div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Verb</th><th>V3</th><th>Verb</th><th>V3</th><th>Verb</th><th>V3</th></tr>
+                    <tr><td class="font-mono-code">write</td><td class="font-mono-code"><b>written</b></td><td class="font-mono-code">break</td><td class="font-mono-code"><b>broken</b></td><td class="font-mono-code">choose</td><td class="font-mono-code"><b>chosen</b></td></tr>
+                    <tr><td class="font-mono-code">hide</td><td class="font-mono-code"><b>hidden</b></td><td class="font-mono-code">give</td><td class="font-mono-code"><b>given</b></td><td class="font-mono-code">speak</td><td class="font-mono-code"><b>spoken</b></td></tr>
+                    <tr><td class="font-mono-code">steal</td><td class="font-mono-code"><b>stolen</b></td><td class="font-mono-code">build</td><td class="font-mono-code"><b>built</b></td><td class="font-mono-code">teach</td><td class="font-mono-code"><b>taught</b></td></tr>
+                    <tr><td class="font-mono-code">find</td><td class="font-mono-code"><b>found</b></td><td class="font-mono-code">hold</td><td class="font-mono-code"><b>held</b></td><td class="font-mono-code">make</td><td class="font-mono-code"><b>made</b></td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Participle Perasaan: -ing vs -ed</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Banyak verb perasaan menghasilkan dua adjective. <b>-ing</b> menunjuk <b>penyebab</b>, <b>-ed</b> menunjuk <b>orang yang merasakan</b>.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">-ing → penyebab</div>
+                        <div class="ex">The lecture was <span class="gn">boring</span>.</div>
+                        <div class="ex">It was a <span class="gn">surprising</span> result.</div>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700">-ed → yang merasakan</div>
+                        <div class="ex">The students were <span class="gn">bored</span>.</div>
+                        <div class="ex">The researchers were <span class="gn">surprised</span>.</div>
+                    </div>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Penyebab (-ing)</th><th>Yang merasakan (-ed)</th><th>Penyebab (-ing)</th><th>Yang merasakan (-ed)</th></tr>
+                    <tr><td class="font-mono-code">interesting</td><td class="font-mono-code">interested</td><td class="font-mono-code">tiring</td><td class="font-mono-code">tired</td></tr>
+                    <tr><td class="font-mono-code">boring</td><td class="font-mono-code">bored</td><td class="font-mono-code">exciting</td><td class="font-mono-code">excited</td></tr>
+                    <tr><td class="font-mono-code">confusing</td><td class="font-mono-code">confused</td><td class="font-mono-code">disappointing</td><td class="font-mono-code">disappointed</td></tr>
+                    <tr><td class="font-mono-code">amazing</td><td class="font-mono-code">amazed</td><td class="font-mono-code">frightening</td><td class="font-mono-code">frightened</td></tr>
+                </table>
+                </div>
+                <div class="callout co-trap"><b class="ttl">⚠️ Maknanya berbeda</b><i>The students are boring</i> berarti siswanya membosankan. Untuk siswa yang merasa bosan, pakai <i>The students are <b>bored</b></i>.</div>
+            </div>
+        </section>
+        <div id="w-blueprint" class="wg hidden space-y-4"><div id="bp-a"></div><div id="bp-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: PRE-M VS POST-M LAB ==================== -->
+        <section id="content-positions" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Positional Lab</span>
+                    <h2 class="text-lg font-bold text-slate-900">Pre-Modifier, Post-Modifier, dan Participle Pembuka</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Posisi participle menentukan cara menganalisis kalimat.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Pre-modifier · sebelum noun</h4>
+                        <p>Participle tunggal atau compound, biasanya tanpa objek.</p>
+                        <div class="ex mt-1.5">The <span class="gn">protesting</span> <span class="nn">students</span> <span class="vb">demanded</span> change.<br>A <span class="gn">newly discovered</span> <span class="nn">species</span> <span class="vb">was</span> named.<br>A <span class="gn">well-known</span> <span class="nn">author</span> <span class="vb">spoke</span>.</div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Post-modifier · sesudah noun</h4>
+                        <p>Participle yang membawa objek atau frasa preposisi diletakkan setelah noun.</p>
+                        <div class="ex mt-1.5">The <span class="nn">man</span> <span class="gn">waiting outside the office</span> <span class="vb">is</span> my uncle.<br>The <span class="nn">manuscripts</span> <span class="gn">discovered in the cave</span> <span class="vb">date</span> back to the 8th century.</div>
+                    </div>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 Satu kata setelah noun</b>Beberapa past participle tunggal boleh mengikuti noun: <i>the people <b>involved</b>, the results <b>obtained</b>, the problem <b>mentioned</b></i>.</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Post-Modifier Mengikuti Head Noun</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="ex"><span class="nn">Experiments</span> <span class="sx">using gene therapy</span> <span class="vb">represent</span> a giant step.</div>
+                        <p class="text-[12px] text-slate-600">Head <b>experiments</b> (plural) → <b>represent</b>. <i>therapy</i> tidak memengaruhi verb.</p>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="ex">The <span class="nn">book</span> <span class="sx">written by two authors</span> <span class="vb">is</span> popular.</div>
+                        <p class="text-[12px] text-slate-600">Head <b>book</b> (tunggal) → <b>is</b>. <i>authors</i> plural, tetapi bukan subject.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Participle Pembuka Kalimat</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Participle phrase di awal kalimat, diikuti koma, harus menjelaskan <b>subject kalimat</b>.</p>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pola</th><th>Contoh</th></tr>
+                    <tr><td class="font-mono-code">V-ing ..., S + V (aktif)</td><td class="font-mono-code"><b>Walking down the street</b>, Rina met an old friend.</td></tr>
+                    <tr><td class="font-mono-code">V3 ..., S + V (pasif)</td><td class="font-mono-code"><b>Written in 1950</b>, the novel remains popular.</td></tr>
+                    <tr><td class="font-mono-code">Having + V3 ..., S + V (sudah selesai)</td><td class="font-mono-code"><b>Having finished the exam</b>, the students left.</td></tr>
+                </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="callout co-trap"><b class="ttl">⚠️ Dangling participle</b><span class="rm">Walking down the street, the rain started.</span> Hujan tidak berjalan. Subject setelah koma harus pelaku: <span class="ok">Walking down the street, we were caught in the rain.</span></div>
+                    <div class="callout co-key"><b class="ttl">🔑 Tes pelaku</b>Tanya: siapa yang <i>walking / finished / written</i>? Jawabannya harus sama dengan subject setelah koma.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-positions" class="wg hidden space-y-4"><div id="pos-a"></div><div id="pos-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: REDUKSI KLAUSA ==================== -->
+        <section id="content-reduce" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Reduced Relative Clause</span>
+                    <h2 class="text-lg font-bold text-slate-900">Dari Relative Clause ke Participle Phrase</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Klausa <i>who / which / that</i> dapat dipangkas menjadi participle phrase tanpa mengubah makna.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="stepcard">
+                        <div class="flex items-center gap-2 mb-1"><span class="stepno">1</span><b class="text-sm text-slate-900">Hapus who / which / that</b></div>
+                        <div class="ex mt-1">The man <span class="rm">who</span> is waiting outside</div>
+                    </div>
+                    <div class="stepcard">
+                        <div class="flex items-center gap-2 mb-1"><span class="stepno">2</span><b class="text-sm text-slate-900">Hapus be (is, are, was, were)</b></div>
+                        <div class="ex mt-1">The man <span class="rm">is</span> waiting outside</div>
+                    </div>
+                    <div class="stepcard">
+                        <div class="flex items-center gap-2 mb-1"><span class="stepno">3</span><b class="text-sm text-slate-900">Sisakan participle</b></div>
+                        <div class="ex mt-1">The man <span class="gn">waiting outside</span></div>
+                    </div>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Klausa</th><th>Aturan</th><th>Reduksi</th></tr>
+                    <tr><td class="font-mono-code">who <b>is waiting</b> outside</td><td>hapus who + be</td><td class="font-mono-code"><b>waiting</b> outside</td></tr>
+                    <tr><td class="font-mono-code">which <b>was submitted</b> yesterday</td><td>hapus which + be</td><td class="font-mono-code"><b>submitted</b> yesterday</td></tr>
+                    <tr><td class="font-mono-code">who <b>attend</b> the workshop</td><td>hapus who, verb aktif → V-ing</td><td class="font-mono-code"><b>attending</b> the workshop</td></tr>
+                    <tr><td class="font-mono-code">which <b>has</b> the largest share</td><td>stative <i>has</i> → <i>having</i></td><td class="font-mono-code"><b>having</b> the largest share</td></tr>
+                    <tr><td class="font-mono-code">who <b>are not wearing</b> uniforms</td><td>hapus who + be, pertahankan not</td><td class="font-mono-code"><b>not wearing</b> uniforms</td></tr>
+                </table>
+                </div>
+                <div class="callout co-key"><b class="ttl">🔑 V-ing atau V3?</b>Noun melakukan tindakan (aktif) → <b>V-ing</b>. Noun menerima tindakan (pasif) → <b>V3</b>. Tes: bila setelah participle ada objek (<i>attending the workshop</i>), biasanya aktif. Bila ada <i>by + pelaku</i> (<i>written by Toer</i>), pasif.</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rule r3">
+                    <h4>Non-restrictive juga bisa direduksi</h4>
+                    <p>Bila diapit koma, hasilnya tetap diapit koma.</p>
+                    <div class="ex mt-1.5">Jakarta, which is located on Java, is crowded.<br>Jakarta, <span class="gn">located on Java</span>, is crowded.</div>
+                </div>
+                <div class="rule r4">
+                    <h4>Tidak semua klausa bisa direduksi</h4>
+                    <p>Klausa dengan modal (<i>can, must</i>) atau tense yang menunjukkan waktu lebih awal tidak otomatis menjadi V-ing. Pertahankan klausanya bila maknanya bisa berubah.</p>
+                    <div class="ex mt-1.5">The man <span class="ok">who met me yesterday</span> was my friend.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-reduce" class="wg hidden space-y-4"><div id="red-a"></div><div id="red-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: PARTICIPLE VS GERUND ==================== -->
+        <section id="content-gerund" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Comparative Lab</span>
+                    <h2 class="text-lg font-bold text-slate-900">Participle V-ing vs Gerund V-ing</h2>
+                </div>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Sama-sama berakhiran <i>-ing</i>, tetapi fungsinya berbeda. Gerund berperan sebagai noun, participle sebagai adjective.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rule r1">
+                        <h4>Participle · adjective</h4>
+                        <p>Menjelaskan noun. Bisa dijabarkan menjadi <i>who is / which is + V-ing</i>.</p>
+                        <div class="ex mt-1.5">The <span class="gn">sleeping</span> baby (= the baby who is sleeping)</div>
+                    </div>
+                    <div class="rule r2">
+                        <h4>Gerund · noun</h4>
+                        <p>Menjadi subject, objek, pelengkap, atau objek preposisi. Bisa diganti <i>it</i> atau <i>something</i>.</p>
+                        <div class="ex mt-1.5"><span class="nn">Swimming</span> requires training. (= It requires training.)</div>
+                    </div>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Fungsi V-ing</th><th>Contoh</th><th>Jenis</th></tr>
+                    <tr><td>Subject</td><td class="font-mono-code"><b>Reading</b> journals improves vocabulary.</td><td>Gerund</td></tr>
+                    <tr><td>Pelengkap setelah be</td><td class="font-mono-code">My hobby is <b>fishing</b>.</td><td>Gerund</td></tr>
+                    <tr><td>Objek preposisi</td><td class="font-mono-code">He is good at <b>writing</b> reports.</td><td>Gerund</td></tr>
+                    <tr><td>Menjelaskan noun (who is ...)</td><td class="font-mono-code">The <b>barking</b> dog woke us.</td><td>Participle</td></tr>
+                    <tr><td>Post-modifier</td><td class="font-mono-code">Students <b>reading</b> journals improve.</td><td>Participle</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Compound Noun: V-ing yang Menyatakan Tujuan</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">Pada compound noun, V-ing di depan noun adalah <b>gerund</b> yang menyatakan kegunaan (<i>noun untuk V-ing</i>), bukan participle.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Gerund (untuk apa)</div>
+                        <div class="ex">a <span class="nn">sleeping</span> bag = bag for sleeping</div>
+                        <div class="ex">a <span class="nn">waiting</span> room = room for waiting</div>
+                        <div class="ex">a <span class="nn">swimming</span> instructor = instructor of swimming</div>
+                    </div>
+                    <div class="box space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Participle (yang sedang ...)</div>
+                        <div class="ex">a <span class="gn">sleeping</span> baby = baby who is sleeping</div>
+                        <div class="ex">a <span class="gn">waiting</span> passenger = passenger who is waiting</div>
+                        <div class="ex">a <span class="gn">swimming</span> child = child who is swimming</div>
+                    </div>
+                </div>
+                <div class="callout co-trap"><b class="ttl">⚠️ Agreement berbeda</b>Gerund phrase sebagai subject memakai verb tunggal: <i>Reading journals <b>improves</b> vocabulary</i>. Participle phrase mengikuti head noun: <i>Students reading journals <b>improve</b> vocabulary</i>.</div>
+                <div class="callout co-tip"><b class="ttl">💡 Tes cepat</b>Bisa diganti <i>it</i> atau <i>something</i>? Gerund. Bisa disisipi <i>who is / which is</i>? Participle. Noun di belakangnya untuk tujuan tertentu (<i>bag for sleeping</i>)? Gerund compound.</div>
+            </div>
+        </section>
+        <div id="w-gerund" class="wg hidden space-y-4"><div id="ger-a"></div><div id="ger-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 6: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Practice Quiz: Skill 4</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda tentang participle, posisinya, reduksi klausa, dan perbedaannya dengan gerund, lengkap dengan pembahasan. Setelah selesai, kuis menunjukkan topik yang perlu diulang.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 4: Participle Analysis</div>
+    </footer>
+
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            try {
+                if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { history.back(); return; }
+            } catch (e) {}
+            location.href = 'index.html';
+        }
+
+        const TABS = ['overview', 'blueprint', 'positions', 'reduce', 'gerund', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_s4_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_s4_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+
+        /* ===================== DATA LATIHAN ===================== */
+        const FIN_ITEMS = [
+            { s: 'The students protesting outside the building [[are]] demanding lower fees.', why: '<i>protesting outside the building</i> adalah participle phrase. Finite verb: <i>are demanding</i>.' },
+            { s: 'The manuscripts discovered in the cave [[date]] back to the 8th century.', why: '<i>discovered</i> adalah participle. Finite verb: <b>date</b> (plural mengikuti <i>manuscripts</i>).' },
+            { s: 'The man waiting outside the office [[is]] my uncle.', why: '<i>waiting ...</i> hanya modifier. Verb utama: <b>is</b>.' },
+            { s: 'Experiments using gene therapy [[represent]] a giant step forward.', why: '<i>using gene therapy</i> adalah modifier. Verb utama: <b>represent</b>.' },
+            { s: 'The report submitted yesterday [[contains]] several errors.', why: '<i>submitted yesterday</i> adalah past participle phrase. Verb utama: <b>contains</b>.' },
+            { s: 'Students attending the workshop [[receive]] a certificate.', why: '<i>attending the workshop</i> = participle. Verb utama: <b>receive</b>.' },
+            { s: 'The novel written by Pramoedya [[portrays]] colonial society.', why: '<i>written by Pramoedya</i> = participle phrase. Verb utama: <b>portrays</b>.' },
+            { s: 'The evidence hidden in the archive [[surprised]] the researchers.', why: '<i>hidden</i> adalah participle. Finite verb: <b>surprised</b>.' },
+            { s: 'The delegates gathering in the hall [[are]] waiting for the speaker.', why: '<i>gathering in the hall</i> = modifier. Finite verb: <b>are waiting</b>.' },
+            { s: 'The policy proposed by the rector [[aims]] to improve research output.', why: '<i>proposed by the rector</i> = participle phrase. Finite verb: <b>aims</b>.' }
+        ];
+        const VP_OPTS = ['Finite verb', 'Participle'];
+        const VP_ITEMS = [
+            { s: 'The students <b>protesting</b> outside are loud.', o: VP_OPTS, a: 1, why: 'V-ing tanpa auxiliary, menjelaskan <i>students</i>.' },
+            { s: 'The students <b>are protesting</b> outside.', o: VP_OPTS, a: 0, why: '<i>be + V-ing</i> membentuk finite verb.' },
+            { s: 'The report <b>submitted</b> yesterday is incomplete.', o: VP_OPTS, a: 1, why: 'Sudah ada verb <i>is</i>. <i>submitted</i> adalah past participle.' },
+            { s: 'The committee <b>submitted</b> the report yesterday.', o: VP_OPTS, a: 0, why: 'Subject <i>the committee</i> + verb past tense.' },
+            { s: 'The manuscripts <b>discovered</b> in 1990 are valuable.', o: VP_OPTS, a: 1, why: 'Verb utama <i>are</i>. <i>discovered</i> = participle.' },
+            { s: 'Archaeologists <b>discovered</b> the manuscripts in 1990.', o: VP_OPTS, a: 0, why: 'Tidak ada verb lain, jadi <i>discovered</i> adalah predikat.' },
+            { s: 'The novel <b>written</b> by Toer is famous.', o: VP_OPTS, a: 1, why: 'Past participle, <i>is</i> adalah verb utama.' },
+            { s: 'Toer <b>wrote</b> the novel in prison.', o: VP_OPTS, a: 0, why: 'Bentuk past tense: finite verb.' },
+            { s: 'The man <b>waiting</b> outside is my uncle.', o: VP_OPTS, a: 1, why: 'Participle phrase; verb utama <i>is</i>.' },
+            { s: 'The man <b>was waiting</b> outside.', o: VP_OPTS, a: 0, why: '<i>was waiting</i> = past continuous.' },
+            { s: 'The artifacts <b>were exhibited</b> at the museum.', o: VP_OPTS, a: 0, why: '<i>were + V3</i> = passive finite verb.' },
+            { s: 'The artifacts <b>exhibited</b> at the museum are rare.', o: VP_OPTS, a: 1, why: 'Tanpa auxiliary dan sudah ada <i>are</i>: participle.' }
+        ];
+        const EDING_ITEMS = [
+            { s: 'The lecture was so ____ that half the class fell asleep.', o: ['boring', 'bored'], a: 0, why: 'Lecture adalah <b>penyebab</b> → -ing.' },
+            { s: 'The students were ____ after the long lecture.', o: ['bored', 'boring'], a: 0, why: 'Students <b>merasakan</b> → -ed.' },
+            { s: 'The results of the experiment were ____ to the researchers.', o: ['surprising', 'surprised'], a: 0, why: 'Hasil adalah penyebab → <b>surprising</b>.' },
+            { s: 'The researchers were ____ by the results.', o: ['surprised', 'surprising'], a: 0, why: 'Peneliti merasakan → <b>surprised</b>.' },
+            { s: 'It was a very ____ documentary about ancient manuscripts.', o: ['interesting', 'interested'], a: 0, why: 'Dokumenter penyebab → <b>interesting</b>.' },
+            { s: 'Rina is ____ in linguistics.', o: ['interested', 'interesting'], a: 0, why: '<i>be interested in</i>: yang merasakan → -ed.' },
+            { s: 'The instructions were ____, so many students made mistakes.', o: ['confusing', 'confused'], a: 0, why: 'Instruksi menyebabkan bingung → <b>confusing</b>.' },
+            { s: 'The students looked ____ when the tutor changed the topic suddenly.', o: ['confused', 'confusing'], a: 0, why: 'Siswa merasakan → <b>confused</b>.' },
+            { s: 'The final exam was ____, and everyone left the room exhausted.', o: ['tiring', 'tired'], a: 0, why: 'Ujian penyebab → <b>tiring</b>.' },
+            { s: 'We were ____ at the news of the scholarship.', o: ['excited', 'exciting'], a: 0, why: 'Kami merasakan → <b>excited</b>.' },
+            { s: 'The ____ news made the whole class celebrate.', o: ['exciting', 'excited'], a: 0, why: 'News adalah penyebab → <b>exciting</b>.' },
+            { s: 'The ____ performance made the audience applaud for five minutes.', o: ['amazing', 'amazed'], a: 0, why: 'Penampilan adalah penyebab → <b>amazing</b>.' }
+        ];
+        const FORM_ITEMS = [
+            { s: 'The ____ (hide) evidence was found behind the shelves.', o: ['hidden', 'hid', 'hiding', 'hide'], a: 0, why: 'Pre-modifier pasif: V3 <b>hidden</b>.' },
+            { s: 'The police inspected the ____ (break) window.', o: ['broken', 'broke', 'breaking', 'break'], a: 0, why: 'V3 <b>broken</b>.' },
+            { s: 'Students must submit a ____ (write) summary.', o: ['written', 'wrote', 'writing', 'writes'], a: 0, why: 'V3 <b>written</b>.' },
+            { s: 'The ____ (grow) population needs more housing.', o: ['growing', 'grown', 'grew', 'grows'], a: 0, why: 'Populasi yang sedang bertambah → <b>growing</b>.' },
+            { s: 'Nobody lives in the ____ (abandon) building.', o: ['abandoned', 'abandoning', 'abandon', 'abandons'], a: 0, why: 'Bangunan ditinggalkan (pasif) → <b>abandoned</b>.' },
+            { s: 'The police recovered the ____ (steal) paintings.', o: ['stolen', 'stole', 'stealing', 'steals'], a: 0, why: 'V3 <b>stolen</b>.' },
+            { s: 'English is a widely ____ (speak) language.', o: ['spoken', 'spoke', 'speaking', 'speak'], a: 0, why: 'Bahasa yang dituturkan (pasif) → <b>spoken</b>.' },
+            { s: 'The ____ (rise) sea level threatens coastal cities.', o: ['rising', 'risen', 'rose', 'rises'], a: 0, why: 'Present participle <b>rising</b>.' },
+            { s: 'The skills ____ (teach) in this course are useful.', o: ['taught', 'teaching', 'teached', 'teaches'], a: 0, why: 'Post-modifier pasif: <b>taught</b>.' },
+            { s: 'The committee announced the ____ (choose) candidates.', o: ['chosen', 'chose', 'choosing', 'choose'], a: 0, why: 'V3 <b>chosen</b>.' },
+            { s: 'The bridge ____ (build) in 1920 is still used.', o: ['built', 'building', 'builds', 'build'], a: 0, why: 'Jembatan dibangun (pasif) → <b>built</b>.' },
+            { s: 'The students completed the exercises ____ (give) by the tutor.', o: ['given', 'giving', 'gave', 'gives'], a: 0, why: 'Pasif → <b>given</b>.' }
+        ];
+        const PMOD_ITEMS = [
+            { s: 'The man [[waiting outside the office]] is my uncle.', why: 'Present participle phrase: post-modifier dari <i>man</i>.' },
+            { s: 'The manuscripts [[discovered in the ancient cave]] date back to the 8th century.', why: 'Past participle phrase, modifier <i>manuscripts</i>.' },
+            { s: 'Experiments [[using gene therapy]] represent a giant step forward.', why: 'Present participle phrase, modifier <i>experiments</i>.' },
+            { s: 'The novel [[written by Pramoedya Ananta Toer]] portrays colonial society.', why: 'Past participle + <i>by</i> agent.' },
+            { s: 'Students [[attending the workshop]] receive a certificate.', why: 'V-ing + objek.' },
+            { s: 'The policy [[proposed by the rector]] aims to improve quality.', why: 'Past participle phrase.' },
+            { s: '[[Walking down the street]], Rina met an old friend.', why: 'Participle pembuka; pelakunya Rina (subject).' },
+            { s: '[[Written in 1950]], the novel remains popular.', why: 'Past participle pembuka; subject <i>the novel</i> yang ditulis.' },
+            { s: 'The delegates [[gathering in the seminar hall]] are waiting.', why: 'Post-modifier dari <i>delegates</i>.' },
+            { s: 'The artifacts [[exhibited at the National Museum]] attract many visitors.', why: 'Past participle phrase.' },
+            { s: 'Jakarta, [[located on the island of Java]], is very crowded.', why: 'Participle phrase non-restrictive, diapit koma.' }
+        ];
+        const HEADV_ITEMS = [
+            { s: 'The students using the new laptops ____ happy with the speed.', o: ['are', 'is'], a: 0, why: 'Head <i>students</i> (plural) → <b>are</b>.' },
+            { s: 'The book written by two authors ____ very popular.', o: ['is', 'are'], a: 0, why: 'Head <i>book</i> (tunggal) → <b>is</b>.' },
+            { s: 'Students attending the workshop ____ a certificate.', o: ['receive', 'receives'], a: 0, why: 'Head <i>students</i> → <b>receive</b>.' },
+            { s: 'The man waiting outside the offices ____ my uncle.', o: ['is', 'are'], a: 0, why: 'Head <i>man</i>. <i>offices</i> hanya objek preposisi.' },
+            { s: 'The delegates gathering in the hall ____ waiting for the speaker.', o: ['are', 'is'], a: 0, why: 'Head <i>delegates</i> → <b>are</b>.' },
+            { s: 'The results obtained from the experiment ____ consistent.', o: ['are', 'is'], a: 0, why: 'Head <i>results</i> → <b>are</b>.' },
+            { s: 'Walking down the street, ____', o: ['Rina saw an old friend.', 'an old friend was seen by Rina.', 'the street looked crowded.', 'a loud noise began.'], a: 0, why: 'Yang <i>walking</i> adalah Rina, jadi Rina harus subject setelah koma.' },
+            { s: 'Written in 1950, ____', o: ['the novel remains popular.', 'readers still enjoy it.', 'the author became famous overseas.', 'we still discuss it.'], a: 0, why: 'Yang <i>written</i> adalah novelnya, jadi <i>the novel</i> subject-nya.' },
+            { s: 'The scholars studying the manuscripts ____ excited.', o: ['are', 'is'], a: 0, why: 'Head <i>scholars</i> → <b>are</b>.' },
+            { s: 'Experiments using gene therapy ____ a giant step.', o: ['represent', 'represents'], a: 0, why: 'Head <i>experiments</i> → <b>represent</b>.' }
+        ];
+        const REDA_ITEMS = [
+            { s: 'The man who is waiting outside is my uncle. →', o: ['The man waiting outside is my uncle.', 'The man who waiting outside is my uncle.', 'The man is waiting outside is my uncle.', 'The man waited outside is my uncle.'], a: 0, why: 'Hapus <i>who is</i>.' },
+            { s: 'The report which was submitted yesterday is incomplete. →', o: ['The report submitted yesterday is incomplete.', 'The report submitting yesterday is incomplete.', 'The report was submitted yesterday is incomplete.', 'The report which submitted yesterday is incomplete.'], a: 0, why: 'Hapus <i>which was</i>; pasif → V3.' },
+            { s: 'Students who attend the workshop receive a certificate. →', o: ['Students attending the workshop receive a certificate.', 'Students attended the workshop receive a certificate.', 'Students who attending the workshop receive a certificate.', 'Students attend the workshop receive a certificate.'], a: 0, why: 'Verb aktif → V-ing.' },
+            { s: 'The manuscripts that were found in the cave date back to the 8th century. →', o: ['The manuscripts found in the cave date back to the 8th century.', 'The manuscripts finding in the cave date back to the 8th century.', 'The manuscripts were found in the cave date back to the 8th century.', 'The manuscripts that found in the cave date back to the 8th century.'], a: 0, why: 'Hapus <i>that were</i>.' },
+            { s: 'The novel which was written by Toer portrays colonial society. →', o: ['The novel written by Toer portrays colonial society.', 'The novel writing by Toer portrays colonial society.', 'The novel wrote by Toer portrays colonial society.', 'The novel which written by Toer portrays colonial society.'], a: 0, why: 'Pasif → <b>written</b>.' },
+            { s: 'The company which has the largest market share is expanding. →', o: ['The company having the largest market share is expanding.', 'The company had the largest market share is expanding.', 'The company has the largest market share is expanding.', 'The company which having the largest market share is expanding.'], a: 0, why: 'Stative <i>has</i> → <i>having</i>.' },
+            { s: 'Students who are not wearing uniforms must see the principal. →', o: ['Students not wearing uniforms must see the principal.', 'Students wearing not uniforms must see the principal.', 'Students no wearing uniforms must see the principal.', 'Students not worn uniforms must see the principal.'], a: 0, why: '<i>not</i> diletakkan sebelum participle.' },
+            { s: 'Jakarta, which is located on the island of Java, is crowded. →', o: ['Jakarta, located on the island of Java, is crowded.', 'Jakarta, locating on the island of Java, is crowded.', 'Jakarta, is located on the island of Java, is crowded.', 'Jakarta, which located on the island of Java, is crowded.'], a: 0, why: 'Non-restrictive: tetap diapit koma.' },
+            { s: 'The scholarship which is offered to top students covers all fees. →', o: ['The scholarship offered to top students covers all fees.', 'The scholarship offering to top students covers all fees.', 'The scholarship is offered to top students covers all fees.', 'The scholarship which offered to top students covers all fees.'], a: 0, why: 'Pasif → V3.' },
+            { s: 'The students who are studying in the library are quiet. →', o: ['The students studying in the library are quiet.', 'The students studied in the library are quiet.', 'The students are studying in the library are quiet.', 'The students who studying in the library are quiet.'], a: 0, why: 'Aktif berlangsung → V-ing.' },
+            { s: 'The lecturer who teaches the course is on leave. →', o: ['The lecturer teaching the course is on leave.', 'The lecturer taught the course is on leave.', 'The lecturer teaches the course is on leave.', 'The lecturer which teaching the course is on leave.'], a: 0, why: 'Aktif → V-ing.' },
+            { s: 'The proposal that was rejected by the committee will be revised. →', o: ['The proposal rejected by the committee will be revised.', 'The proposal rejecting by the committee will be revised.', 'The proposal was rejected by the committee will be revised.', 'The proposal that rejected by the committee will be revised.'], a: 0, why: 'Pasif → V3.' }
+        ];
+        const REDB_ITEMS = [
+            { s: 'The students ____ (wait) outside the library are my classmates.', o: ['waiting', 'waited', 'waits', 'wait'], a: 0, why: 'Siswa melakukan tindakan → <b>waiting</b>.' },
+            { s: 'The books ____ (borrow) from the library must be returned.', o: ['borrowed', 'borrowing', 'borrow', 'borrows'], a: 0, why: 'Buku dipinjam (pasif) → <b>borrowed</b>.' },
+            { s: 'Any student ____ (miss) the exam must contact the office.', o: ['missing', 'missed', 'misses', 'miss'], a: 0, why: 'Siswa yang melewatkan (aktif) → <b>missing</b>.' },
+            { s: 'The email ____ (send) to all participants contains the schedule.', o: ['sent', 'sending', 'sends', 'send'], a: 0, why: 'Email dikirim (pasif) → <b>sent</b>.' },
+            { s: 'The woman ____ (deliver) the speech is a famous linguist.', o: ['delivering', 'delivered', 'delivers', 'deliver'], a: 0, why: 'Wanita yang menyampaikan (aktif) → <b>delivering</b>.' },
+            { s: 'The results ____ (publish) in the journal were surprising.', o: ['published', 'publishing', 'publish', 'publishes'], a: 0, why: 'Hasil dipublikasikan → <b>published</b>.' },
+            { s: 'The scientists ____ (conduct) the experiment are from Bandung.', o: ['conducting', 'conducted', 'conducts', 'conduct'], a: 0, why: 'Ilmuwan melakukan (aktif) → <b>conducting</b>.' },
+            { s: 'The scholarships ____ (fund) by the government cover tuition.', o: ['funded', 'funding', 'fund', 'funds'], a: 0, why: 'Dibiayai (pasif) → <b>funded</b>.' },
+            { s: 'The tutor ____ (teach) the course is on leave.', o: ['teaching', 'taught', 'teaches', 'teach'], a: 0, why: 'Tutor mengajar (aktif) → <b>teaching</b>.' },
+            { s: 'The problems ____ (discuss) in the meeting will be solved.', o: ['discussed', 'discussing', 'discuss', 'discusses'], a: 0, why: 'Dibahas (pasif) → <b>discussed</b>.' },
+            { s: 'The man ____ (stand) near the door is the director.', o: ['standing', 'stood', 'stands', 'stand'], a: 0, why: 'Aktif → <b>standing</b>.' },
+            { s: 'The paintings ____ (steal) last year were recovered.', o: ['stolen', 'stealing', 'stole', 'steals'], a: 0, why: 'Dicuri (pasif) → <b>stolen</b>.' }
+        ];
+        const GP_OPTS = ['Participle (adjective)', 'Gerund (noun)'];
+        const GERA_ITEMS = [
+            { s: 'The <b>sleeping</b> baby is in the crib.', o: GP_OPTS, a: 0, why: 'Baby yang sedang tidur: participle.' },
+            { s: 'I bought a <b>sleeping</b> bag for the trip.', o: GP_OPTS, a: 1, why: 'Bag untuk tidur: gerund pada compound noun.' },
+            { s: '<b>Swimming</b> in deep water requires training.', o: GP_OPTS, a: 1, why: 'Subject kalimat: gerund.' },
+            { s: 'The <b>swimming</b> children waved at us.', o: GP_OPTS, a: 0, why: 'Children yang sedang berenang: participle.' },
+            { s: 'My hobby is <b>fishing</b>.', o: GP_OPTS, a: 1, why: 'Pelengkap setelah <i>be</i>: gerund.' },
+            { s: 'The <b>swimming</b> instructor rescued the child.', o: GP_OPTS, a: 1, why: 'Instruktur renang (instructor of swimming): gerund compound.' },
+            { s: 'The students <b>studying</b> in the library are quiet.', o: GP_OPTS, a: 0, why: 'Post-modifier: participle.' },
+            { s: '<b>Studying</b> in the library helps me focus.', o: GP_OPTS, a: 1, why: 'Subject: gerund.' },
+            { s: 'A <b>waiting</b> room is next to the office.', o: GP_OPTS, a: 1, why: 'Room untuk menunggu: gerund compound.' },
+            { s: 'The <b>barking</b> dog woke the neighbors.', o: GP_OPTS, a: 0, why: 'Dog yang sedang menggonggong: participle.' },
+            { s: 'He is good at <b>writing</b> reports.', o: GP_OPTS, a: 1, why: 'Objek preposisi <i>at</i>: gerund.' },
+            { s: 'The <b>boiling</b> water splashed on the stove.', o: GP_OPTS, a: 0, why: 'Water yang sedang mendidih: participle.' }
+        ];
+        const GERB_ITEMS = [
+            { s: 'Reading academic journals ____ my vocabulary.', o: ['improves', 'improve'], a: 0, why: 'Gerund phrase sebagai subject → tunggal.' },
+            { s: 'Students reading academic journals ____ their vocabulary.', o: ['improve', 'improves'], a: 0, why: 'Head <i>students</i> → plural.' },
+            { s: 'Swimming in the lake ____ dangerous during the storm.', o: ['is', 'are'], a: 0, why: 'Gerund subject → tunggal.' },
+            { s: 'The children swimming in the lake ____ happy.', o: ['are', 'is'], a: 0, why: 'Head <i>children</i> → plural.' },
+            { s: 'Writing three essays a week ____ a lot of time.', o: ['takes', 'take'], a: 0, why: 'Gerund subject → tunggal.' },
+            { s: 'Writers producing three essays a week ____ exhausted.', o: ['are', 'is'], a: 0, why: 'Head <i>writers</i> → plural.' },
+            { s: 'Teaching young learners ____ patience.', o: ['requires', 'require'], a: 0, why: 'Gerund subject → tunggal.' },
+            { s: 'Teachers teaching young learners ____ patience.', o: ['need', 'needs'], a: 0, why: 'Head <i>teachers</i> → plural.' }
+        ];
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            mv: ['Verb Utama', 'overview'], ad: ['-ing vs -ed', 'blueprint'], pp: ['Posisi &amp; Agreement', 'positions'],
+            rd: ['Reduksi Klausa', 'reduce'], ge: ['Participle vs Gerund', 'gerund']
+        };
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            bq('The manuscripts _____ in the ancient cave of Central Java date back to the 8th century.', 'discovered', ['discover', 'discovering', 'were discovered'], 'mv', 'Finite verb sudah ada: <i>date back</i>. Karena itu bagian kosong adalah participle <b>discovered</b> (pasif, reduksi dari <i>which were discovered</i>).'),
+            bq('The students _____ outside the rectorate building are demanding immediate tuition fee reductions.', 'protesting', ['protest', 'protested', 'who protest is'], 'rd', 'Makna aktif dan sedang berlangsung: <b>protesting</b> (reduksi dari <i>who are protesting</i>). Finite verb utama: <i>are demanding</i>.'),
+            bq('Experiments _____ gene therapy represent a major milestone in modern medical research.', 'using', ['use', 'used', 'are using'], 'pp', 'Verb utama sudah <i>represent</i>. <b>using</b> adalah present participle sebagai post-modifier.'),
+            bq('The historical artifacts _____ by the archaeological team were exhibited at the National Museum.', 'uncovered', ['uncover', 'uncovering', 'were uncovered'], 'rd', 'Artefak ditemukan (pasif) → past participle <b>uncovered</b>. Verb utama: <i>were exhibited</i>.'),
+            bq('The students were _____ by the unexpectedly difficult exam.', 'confused', ['confusing', 'confuse', 'confuses'], 'ad', 'Siswa <b>merasakan</b> bingung → -ed: <b>confused</b>.'),
+            bq('It was a _____ documentary, and nobody wanted to leave early.', 'fascinating', ['fascinated', 'fascinate', 'fascination'], 'ad', 'Dokumenter adalah <b>penyebab</b> rasa tertarik → -ing: <b>fascinating</b>.'),
+            bq('The man waiting outside the office _____ my uncle.', 'is', ['are', 'waiting', 'being'], 'mv', '<i>waiting outside the office</i> hanya modifier. Kalimat memerlukan finite verb yang mengikuti <i>man</i>: <b>is</b>.'),
+            bq('The delegates gathering in the seminar hall _____ waiting for the keynote speaker.', 'are', ['is', 'be', 'being'], 'pp', 'Head noun <i>delegates</i> (plural) → <b>are</b>.'),
+            bq('The novel _____ by Pramoedya Ananta Toer portrays the struggles of colonial society.', 'written', ['write', 'writing', 'wrote'], 'rd', 'Novel ditulis (pasif) → <b>written</b>. Verb utama: <i>portrays</i>.'),
+            bq('Which is the correct reduction of: "The company which has the largest market share is expanding."?', 'The company having the largest market share is expanding.', ['The company which having the largest market share is expanding.', 'The company had the largest market share is expanding.', 'The company has the largest market share is expanding.'], 'rd', 'Verb stative <i>has</i> setelah <i>which</i> dihapus menjadi <b>having</b>. Dua pilihan lain memiliki dua finite verb.'),
+            bq('In "The swimming children waved at us", the word <i>swimming</i> is...', 'a participle describing children', ['a gerund that is the subject', 'a finite verb', 'an infinitive'], 'ge', '<i>children who are swimming</i>: participle sebagai adjective.'),
+            bq('_____ academic journals improves my vocabulary.', 'Reading', ['Read', 'Reads', 'Readed'], 'ge', 'Gerund sebagai subject (tunggal) yang diikuti verb <i>improves</i>.'),
+            bq('Students _____ academic journals improve their vocabulary quickly.', 'reading', ['read', 'reads', 'to reading'], 'ge', 'Participle post-modifier dari <i>students</i>. Verb utama: <i>improve</i>.'),
+            bq('_____ down the street, Rina met an old friend from high school.', 'Walking', ['Walked', 'The walking', 'She walks'], 'pp', 'Participle pembuka aktif: Rina yang berjalan.'),
+            bq('Which sentence is correct?', 'Having finished the exam, the students left the room quietly.', ['Having finished the exam, the room was quiet.', 'Having finished the exam, the bell rang.', 'Having finished the exam, the papers were collected.'], 'pp', 'Yang <i>finished</i> adalah siswa, jadi <i>the students</i> harus subject setelah koma. Tiga pilihan lain dangling.'),
+            bq('The _____ results made the researchers rethink their hypothesis.', 'surprising', ['surprised', 'surprise', 'surprises'], 'ad', 'Hasil adalah penyebab → -ing: <b>surprising</b>.'),
+            bq('The scholarship _____ to top students covers all tuition fees.', 'offered', ['offering', 'offer', 'offers'], 'rd', 'Beasiswa ditawarkan (pasif) → <b>offered</b>. <i>offers</i> akan menjadi finite verb kedua.'),
+            bq('Which sentence is complete and correct?', 'The man talking to the director is my uncle.', ['The man talks to the director is my uncle.', 'The man talking to the director my uncle.', 'The man talking to the director being my uncle.'], 'mv', 'Participle <i>talking</i> menjelaskan <i>man</i>, dan finite verb <i>is</i> melengkapi kalimat.'),
+            bq('Students who are not wearing uniforms must see the principal. <br>Reduced:', 'Students not wearing uniforms must see the principal.', ['Students wearing not uniforms must see the principal.', 'Students no wearing uniforms must see the principal.', 'Students not worn uniforms must see the principal.'], 'rd', 'Hapus <i>who are</i>, <i>not</i> tetap sebelum participle.'),
+            bq('In "I bought a sleeping bag for the trip", <i>sleeping</i> is...', 'a gerund in a compound noun (a bag for sleeping)', ['a present participle meaning "that is sleeping"', 'a finite verb', 'a past participle'], 'ge', 'Tas bukan yang sedang tidur, melainkan tas <b>untuk</b> tidur: gerund pada compound noun.')
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+        let submitted = false;
+
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        window.onload = function () {
+            mountPick('ov-a', { mode: 'single', title: '🎯 Main Verb Finder', sub: 'Ketuk finite verb utama. Participle bukan jawabannya.', prompt: 'Ketuk finite verb utamanya.', items: FIN_ITEMS });
+            mountMcq('ov-b', { title: '🔍 Finite Verb atau Participle?', sub: 'Tentukan peran kata bercetak tebal.', items: VP_ITEMS, fixed: true });
+            mountMcq('bp-a', { title: '😀 -ing atau -ed?', sub: 'Penyebab memakai -ing, yang merasakan memakai -ed.', items: EDING_ITEMS });
+            mountMcq('bp-b', { title: '🛠️ Bentuk Participle', sub: 'Pilih bentuk participle yang tepat dari verb di dalam kurung.', items: FORM_ITEMS });
+            mountPick('pos-a', { mode: 'multi', title: '🧲 Participle Phrase Finder', sub: 'Ketuk semua kata dalam participle phrase, lalu tekan Periksa.', prompt: 'Pilih seluruh participle phrase-nya.', items: PMOD_ITEMS });
+            mountMcq('pos-b', { title: '🎯 Head Noun &amp; Subject yang Tepat', sub: 'Pilih verb yang cocok dengan head noun, atau subject yang cocok dengan participle pembuka.', items: HEADV_ITEMS });
+            mountMcq('red-a', { title: '✂️ Reduksi Klausa', sub: 'Pilih bentuk reduksi yang benar dari relative clause.', items: REDA_ITEMS });
+            mountMcq('red-b', { title: '🔁 V-ing atau V3?', sub: 'Aktif memakai V-ing, pasif memakai V3.', items: REDB_ITEMS });
+            mountMcq('ger-a', { title: '🔬 Participle atau Gerund?', sub: 'Tentukan fungsi V-ing bercetak tebal.', items: GERA_ITEMS, fixed: true });
+            mountMcq('ger-b', { title: '🤝 Agreement: Gerund vs Participle', sub: 'Gerund sebagai subject memakai verb tunggal. Participle mengikuti head noun.', items: GERB_ITEMS });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

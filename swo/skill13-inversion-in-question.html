@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Grammar Mastery: Skill 13 - Inversion in Question</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #0f172a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #0f172a, #312e81, #0f766e, #0f172a); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; } .fchip.d7 { animation-delay: -2.2s; } .fchip.d8 { animation-delay: -3s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+        .fc-pp { background: #fce7f3; color: #be185d; } .fc-ij { background: #ede9fe; color: #6d28d9; }
+        .stepcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 18px -12px rgba(15,23,42,.45); }
+        .stepno { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0f172a; color: #5eead4; font-weight: 800; font-size: 12px; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #020617 0%, #1e1b4b 46%, #0f4c4a 100%); }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(45,212,191,.30), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(129,140,248,.34), transparent 70%);
+            animation: hglow 9s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .6; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #042f2e;
+            background: linear-gradient(135deg, #5eead4, #34d399 55%, #a5b4fc); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.55); } 70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+        .badge-top { background: rgba(45,212,191,.16); color: #99f6e4; border: 1px solid rgba(45,212,191,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(244,114,182,.14); color: #fbcfe8; border: 1px solid rgba(244,114,182,.35); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #f472b6; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #cbd5e1; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #cbd5e1; } 8%, 22% { background: #2dd4bf; color: #042f2e; } }
+        .parr { color: #475569; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #94a3b8; transition: all .2s; }
+        .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+                .tab-btn .ti { flex-shrink:0; color:#7dd3fc; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#2dd4bf; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#e2e8f0; }
+                .tab-btn.on { color: #5eead4; background: rgba(2,6,23,.75); border-color: rgba(45,212,191,.45); box-shadow: 0 0 16px -4px rgba(45,212,191,.75); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6, #2dd4bf); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(67,56,202,.55); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2dd4bf, #818cf8, #f472b6); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #2dd4bf; color: #0f766e; }
+        .wbtn.on { background: #0f172a; color: #5eead4; border-color: #0f172a; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .tok { border: 2px solid #e2e8f0; background: #f8fafc; color: #1e293b; border-radius: 9px; padding: 4px 9px; font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .tok:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -8px rgba(15,23,42,.6); }
+        .tok.sel { outline: 3px solid #0f172a; outline-offset: 1px; }
+        .tok.shake { animation: shake .35s; }
+        @keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        .k-n  { background: #ccfbf1; border-color: #2dd4bf; color: #0f766e; } .k-pr { background: #cffafe; border-color: #22d3ee; color: #0e7490; }
+        .k-v  { background: #e0e7ff; border-color: #818cf8; color: #4338ca; } .k-aj { background: #dcfce7; border-color: #4ade80; color: #15803d; }
+        .k-av { background: #fef3c7; border-color: #fbbf24; color: #b45309; } .k-cj { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .k-pp { background: #fce7f3; border-color: #f472b6; color: #be185d; } .k-ij { background: #ede9fe; border-color: #a78bfa; color: #6d28d9; }
+        .k-dt { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 2px solid; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .fbox { border-radius: 12px; padding: 10px 12px; text-align: center; border: 1px solid; }
+        .fbox .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+        .fbox .wd { font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 700; }
+        .fbox .ex2 { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.5; }
+        .optb { text-align: left; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 12px; font-family: 'Fira Code', monospace; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .optb:hover:not(:disabled) { border-color: #2dd4bf; background: #f0fdfa; }
+        .optb.right { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+        .optb.wrong { background: #fff1f2; border-color: #f43f5e; color: #9f1239; }
+        .optb:disabled { cursor: default; }
+        .chip-n { border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 6px 14px; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .tok.shake, .pop { animation: none !important; } }
+    .wg{margin-top:1.25rem}.wg.hidden{display:none}
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+    
+        /* ---------- tambahan Skill 1 ---------- */
+        .sx { color: #475569; background: #f1f5f9; border-radius: 3px; padding: 0 3px; }
+        .ob { color: #0e7490; background: #cffafe; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .gn { color: #047857; background: #d1fae5; border-radius: 3px; padding: 0 3px; font-weight: 700; }
+        .backbtn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 11px; font-weight: 800; color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.5); transition: all .2s; }
+        .backbtn:hover { color: #5eead4; border-color: rgba(45,212,191,.6); background: rgba(2,6,23,.75); transform: translateX(-2px); }
+        .tok.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .tok.wrongp { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+        .tok:disabled { cursor: default; transform: none; box-shadow: none; }
+        .catchip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .catchip.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+        .rule { border-left: 4px solid; border-radius: 10px; padding: 10px 12px; background: #fff; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .rule h4 { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .rule p { font-size: 12px; color: #475569; line-height: 1.7; }
+        .r1 { border-left-color: #2dd4bf; } .r2 { border-left-color: #818cf8; } .r3 { border-left-color: #f59e0b; } .r4 { border-left-color: #f472b6; } .r5 { border-left-color: #34d399; } .r6 { border-left-color: #fb923c; }
+            .pos { display:inline-block; font-size:10px; font-weight:700; padding:0 7px; border-radius:4px; margin-right:5px; color:#fff; }
+        .pos-i { background:#0d9488; } .pos-m { background:#d97706; } .pos-f { background:#4f46e5; }
+            .aux { color:#4338ca; font-weight:700; background:#e0e7ff; border-radius:3px; padding:0 3px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <header class="hdr text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="goBack()" class="backbtn" aria-label="Kembali" title="Kembali">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="logo">S13</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Structure Mastery</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-white leading-tight mt-0.5">Skill 13: Inversion in Question</h1>
+                        <div class="text-[11px] text-teal-200/90 font-semibold tracking-wide mt-0.5">Aux + S + V &amp; Noun Clause tanpa Inversi</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Mandiri?</span><span class="parr">→</span><span class="pstep s2">Aux + S + V</span><span class="parr">→</span><span class="pstep s3">Sub: S + V</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+<button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Overview &amp; Pitfalls</span></button>
+<button onclick="switchTab('concept')" id="tab-concept" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h12M16 5l3 3-3 3M17 16H5M8 13l-3 3 3 3"/></svg><span>Konsep &amp; Jenis Tanya</span></button>
+<button onclick="switchTab('aux')" id="tab-aux" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Jenis Auxiliary</span></button>
+<button onclick="switchTab('sub')" id="tab-sub" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><rect x="8" y="9" width="8" height="6" rx="1.5"/></svg><span>Sebagai Sub Clause</span></button>
+<button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: OVERVIEW & PITFALLS ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-semibold border border-teal-500/40">Core Structure Axiom</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Inversion in Question = <span class="text-teal-300">Auxiliary (atau Be) pindah ke depan Subject</span>. Jadi sub clause? Inversi hilang.</h2>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">Pertanyaan <b>mandiri</b> memakai susunan <b>aux + S + V</b>. Begitu pertanyaan itu menjadi <b>bagian dari kalimat lain</b> (noun clause), susunannya kembali ke <b>S + V</b> seperti kalimat deklaratif.</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-pr d1">Does</span><span class="fchip fc-n d2">Ainun</span><span class="fchip fc-v d3">study</span><span class="fchip fc-aj d4">→ asks if Ainun studies</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Aux atau Be Pindah ke Depan Subject</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Pertanyaan langsung: subject berada setelah auxiliary.</p>
+                        <div class="ex mt-1.5"><span class="vb">Is</span> <span class="nn">she</span> ready?</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Verb Biasa Pakai Do-Support</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Setelah <i>do/does/did</i> verb kembali ke V1, bukan <i>goes/went</i>.</p>
+                        <div class="ex mt-1.5"><span class="vb">Does</span> <span class="nn">she</span> <span class="ad">go</span>?</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">Pertanyaan Tidak Langsung Kembali Normal</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Tanpa inversi dan tanpa do-support.</p>
+                        <div class="ex mt-1.5">I wonder where <span class="nn">she</span> <span class="vb">is</span>.</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">04</span>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-bold text-slate-900 text-xs">WH-word sebagai Subject Tanpa Inversi</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Bila WH-word adalah subject, tidak ada inversi dan tidak ada do-support.</p>
+                        <div class="ex mt-1.5"><span class="cj">Who</span> <span class="vb">called</span> you?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Asal Mula: Dari Kalimat Deklaratif ke Pertanyaan, lalu ke Sub Clause</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Satu kalimat yang sama bisa berubah bentuk tiga kali. Perhatikan posisi <span class="aux">auxiliary</span> dan <span class="nn">subject</span>-nya.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                        <div class="flex items-center justify-between mb-2"><span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Contoh 1</span><span class="text-[11px] font-semibold text-indigo-700">Verbal: butuh auxiliary</span></div>
+                        <div>
+                            <div class="orig orig-1"><span class="orig-tag">Declarative</span><br><span class="nn">Ainun</span> studies Arabic syntax.<br><span class="cons">S + V + O (tidak ada aux)</span></div>
+                            <div class="orig orig-2"><span class="orig-tag">Interrogative (inversi)</span><br><span class="aux">Does</span> <span class="nn">Ainun</span> <span class="ad">study</span> Arabic syntax?<br><span class="cons">aux + S + V + O. Aux do-support ditambahkan, verb kembali V1.</span></div>
+                            <div class="orig orig-3"><span class="orig-tag">Menjadi sub clause (noun clause)</span><br>Usamah asks <span class="cj">if</span> <span class="nn">Ainun</span> <span class="ad">studies</span> Arabic syntax.<br><span class="cons">Inversi hilang: kembali S + V, ditambah conjunction.</span></div>
+                        </div>
+                        <ul class="text-[11px] text-slate-600 leading-relaxed mt-2 space-y-0.5 list-disc pl-4">
+                            <li>Verb biasa tidak bisa berpindah, jadi kalimat tanya memakai aux <i>do / does / did</i>.</li>
+                            <li>Aux membawa tense dan agreement, sehingga verb utama kembali ke bentuk dasar (V1).</li>
+                            <li>Pada sub clause tidak ada aux di depan subject, sehingga verb berkonjugasi lagi (<i>studies</i>).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                        <div class="flex items-center justify-between mb-2"><span class="bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Contoh 2</span><span class="text-[11px] font-semibold text-teal-700">Nominal: be berpindah sendiri</span></div>
+                        <div>
+                            <div class="orig orig-1"><span class="orig-tag">Declarative</span><br><span class="nn">Prof. Uceng</span> is very famous.<br><span class="cons">S + be + Comp</span></div>
+                            <div class="orig orig-2"><span class="orig-tag">Interrogative (inversi)</span><br><span class="aux">Is</span> <span class="nn">Prof. Uceng</span> very famous?<br><span class="cons">be + S + Comp. Tidak perlu aux lain.</span></div>
+                            <div class="orig orig-3"><span class="orig-tag">Menjadi sub clause (noun clause)</span><br>Mursal asks <span class="cj">whether</span> <span class="nn">Prof. Uceng</span> <span class="aux">is</span> very famous.<br><span class="cons">be kembali ke belakang subject.</span></div>
+                        </div>
+                        <ul class="text-[11px] text-slate-600 leading-relaxed mt-2 space-y-0.5 list-disc pl-4">
+                            <li>Pada kalimat nominal, <i>be</i> adalah main verb sehingga ia yang berpindah.</li>
+                            <li>Pada sub clause, <i>be</i> kembali setelah subject: <i>whether Prof. Uceng is ...</i>.</li>
+                            <li>Tidak ada do-support pada kalimat dengan be sebagai main verb.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                <h3 class="font-bold text-slate-900 text-sm">Langkah Cepat Membentuk Pertanyaan</h3>
+                <div class="text-xs font-mono-code space-y-1.5">
+                    <p><b>1.</b> Verb utama = <span class="ho">be</span> → pindahkan be: <i>Prof. Uceng is famous → <b>Is</b> Prof. Uceng famous?</i></p>
+                    <p><b>2.</b> Sudah ada aux / modal → pindahkan <span class="ho">aux pertama</span>: <i>Has he been studying?</i></p>
+                    <p><b>3.</b> Verb biasa tanpa aux → tambah <span class="ho">do / does / did</span>, verb kembali V1.</p>
+                    <p><b>4.</b> Information question: <span class="hs">WH-word</span> + aux + S + V. Pengecualian: WH-word sebagai subject tidak memakai inversi.</p>
+                    <p><b>5.</b> Menjadi sub clause → <span class="bad">tanpa inversi</span>: if / whether / WH-word + S + V.</p>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <h3 class="text-base font-bold text-slate-900">⚠️ PITFALL</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #1</span><span class="text-[11px] font-semibold text-rose-600">Tidak Ada Inversi</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Pertanyaan mandiri tetap memakai susunan deklaratif.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ When <span class="rm">you will</span> go for KKL in Bali?</p>
+                            <p>✓ When <span class="gn">will you</span> go for KKL in Bali?</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Aux harus mendahului subject.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #2</span><span class="text-[11px] font-semibold text-rose-600">Verb Tidak Kembali ke V1</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Setelah do / does / did dan modal, verb utama wajib V1.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ Does Ainun <span class="rm">studies</span> Arabic syntax?</p>
+                            <p>✓ Does Ainun <span class="gn">study</span> Arabic syntax?</p>
+                            <p>❌ Can you <span class="rm">speaks</span> English?</p>
+                            <p>✓ Can you <span class="gn">speak</span> English?</p>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #3</span><span class="text-[11px] font-semibold text-rose-600">Inversi Terbawa ke Sub Clause</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Di dalam noun clause, susunan harus deklaratif.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ Mursal is curious when <span class="rm">will he</span> go for KKL.</p>
+                            <p>✓ Mursal is curious when <span class="gn">he will</span> go for KKL.</p>
+                            <p>❌ Usamah asks if <span class="rm">does Ainun study</span> syntax.</p>
+                            <p>✓ Usamah asks if <span class="gn">Ainun studies</span> syntax.</p>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #4</span><span class="text-[11px] font-semibold text-rose-600">Aux Dipaksakan pada WH-Subject</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Jika WH-word sendiri adalah subject, tidak ada inversi dan tidak ada do-support.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ Who <span class="rm">did call</span> you last night?</p>
+                            <p>✓ Who <span class="gn">called</span> you last night?</p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Satu-satunya pengecualian adalah do emphatis (<i>Who DID call you?</i>), yang bukan pola standar TOEFL.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #5</span><span class="text-[11px] font-semibold text-rose-600">WH-word Tertinggal pada Do You Think / Do You Know</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Pada <i>do you think / believe / suppose</i>, WH-word pindah ke depan kalimat, dan hanya main clause yang berinversi.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ Do you think <span class="rm">where</span> he lives?</p>
+                            <p>✓ <span class="gn">Where do you think</span> he lives?</p>
+                            <p>✓ Do you know where he lives? <span class="text-slate-400">(know: WH tetap di dalam)</span></p>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Dengan <i>know / wonder / ask</i>, jawaban yang diharapkan "ya/tidak", sehingga WH-word tetap di dalam noun clause.</p>
+                    </div>
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between"><span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pitfall #6</span><span class="text-[11px] font-semibold text-rose-600">Be Ikut Maju di Noun Clause</span></div>
+                        <p class="text-xs font-semibold text-slate-900">Pada noun clause, <i>be</i> kembali ke belakang subject.</p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-200 text-xs font-mono-code space-y-0.5">
+                            <p>❌ I know where <span class="rm">is the library</span>.</p>
+                            <p>✓ I know where <span class="gn">the library is</span>.</p>
+                            <p>❌ Could you tell me what time <span class="rm">is it</span>?</p>
+                            <p>✓ Could you tell me what time <span class="gn">it is</span>?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"><div id="ov-a"></div><div id="ov-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 2: KONSEP & JENIS TANYA ==================== -->
+        <section id="content-concept" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Fundamental Concept</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Konsep Inversi dan Jenis Kalimat Tanya</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Inversi adalah perubahan urutan <b>subject</b> dan <b>verb</b>. Auxiliary dipindahkan ke depan subject untuk membentuk kalimat tanya.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Dua Pola Inversi</span></div>
+                    <table class="cmp">
+                        <tr><th>Jenis kalimat</th><th>Declarative</th><th>Interrogative</th></tr>
+                        <tr><td><b>Verbal</b><br><span class="cons">butuh auxiliary</span></td><td class="font-mono-code">Ainun studies Arabic syntax.<br><span class="cons">S + V + O</span></td><td class="font-mono-code"><span class="aux">Does</span> Ainun study Arabic syntax?<br><span class="cons">aux + S + V + O</span></td></tr>
+                        <tr><td><b>Be sebagai main verb</b> (nominal)<br><span class="cons">tanpa aux tambahan</span></td><td class="font-mono-code">Prof. Uceng is very famous.<br><span class="cons">S + V + Comp</span></td><td class="font-mono-code"><span class="aux">Is</span> Prof. Uceng very famous?<br><span class="cons">V + S + Comp</span></td></tr>
+                    </table>
+                    <p class="text-xs text-slate-700 leading-relaxed">Pada verbal, aux wajib hadir saat inversi. Pada kalimat dengan <i>be</i> sebagai main verb, <i>be</i> itu sendiri yang berpindah sehingga tidak perlu aux lain.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">1. Yes/No Question</span><span class="cons">aux + S + V (tanpa WH-word)</span></div>
+                    <p class="text-xs text-slate-700 leading-relaxed">Jawabannya <b>ya atau tidak</b>. Tidak memakai kata tanya.</p>
+                    <div>
+                        <div class="ex"><span class="cons">Nominal (be)</span><br><span class="aux">Are</span> you ready?</div>
+                        <div class="ex"><span class="cons">Modal</span><br><span class="aux">Can</span> you speak English?</div>
+                        <div class="ex"><span class="cons">Have (perfect)</span><br><span class="aux">Have</span> you finished the test?</div>
+                        <div class="ex"><span class="cons">Bentuk negatif: n't ikut aux ke depan subject</span><br><span class="aux">Doesn't</span> Ainun study Arabic syntax?</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">2. Information Question</span><span class="cons">WH-word + aux + S + V</span></div>
+                    <p class="text-xs text-slate-700 leading-relaxed">Memakai kata tanya: <b>what, where, when, why, how, who, whom, whose, which</b>, dan variasinya (<i>how many, how much, how long</i>).</p>
+                    <table class="cmp">
+                        <tr><th>WH-word</th><th>Menanyakan</th><th>Contoh</th></tr>
+                        <tr><td class="font-mono-code"><b>who / whom</b></td><td>orang (subject / object)</td><td class="font-mono-code">Who called you? / Whom did you call?</td></tr>
+                        <tr><td class="font-mono-code"><b>what / which</b></td><td>benda / pilihan terbatas</td><td class="font-mono-code">What did Ainun study?</td></tr>
+                        <tr><td class="font-mono-code"><b>whose</b></td><td>kepemilikan</td><td class="font-mono-code">Whose number is it?</td></tr>
+                        <tr><td class="font-mono-code"><b>when / where / why</b></td><td>waktu / tempat / alasan</td><td class="font-mono-code">When will you go for KKL in Bali?</td></tr>
+                        <tr><td class="font-mono-code"><b>how, how many, how much</b></td><td>cara / jumlah</td><td class="font-mono-code">How many times have I reminded you?</td></tr>
+                    </table>
+                    <div>
+                        <div class="ex"><span class="cons">When + modal</span><br>When <span class="aux">will</span> you go for KKL in Bali?</div>
+                        <div class="ex"><span class="cons">How many + have</span><br>How many times <span class="aux">have</span> I reminded you?</div>
+                        <div class="ex"><span class="cons">Nominal (be)</span><br>Whose number <span class="aux">is</span> it?</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-700 leading-relaxed space-y-1.5">
+                        <p><b>Pengecualian: WH-word sebagai subject.</b> Jika kata tanya sendiri adalah subject, susunannya tetap seperti deklaratif, tanpa inversi dan tanpa do-support.</p>
+                        <div class="ex"><span class="ok">✓</span> Who <b>called</b> you last night? &nbsp;<span class="cons">(bukan: Who did call ...)</span></div>
+                        <div class="ex"><span class="ok">✓</span> What <b>happened</b> in the lab? &nbsp;<span class="cons">(bukan: What did happen ...)</span></div>
+                    </div>
+                    <div class="callout co-tip"><b class="ttl">💡 How come</b><i>How come</i> artinya "mengapa" tetapi tidak memakai inversi: <i>How come he left early?</i> (bandingkan: <i>Why did he leave early?</i>).</div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Ringkasan Pola</h3>
+                    <div class="text-xs font-mono-code space-y-1.5">
+                        <p>Yes/No &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span class="ad">aux + S + V</span> &nbsp;&nbsp;(be: <span class="ad">be + S + Comp</span>)</p>
+                        <p>Information &nbsp;&nbsp;&nbsp;: <span class="ad">WH + aux + S + V</span></p>
+                        <p>WH = subject : <span class="ad">WH + V</span> &nbsp;(tanpa inversi)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-concept" class="wg hidden space-y-4"><div id="cn-a"></div><div id="cn-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 3: JENIS AUXILIARY ==================== -->
+        <section id="content-aux" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Auxiliary Verbs</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jenis Auxiliary dalam Inversi</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Auxiliary adalah kata kerja bantu yang menjadi kunci pembentukan inversi.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">1. Primary Auxiliaries</span></div>
+                    <table class="cmp">
+                        <tr><th>Auxiliary</th><th>Bentuk yang berpindah</th><th>Contoh</th></tr>
+                        <tr><td><b>be</b></td><td class="font-mono-code">is, am, are, was, were</td><td class="font-mono-code"><span class="aux">Is</span> Ainun studying?<br><span class="aux">Was</span> the test finished?</td></tr>
+                        <tr><td><b>have</b></td><td class="font-mono-code">have, has, had</td><td class="font-mono-code"><span class="aux">Have</span> you finished the test?</td></tr>
+                        <tr><td><b>do</b></td><td class="font-mono-code">do, does, did</td><td class="font-mono-code"><span class="aux">Does</span> Ainun study syntax?</td></tr>
+                    </table>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">Bentuk <i>be, been, being</i> tidak berpindah sendirian, hanya bentuk finite (<i>is, am, are, was, were</i>) yang berada di depan subject.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">2. Modal Auxiliaries</span><span class="cons">can, could, shall, should, will, would, may, might, must</span></div>
+                    <p class="text-xs text-slate-700 leading-relaxed">Setelah modal, verb <b>WAJIB V1</b>.</p>
+                    <div>
+                        <div class="ex"><span class="ok">✓</span> <span class="aux">Can</span> you <b>speak</b> English?</div>
+                        <div class="ex"><span class="bad">❌</span> Can you <span class="rm">speaks</span> / <span class="rm">spoke</span> English?</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">3. Aturan Penting</span></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-900 mb-1">a. Do-support: untuk verb biasa tanpa aux</p>
+                        <div class="ex">Ainun <u>studies</u> syntax. → <span class="aux">Does</span> Ainun <span class="ad">study</span> syntax?</div>
+                        <div class="ex">They <u>passed</u> the test. → <span class="aux">Did</span> they <span class="ad">pass</span> the test?</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-900 mb-1">b. Hanya aux pertama yang berpindah</p>
+                        <div class="ex">He <b>has</b> been studying English. → <span class="aux">Has</span> he been studying English?</div>
+                        <div class="ex">She <b>would</b> have finished the report. → <span class="aux">Would</span> she have finished the report?</div>
+                        <div class="ex">The report <b>has</b> been submitted. → <span class="aux">Has</span> the report been submitted?</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-900 mb-1">c. Kalimat pasif memakai be (bukan do)</p>
+                        <div class="ex"><span class="ok">✓</span> <span class="aux">Was</span> the experiment conducted by the researchers?</div>
+                        <div class="ex"><span class="bad">❌</span> <span class="rm">Did</span> the experiment conducted by the researchers?</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">4. Tense → Aux yang Dipakai</span></div>
+                    <table class="cmp">
+                        <tr><th>Tense</th><th>Pernyataan</th><th>Pertanyaan</th></tr>
+                        <tr><td>Simple present</td><td class="font-mono-code">He studies.</td><td class="font-mono-code"><span class="aux">Does</span> he <span class="ad">study</span>?</td></tr>
+                        <tr><td>Simple past</td><td class="font-mono-code">He studied.</td><td class="font-mono-code"><span class="aux">Did</span> he <span class="ad">study</span>?</td></tr>
+                        <tr><td>Continuous</td><td class="font-mono-code">He is studying.</td><td class="font-mono-code"><span class="aux">Is</span> he <span class="ad">studying</span>?</td></tr>
+                        <tr><td>Perfect</td><td class="font-mono-code">He has studied.</td><td class="font-mono-code"><span class="aux">Has</span> he <span class="ad">studied</span>?</td></tr>
+                        <tr><td>Passive</td><td class="font-mono-code">It was studied.</td><td class="font-mono-code"><span class="aux">Was</span> it <span class="ad">studied</span>?</td></tr>
+                    </table>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Ringkasan Pola</h3>
+                    <div class="text-xs font-mono-code space-y-1.5">
+                        <p>Modal + S + <span class="ad">V1</span></p>
+                        <p>Do / does / did + S + <span class="ad">V1</span></p>
+                        <p>Have / has / had + S + <span class="ad">V3</span> &nbsp;|&nbsp; Be + S + <span class="ad">Ving / V3</span></p>
+                        <p>Banyak aux → <span class="ad">aux pertama</span> pindah, sisanya tetap di belakang subject</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-aux" class="wg hidden space-y-4"><div id="ax-a"></div><div id="ax-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 4: SUB CLAUSE ==================== -->
+        <section id="content-sub" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Restriction</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Pertanyaan sebagai Sub Clause (Noun Clause)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Bentuk interrogative <b>bisa menjadi sub clause</b>. Jika itu terjadi, <b>inversi tidak berlaku</b>, baik untuk yes/no maupun information question.</p>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2"><span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Cara Mengubah</span><span class="cons">Pertanyaan → Declarative + Conjunction</span></div>
+                    <table class="cmp">
+                        <tr><th>Jenis</th><th>Pertanyaan mandiri</th><th>Sub clause</th><th>Conjunction</th></tr>
+                        <tr><td><b>Yes/No</b></td><td class="font-mono-code">Does Ainun study Arabic syntax?</td><td class="font-mono-code">Usamah asks <span class="cj">if</span> Ainun studies Arabic syntax.</td><td>if / whether</td></tr>
+                        <tr><td><b>Information</b></td><td class="font-mono-code">When will he go for KKL in Bali?</td><td class="font-mono-code">Mursal is curious <span class="cj">when</span> he will go for KKL in Bali.</td><td>WH-word itu sendiri</td></tr>
+                        <tr><td><b>Nominal</b></td><td class="font-mono-code">Whose number is it?</td><td class="font-mono-code">Everyone in PIBI class knows <span class="cj">whose</span> number it is.</td><td>WH-word itu sendiri</td></tr>
+                    </table>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-emerald-600 text-white text-[12px] font-bold px-2 py-0.5 rounded">Yang Berubah Saat Menjadi Sub Clause</span>
+                    <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1">
+                        <li>Aux di depan subject <b>dikembalikan</b> ke susunan <span class="ho">S + V</span> (inversi hilang).</li>
+                        <li>Do-support (<i>do / does / did</i>) <b>dibuang</b>, verb utama berkonjugasi lagi (<i>study → studies</i>).</li>
+                        <li>Yes/No question memerlukan <span class="cj">if / whether</span>. Information question memakai <span class="cj">WH-word</span> sebagai penghubung.</li>
+                        <li>Sub clause ini disebut <b>noun clause</b> karena berposisi seperti noun (object, complement, dan sebagainya).</li>
+                    </ul>
+                    <div>
+                        <div class="ex"><span class="bad">❌</span> Usamah asks if <span class="rm">does Ainun study</span> Arabic syntax.</div>
+                        <div class="ex"><span class="ok">✓</span> Usamah asks if <b>Ainun studies</b> Arabic syntax.</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-purple-600 text-white text-[12px] font-bold px-2 py-0.5 rounded">Kasus yang Sering Menjebak</span>
+                    <div>
+                        <p class="text-xs font-bold text-purple-800 mb-1">1. Main clause sendiri berupa pertanyaan</p>
+                        <p class="text-xs text-slate-700 mb-1.5">Inversi hanya pada main clause, noun clause tetap deklaratif.</p>
+                        <div class="ex"><span class="ok">✓</span> <span class="aux">Do</span> you know where he lives?</div>
+                        <div class="ex"><span class="bad">❌</span> Do you know where <span class="rm">does he live</span>?</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-purple-800 mb-1">2. WH-word adalah subject di dalam noun clause</p>
+                        <p class="text-xs text-slate-700 mb-1.5">Susunannya tidak berubah karena memang tidak ada inversi sejak awal.</p>
+                        <div class="ex"><span class="ok">✓</span> Who called you? → I know <b>who called</b> you.</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-purple-800 mb-1">3. Do you think / believe / suppose: WH-word maju</p>
+                        <p class="text-xs text-slate-700 mb-1.5">Jawaban yang diharapkan berupa isi (bukan ya/tidak), sehingga WH-word berada di depan kalimat dan hanya main clause yang berinversi.</p>
+                        <div class="ex"><span class="ok">✓</span> <b>Where do you think</b> he lives?</div>
+                        <div class="ex"><span class="ok">✓</span> Do you <b>know</b> where he lives? <span class="cons">(know: yes/no)</span></div>
+                        <div class="ex"><span class="bad">❌</span> Do you think <span class="rm">where</span> he lives?</div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-purple-800 mb-1">4. Be di noun clause</p>
+                        <div class="ex"><span class="ok">✓</span> Could you tell me where <b>the library is</b>?</div>
+                        <div class="ex"><span class="bad">❌</span> Could you tell me where <span class="rm">is the library</span>?</div>
+                    </div>
+                </div>
+
+                <div class="box space-y-2">
+                    <span class="bg-sky-600 text-white text-[12px] font-bold px-2 py-0.5 rounded">If atau Whether?</span>
+                    <ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1">
+                        <li><i>If</i> dan <i>whether</i> sama-sama bermakna "apakah" pada noun clause: <i>I wonder if / whether she is ready.</i></li>
+                        <li><i>Whether</i> boleh diikuti <i>or not</i> atau to infinitive: <i>whether or not she is ready</i>, <i>whether to go</i>.</li>
+                        <li>Setelah preposisi dan di awal kalimat, pakai <i>whether</i>: <i>It depends on whether she is ready.</i></li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Ringkasan Aturan</h3>
+                    <div class="text-xs font-mono-code space-y-1.5">
+                        <p>1. Pertanyaan mandiri → <span class="ho">aux + S + V</span>.</p>
+                        <p>2. Pertanyaan menjadi sub clause → <span class="hs">if / whether / WH + S + V</span> (tanpa inversi).</p>
+                        <p>3. Main clause berupa pertanyaan → inversi hanya pada <span class="ho">main clause</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-sub" class="wg hidden space-y-4"><div id="sb-a"></div><div id="sb-b" class="mt-4"></div></div>
+
+        <!-- ==================== TAB 5: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Diagnostic Practice Quiz: Skill 13</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">20 soal pilihan ganda: 12 soal Error Analysis (pilih bagian bergaris bawah yang salah) dan 8 soal Blank. Kunci jawaban dan pembahasan muncul setelah Anda menekan Kirim Jawaban.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-1.5 text-center text-[8px] text-slate-400 mt-8">
+        <div class="max-w-7xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Skill 13: Inversion in Question</div>
+    </footer>
+    <script>
+        /* ===================== NAVIGASI ===================== */
+        function goBack() {
+            location.href = (window.LUM_BASE || '') + 'index.html#mat-swo';
+        }
+
+        const TABS = ['overview', 'concept', 'aux', 'sub', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_sa13_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_sa13_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        /* ===================== UTIL ===================== */
+        const $id = s => document.getElementById(s);
+        const H = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        /* ===================== ENGINE 1: PILIH KATA (token) =====================
+           [[...]] menandai kata/bagian yang benar. mode 'multi' = pilih beberapa lalu Periksa; 'single' = satu ketukan. */
+        function parseTok(str) {
+            let inside = false;
+            return str.split(' ').map(w => {
+                const open = w.indexOf('[[') >= 0, close = w.indexOf(']]') >= 0;
+                const t = w.replace('[[', '').replace(']]', '');
+                if (open) inside = true;
+                const o = { t, c: inside };
+                if (close) inside = false;
+                return o;
+            });
+        }
+        function mountPick(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const items = cfg.items.map(x => ({ tok: parseTok(x.s), why: x.why }));
+            let order = shuf(items.map((_, i) => i)), i = 0, sc = 0, sel = new Set(), done = false;
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="flex flex-wrap gap-2 text-sm leading-loose" data-r="sent"></div>
+                <div class="wout" data-r="fb"></div>
+                <div class="flex gap-2"><button class="wbtn" data-r="check" ${cfg.mode === 'multi' ? '' : 'style="display:none"'}>Periksa</button><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function draw() {
+                if (i >= order.length) {
+                    q('meta').textContent = 'Selesai';
+                    q('sent').innerHTML = `<div class="text-base font-bold">🎉 Skor akhir: ${sc} / ${items.length}</div>`;
+                    q('fb').className = 'wout'; q('fb').textContent = sc >= items.length * 0.8 ? 'Sangat baik! Lanjut ke tab berikutnya.' : 'Ulangi sekali lagi, lalu baca penjelasan tiap jawaban.';
+                    q('check').style.display = 'none'; q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = items[order[i]];
+                sel = new Set(); done = false;
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+                q('sent').innerHTML = it.tok.map((t, k) => `<button class="tok" data-k="${k}">${H(t.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = cfg.prompt;
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →';
+                q('check').style.display = cfg.mode === 'multi' ? '' : 'none'; q('check').disabled = false;
+            }
+            function finish(ok) {
+                done = true; if (ok) sc++;
+                const it = items[order[i]];
+                root.querySelectorAll('.tok').forEach((b, k) => {
+                    b.disabled = true;
+                    if (it.tok[k].c) b.classList.add('right'); else if (sel.has(k)) b.classList.add('wrongp');
+                    b.classList.remove('sel');
+                });
+                q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                q('fb').innerHTML = (ok ? '✅ Tepat. ' : '❌ Belum tepat. Bagian hijau adalah jawaban yang benar. ') + it.why;
+                q('next').disabled = false; q('check').disabled = true;
+                q('next').textContent = i === order.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                q('meta').textContent = `Soal ${i + 1} / ${items.length} · skor ${sc}`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k !== undefined && !done) {
+                    const k = +b.dataset.k, it = items[order[i]];
+                    if (cfg.mode === 'single') { sel = new Set([k]); finish(it.tok[k].c); }
+                    else { if (sel.has(k)) { sel.delete(k); b.classList.remove('sel'); } else { sel.add(k); b.classList.add('sel'); } }
+                    return;
+                }
+                if (b.dataset.r === 'check' && !done) {
+                    if (!sel.size) { q('fb').className = 'wout badx'; q('fb').textContent = 'Ketuk dulu kata-kata yang menurut Anda subject lengkapnya.'; return; }
+                    const it = items[order[i]];
+                    const ok = it.tok.every((t, k) => t.c === sel.has(k));
+                    finish(ok); return;
+                }
+                if (b.dataset.r === 'next') {
+                    if (i >= order.length) { order = shuf(items.map((_, x) => x)); i = 0; sc = 0; } else i++;
+                    draw();
+                }
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE 2: PILIHAN GANDA (MCQ) ===================== */
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let cat = 'all', pool = [], i = 0, sc = 0, streak = 0, best = 0, answered = false, opts = [];
+            root.innerHTML = `<div class="wcard space-y-3">
+                <div><div class="wtitle">${cfg.title}</div><div class="wsub">${cfg.sub}</div></div>
+                <div class="flex flex-wrap gap-1.5" data-r="cats"></div>
+                <div class="text-xs font-bold text-slate-500" data-r="meta"></div>
+                <div class="font-mono-code text-sm md:text-base text-slate-900 font-semibold leading-loose" data-r="q"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-r="opts"></div>
+                <div class="wout" data-r="fb">Pilih jawaban.</div>
+                <div class="flex gap-2"><button class="wbtn" data-r="next" disabled>Berikutnya →</button></div>
+            </div>`;
+            const q = k => root.querySelector('[data-r="' + k + '"]');
+            function build() {
+                const src = cfg.items.filter(x => cat === 'all' || x.c === cat);
+                pool = shuf(src); i = 0; sc = 0; streak = 0; best = 0;
+            }
+            function drawCats() {
+                if (!cfg.cats) { q('cats').style.display = 'none'; return; }
+                q('cats').innerHTML = [['all', 'Semua']].concat(cfg.cats).map(c => `<button class="catchip ${c[0] === cat ? 'on' : ''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+            }
+            function draw() {
+                q('meta').textContent = `Soal ${Math.min(i + 1, pool.length)} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                if (i >= pool.length) {
+                    q('q').innerHTML = `🎉 Skor akhir: <b>${sc} / ${pool.length}</b> · streak terbaik ${best}`;
+                    q('opts').innerHTML = ''; q('fb').className = 'wout';
+                    q('fb').textContent = sc >= pool.length * 0.8 ? 'Sangat baik! Coba kategori lain atau lanjut ke tab berikutnya.' : 'Ulangi, dan baca penjelasan tiap jawaban.';
+                    q('next').textContent = '↺ Ulangi'; q('next').disabled = false; return;
+                }
+                const it = pool[i];
+                opts = it.o.map((t, k) => ({ t, ok: k === it.a }));
+                if (!cfg.fixed) opts = shuf(opts);
+                q('q').innerHTML = it.s.replace('____', '<span class="px-3 py-0.5 rounded bg-slate-200 text-slate-500">_____</span>');
+                q('opts').innerHTML = opts.map((o, k) => `<button class="optb" data-o="${k}">${H(o.t)}</button>`).join('');
+                q('fb').className = 'wout'; q('fb').textContent = 'Pilih jawaban.';
+                q('next').disabled = true; q('next').textContent = 'Berikutnya →'; answered = false;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.cat !== undefined) { cat = b.dataset.cat; build(); drawCats(); draw(); return; }
+                if (b.dataset.o !== undefined && !answered) {
+                    answered = true; const pick = +b.dataset.o, ok = opts[pick].ok, it = pool[i];
+                    root.querySelectorAll('[data-o]').forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('right'); else if (k === pick) x.classList.add('wrong'); });
+                    if (ok) { sc++; streak++; best = Math.max(best, streak); } else streak = 0;
+                    q('fb').className = 'wout pop ' + (ok ? 'good' : 'badx');
+                    q('fb').innerHTML = (ok ? '✅ Tepat. ' : `❌ Jawaban: <b>${H(opts.find(o => o.ok).t)}</b>. `) + it.why;
+                    q('next').disabled = false; q('next').textContent = i === pool.length - 1 ? 'Lihat skor' : 'Berikutnya →';
+                    q('meta').textContent = `Soal ${i + 1} / ${pool.length} · skor ${sc} · streak 🔥 ${streak} (terbaik ${best})`;
+                    return;
+                }
+                if (b.dataset.r === 'next') { if (i >= pool.length) build(); else i++; draw(); }
+            });
+            build(); drawCats(); draw();
+        }
+
+        /* ===================== DATA LATIHAN ===================== */
+        const INV = ['Inversi: aux + S + V', 'Tanpa inversi: S + V'];
+        const OV_A = [
+            { s: '<b>When will you go</b> for KKL in Bali?', o: INV, a: 0, why: 'Pertanyaan mandiri: aux <i>will</i> mendahului subject.' },
+            { s: 'Mursal is curious <b>when he will go</b> for KKL.', o: INV, a: 1, why: 'Noun clause: kembali ke <i>he will</i>.' },
+            { s: '<b>Does Ainun study</b> Arabic syntax?', o: INV, a: 0, why: 'Pertanyaan mandiri dengan do-support.' },
+            { s: 'Usamah asks <b>if Ainun studies</b> Arabic syntax.', o: INV, a: 1, why: 'Noun clause: tanpa do-support, verb berkonjugasi.' },
+            { s: '<b>Is Prof. Uceng</b> very famous?', o: INV, a: 0, why: 'Pertanyaan mandiri: be mendahului subject.' },
+            { s: 'I know <b>where the library is</b>.', o: INV, a: 1, why: 'Noun clause: be setelah subject.' },
+            { s: '<b>Have you finished</b> the test?', o: INV, a: 0, why: 'Pertanyaan mandiri: <i>have</i> mendahului subject.' },
+            { s: 'Everyone in PIBI class knows <b>whose number it is</b>.', o: INV, a: 1, why: 'Noun clause: <i>it is</i>, bukan <i>is it</i>.' },
+            { s: 'Could you tell me <b>why the lab closed</b> early?', o: INV, a: 1, why: 'Noun clause di dalam main clause yang berinversi (<i>Could you ...</i>).' },
+            { s: '<b>Can you speak</b> English?', o: INV, a: 0, why: 'Pertanyaan mandiri dengan modal.' }
+        ];
+        const OV_B = [
+  {
+    "s": "He [[has]] been studying English",
+    "why": "Hanya aux pertama yang pindah: <i>Has he been studying ...?</i>"
+  },
+  {
+    "s": "She [[would]] have finished the report",
+    "why": "Modal adalah aux pertama: <i>Would she have finished ...?</i>"
+  },
+  {
+    "s": "The report [[has]] been submitted",
+    "why": "Aux pertama <i>has</i> pindah: <i>Has the report been submitted?</i>"
+  },
+  {
+    "s": "They [[are]] preparing the lab",
+    "why": "Be pindah: <i>Are they preparing ...?</i>"
+  },
+  {
+    "s": "The experiment [[was]] conducted by the researchers",
+    "why": "Pasif memakai be: <i>Was the experiment conducted ...?</i>"
+  },
+  {
+    "s": "You [[can]] speak English",
+    "why": "Modal pindah: <i>Can you speak English?</i>"
+  },
+  {
+    "s": "The students [[will]] take the test tomorrow",
+    "why": "Modal pindah: <i>Will the students take the test tomorrow?</i>"
+  },
+  {
+    "s": "The committee [[should]] have approved the proposal",
+    "why": "Modal adalah aux pertama: <i>Should the committee have approved ...?</i>"
+  },
+  {
+    "s": "They [[could]] have been waiting for hours",
+    "why": "Hanya aux pertama yang pindah: <i>Could they have been waiting ...?</i>"
+  },
+  {
+    "s": "The students [[were]] taking the exam",
+    "why": "Be pindah: <i>Were the students taking ...?</i>"
+  }
+];
+        const CN_A = [
+  {
+    "c": "vb",
+    "s": "Ainun studies Arabic syntax. → ____ Ainun study Arabic syntax?",
+    "o": [
+      "Does",
+      "Do",
+      "Is",
+      "Has"
+    ],
+    "a": 0,
+    "why": "Subject tunggal + verb biasa: <i>Does</i> + V1."
+  },
+  {
+    "c": "be",
+    "s": "Prof. Uceng is very famous. → ____ Prof. Uceng very famous?",
+    "o": [
+      "Is",
+      "Does",
+      "Do",
+      "Are"
+    ],
+    "a": 0,
+    "why": "Be sebagai main verb berpindah sendiri."
+  },
+  {
+    "c": "vb",
+    "s": "They passed the test. → ____ they pass the test?",
+    "o": [
+      "Did",
+      "Do",
+      "Does",
+      "Were"
+    ],
+    "a": 0,
+    "why": "Simple past: <i>Did</i> + V1."
+  },
+  {
+    "c": "wh",
+    "s": "When ____ you go for KKL in Bali?",
+    "o": [
+      "will",
+      "does",
+      "are",
+      "is"
+    ],
+    "a": 0,
+    "why": "Modal <i>will</i> pindah ke depan subject."
+  },
+  {
+    "c": "wh",
+    "s": "Who ____ you last night? (seseorang meneleponmu)",
+    "o": [
+      "called",
+      "did called",
+      "does called",
+      "was call"
+    ],
+    "a": 0,
+    "why": "WH-word sebagai subject: tanpa inversi dan tanpa do-support."
+  },
+  {
+    "c": "vb",
+    "s": "The students speak English. → ____ the students speak English?",
+    "o": [
+      "Do",
+      "Does",
+      "Are",
+      "Did"
+    ],
+    "a": 0,
+    "why": "Subject jamak, simple present: <i>Do</i>."
+  },
+  {
+    "c": "be",
+    "s": "____ you ready?",
+    "o": [
+      "Are",
+      "Do",
+      "Does",
+      "Have"
+    ],
+    "a": 0,
+    "why": "Be + <i>you</i> = <i>Are</i>."
+  },
+  {
+    "c": "wh",
+    "s": "How many times ____ I reminded you?",
+    "o": [
+      "have",
+      "do",
+      "did",
+      "has"
+    ],
+    "a": 0,
+    "why": "Perfect: <i>have</i> pindah ke depan subject <i>I</i>."
+  },
+  {
+    "c": "wh",
+    "s": "What ____ in the lab? (sesuatu terjadi)",
+    "o": [
+      "happened",
+      "did happened",
+      "was happen",
+      "does happened"
+    ],
+    "a": 0,
+    "why": "WH-word sebagai subject: <i>What happened ...?</i>"
+  },
+  {
+    "c": "wh",
+    "s": "Why ____ the lab close early?",
+    "o": [
+      "did",
+      "does",
+      "was",
+      "has"
+    ],
+    "a": 0,
+    "why": "Simple past verb biasa: <i>did</i> + V1."
+  }
+];
+        const CN_B = [
+            { s: 'Does Ainun [[studies]] Arabic syntax', why: 'Setelah <i>does</i>, verb kembali V1: <i>study</i>.' },
+            { s: 'Can you [[speaks]] English', why: 'Setelah modal, verb V1: <i>speak</i>.' },
+            { s: 'Who [[did]] call you last night', why: 'WH-subject: <i>Who called you ...?</i>' },
+            { s: '[[Are]] Prof. Uceng very famous', why: 'Subject tunggal: <i>Is Prof. Uceng ...?</i>' },
+            { s: 'What [[did]] happen in the lab', why: 'WH-subject: <i>What happened ...?</i>' }
+        ];
+        const AX_A = [
+  {
+    "c": "pr",
+    "s": "He has been studying English. → ____ he been studying English?",
+    "o": [
+      "Has",
+      "Have",
+      "Is",
+      "Does"
+    ],
+    "a": 0,
+    "why": "Aux pertama <i>has</i> pindah."
+  },
+  {
+    "c": "md",
+    "s": "She would have finished the report. → ____ she have finished the report?",
+    "o": [
+      "Would",
+      "Did",
+      "Has",
+      "Does"
+    ],
+    "a": 0,
+    "why": "Modal <i>would</i> pindah."
+  },
+  {
+    "c": "pr",
+    "s": "The report has been submitted. → ____ the report been submitted?",
+    "o": [
+      "Has",
+      "Have",
+      "Is",
+      "Was"
+    ],
+    "a": 0,
+    "why": "Present perfect pasif, subject tunggal: <i>Has</i>."
+  },
+  {
+    "c": "pr",
+    "s": "They are preparing the lab. → ____ they preparing the lab?",
+    "o": [
+      "Are",
+      "Do",
+      "Have",
+      "Did"
+    ],
+    "a": 0,
+    "why": "Be pindah: <i>Are</i>."
+  },
+  {
+    "c": "ps",
+    "s": "The experiment was conducted by the researchers. → ____ the experiment conducted by the researchers?",
+    "o": [
+      "Was",
+      "Did",
+      "Does",
+      "Were"
+    ],
+    "a": 0,
+    "why": "Pasif memakai be, bukan do."
+  },
+  {
+    "c": "md",
+    "s": "You can speak English. → ____ you speak English?",
+    "o": [
+      "Can",
+      "Do",
+      "Are",
+      "Does"
+    ],
+    "a": 0,
+    "why": "Modal <i>can</i> pindah."
+  },
+  {
+    "c": "pr",
+    "s": "The students have finished. → ____ the students finished?",
+    "o": [
+      "Have",
+      "Has",
+      "Do",
+      "Did"
+    ],
+    "a": 0,
+    "why": "Subject jamak: <i>Have</i>."
+  },
+  {
+    "c": "ds",
+    "s": "It rained yesterday. → ____ it rain yesterday?",
+    "o": [
+      "Did",
+      "Does",
+      "Was",
+      "Has"
+    ],
+    "a": 0,
+    "why": "Simple past verb biasa: <i>Did</i> + V1."
+  },
+  {
+    "c": "pr",
+    "s": "Ainun is studying syntax. → ____ Ainun studying syntax?",
+    "o": [
+      "Is",
+      "Does",
+      "Has",
+      "Do"
+    ],
+    "a": 0,
+    "why": "Be pindah: <i>Is</i>."
+  },
+  {
+    "c": "pr",
+    "s": "The committee has approved the plan. → ____ the committee approved the plan?",
+    "o": [
+      "Has",
+      "Have",
+      "Is",
+      "Did"
+    ],
+    "a": 0,
+    "why": "Subject tunggal, perfect: <i>Has</i>."
+  }
+];
+        const AX_B = [
+  {
+    "s": "Can you ____ English?",
+    "o": [
+      "speak",
+      "speaks",
+      "spoke",
+      "speaking"
+    ],
+    "a": 0,
+    "why": "Setelah modal: V1."
+  },
+  {
+    "s": "Does Ainun ____ syntax?",
+    "o": [
+      "study",
+      "studies",
+      "studied",
+      "studying"
+    ],
+    "a": 0,
+    "why": "Setelah do/does/did: V1."
+  },
+  {
+    "s": "Has he been ____ English?",
+    "o": [
+      "studying",
+      "study",
+      "studied",
+      "studies"
+    ],
+    "a": 0,
+    "why": "<i>Has + been</i> diikuti Ving."
+  },
+  {
+    "s": "Have you ____ the test?",
+    "o": [
+      "finished",
+      "finish",
+      "finishing",
+      "finishes"
+    ],
+    "a": 0,
+    "why": "<i>Have</i> diikuti V3."
+  },
+  {
+    "s": "Was the experiment ____ by the researchers?",
+    "o": [
+      "conducted",
+      "conduct",
+      "conducting",
+      "conducts"
+    ],
+    "a": 0,
+    "why": "Pasif: be + V3."
+  },
+  {
+    "s": "Would she have ____ the report?",
+    "o": [
+      "finished",
+      "finish",
+      "finishing",
+      "finishes"
+    ],
+    "a": 0,
+    "why": "Modal + have diikuti V3."
+  },
+  {
+    "s": "Did they ____ the test?",
+    "o": [
+      "pass",
+      "passed",
+      "passes",
+      "passing"
+    ],
+    "a": 0,
+    "why": "Setelah <i>did</i>: V1."
+  },
+  {
+    "s": "Will the students ____ the exam?",
+    "o": [
+      "take",
+      "takes",
+      "took",
+      "taking"
+    ],
+    "a": 0,
+    "why": "Setelah modal: V1."
+  },
+  {
+    "s": "Is Ainun ____ syntax now?",
+    "o": [
+      "studying",
+      "study",
+      "studied",
+      "studies"
+    ],
+    "a": 0,
+    "why": "<i>Is</i> diikuti Ving."
+  },
+  {
+    "s": "Should the report be ____ today?",
+    "o": [
+      "submitted",
+      "submit",
+      "submitting",
+      "submits"
+    ],
+    "a": 0,
+    "why": "Pasif: be + V3."
+  }
+];
+        const SB_A = [
+  {
+    "c": "yn",
+    "s": "Does Ainun study syntax? → Usamah asks if ____ syntax.",
+    "o": [
+      "Ainun studies",
+      "does Ainun study",
+      "Ainun study",
+      "does Ainun studies"
+    ],
+    "a": 0,
+    "why": "Tanpa inversi dan do-support; verb berkonjugasi."
+  },
+  {
+    "c": "wh",
+    "s": "When will he go for KKL? → Mursal is curious when ____ for KKL.",
+    "o": [
+      "he will go",
+      "will he go",
+      "does he go",
+      "he goes will"
+    ],
+    "a": 0,
+    "why": "Noun clause: S + aux + V."
+  },
+  {
+    "c": "wh",
+    "s": "Whose number is it? → Everyone knows whose number ____.",
+    "o": [
+      "it is",
+      "is it",
+      "does it",
+      "it be"
+    ],
+    "a": 0,
+    "why": "Be kembali setelah subject."
+  },
+  {
+    "c": "wh",
+    "s": "Where does he live? → Do you know where ____?",
+    "o": [
+      "he lives",
+      "does he live",
+      "he live",
+      "lives he"
+    ],
+    "a": 0,
+    "why": "Do-support dibuang, verb berkonjugasi."
+  },
+  {
+    "c": "wh",
+    "s": "Why did the lab close early? → Nobody knows why the lab ____ early.",
+    "o": [
+      "closed",
+      "did close",
+      "does close",
+      "closing"
+    ],
+    "a": 0,
+    "why": "<i>Did</i> dibuang, verb kembali ke past."
+  },
+  {
+    "c": "yn",
+    "s": "Is she ready? → I wonder whether ____.",
+    "o": [
+      "she is ready",
+      "is she ready",
+      "she ready is",
+      "does she ready"
+    ],
+    "a": 0,
+    "why": "Be setelah subject."
+  },
+  {
+    "c": "wh",
+    "s": "What time does the class start? → Please tell me what time the class ____.",
+    "o": [
+      "starts",
+      "does start",
+      "start",
+      "did start"
+    ],
+    "a": 0,
+    "why": "Do-support dibuang; subject tunggal: <i>starts</i>."
+  },
+  {
+    "c": "wh",
+    "s": "Who called you? → I know who ____ you.",
+    "o": [
+      "called",
+      "did call",
+      "does call",
+      "was call"
+    ],
+    "a": 0,
+    "why": "WH-subject: susunan tidak berubah."
+  },
+  {
+    "c": "yn",
+    "s": "Can he speak English? → I wonder if ____ English.",
+    "o": [
+      "he can speak",
+      "can he speak",
+      "he speaks can",
+      "does he can speak"
+    ],
+    "a": 0,
+    "why": "Tanpa inversi: S + modal + V."
+  },
+  {
+    "c": "wh",
+    "s": "How much does the book cost? → Do you know how much the book ____?",
+    "o": [
+      "costs",
+      "does cost",
+      "cost",
+      "did cost"
+    ],
+    "a": 0,
+    "why": "Do-support dibuang; subject tunggal: <i>costs</i>."
+  }
+];
+        const SB_B = [
+  {
+    "s": "Usamah asks if [[does]] Ainun study Arabic syntax",
+    "why": "Noun clause tanpa do-support: <i>if Ainun studies</i>."
+  },
+  {
+    "s": "Mursal is curious when [[will]] he go for KKL",
+    "why": "Tanpa inversi: <i>when he will go</i>."
+  },
+  {
+    "s": "Do you know where [[does]] he live",
+    "why": "Inversi hanya di main clause: <i>where he lives</i>."
+  },
+  {
+    "s": "Nobody knows why [[did]] the lab close early",
+    "why": "Noun clause: <i>why the lab closed early</i>."
+  },
+  {
+    "s": "Everyone knows whose number [[is]] it",
+    "why": "Be kembali ke belakang subject: <i>whose number it is</i>."
+  },
+  {
+    "s": "I wonder [[that]] she is ready",
+    "why": "Yes/No question dihubungkan dengan <i>if / whether</i>, bukan <i>that</i>."
+  },
+  {
+    "s": "Please tell me what time [[does]] the class start",
+    "why": "Noun clause tanpa do-support: <i>what time the class starts</i>."
+  },
+  {
+    "s": "I wonder whether [[is]] she ready",
+    "why": "Tanpa inversi: <i>whether she is ready</i>."
+  },
+  {
+    "s": "Tell me how long [[have]] they studied",
+    "why": "Inversi hanya di main clause: <i>how long they have studied</i>."
+  },
+  {
+    "s": "He asked what [[did]] the students want",
+    "why": "Noun clause: <i>what the students wanted</i>."
+  }
+];
+
+        /* ===================== KUIS ===================== */
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TOPICS = {
+            ov: ['Overview &amp; Pitfalls', 'overview'], cn: ['Konsep &amp; Jenis Tanya', 'concept'],
+            ax: ['Jenis Auxiliary', 'aux'], sb: ['Sebagai Sub Clause', 'sub']
+        };
+        function ea(text, correct, topic, explanation) {
+            const segs = [];
+            const html = text.replace(/\[([^\]]+)\]/g, (m, s) => {
+                const idx = segs.length;
+                segs.push(s);
+                return `<span class='underline decoration-2 decoration-slate-500 underline-offset-4'>${s}</span><span class='text-slate-500 text-[11px] font-bold'>(${LETTERS[idx]})</span>`;
+            });
+            return { topic, question: `Identify the error: '${html}'`, options: segs.map((s, i) => ({ text: s, isCorrect: i === correct })), explanation };
+        }
+        function bq(question, correct, wrong, topic, explanation) {
+            return { topic, question, options: [{ text: correct, isCorrect: true }, ...wrong.map(w => ({ text: w, isCorrect: false }))], explanation };
+        }
+        const rawQuestions = [
+            ea("[Do] you [think] [where] he [lives]?", 2, 'ov', "Pada 'do you think', WH-word pindah ke depan: 'Where do you think he lives?'."),
+            ea("[Can] [you] [speaks] English [fluently]?", 2, 'ax', "Setelah modal, verb wajib V1: 'Can you speak English?'."),
+            ea("[How] many times [I have] [reminded] you [about this]?", 1, 'ov', "Aux harus mendahului subject: 'How many times have I reminded you?'."),
+            ea("[Are] [Prof. Uceng] [very famous] [among students]?", 0, 'cn', "Subject tunggal 'Prof. Uceng' membutuhkan be tunggal: 'Is Prof. Uceng ...?'."),
+            ea("[Who] [did] [call] you [last night]?", 1, 'cn', "WH-word sebagai subject tidak memakai inversi dan do-support: 'Who called you last night?'."),
+            ea("Mursal is [curious] [when] [will he] go for [KKL].", 2, 'sb', "Di dalam noun clause tidak ada inversi: 'when he will go'."),
+            ea("Everyone in PIBI class [knows] [whose] [number] [is it].", 3, 'sb', "Noun clause memakai susunan deklaratif: 'whose number it is'."),
+            ea("[Do] you [know] [where] [does he] live?", 3, 'sb', "Inversi hanya pada main clause. Noun clause tetap S + V: 'where he lives'."),
+            ea("[Has] [been] he [studying] English [since 2020]?", 1, 'ax', "Hanya aux pertama yang pindah ke depan subject: 'Has he been studying ...?'."),
+            ea("[Nobody] knows [why] [did] the lab [close] early.", 2, 'sb', "Noun clause tidak memakai inversi dan do-support: 'why the lab closed early'."),
+            ea("[Would] she [have] [finish] the report [by Friday]?", 2, 'ax', "Modal + have diikuti V3: 'Would she have finished the report ...?'."),
+            ea("[Did] [the experiment] [conducted] by [the researchers]?", 0, 'ax', "Kalimat pasif memakai be sebagai aux: 'Was the experiment conducted ...?'."),
+            bq("_____ Ainun study Arabic syntax?", "Does", ["Do", "Is", "Has"], 'ax', "Subject tunggal orang ketiga + verb biasa V1: 'Does Ainun study ...?'."),
+            bq("_____ Prof. Uceng very famous?", "Is", ["Does", "Do", "Are"], 'cn', "Be sebagai main verb berpindah ke depan subject tunggal: 'Is Prof. Uceng ...?'."),
+            bq("When _____ you go for KKL in Bali next month?", "will", ["does", "are", "have"], 'ax', "Modal 'will' berpindah ke depan subject, diikuti V1 'go'."),
+            bq("How many times _____ I reminded you?", "have", ["do", "did", "has"], 'ov', "Perfect tense: 'have' pindah ke depan subject 'I', diikuti V3 'reminded'."),
+            bq("Usamah asks _____ Ainun studies Arabic syntax.", "if", ["does", "do", "whose"], 'sb', "Yes/No question menjadi noun clause dengan 'if' atau 'whether', tanpa inversi."),
+            bq("Everyone in PIBI class knows whose number _____.", "it is", ["is it", "does it", "it does"], 'sb', "Noun clause tanpa inversi: 'whose number it is'."),
+            bq("Do you know where _____?", "he lives", ["does he live", "does he lives", "lives he"], 'sb', "Noun clause tetap S + V dengan verb berkonjugasi: 'where he lives'."),
+            bq("_____ the report been submitted by the committee?", "Has", ["Have", "Did", "Does"], 'ax', "Present perfect pasif dengan subject tunggal: 'Has the report been submitted ...?'.")
+        ];
+        const quizQuestions = rawQuestions.map((q, i) => ({ ...q, id: i + 1 }));
+        let userAnswers = {};
+        let score = 0;
+
+        let submitted = false;
+        function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+        function prepareQuiz() { quizQuestions.forEach(q => shuffle(q.options)); }
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => { const a = userAnswers[q.id]; if (a !== undefined && q.options[a] && q.options[a].isCorrect) score++; });
+        }
+        function summaryHTML() {
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            if (!total || !submitted) return '';
+            const miss = {};
+            quizQuestions.forEach(q => {
+                const ok = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                if (!ok && q.topic && TOPICS[q.topic]) miss[q.topic] = (miss[q.topic] || 0) + 1;
+            });
+            const pct = Math.round(score / total * 100);
+            const msg = pct >= 85 ? '🏆 Sangat kuat! Lanjut ke materi Skill berikutnya.' : pct >= 60 ? '👍 Cukup baik. Ulangi topik yang masih salah di bawah.' : '📚 Pelajari lagi materinya, lalu ulangi kuis.';
+            const keys = Object.keys(miss);
+            const rev = keys.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">${keys.map(k => `<button onclick="switchTab('${TOPICS[k][1]}')" class="wbtn">↩ Ulangi: ${TOPICS[k][0]} (${miss[k]} salah)</button>`).join('')}</div>`
+                : '<div class="mt-1">Tidak ada topik yang salah. 🎉</div>';
+            return `<div id="quiz-result" class="callout co-key pop"><b class="ttl">Hasil akhir: ${score} / ${total} (${pct}%)</b>${msg}${rev}</div>`;
+        }
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = 'flex flex-col gap-2';
+            bar.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Score: </span><span id="quiz-score" class="text-teal-400 font-bold text-sm">${submitted ? score : '–'} / ${total}</span></div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-400 to-indigo-500" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3';
+                const isAnswered = userAnswers[q.id] !== undefined;
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    let btnStyle = 'bg-white border-slate-200 hover:border-teal-400 text-slate-800';
+                    if (!submitted && isSelected) btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-semibold';
+                    if (submitted) {
+                        if (opt.isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+                        else btnStyle = 'bg-white border-slate-200 text-slate-400 opacity-60';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm font-mono-code ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-slate-100 flex items-center justify-center font-bold shrink-0 text-slate-600 text-xs">${LETTERS[optIdx] || (optIdx + 1)}</span>
+                            <span>${opt.text}</span>
+                        </button>`;
+                });
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect;
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${!isAnswered ? '⚪ Belum dijawab.' : okNow ? '✅ Tepat!' : '❌ Belum tepat.'} 💡 Pembahasan:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation || ''}</p>
+                        </div>`;
+                }
+                qCard.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span></div>
+                    <p class="font-mono-code text-xs md:text-sm text-slate-900 font-medium leading-loose">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+            if (!submitted) {
+                const left = total - ans;
+                const sb = document.createElement('div');
+                sb.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200 rounded-xl p-4 bg-white';
+                sb.innerHTML = `<div class="text-xs text-slate-600 leading-relaxed">Kunci jawaban dan pembahasan akan muncul setelah Anda mengirim jawaban.${left ? ' <b class="text-amber-700">' + left + ' soal belum dijawab dan akan dihitung salah.</b>' : ''}</div><button onclick="submitQuiz()" class="wbtn shrink-0">Kirim Jawaban</button>`;
+                quizContainer.appendChild(sb);
+            }
+            const sm = summaryHTML();
+            if (sm) { const d = document.createElement('div'); d.innerHTML = sm; quizContainer.appendChild(d.firstElementChild); }
+        }
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+        function submitQuiz() {
+            if (submitted) return;
+            submitted = true;
+            renderQuiz();
+            const qc = document.getElementById('quiz-container');
+            if (qc && qc.scrollIntoView) qc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; prepareQuiz(); renderQuiz(); }
+
+        window.onload = function () {
+            mountMcq('ov-a', { title: '🔍 Mandiri atau Sub Clause?', sub: 'Tentukan susunan bagian bercetak tebal.', items: OV_A, fixed: true });
+            mountPick('ov-b', { mode: 'single', title: '🎯 Aux Mana yang Pindah?', sub: 'Ketuk aux yang harus berpindah ke depan subject.', prompt: 'Ketuk aux yang pindah.', items: OV_B });
+            mountMcq('cn-a', { title: '❓ Bentuk Pertanyaan', sub: 'Lengkapi pertanyaannya.', items: CN_A, cats: [['vb', 'Verbal'], ['be', 'Be'], ['wh', 'WH-word']] });
+            mountPick('cn-b', { mode: 'single', title: '🔎 Cari Kesalahan', sub: 'Ketuk kata yang salah.', prompt: 'Ketuk kata yang salah.', items: CN_B });
+            mountMcq('ax-a', { title: '🧩 Pilih Auxiliary', sub: 'Aux mana yang berpindah?', items: AX_A, cats: [['pr', 'Be / Have'], ['md', 'Modal'], ['ps', 'Pasif'], ['ds', 'Do-support']] });
+            mountMcq('ax-b', { title: '🔧 Verb Setelah Aux', sub: 'Pilih bentuk verb yang tepat.', items: AX_B });
+            mountMcq('sb-a', { title: '🔄 Ubah ke Sub Clause', sub: 'Hilangkan inversi.', items: SB_A, cats: [['yn', 'Yes/No'], ['wh', 'WH-word']] });
+            mountPick('sb-b', { mode: 'single', title: '🚫 Inversi yang Salah Tempat', sub: 'Ketuk kata yang tidak seharusnya ada.', prompt: 'Ketuk kata yang salah.', items: SB_B });
+            prepareQuiz();
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <!-- Lumina: edit langsung di tampilan halaman (buka dengan ?edit=1) -->
+    <script>(function(){var P='';try{if(location.protocol!=='file:'){var x=new XMLHttpRequest();x.open('HEAD','lumina-core.js',false);x.send();if(x.status!==200)P='../';}}catch(e){P='../';}window.LUM_BASE=P;document.write('<script src="'+P+'lumina-core.js"><\/script><script src="'+P+'lumina-skill-editor.js"><\/script>');})();</script>
+</body>
+</html>
