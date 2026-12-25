@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1797946446043,
+  "updatedAt": 1798169369881,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -162,7 +162,7 @@
       {
         "id": "p-mxyqu6613ytxx",
         "label": "Introduction (Obligatory)",
-        "file": "introduction-structure.html",
+        "file": "swo/introduction-structure.html",
         "color": "#495057",
         "bullet": "dot",
         "desc": "",
@@ -171,7 +171,7 @@
       {
         "id": "p-mxsmlyvn0u98e",
         "label": "Materi Dasar",
-        "file": "basicmateri.html",
+        "file": "swo/materi-dasar.html",
         "color": "#7952b5",
         "bullet": "dot",
         "desc": "Fondasi tata bahasa TOEFL melalui alur Word → Phrase → Clause, mencakup klasifikasi Part of Speech dan fungsi sintaksis, derivasi Word Forms, bentuk jamak/tak terhitung, serta Determiners & Quantifiers untuk membekali analisis Written Expression.",
@@ -180,7 +180,7 @@
       {
         "id": "p-mwgh8pv1hri4a",
         "label": "Skill 1: Subject & Verb",
-        "file": "materiswoskill1.html",
+        "file": "swo/skill1-subject-verb.html",
         "color": "#16866b",
         "bullet": "dot",
         "desc": "Menerangkan variasi Subject, Verb, beserta kesesuaian keduanya.",
@@ -189,7 +189,7 @@
       {
         "id": "p-mwgh8pv10btdq",
         "label": "Skill 2 : Preposition",
-        "file": "materiswoskill2.html",
+        "file": "swo/skill2-preposition.html",
         "color": "#16866b",
         "bullet": "dot",
         "desc": "Menerangkan fungsi Preposisi sebagai modifier, adverb, atau Appositive, serta posisinya dalam kalimat.",
@@ -198,7 +198,7 @@
       {
         "id": "p-mwgh8pv11gltd",
         "label": "Skill 3 : Appositive",
-        "file": "materiswoskill3.html",
+        "file": "swo/skill3-appositive.html",
         "color": "#16866b",
         "bullet": "dot",
         "desc": "Menerangkan fungsi Appositive sebagai informasi tambahan dari Noun atau Pronoun beserta posisi dan variasinya.",
@@ -206,17 +206,26 @@
       },
       {
         "id": "p-mwgh8pv1o289q",
-        "label": "Skill 4 & 5 : Participle",
-        "file": "materiswoskill45.html",
+        "label": "Skill 4 : Participle",
+        "file": "swo/skill4-participle.html",
         "color": "#16866b",
         "bullet": "dot",
         "desc": "Bentuk Participle, fungsinya, serta perbedaan dengan Gerund",
         "descFmt": "plain"
       },
       {
+        "id": "p-my2fl220545e9",
+        "label": "Skill 5 : Tense, Aspect, & Passive",
+        "file": "swo/skill5-tense-passive.html",
+        "color": "#16866b",
+        "bullet": "dot",
+        "desc": "",
+        "descFmt": "plain"
+      },
+      {
         "id": "p-mwgh8pv1d4i24",
         "label": "Skill 6 : Coordinating Conjunction",
-        "file": "materiswoskill6.html",
+        "file": "swo/skill6-coordinating-conjunction.html",
         "color": "#c0192f",
         "bullet": "dot",
         "desc": "Menerangkan bentuk kata yang menghubungkan element yang setara (FANBOYS), parallel structure, dan Subject proximity.",
@@ -225,7 +234,7 @@
       {
         "id": "p-mwiqw1wyinaa7",
         "label": "Skill 7 : Subordinating Conjunction",
-        "file": "materiswoskill7.html",
+        "file": "swo/skill7-subordinating-conjunction.html",
         "color": "#c0192f",
         "bullet": "dot",
         "desc": "Menerangkan kata hubung antar clause (Main Clause & Subclause), tipe-tipe konjungsi, posisi, dan peringkasannya.",
@@ -234,7 +243,7 @@
       {
         "id": "p-mwiqx2bnpgwpf",
         "label": "Skill 8 : Correlative Conjunction",
-        "file": "materiswoskill8.html",
+        "file": "swo/skill8-correlative-conjunction.html",
         "color": "#c0192f",
         "bullet": "dot",
         "desc": "Menjelaskan bentuk konjungsi yang selalu berpasangan, Subject Proximity, dan aturan Inversi.",
@@ -243,7 +252,7 @@
       {
         "id": "p-mwiqyceud8e6y",
         "label": "Skill 9 : Noun Clause",
-        "file": "materiswoskill9.html",
+        "file": "swo/skill9-noun-clause.html",
         "color": "#7952b5",
         "bullet": "dot",
         "desc": "Menjelaskan bentuk Clause yang berfungsi seperti noun, variasi, dan reduksinya.",
@@ -252,7 +261,7 @@
       {
         "id": "p-mwiqzmngf9ea6",
         "label": "Skill 10 : Adjective Clause",
-        "file": "materiswoskill10.html",
+        "file": "swo/skill10-adjective-clause.html",
         "color": "#7952b5",
         "bullet": "dot",
         "desc": "Menjelaskan Clause yang berfungsi untuk menerangkan Noun atau Pronoun, Variasi, dan pola reduksinya.",
@@ -261,7 +270,7 @@
       {
         "id": "p-mwir0jxhv99ms",
         "label": "Skill 11 : AC Reduction",
-        "file": "materiswoskill11.html",
+        "file": "swo/skill11-reduced-adjective-clause.html",
         "color": "#495057",
         "bullet": "dot",
         "desc": "Penghapusan elemen-elemen tertentu pada Adjective Clause (AC), konsekuensi penghapusan, dan strukturnya.",
@@ -279,7 +288,7 @@
       {
         "id": "p-mwir32izjtaxf",
         "label": "Skill 13 : Inversion in Question",
-        "file": "materiswoskill13.html",
+        "file": "swo/skill13-inversion-in-question.html",
         "color": "#d6336c",
         "bullet": "dot",
         "desc": "Perubahan posisi Subject dan Kata Kerja Bantu pada struktur tertentu.",
@@ -288,7 +297,7 @@
       {
         "id": "p-mwir4wuh7oq8l",
         "label": "Skill 14 : Inversion of Place Expression",
-        "file": "materiswoskill14.html",
+        "file": "swo/skill14-inversion-after-place.html",
         "color": "#d6336c",
         "bullet": "dot",
         "desc": "Perubahan posisi Subject dan Kata Kerjanya setelah ekspresi tertentu yang menunjukkan Tempat dan Arah.",
@@ -297,7 +306,7 @@
       {
         "id": "p-mwir5owck1pqc",
         "label": "Skill 15 : Inversion of Negative Expression",
-        "file": "materiswoskill15.html",
+        "file": "swo/skill15-inversion-negative-expression.html",
         "color": "#d6336c",
         "bullet": "dot",
         "desc": "Perubahan posisi Subject dan Kata Kerjanya setelah ekspresi Negative tertentu pada sebuah klausa atau kalimat.",
@@ -306,7 +315,7 @@
       {
         "id": "p-mwir6o0y2qavs",
         "label": "Skill 16 : Inversion in Conditional Sentence",
-        "file": "materiswoskill16.html",
+        "file": "swo/skill16-inversion-in-conditionals.html",
         "color": "#bd7922",
         "bullet": "dot",
         "desc": "Menjelaskan bentuk inversi yang terjadi pada Conditional Sentence (Type 1, 2, 3).",
@@ -315,7 +324,7 @@
       {
         "id": "p-mwir7n1vi8yms",
         "label": "Skill 17 : Inversion in Comparison",
-        "file": "materiswoskill17.html",
+        "file": "swo/skill17-inversion-in-comparisons.html",
         "color": "#bd7922",
         "bullet": "dot",
         "desc": "Inversi yang terjadi pada Subject dan Auxiliary-nya dalam Comparison.",
@@ -323,9 +332,9 @@
       },
       {
         "id": "p-mxtiqnzh75ir4",
-        "label": "ujimateri",
-        "file": "ujiskill2.html",
-        "color": "#495057",
+        "label": "Skill 18 : Wordiness & Redudancy",
+        "file": "swo/skill18-wordiness-redundancy.html",
+        "color": "#bd7922",
         "bullet": "dot",
         "desc": "",
         "descFmt": "plain"
@@ -4533,6 +4542,10 @@
     "routine": []
   },
   "skillPages": [
+    {
+      "label": "Introduction (Obligatory)",
+      "file": "introduction-structure.html"
+    },
     {
       "label": "Materi Dasar",
       "file": "basicmateri.html"
