@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798169369881,
+  "updatedAt": 1798266544320,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -344,7 +344,7 @@
       {
         "id": "p-mxxsnyb0h04ok",
         "label": "Pra-skill Reading",
-        "file": "praskill-reading.html",
+        "file": "reading/pra-skill-reading.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -353,7 +353,7 @@
       {
         "id": "p-mxxsrck8530ua",
         "label": "Skill1: Main Idea",
-        "file": "reading-skill-1.html",
+        "file": "reading/pra-skill-reading.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -362,7 +362,7 @@
       {
         "id": "p-mxxsse1vnb698",
         "label": "Skill 2: Organization of Ideas",
-        "file": "reading-skill-2.html",
+        "file": "reading/skill2-organization.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -371,7 +371,7 @@
       {
         "id": "p-mxxstsmdnzm5j",
         "label": "Skill 3: Stated Detail",
-        "file": "reading-skill-3.html",
+        "file": "reading/skill3-stated-detail.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -380,7 +380,7 @@
       {
         "id": "p-mxxsup2m1otzl",
         "label": "Skill 4: Unstated Detail",
-        "file": "reading-skill-4.html",
+        "file": "reading/skill4-unstated-detail.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -389,7 +389,7 @@
       {
         "id": "p-mxxsw2orc5xvx",
         "label": "Skill 5: Pronoun Referents",
-        "file": "reading-skill-5.html",
+        "file": "reading/skill5-pronoun-referents.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -398,7 +398,7 @@
       {
         "id": "p-mxxswux2lgcxl",
         "label": "Skill 6: Implied Detail",
-        "file": "reading-skill-6.html",
+        "file": "reading/skill6-implied-detail.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -407,7 +407,7 @@
       {
         "id": "p-mxxsxjkv4r6nl",
         "label": "Skill 7: Transition",
-        "file": "reading-skill-7.html",
+        "file": "reading/skill7-transition.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -416,7 +416,7 @@
       {
         "id": "p-mxxsyalsmdd6u",
         "label": "Skill 8: Strutural Clues",
-        "file": "reading-skill-8.html",
+        "file": "reading/skill8-structural-clues.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -425,7 +425,7 @@
       {
         "id": "p-mxxsz4k1bcee5",
         "label": "Skill 9: Word Parts",
-        "file": "reading-skill-9.html",
+        "file": "reading/skill9-word-parts.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -434,25 +434,16 @@
       {
         "id": "p-mxxunw6grbcrb",
         "label": "Skill 10: Answer Question Correctly",
-        "file": "reading-skill-10.html",
+        "file": "reading/skill10-answer-correctly.html",
         "color": "#bd7922",
         "bullet": "dot",
         "desc": "",
         "descFmt": "plain"
       },
       {
-        "id": "p-mxxuqlox28s01",
-        "label": "Skill 11: Context Clues",
-        "file": "reading-skill-11.html",
-        "color": "#e8590c",
-        "bullet": "dot",
-        "desc": "",
-        "descFmt": "plain"
-      },
-      {
         "id": "p-mxxus3jdkz3jc",
-        "label": "Skill 12: Where Specific Info",
-        "file": "reading-skill-12.html",
+        "label": "Skill 11: Where Specific Info",
+        "file": "reading/skill11-where-info-found.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -460,8 +451,8 @@
       },
       {
         "id": "p-mxxutlgydvij0",
-        "label": "Skill 13: Tone, Purpose, and Course",
-        "file": "reading-skill-13.html",
+        "label": "Skill 12: Tone, Purpose, and Course",
+        "file": "reading/skill12-tone-purpose-course.html",
         "color": "#e8590c",
         "bullet": "dot",
         "desc": "",
@@ -4544,51 +4535,55 @@
   "skillPages": [
     {
       "label": "Introduction (Obligatory)",
-      "file": "introduction-structure.html"
+      "file": "swo/introduction-structure.html"
     },
     {
       "label": "Materi Dasar",
-      "file": "basicmateri.html"
+      "file": "swo/materi-dasar.html"
     },
     {
       "label": "Skill 1: Subject & Verb",
-      "file": "materiswoskill1.html"
+      "file": "swo/skill1-subject-verb.html"
     },
     {
       "label": "Skill 2 : Preposition",
-      "file": "materiswoskill2.html"
+      "file": "swo/skill2-preposition.html"
     },
     {
       "label": "Skill 3 : Appositive",
-      "file": "materiswoskill3.html"
+      "file": "swo/skill3-appositive.html"
     },
     {
-      "label": "Skill 4 & 5 : Participle",
-      "file": "materiswoskill45.html"
+      "label": "Skill 4 : Participle",
+      "file": "swo/skill4-participle.html"
+    },
+    {
+      "label": "Skill 5 : Tense, Aspect, & Passive",
+      "file": "swo/skill5-tense-passive.html"
     },
     {
       "label": "Skill 6 : Coordinating Conjunction",
-      "file": "materiswoskill6.html"
+      "file": "swo/skill6-coordinating-conjunction.html"
     },
     {
       "label": "Skill 7 : Subordinating Conjunction",
-      "file": "materiswoskill7.html"
+      "file": "swo/skill7-subordinating-conjunction.html"
     },
     {
       "label": "Skill 8 : Correlative Conjunction",
-      "file": "materiswoskill8.html"
+      "file": "swo/skill8-correlative-conjunction.html"
     },
     {
       "label": "Skill 9 : Noun Clause",
-      "file": "materiswoskill9.html"
+      "file": "swo/skill9-noun-clause.html"
     },
     {
       "label": "Skill 10 : Adjective Clause",
-      "file": "materiswoskill10.html"
+      "file": "swo/skill10-adjective-clause.html"
     },
     {
       "label": "Skill 11 : AC Reduction",
-      "file": "materiswoskill11.html"
+      "file": "swo/skill11-reduced-adjective-clause.html"
     },
     {
       "label": "Skill 12 : AVC Reduction",
@@ -4596,27 +4591,27 @@
     },
     {
       "label": "Skill 13 : Inversion in Question",
-      "file": "materiswoskill13.html"
+      "file": "swo/skill13-inversion-in-question.html"
     },
     {
       "label": "Skill 14 : Inversion of Place Expression",
-      "file": "materiswoskill14.html"
+      "file": "swo/skill14-inversion-after-place.html"
     },
     {
       "label": "Skill 15 : Inversion of Negative Expression",
-      "file": "materiswoskill15.html"
+      "file": "swo/skill15-inversion-negative-expression.html"
     },
     {
       "label": "Skill 16 : Inversion in Conditional Sentence",
-      "file": "materiswoskill16.html"
+      "file": "swo/skill16-inversion-in-conditionals.html"
     },
     {
       "label": "Skill 17 : Inversion in Comparison",
-      "file": "materiswoskill17.html"
+      "file": "swo/skill17-inversion-in-comparisons.html"
     },
     {
-      "label": "ujimateri",
-      "file": "ujiskill2.html"
+      "label": "Skill 18 : Wordiness & Redudancy",
+      "file": "swo/skill18-wordiness-redundancy.html"
     }
   ],
   "skills": {
