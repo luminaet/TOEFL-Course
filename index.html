@@ -57,6 +57,20 @@ h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0 3px;letter-spacing:.5px}
 .timer{background:#fff4e6;color:#945b16;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800}
 .question{border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:13px}
 .q-meta{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8993a4;font-weight:800;margin-bottom:9px}
+.qgrp{position:relative}.pcard{position:sticky;top:calc(var(--hh,120px) + 6px);z-index:40;background:#fff;border:1px solid #d9dfe9;border-radius:13px;margin-bottom:13px;box-shadow:0 6px 18px #20283a1a;overflow:hidden}
+.pc-head{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fff;border:0;text-align:left;cursor:pointer;color:var(--ink,#20283a)}
+.pc-ic{font-size:18px}.pc-tt{flex:1;min-width:0;display:flex;flex-direction:column}.pc-tt b{font-size:14px}.pc-tt small{font-size:11px;color:#697589}
+.pc-chev{transition:transform .2s;color:#697589}.pcard.open .pc-chev{transform:rotate(180deg)}
+.pc-body{display:none;max-height:46vh;overflow:auto;padding:4px 16px 12px;font-size:14px;line-height:1.75;border-top:1px solid #e6eaf1;-webkit-overflow-scrolling:touch}
+.pcard.open .pc-body{display:block}.pc-body p{margin:10px 0 0}
+@media(max-width:760px){
+.qgrp .pcard{margin-bottom:8px;border-radius:11px}.qgrp .pc-head{padding:7px 10px;gap:8px}.qgrp .pc-ic{font-size:15px}.qgrp .pc-tt b{font-size:12px}.qgrp .pc-tt small{font-size:9.5px}
+.qgrp .pc-body{max-height:34vh;padding:2px 11px 8px;font-size:12px;line-height:1.5}.qgrp .pc-body p{margin:7px 0 0}
+.qgrp .question{padding:10px 11px;margin-bottom:8px;border-radius:11px}.qgrp .q-meta{font-size:8.5px;margin-bottom:5px}
+.qgrp .q-text{font-size:12px;line-height:1.45;margin-bottom:8px}.qgrp .options{gap:5px}
+.qgrp .option{padding:6px 9px;font-size:11.5px;line-height:1.4;gap:7px}.qgrp .option input{margin-top:2px;width:13px;height:13px}
+.qgrp .explanation{font-size:11.5px}}
+.q-ctx-pass{margin-bottom:13px;font-size:14px;line-height:1.75}.q-ctx-pass p{margin:0 0 10px}.q-ctx-t{display:block;font-size:15px;margin-bottom:4px}.q-ctx-r{font-size:11px;font-weight:700;color:#697589;margin-bottom:8px}
 .q-ctx{background:#f7f8fb;border-left:4px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.65;color:#434e62}
 .q-text{font-size:14px;line-height:1.65;font-weight:650;margin-bottom:13px}
 .options{display:grid;gap:8px}
@@ -814,14 +828,29 @@ R.run=function(){
  if(!run)return;
  $("run-kicker").textContent=run.kicker;$("run-title").textContent=run.title;$("run-sub").textContent=run.sub;
  $("run-extra").innerHTML=run.extra;
- $("run-questions").innerHTML=run.questions.map((item,i)=>`
+ const QS=run.questions;
+ const qArt=(item,i)=>`
   <article class="question" data-q="${i}">
-   <div class="q-meta">Question ${i+1} of ${run.questions.length}${item.topic?" · "+esc(item.topic):""}</div>
-   ${item.ctx?`<div class="q-ctx">${esc(item.ctx)}</div>`:""}
+   <div class="q-meta">Question ${i+1} of ${QS.length}${item.topic?" · "+esc(item.topic):""}</div>
    <div class="q-text">${esc(item.q)}</div>
    <div class="options">${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="rq-${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${esc(opt)}</span></label>`).join("")}</div>
    <div class="explanation" id="exp-${i}"></div>
-  </article>`).join("");
+  </article>`;
+ const pCard=(ctx,i,k)=>{
+  const ls=String(ctx).split("\n"),ti=/^#\s/.test(ls[0])?ls.shift().replace(/^#\s*/,""):"Reading passage";
+  const body=ls.join("\n").split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
+  return `<div class="pcard"><button type="button" class="pc-head" aria-expanded="false"><span class="pc-ic">📄</span><span class="pc-tt"><b>${esc(ti)}</b><small>${k-i>1?"Questions "+(i+1)+"–"+k:"Question "+(i+1)} · tap to read the text</small></span><svg class="pc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pc-body">${body}</div></div>`;
+ };
+ let qh="",qi=0;
+ while(qi<QS.length){
+  const it=QS[qi];
+  if(it.ctx){let k=qi;while(k<QS.length&&QS[k].ctx===it.ctx)k++;
+   qh+=`<section class="qgrp">${pCard(it.ctx,qi,k)}${QS.slice(qi,k).map((x,j)=>qArt(x,qi+j)).join("")}</section>`;qi=k;}
+  else{qh+=qArt(it,qi);qi++;}
+ }
+ $("run-questions").innerHTML=qh;
+ document.querySelectorAll("#run-questions .pc-head").forEach(h=>h.onclick=()=>{const c=h.parentElement,o=c.classList.toggle("open");h.setAttribute("aria-expanded",o?"true":"false");});
+ const hh=()=>{const e=document.querySelector(".hero");document.documentElement.style.setProperty("--hh",(e?e.offsetHeight:120)+"px");};hh();if(!window.__hhW){window.__hhW=1;addEventListener("resize",hh);}
  $("run-actions").classList.remove("hidden");
  const res=$("run-result");res.classList.remove("show");res.innerHTML="";
  const tm=$("run-timer");tm.textContent=fmtTime(run.remaining);
