@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Reading Mastery: Skill 2 — Organization of Ideas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #0f766e; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #f0fdfa; border-color: #99f6e4; } .orig-1 .orig-tag { background: #0d9488; }
+        .orig-2 { background: #fffbeb; border-color: #fde68a; } .orig-2 .orig-tag { background: #d97706; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .nn { color: #0f766e; font-weight: 700; background: #ccfbf1; border-radius: 3px; padding: 0 3px; }
+        .cj { color: #b45309; font-weight: 700; background: #fef3c7; border-radius: 3px; padding: 0 3px; }
+        .vb { color: #4338ca; font-weight: 700; background: #e0e7ff; border-radius: 3px; padding: 0 3px; }
+        .pp { color: #be185d; font-weight: 700; background: #fce7f3; border-radius: 3px; padding: 0 3px; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #1c1917; color: #fde047; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #e2e8f0; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #f8fafc; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #1c1917, #451a03, #78350f, #1c1917); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #ccfbf1; color: #0f766e; } .fc-pr { background: #cffafe; color: #0e7490; } .fc-v { background: #e0e7ff; color: #4338ca; }
+        .fc-aj { background: #dcfce7; color: #15803d; } .fc-av { background: #fef3c7; color: #b45309; } .fc-cj { background: #ffedd5; color: #c2410c; }
+
+        /* ---------- HEADER ---------- */
+        .hdr { position: relative; background: linear-gradient(110deg, #facc15 0%, #eab308 48%, #f59e0b 100%); }
+        @keyframes hdrflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hdr::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(420px 130px at 10% 0%, rgba(255,255,255,.45), transparent 70%), radial-gradient(420px 130px at 92% 100%, rgba(251,146,60,.40), transparent 70%);
+            animation: hglow 4.2s ease-in-out infinite alternate; }
+        @keyframes hglow { from { opacity: .65; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+        .hdr > div { position: relative; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fde047;
+            background: linear-gradient(135deg, #1c1917, #451a03); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(28,25,23,.45); } 70% { box-shadow: 0 0 0 10px rgba(28,25,23,0); } 100% { box-shadow: 0 0 0 0 rgba(28,25,23,0); } }
+        .badge-top { background: rgba(28,25,23,.12); color: #1c1917; border: 1px solid rgba(28,25,23,.25); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(185,28,28,.12); color: #7f1d1d; border: 1px solid rgba(185,28,28,.28); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(28,25,23,.90); border: 1px solid rgba(28,25,23,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #e7e5e4; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #e7e5e4; } 8%, 22% { background: #facc15; color: #1c1917; } }
+        .parr { color: #a8a29e; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #1c1917; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #451a03; transition: all .2s; }
+        .tab-btn:hover { color: #1c1917; background: rgba(28,25,23,.10); }
+        .tab-btn .ti { flex-shrink:0; color:#78350f; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#facc15; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#1c1917; }
+        .tab-btn.on { color: #fde047; background: #1c1917; border-color: #1c1917; box-shadow: 0 4px 14px -4px rgba(28,25,23,.55); }
+        .hbar { height: 3px; background: rgba(255,255,255,.08); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1c1917, #78350f, #ea580c, #1c1917); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #fcd34d; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(180,83,9,.45); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #eab308; color: #854d0e; background: #fefce8; }
+        .wbtn.on { background: #1c1917; color: #fde047; border-color: #1c1917; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #f8fafc; border: 1px dashed #cbd5e1; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        .hl-sig { background: #fef08a; color: #854d0e; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+        .hl-topic { background: #fde68a; color: #78350f; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .hdr, .fchip, .hdr::before, .logo, .badge-live i, .pstep, #hbar-fill, .pop { animation: none !important; } }
+        .wg{margin-top:1.25rem}.wg.hidden{display:none}
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-stone-950">
+
+    <header class="hdr text-stone-950 sticky top-0 z-50 border-b border-amber-600/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="logo">S2</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap"><span class="badge-top">TOEFL Reading Skill 2</span><span class="badge-live"><i></i>Belajar interaktif</span></div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-stone-950 leading-tight mt-0.5">Organization of Ideas</h1>
+                        <div class="text-[11px] text-amber-950/85 font-semibold tracking-wide mt-0.5">Recognize the Organization &amp; Relationship Between Paragraphs</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">1st Lines</span><span class="parr">→</span><span class="pstep s2">Signal Words</span><span class="parr">→</span><span class="pstep s3">Map Flow</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-white/10 pt-1.5 pb-1.5">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Gambaran &amp; Bentuk Soal</span></button>
+                <button onclick="switchTab('patterns')" id="tab-patterns" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg><span>Pola &amp; Signal Words</span></button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Jebakan &amp; Tips</span></button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: GAMBARAN & BENTUK SOAL ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-amber-500/40 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-yellow-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-[10px] font-semibold border border-yellow-400/40">Kategori I: Questions About the Ideas of the Passage</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Skill 2: <span class="text-yellow-300">Organization of Ideas</span></h2>
+                    <p class="text-amber-50/90 text-xs md:text-sm leading-relaxed">
+                        Setelah mengetahui <i>apa</i> ide pokok teks (Skill 1), soal Skill 2 menanyakan <b>bagaimana</b> penulis menyusun dan menghubungkan informasi antarparagraf. Kuncinya: baca <b>kalimat pertama setiap paragraf</b> dan perhatikan <b>kata transisi</b> (<i>signal words</i>).
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">Chronological</span>
+                        <span class="fchip fc-pr d2">Cause–Effect</span>
+                        <span class="fchip fc-v d3">Compare–Contrast</span>
+                        <span class="fchip fc-aj d4">Problem–Solution</span>
+                        <span class="fchip fc-av d5">General–Specific</span>
+                        <span class="fchip fc-cj d6">Theory–Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">READ FIRST LINES</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Baca kalimat pertama dari setiap paragraf yang relevan untuk menangkap peran masing-masing paragraf.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">SPOT TRANSITIONS</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Perhatikan <i>signal words</i> seperti <b>however, later, as a result, for example</b> di awal paragraf atau kalimat.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">MATCH PATTERN</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Pilih opsi yang paling akurat menggambarkan alur <b>keseluruhan</b> atau hubungan antarparagraf yang ditanyakan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Hal yang Perlu Diperhatikan</h3>
+                <ol class="space-y-2 text-xs md:text-sm text-slate-700 leading-relaxed list-decimal pl-4">
+                    <li><b>Baca Stem Soal Dulu:</b> Tentukan apakah ditanya "alur keseluruhan" (seluruh teks) atau "hubungan antarparagraf" (biasanya hanya P1&ndash;P2).</li>
+                    <li><b>Baca Kalimat Pertama Tiap Paragraf yang Relevan:</b> Fokus menangkap peran masing-masing paragraf (pembuka, lanjutan, kontras, dsb.)&mdash;bukan detail isinya.</li>
+                    <li><b>Cermati Signal Words:</b> Kata transisi seperti <i>however, later, as a result, for example, in contrast</i> adalah penanda eksplisit pola organisasi yang dipakai penulis.</li>
+                    <li><b>Tentukan Peran Tiap Paragraf:</b> Apakah paragraf tersebut melanjutkan, mengontraskan, memberi contoh, atau menjelaskan sebab/akibat dari paragraf sebelumnya.</li>
+                    <li><b>Cocokkan dengan Pola Baku:</b> Tentukan apakah pola tersebut Chronological, Cause&ndash;Effect, Compare&ndash;Contrast, Problem&ndash;Solution, General&ndash;Specific, atau Theory&ndash;Support, lalu pilih opsi yang menggambarkannya.</li>
+                    <li><b>Contoh Penerapan:</b> P1 membahas <i>penyebab polusi udara</i>, P2 dibuka dengan <i>"As a result..."</i> lalu membahas <i>dampak kesehatan</i> &rarr; pola = <b>Cause&ndash;Effect</b>, bukan Compare&ndash;Contrast.</li>
+                </ol>
+            </div>
+
+            <div class="box space-y-3">
+                <div class="flex flex-wrap items-center gap-2 border-b border-amber-200 pb-2">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">How to Identify the Question</span>
+                    <span class="cons">Bentuk-Bentuk Pertanyaan yang Sering Muncul di TOEFL ITP</span>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Fokus</th><th>Bentuk Pertanyaan (Question Stems)</th><th>Ciri Jawaban yang Dicari</th></tr>
+                    <tr>
+                        <td><b>Alur Keseluruhan</b></td>
+                        <td class="font-mono-code">• <b>How is the information</b> in the passage <b>organized</b>?<br>• Which of the following best describes the <b>organization</b> of the passage?</td>
+                        <td>Deskripsi struktur teks, mis: <i>Chronologically, Cause and effect, Problem followed by solutions</i>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Hubungan Antarparagraf</b></td>
+                        <td class="font-mono-code">• How is the information in the <b>second paragraph related to</b> the information in the <b>first paragraph</b>?</td>
+                        <td>Fungsi P2 terhadap P1, mis: <i>It contrasts with..., It provides an example of..., It explains the cause of...</i>.</td>
+                    </tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="callout co-key">
+                <b class="ttl">🔑 Perbedaan Cepat: Skill 1 (Main Idea) vs. Skill 2 (Organization)</b>
+                <b>Skill 1</b> menanyakan <i>"Teks ini membahas apa?"</i> (isi/topik). <b>Skill 2</b> menanyakan <i>"Bagaimana teks ini disusun?"</i> (struktur/relasi antarparagraf, ditandai kata kerja seperti <i>describes, contrasts, presents, illustrates, refutes</i>).
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"></div>
+
+        <!-- ==================== TAB 2: POLA & SIGNAL WORDS ==================== -->
+        <section id="content-patterns" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Referensi Cepat</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">5 Pola Organisasi Utama &amp; Signal Words</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Kenali kata penanda transisi berikut agar Anda bisa langsung menebak hubungan antarparagraf dalam hitungan detik. Ini melengkapi langkah pada "Hal yang Perlu Diperhatikan": cermati signal words, tentukan peran tiap paragraf, lalu cocokkan dengan pola baku.</p>
+                </div>
+
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Pola Organisasi</th><th>Ciri Alur Teks</th><th>Signal Words (Kata Penanda)</th></tr>
+                    <tr>
+                        <td><b>1. Chronological / Process</b></td>
+                        <td>Diurutkan berdasarkan waktu kejadian atau tahapan proses.</td>
+                        <td class="font-mono-code">initially, first, later, subsequently, in 1920, by the end of, eventually</td>
+                    </tr>
+                    <tr>
+                        <td><b>2. Cause–Effect</b></td>
+                        <td>Menjelaskan penyebab suatu fenomena lalu dampaknya.</td>
+                        <td class="font-mono-code">because, as a result, therefore, consequently, lead to, trigger, due to</td>
+                    </tr>
+                    <tr>
+                        <td><b>3. Compare–Contrast</b></td>
+                        <td>Membandingkan persamaan atau perbedaan dua hal/teori.</td>
+                        <td class="font-mono-code">similarly, likewise, however, in contrast, whereas, unlike, on the other hand</td>
+                    </tr>
+                    <tr>
+                        <td><b>4. Problem–Solution</b></td>
+                        <td>Memaparkan suatu masalah/ancaman lalu cara mengatasinya.</td>
+                        <td class="font-mono-code">obstacle, threat, challenge, damage; to mitigate, solve, address, propose</td>
+                    </tr>
+                    <tr>
+                        <td><b>5. General–Specific / Example</b></td>
+                        <td>Teori/ide umum diikuti bukti, ilustrasi, atau kasus khusus.</td>
+                        <td class="font-mono-code">for example, for instance, specifically, in particular, such as, to illustrate</td>
+                    </tr>
+                </table>
+                </div>
+
+                <div class="box space-y-2">
+                    <h3 class="text-sm font-bold text-slate-900">📖 Contoh Analisa Hubungan P1 &amp; P2</h3>
+                    <div class="ex text-xs leading-relaxed space-y-1.5">
+                        <p><b>(P1)</b> In the late nineteenth century, cities relied heavily on horse-drawn carriages for local transport.</p>
+                        <p><b>(P2)</b> <span class="hl-sig">However</span>, electric streetcars <span class="hl-sig">subsequently</span> replaced horses by offering faster and cleaner commutes.</p>
+                    </div>
+                    <div class="ex text-xs"><b>Analisa:</b> Kata <span class="hl-sig">However</span> + <span class="hl-sig">subsequently</span> menunjukkan peralihan waktu sekaligus kontras. Jadi, P2 <b>memperkenalkan alternatif modern yang menggantikan sistem di P1</b>.</div>
+                </div>
+            </div>
+        </section>
+        <div id="w-patterns" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 3: JEBAKAN & TIPS ==================== -->
+        <section id="content-traps" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trap Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Umum &amp; Tips Menjawab</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Hati-hati dengan opsi pengecoh yang hanya cocok untuk sebagian kecil kalimat.</p>
+                </div>
+
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis Jebakan</th><th>Ciri-Ciri Pengecoh</th><th>Cara Menghindarinya</th></tr>
+                    <tr><td><b>1. Partial Pattern</b></td><td>Memilih pola (mis: <i>cause-effect</i>) yang hanya muncul di 1 kalimat tengah, bukan alur antarparagraf.</td><td>Cek ulang kalimat pertama P1, P2, dan P3 secara sejajar.</td></tr>
+                    <tr><td><b>2. Reversed Direction</b></td><td>Membalik urutan (mis: bilang P1 adalah solusi dan P2 masalah, padahal sebaliknya).</td><td>Baca teliti kata ganti/penunjuk di soal: <i>"second paragraph related to first"</i>.</td></tr>
+                    <tr><td><b>3. Wrong Verb Function</b></td><td>Teks hanya menjelaskan (<i>explains</i>) tetapi opsi mengatakan menyangkal/mengkritik (<i>refutes / criticizes</i>).</td><td>Perhatikan apakah ada kata bantahan seperti <i>however, incorrect, disprove</i>.</td></tr>
+                </table>
+                </div>
+
+                <div class="callout co-tip">
+                    <b class="ttl">💡 Tips Eksekusi Praktis</b>
+                    Pada soal <i>"How is the information organized?"</i>, Anda tidak perlu membaca detail angka atau contoh panjang di tengah paragraf. Cukup petakan kerangka teksnya dalam 2–3 kata di kepala: misalnya <i>P1: Masalah → P2: Solusi 1 → P3: Solusi 2</i>.
+                </div>
+            </div>
+        </section>
+        <div id="w-traps" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 4: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Skill 2 Practice Quiz (Organization of Ideas)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">Latihan 10 soal untuk mengidentifikasi pola susunan teks dan hubungan antarparagraf bergaya TOEFL ITP.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-amber-200 py-1.5 text-center text-[8px] text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Reading Skill 2: Organization of Ideas</div>
+    </footer>
+
+    <script>
+        /* ===================== TAB + PROGRES ===================== */
+        const TABS = ['overview', 'patterns', 'traps', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_rs2_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_rs2_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        const $id = s => document.getElementById(s);
+
+        /* ===================== WIDGET INTERAKTIF: SIGNAL WORD SPOTTER (tab 2) ===================== */
+        function mountSignalLab() {
+            const root = $id('w-patterns'); if (!root) return;
+            const cases = [
+                {
+                    label: 'Chronological',
+                    text: 'Initially, early telegraphs relied on wired cables. Later, radio waves enabled wireless transmission, and fiber optics subsequently expanded bandwidth.',
+                    ans: 'Chronological (urutan waktu)',
+                    sigs: ['Initially', 'Later', 'subsequently']
+                },
+                {
+                    label: 'Problem–Solution',
+                    text: 'Acid rain steadily damages historic limestone monuments. To mitigate this threat, conservators apply protective coatings and relocate fragile sculptures indoors.',
+                    ans: 'Problem–Solution (masalah → solusi)',
+                    sigs: ['damages', 'To mitigate']
+                },
+                {
+                    label: 'Contrast',
+                    text: 'Conventional field farms require vast land and irrigation. In contrast, vertical farms stack crops indoors under LED lighting using far less water.',
+                    ans: 'Compare–Contrast (perbandingan/kontras)',
+                    sigs: ['In contrast']
+                }
+            ];
+            let ci = 0;
+            root.innerHTML = `
+              <div class="wcard space-y-3">
+                <div>
+                    <div class="wtitle">🎮 Signal Word Spotter</div>
+                    <div class="wsub">Klik contoh paragraf di bawah untuk melihat bagaimana <i>signal words</i> langsung membongkar pola organisasi teks!</div>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="sw-btns"></div>
+                <div class="box font-mono-code text-xs md:text-sm leading-relaxed" id="sw-text"></div>
+                <div class="wout good pop" id="sw-out"></div>
+              </div>`;
+            function draw() {
+                $id('sw-btns').innerHTML = cases.map((c, i) => `<button class="wbtn ${i === ci ? 'on' : ''}" data-c="${i}">${c.label}</button>`).join('');
+                const c = cases[ci];
+                let html = c.text;
+                c.sigs.forEach(s => {
+                    html = html.replace(s, `<span class="hl-sig">${s}</span>`);
+                });
+                $id('sw-text').innerHTML = html;
+                $id('sw-out').innerHTML = `<b>Pola Terdeteksi:</b> ${c.ans} · kata kunci transisi: <b>${c.sigs.join(', ')}</b>.`;
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b || b.dataset.c === undefined) return;
+                ci = +b.dataset.c; draw();
+            });
+            draw();
+        }
+
+        /* ===================== ENGINE GENERIK: MINI MCQ (tab 1 & tab 3) ===================== */
+        function shuf(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); }
+
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            let idx = 0, streak = 0, best = 0, order = cfg.fixed ? cfg.items.map((_, i) => i) : shuf(cfg.items.map((_, i) => i));
+            root.innerHTML = `
+              <div class="wcard space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="wtitle">${cfg.title}</div>
+                        <div class="wsub">${cfg.sub}</div>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-400 shrink-0" id="${rootId}-ctr"></div>
+                </div>
+                <div class="box text-xs md:text-sm leading-relaxed" id="${rootId}-q"></div>
+                <div class="space-y-1.5" id="${rootId}-opts"></div>
+                <div class="wout hidden" id="${rootId}-out"></div>
+                <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-slate-400">🔥 Beruntun: <b id="${rootId}-streak">0</b> · Terbaik: <b id="${rootId}-best">0</b></span>
+                    <button class="wbtn hidden" id="${rootId}-next">Soal Berikutnya →</button>
+                </div>
+              </div>`;
+            function render() {
+                const item = cfg.items[order[idx]];
+                $id(`${rootId}-ctr`).textContent = `${idx + 1} / ${order.length}`;
+                $id(`${rootId}-q`).innerHTML = item.s;
+                $id(`${rootId}-out`).className = 'wout hidden';
+                $id(`${rootId}-next`).classList.add('hidden');
+                const optsEl = $id(`${rootId}-opts`);
+                optsEl.innerHTML = '';
+                item.o.forEach((opt, oi) => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-amber-400 text-xs md:text-sm transition-all';
+                    b.innerHTML = opt;
+                    b.onclick = () => choose(oi, b);
+                    optsEl.appendChild(b);
+                });
+            }
+            function choose(oi, btnEl) {
+                const item = cfg.items[order[idx]];
+                const ok = oi === item.a;
+                [...$id(`${rootId}-opts`).children].forEach((b, i) => {
+                    b.onclick = null;
+                    b.classList.remove('hover:border-amber-400');
+                    if (i === item.a) b.className = 'w-full text-left p-2.5 rounded-lg border border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold text-xs md:text-sm';
+                    else if (i === oi) b.className = 'w-full text-left p-2.5 rounded-lg border border-rose-400 bg-rose-50 text-rose-900 text-xs md:text-sm';
+                    else b.className = 'w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white text-slate-400 opacity-60 text-xs md:text-sm';
+                });
+                streak = ok ? streak + 1 : 0;
+                best = Math.max(best, streak);
+                $id(`${rootId}-streak`).textContent = streak;
+                $id(`${rootId}-best`).textContent = best;
+                const out = $id(`${rootId}-out`);
+                out.className = `wout pop ${ok ? 'good' : 'badx'}`;
+                out.innerHTML = `<b>${ok ? '✅ Tepat!' : '❌ Belum tepat.'}</b> ${item.why}`;
+                if (idx < order.length - 1) $id(`${rootId}-next`).classList.remove('hidden');
+            }
+            root.querySelector(`#${rootId}-next`).onclick = () => { idx++; render(); };
+            render();
+        }
+
+        /* ===================== DATA LATIHAN MINI (tab 1 & tab 3) ===================== */
+        const PATTERN_OPTS = ['Chronological', 'Cause–Effect', 'Compare–Contrast', 'Problem–Solution', 'General–Specific'];
+        const PATTERN_ITEMS = [
+            { s: "\"First, the committee gathered proposals. Next, members debated each option. Finally, a vote was held.\"", o: PATTERN_OPTS, a: 0, why: 'Kata \"First\", \"Next\", \"Finally\" menandai urutan waktu/tahapan → <b>Chronological</b>.' },
+            { s: "\"Overfishing has sharply reduced tuna populations. As a result, many coastal fisheries have collapsed.\"", o: PATTERN_OPTS, a: 1, why: '\"As a result\" menghubungkan penyebab (overfishing) dengan akibatnya (collapse) → <b>Cause–Effect</b>.' },
+            { s: "\"Freshwater turtles can retract their heads straight back into their shells. Sea turtles, on the other hand, cannot retract their heads at all.\"", o: PATTERN_OPTS, a: 2, why: '\"on the other hand\" menandai perbandingan dua jenis kura-kura → <b>Compare–Contrast</b>.' },
+            { s: "\"Urban traffic congestion wastes millions of commuting hours each year. To address this, several cities have introduced congestion pricing and expanded public transit.\"", o: PATTERN_OPTS, a: 3, why: 'Teks memaparkan masalah (kemacetan) lalu \"To address this\" memperkenalkan solusinya → <b>Problem–Solution</b>.' },
+            { s: "\"Many insects rely on mimicry to avoid predators. For instance, the harmless hoverfly has evolved yellow-and-black stripes resembling a wasp.\"", o: PATTERN_OPTS, a: 4, why: '\"For instance\" memperkenalkan contoh spesifik dari klaim umum → <b>General–Specific</b>.' },
+            { s: "\"Early automobiles used hand-cranked engines. Later, electric starters made ignition far simpler and safer.\"", o: PATTERN_OPTS, a: 0, why: '\"Early\" dan \"Later\" menandai urutan perkembangan dari waktu ke waktu → <b>Chronological</b>.' }
+        ];
+
+        const TRAP_OPTS = ['Partial Pattern', 'Reversed Direction', 'Wrong Verb Function'];
+        const TRAP_ITEMS = [
+            { s: "Teks secara keseluruhan tersusun Problem → Solution, tetapi opsi jawaban menyebut \"cause and effect\" hanya karena ada satu kalimat di tengah paragraf yang memakai kata \"because\".", o: TRAP_OPTS, a: 0, why: 'Pola yang dipilih hanya cocok untuk satu kalimat kecil, bukan alur keseluruhan teks → <b>Partial Pattern</b>.' },
+            { s: "Soal bertanya \"How is the second paragraph related to the first?\" Teks sebenarnya: P1 = solusi, P2 = masalah. Opsi jawaban menyatakan \"P2 explains the solution to the problem in P1.\"", o: TRAP_OPTS, a: 1, why: 'Opsi membalik arah hubungan yang sebenarnya (P1 solusi, bukan P2) → <b>Reversed Direction</b>.' },
+            { s: "Teks hanya menjelaskan (explains) suatu teori secara netral, tetapi opsi jawaban menyatakan penulis \"refutes\" (membantah) teori tersebut.", o: TRAP_OPTS, a: 2, why: 'Opsi menggunakan kata kerja yang menyiratkan fungsi berbeda (membantah) dari yang sebenarnya dilakukan teks (menjelaskan) → <b>Wrong Verb Function</b>.' },
+            { s: "Teks membahas lima pola organisasi tetapi opsi menyimpulkan keseluruhan teks sebagai \"Chronological\" padahal urutan waktu hanya muncul di satu contoh kecil di P3.", o: TRAP_OPTS, a: 0, why: 'Kesimpulan diambil dari sebagian kecil teks, bukan keseluruhan struktur → <b>Partial Pattern</b>.' }
+        ];
+
+        /* ===================== KUIS SKILL 2 ===================== */
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const quizQuestions = [
+            {
+                id: 1,
+                passage: "(P1) Early telegraph systems in the nineteenth century relied on wired cables strung across vast distances, which limited reliable coverage to regions that already had rail or postal infrastructure. (P2) Later, radio waves enabled wireless transmission that reached remote areas without any cables at all, and fiber optics subsequently expanded bandwidth far beyond anything copper wire could support.",
+                question: "How is the information in the passage organized?",
+                options: [
+                    { text: "Chronologically, tracing the evolution of communication media", isCorrect: true },
+                    { text: "By presenting a problem followed by proposed solutions", isCorrect: false },
+                    { text: "By refuting a popular scientific hypothesis", isCorrect: false },
+                    { text: "By comparing two unrelated geographical regions", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Penanda waktu 'Early', 'Later', dan 'subsequently' secara eksplisit menyusun teks berdasarkan urutan perkembangan dari waktu ke waktu (telegraf kabel → radio nirkabel → serat optik). (B) salah karena tidak ada masalah yang dinyatakan lalu 'dipecahkan'—ini murni evolusi teknologi. (C) salah karena tidak ada hipotesis yang dibantah; teks bersifat deskriptif. (D) salah karena tidak ada dua wilayah geografis yang dibandingkan."
+            },
+            {
+                id: 2,
+                passage: "(P1) Acid rain steadily corrodes outdoor limestone monuments in industrial cities, eroding fine carved details within just a few decades of exposure. (P2) To mitigate this damage, conservators apply protective coatings that repel moisture and relocate the most fragile sculptures indoors, where humidity and air quality can be carefully controlled.",
+                question: "How is the information in the second paragraph related to the first paragraph?",
+                options: [
+                    { text: "It presents a chronological origin of limestone.", isCorrect: false },
+                    { text: "It describes solutions to the problem introduced in the first paragraph.", isCorrect: true },
+                    { text: "It argues that acid rain does not actually exist.", isCorrect: false },
+                    { text: "It provides a completely unrelated historical example.", isCorrect: false }
+                ],
+                explanation: "Benar: (B). P1 memaparkan masalah (korosi akibat hujan asam), lalu P2 dibuka dengan 'To mitigate this damage' yang secara langsung memperkenalkan dua solusi konkret (pelapisan pelindung, pemindahan ke dalam ruangan). (A) salah karena P2 tidak membahas asal-usul batu kapur. (C) salah karena P2 justru mengonfirmasi bahwa kerusakan itu nyata (sedang diatasi). (D) salah karena P2 sangat relevan, bukan contoh yang tidak berhubungan."
+            },
+            {
+                id: 3,
+                passage: "(P1) Solar power generates electricity directly from sunlight using photovoltaic cells with minimal moving parts, which keeps maintenance relatively simple over the system's lifetime. (P2) In contrast, wind turbines rely on rotating blades driven by moving air currents, requiring regular mechanical servicing of their gearboxes and bearings to prevent costly breakdowns.",
+                question: "Which of the following best describes the organization of the passage?",
+                options: [
+                    { text: "Cause and effect", isCorrect: false },
+                    { text: "Problem and solution", isCorrect: false },
+                    { text: "Compare and contrast between two energy technologies", isCorrect: true },
+                    { text: "Step-by-step chronological process", isCorrect: false }
+                ],
+                explanation: "Benar: (C). Frasa transisi 'In contrast' di awal P2 secara tegas menandai pola perbandingan: keduanya menghasilkan energi terbarukan tetapi berbeda dalam kompleksitas perawatan. (A) salah karena tidak ada hubungan sebab-akibat antar paragraf. (B) salah karena tidak ada masalah yang diajukan untuk dipecahkan. (D) salah karena tidak ada urutan waktu/tahapan proses yang dijelaskan."
+            },
+            {
+                id: 4,
+                passage: "(P1) Many desert plants have developed specialized adaptations to survive extreme aridity, often storing enough water internally to endure months without a single drop of rain. (P2) For example, cacti store water in thick, fleshy stems and replace broad leaves with protective spines that dramatically reduce water loss through transpiration.",
+                question: "How is the second paragraph related to the first?",
+                options: [
+                    { text: "It illustrates the general statement in the first paragraph with a specific example.", isCorrect: true },
+                    { text: "It contradicts the claim made in the first paragraph.", isCorrect: false },
+                    { text: "It lists causes of desert climate change.", isCorrect: false },
+                    { text: "It describes a historical mistake made by botanists.", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Pola General–Specific ditandai oleh frasa 'For example' di awal P2, yang mengonkretkan klaim umum P1 ('specialized adaptations') dengan contoh nyata (kaktus). (B) salah karena P2 justru mendukung, bukan membantah, klaim P1. (C) salah karena topiknya adaptasi tumbuhan, bukan penyebab perubahan iklim. (D) salah karena tidak disebut kesalahan sejarah apa pun."
+            },
+            {
+                id: 5,
+                passage: "(P1) Rapid deforestation reduces the number of trees capable of absorbing carbon dioxide from the atmosphere, removing a natural buffer that once offset a significant share of global emissions. (P2) Consequently, higher concentrations of these gases remain trapped near the Earth's surface, accelerating global warming and disrupting rainfall patterns across entire regions.",
+                question: "How is the information in the passage organized?",
+                options: [
+                    { text: "A cause followed by its environmental effects", isCorrect: true },
+                    { text: "A theory followed by its refutation", isCorrect: false },
+                    { text: "Two contrasting opinions on forestry policy", isCorrect: false },
+                    { text: "A chronological biography of an ecologist", isCorrect: false }
+                ],
+                explanation: "Benar: (A). P1 menyatakan penyebab (hilangnya penyerap karbon akibat deforestasi), dan P2 dibuka dengan 'Consequently' untuk memaparkan rangkaian akibatnya (pemanasan global, gangguan curah hujan). (B) salah karena tidak ada teori yang dibantah. (C) salah karena tidak ada dua opini yang dipertentangkan. (D) salah karena tidak ada tokoh/biografi yang dibahas."
+            },
+            {
+                id: 6,
+                passage: "(P1) In the 1950s, commercial air travel relied on propeller-driven aircraft with limited range, requiring frequent refueling stops even on moderately long international routes. (P2) By the 1970s, wide-body jets had entered service, and subsequently long-haul nonstop flights became commonplace across oceans that once required two or three stopovers.",
+                question: "How is the information in the passage organized?",
+                options: [
+                    { text: "Chronologically, tracing the development of commercial aviation", isCorrect: true },
+                    { text: "By comparing two unrelated modes of transport", isCorrect: false },
+                    { text: "By presenting a problem and its unresolved consequences", isCorrect: false },
+                    { text: "By refuting an outdated aviation theory", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Penanda waktu 'In the 1950s', 'By the 1970s', dan 'subsequently' secara eksplisit menyusun teks berdasarkan urutan perkembangan historis penerbangan komersial. (B) salah karena hanya satu moda transportasi (pesawat) yang dibahas. (C) salah karena masalah jarak tempuh terbatas justru TERSELESAIKAN, bukan dibiarkan tak terpecahkan. (D) salah karena tidak ada teori yang dibantah."
+            },
+            {
+                id: 7,
+                passage: "(P1) Overfishing has sharply depleted tuna populations in several ocean regions, forcing commercial fleets to travel much farther from shore just to meet their usual catch quotas. (P2) As a result, many coastal fishing communities have experienced significant drops in income, and some families have abandoned fishing altogether as their primary livelihood.",
+                question: "How is the information in the second paragraph related to the first paragraph?",
+                options: [
+                    { text: "It describes the economic effect caused by the problem stated in the first paragraph.", isCorrect: true },
+                    { text: "It presents a chronological timeline of fishing regulations.", isCorrect: false },
+                    { text: "It contrasts tuna fishing with salmon fishing.", isCorrect: false },
+                    { text: "It proposes a solution to overfishing.", isCorrect: false }
+                ],
+                explanation: "Benar: (A). 'As a result' menandai hubungan sebab (penipisan populasi tuna) - akibat (penurunan pendapatan nelayan pesisir), murni deskriptif tanpa solusi maupun kontras. (B) salah karena tidak ada daftar regulasi atau urutan waktu. (C) salah karena salmon tidak pernah disebut. (D) salah karena P2 memaparkan dampak, bukan solusi atas overfishing."
+            },
+            {
+                id: 8,
+                passage: "(P1) Freshwater turtles can retract their heads straight back into their shells for protection, a trait that evolved in the relatively calm waters of ponds and slow-moving rivers. (P2) Sea turtles, however, cannot retract their heads at all and instead rely on a streamlined shell and powerful flippers to outswim predators in open water.",
+                question: "Which of the following best describes the organization of the passage?",
+                options: [
+                    { text: "Problem and solution regarding turtle conservation", isCorrect: false },
+                    { text: "Compare and contrast between two types of turtles", isCorrect: true },
+                    { text: "A chronological account of turtle evolution", isCorrect: false },
+                    { text: "A general claim followed by a specific supporting example", isCorrect: false }
+                ],
+                explanation: "Benar: (B). Kata 'however' secara eksplisit menandai kontras antara kemampuan kura-kura air tawar (bisa menarik kepala) dan kura-kura laut (tidak bisa, mengandalkan kecepatan). (A) salah karena tidak ada ancaman konservasi yang dibahas. (C) salah karena tidak ada urutan evolusi waktu yang dipaparkan. (D) salah karena kedua kalimat setara (perbandingan), bukan klaim umum lalu contoh spesifik."
+            },
+            {
+                id: 9,
+                passage: "(P1) Urban traffic congestion wastes millions of commuting hours and increases air pollution each year, a problem that has worsened as metropolitan populations continue to grow rapidly. (P2) To address this, several cities have introduced congestion pricing on downtown roads and expanded public transit networks to give commuters a realistic alternative to driving.",
+                question: "How is the second paragraph related to the first?",
+                options: [
+                    { text: "It introduces measures taken to solve the problem described in the first paragraph.", isCorrect: true },
+                    { text: "It provides a chronological history of city planning.", isCorrect: false },
+                    { text: "It contradicts the claim that traffic congestion is harmful.", isCorrect: false },
+                    { text: "It compares congestion pricing in two specific countries.", isCorrect: false }
+                ],
+                explanation: "Benar: (A). 'To address this' secara eksplisit memperkenalkan dua langkah konkret (congestion pricing, perluasan transit publik) sebagai solusi atas masalah kemacetan yang dipaparkan di P1. (B) salah karena tidak ada urutan sejarah tata kota. (C) salah karena P2 justru menguatkan, bukan membantah, keseriusan masalah di P1. (D) salah karena tidak ada dua negara spesifik yang dibandingkan."
+            },
+            {
+                id: 10,
+                passage: "(P1) Many insects rely on mimicry to avoid being eaten by predators, evolving appearances that closely resemble species their predators have learned to avoid. (P2) For instance, the harmless hoverfly has evolved yellow-and-black stripes that closely resemble a stinging wasp, deterring birds that associate that coloration with painful stings.",
+                question: "How is the information in the passage organized?",
+                options: [
+                    { text: "A general claim about insects followed by a specific supporting example", isCorrect: true },
+                    { text: "A problem followed by a scientific solution", isCorrect: false },
+                    { text: "Two contrasting theories about insect behavior", isCorrect: false },
+                    { text: "A chronological account of insect evolution over centuries", isCorrect: false }
+                ],
+                explanation: "Benar: (A). 'For instance' menandai pola General–Specific: klaim umum tentang mimikri serangga (P1) dikonkretkan dengan contoh spesifik lalat hoverfly (P2). (B) salah karena mimikri bukan 'masalah' yang perlu dipecahkan secara ilmiah di sini. (C) salah karena hanya satu sudut pandang yang dipaparkan, bukan dua teori yang bertentangan. (D) salah karena tidak ada rentang waktu evolusi yang disebutkan secara eksplisit."
+            }
+        ];
+
+        let userAnswers = {};
+        let submitted = false;
+        let score = 0;
+
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect) score++;
+            });
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+
+            const bar = document.createElement('div');
+            bar.className = "flex flex-col gap-2";
+            bar.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total} · ${submitted ? 'Sudah Disubmit' : 'Belum Disubmit'}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="submitQuiz()" ${submitted ? 'disabled' : ''} class="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-stone-950 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Submit Jawaban</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-stone-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs">
+                            <span>Benar: </span><span id="quiz-score" class="text-yellow-300 font-bold text-sm">${submitted ? score + ' / ' + total : '- / ' + total}</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="quiz-feedback" class="text-xs text-slate-600"></div>
+                <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-400 to-amber-600" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = "border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-3";
+                let optionsHTML = '';
+                const selectedIdx = userAnswers[q.id];
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-amber-400 text-slate-800";
+                    let badgeExtra = "";
+                    if (submitted) {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>';
+                        } else if (isSelected) {
+                            btnStyle = "bg-rose-50 border-rose-400 text-rose-900";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-rose-700">Pilihan Anda</span>';
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-60";
+                        }
+                    } else if (isSelected) {
+                        btnStyle = "bg-yellow-50 border-amber-500 text-amber-950 font-semibold ring-1 ring-amber-400";
+                        badgeExtra = '<span class="ml-auto text-[11px] font-bold text-amber-700">Dipilih</span>';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-amber-100 flex items-center justify-center font-bold shrink-0 text-amber-900 text-xs">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                            ${badgeExtra}
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = selectedIdx !== undefined && q.options[selectedIdx] && q.options[selectedIdx].isCorrect;
+                    const keyLetter = LETTERS[q.options.findIndex(o => o.isCorrect)];
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${selectedIdx === undefined ? '⚠️ Tidak dijawab.' : (okNow ? '✅ Tepat!' : '❌ Belum tepat.')} Kunci: (${keyLetter}) · 💡 Trap Analysis:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                        </div>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-stone-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                    </div>
+                    <div class="ex text-xs leading-relaxed text-slate-700">${q.passage}</div>
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (submitted) return;
+            const total = quizQuestions.length;
+            const ans = Object.keys(userAnswers).length;
+            submitted = true;
+            renderQuiz();
+            const fb = document.getElementById('quiz-feedback');
+            if (fb) {
+                if (ans < total) {
+                    fb.className = "text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2";
+                    fb.textContent = `Anda baru menjawab ${ans} dari ${total} soal. Kunci jawaban, jumlah benar (${score}/${total}), dan pembahasan kini ditampilkan.`;
+                } else {
+                    fb.className = "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2";
+                    fb.textContent = `Kuis selesai disubmit! Jumlah benar: ${score} dari ${total} soal.`;
+                }
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            submitted = false;
+            score = 0;
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            mountSignalLab();
+            mountMcq('w-overview', { title: '🧭 Kenali Pola Organisasi', sub: 'Tentukan pola organisasi yang paling tepat untuk tiap contoh teks berikut.', items: PATTERN_ITEMS, fixed: true });
+            mountMcq('w-traps', { title: '🧩 Kenali Jenis Jebakan', sub: 'Tentukan jenis jebakan yang dipakai pada tiap contoh opsi jawaban berikut.', items: TRAP_ITEMS, fixed: true });
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>
