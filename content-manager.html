@@ -480,7 +480,7 @@ function curQs(){
 }
 function qForm(q){
  return `<div class="box"><h3>${qEdit==="new"?"Soal baru":"Edit soal"}</h3><div class="form">
-  <label>Teks pendukung <span class="hint">(opsional — mis. kutipan bacaan singkat yang tampil di atas soal)</span><textarea id="q-ctx" rows="2">${esc(q.ctx||"")}</textarea></label>
+  <label>Teks pendukung / bacaan <span class="hint">(opsional — soal berurutan dengan teks yang sama otomatis tampil sebagai satu bacaan. Baris pertama berawalan <code># </code> dipakai sebagai judul)</span><textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>
   <label>Pertanyaan<textarea id="q-q" rows="2" placeholder="Tulis soal. Untuk Structure gunakan _____ sebagai bagian kosong.">${esc(q.q)}</textarea></label>
   <div class="grid2">${[0,1,2,3].map(i=>`<label>Pilihan ${"ABCD"[i]}<input id="q-o${i}" value="${esc(q.o[i]||"")}"></label>`).join("")}</div>
   <div class="grid2"><label>Jawaban benar<select id="q-a">${[0,1,2,3].map(i=>`<option value="${i}" ${i===q.a?"selected":""}>${"ABCD"[i]}</option>`).join("")}</select></label><label>Topik (opsional)<input id="q-topic" value="${esc(q.topic||"")}" placeholder="mis. Subject-Verb Agreement"></label></div>
@@ -504,26 +504,76 @@ Answer: C
 Explain: 'Yesterday' requires the simple past.
 Topic: Verb tense
 Context: (opsional) teks pendukung</pre>
+  <p class="sub" style="margin-top:12px"><b>Format Reading: satu teks untuk beberapa soal.</b> Awali tiap teks dengan baris <code>###</code> (boleh diikuti judul). Teks ditulis setelah <code>Passage:</code> (boleh banyak paragraf dan baris kosong). Tiap soal diawali <code>Q:</code>; baris kosong antarsoal tidak wajib. Nomor soal otomatis berurutan.</p>
+  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">### Passage 1: The Water Cycle
+Passage: Water moves continuously between the oceans, the air, and the land…
+
+Evaporation begins when the sun heats the surface…
+Q: What is the main idea of the passage?
+A) …
+B) …
+C) …
+D) …
+Answer: B
+Explain: …
+Topic: Main idea
+Q: The word "continuously" in line 1 is closest in meaning to
+A) …
+B) …
+C) …
+D) …
+Answer: A
+Topic: Vocabulary
+
+### Passage 2: Urban Gardens
+Passage: …
+Q: According to the passage, which of the following is NOT true?
+A) …</pre>
   <div class="form"><textarea id="q-imp" rows="9" placeholder="Tempel soal di sini…"></textarea><div class="row"><button class="btn" data-act="qImpRun">Impor</button></div></div></div>`;
- h+=`<div class="box">`+(list.length?list.map((q,i)=>`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
+ h+=`<div class="box">`+(list.length?list.map((q,i)=>(q.ctx&&q.ctx!==(i?list[i-1].ctx:"")?`<div class="item" style="background:#f7f8fb;border-left:4px solid #cbd5e1"><div class="main"><div class="t">📄 ${esc(q.ctx.replace(/^#\s*/,"").split("\n")[0].slice(0,90))}</div><div class="s">${(()=>{let k=i;while(k<list.length&&list[k].ctx===q.ctx)k++;return "Soal "+(i+1)+(k-1>i?"–"+k:"")+" memakai teks ini ("+q.ctx.length+" karakter)";})()}</div></div><div class="acts"><button class="btn secondary small" data-act="qGrpEdit" data-id="${q.id}">Ubah teks</button></div></div>`:"")+`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
    <div class="acts"><button class="btn secondary small" data-act="qUp" data-id="${q.id}" ${i===0?"disabled":""}>↑</button><button class="btn secondary small" data-act="qDown" data-id="${q.id}" ${i===list.length-1?"disabled":""}>↓</button><button class="btn secondary small" data-act="qEdit" data-id="${q.id}">Edit</button><button class="btn danger small" data-act="qDel" data-id="${q.id}">Hapus</button></div></div>`).join(""):`<div class="empty">Belum ada soal.</div>`)+`</div>`;
  return h;
 }
+const Q_RE=/^\s*(?:Q(?:uestion)?|Soal)\s*\d*\s*[:.)\-]\s*(.*)$/i;
+function parseBlock(b){
+ const it={q:"",o:["","","",""],a:-1,e:"",topic:"",ctx:""};let cur=null,m;
+ b.split("\n").forEach(line=>{
+  if((m=line.match(Q_RE))){it.q=m[1];cur="q";}
+  else if((m=line.match(/^\s*([A-D])\s*[).:]\s*(.*)$/i))){it.o["ABCD".indexOf(m[1].toUpperCase())]=m[2].trim();cur=null;}
+  else if((m=line.match(/^\s*(?:Answer|Jawaban|Ans)\s*[:=]\s*([A-D])/i))){it.a="ABCD".indexOf(m[1].toUpperCase());cur=null;}
+  else if((m=line.match(/^\s*(?:Explain(?:ation)?|Penjelasan|Exp)\s*[:=]\s*(.*)$/i))){it.e=m[1];cur="e";}
+  else if((m=line.match(/^\s*(?:Topic|Topik)\s*[:=]\s*(.*)$/i))){it.topic=m[1];cur=null;}
+  else if((m=line.match(/^\s*(?:Context|Konteks|Passage)\s*[:=]\s*(.*)$/i))){it.ctx=m[1];cur="ctx";}
+  else if(cur){it[cur]+=" "+line.trim();}
+ });
+ ["q","e","topic","ctx"].forEach(k=>it[k]=it[k].trim());
+ return (!it.q||it.o.some(x=>!x)||it.a<0)?null:it;
+}
+/* Format lama: soal dipisah baris kosong. Format kelompok (ada baris ###): satu teks bacaan untuk beberapa soal. */
 function parseQuestions(text){
- const blocks=String(text).replace(/\r/g,"").split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean),items=[],errs=[];
- blocks.forEach((b,bi)=>{
-  const it={q:"",o:["","","",""],a:-1,e:"",topic:"",ctx:""};let cur=null,m;
-  b.split("\n").forEach(line=>{
-   if((m=line.match(/^\s*(?:Q(?:uestion)?|Soal)\s*[:.)\-]\s*(.*)$/i))){it.q=m[1];cur="q";}
-   else if((m=line.match(/^\s*([A-D])\s*[).:]\s*(.*)$/i))){it.o["ABCD".indexOf(m[1].toUpperCase())]=m[2].trim();cur=null;}
-   else if((m=line.match(/^\s*(?:Answer|Jawaban|Ans)\s*[:=]\s*([A-D])/i))){it.a="ABCD".indexOf(m[1].toUpperCase());cur=null;}
-   else if((m=line.match(/^\s*(?:Explain(?:ation)?|Penjelasan|Exp)\s*[:=]\s*(.*)$/i))){it.e=m[1];cur="e";}
-   else if((m=line.match(/^\s*(?:Topic|Topik)\s*[:=]\s*(.*)$/i))){it.topic=m[1];cur=null;}
-   else if((m=line.match(/^\s*(?:Context|Konteks|Passage)\s*[:=]\s*(.*)$/i))){it.ctx=m[1];cur="ctx";}
-   else if(cur){it[cur]+=" "+line.trim();}
-  });
-  ["q","e","topic","ctx"].forEach(k=>it[k]=it[k].trim());
-  if(!it.q||it.o.some(x=>!x)||it.a<0)errs.push(bi+1);else items.push(it);
+ const raw=String(text).replace(/\r/g,"");
+ if(/^\s*###/m.test(raw))return parseGrouped(raw);
+ const blocks=raw.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean),items=[],errs=[];
+ blocks.forEach((b,bi)=>{const it=parseBlock(b);if(it)items.push(it);else errs.push(bi+1);});
+ return {items,errs};
+}
+function parseGrouped(raw){
+ const groups=[];let g=null;
+ raw.split("\n").forEach(l=>{
+  const m=l.match(/^\s*###\s*(.*)$/);
+  if(m){g={title:m[1].trim(),lines:[]};groups.push(g);}
+  else{if(!g){g={title:"",lines:[]};groups.push(g);}g.lines.push(l);}
+ });
+ const items=[],errs=[];let n=0;
+ groups.forEach(gr=>{
+  let first=gr.lines.findIndex(l=>Q_RE.test(l));if(first<0)first=gr.lines.length;
+  let pass=gr.lines.slice(0,first).join("\n").replace(/^\s*(?:Passage|Teks|Text|Konteks|Context)\s*[:=]\s*/i,"");
+  pass=pass.split("\n").map(x=>x.trim()).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+  const ctx=pass?((gr.title?"# "+gr.title+"\n":"")+pass):"";
+  const blocks=[];let cur=null;
+  gr.lines.slice(first).forEach(l=>{if(Q_RE.test(l)){cur=[l];blocks.push(cur);}else if(cur)cur.push(l);});
+  blocks.forEach(b=>{n++;const it=parseBlock(b.join("\n"));if(!it){errs.push(n);return;}if(!it.ctx)it.ctx=ctx;items.push(it);});
+  if(!blocks.length&&pass)errs.push("teks tanpa soal: "+(gr.title||pass.slice(0,25)));
  });
  return {items,errs};
 }
@@ -778,7 +828,7 @@ function rcCsv(){
   lines.push([a.name,a.user,last?new Date(last).toISOString().slice(0,10):"",pr.attempts.length,sm.mastered,sm.total,sm.score==null?"":sm.score,ia.warn?"Tidak aktif":"Aktif"]);
  });
  const csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob(["﻿"+csv],{type:"text/csv"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+ const blob=new Blob([""+csv],{type:"text/csv"}),u=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=u;a.download="rekap-mahasiswa.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
 }
 
@@ -1196,9 +1246,17 @@ const A={
   const arr=curQs();if(!arr)return;
   const r=parseQuestions($("#q-imp").value);
   if(!r.items.length){alert("Tidak ada soal yang terbaca. Periksa formatnya (Q:, A) B) C) D), Answer:).");return;}
-  if(r.errs.length&&!confirm(r.items.length+" soal terbaca, "+r.errs.length+" blok dilewati (blok ke-"+r.errs.join(", ")+") karena tidak lengkap. Lanjutkan impor?"))return;
+  if(r.errs.length&&!confirm(r.items.length+" soal terbaca, "+r.errs.length+" blok dilewati (soal/blok ke-"+r.errs.join(", ")+") karena tidak lengkap. Lanjutkan impor?"))return;
   r.items.forEach(it=>arr.push({id:L.uid("q"),...it}));
   qImport=false;if(commit(r.items.length+" soal diimpor"))render();
+ },
+ qGrpEdit(id){
+  const arr=curQs();if(!arr)return;autoSaveSet();
+  const q=arr.find(z=>z.id===id);if(!q)return;const old=q.ctx;
+  modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini.</p><div class="form"><textarea id="gp-t" rows="14" style="width:100%">${esc(old)}</textarea><div class="row"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div></div>`,()=>{
+   $("#gp-no").onclick=closeModal;
+   $("#gp-ok").onclick=()=>{const t=$("#gp-t").value.replace(/\r/g,"").trim();let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
+  },true);
  },
  qSave(){
   const arr=curQs();if(!arr)return;
