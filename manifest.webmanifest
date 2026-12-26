@@ -1,0 +1,35 @@
+{
+  "id": "/TOEFL-Course/",
+  "name": "Lumina TOEFL Exercise",
+  "short_name": "Lumina",
+  "description": "Platform latihan TOEFL Lumina Project: materi per skill, latihan, Pre-Test, dan pemantauan belajar.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f4f6fa",
+  "theme_color": "#981f34",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/layar-hp.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Halaman masuk Lumina di HP" },
+    { "src": "screenshots/layar-lebar.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Halaman masuk Lumina di layar lebar" }
+  ],
+  "shortcuts": [
+    { "name": "Materi Listening", "short_name": "Listening", "url": "./index.html#mat-listening", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Materi Structure", "short_name": "Structure", "url": "./index.html#mat-swo", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Materi Reading", "short_name": "Reading", "url": "./index.html#mat-reading", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}
