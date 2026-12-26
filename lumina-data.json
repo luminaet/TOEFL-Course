@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798274079346,
+  "updatedAt": 1798274542911,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -3833,49 +3833,49 @@
       "minutes": 15,
       "questions": [
         {
-          "id": "q-my45yfzddhgdh",
+          "id": "q-my468do88gzbf",
           "q": "What is the topic of the passage?",
           "o": [
-            "The urban heat island effect and efforts to mitigate it",
             "The high cost of residential air conditioning",
-            "The health risks of tropical climates",
-            "The design of rooftop gardens in Singapore"
+            "The design of rooftop gardens in Singapore",
+            "The urban heat island effect and efforts to mitigate it",
+            "The health risks of tropical climates"
           ],
-          "a": 0,
-          "e": "Seluruh tiga paragraf konsisten membahas satu topik: fenomena kota lebih panas dari desa sekitarnya (heat island) dan respons mitigasinya. B, C, D hanya mengambil satu detail pendukung dari paragraf kedua/ketiga, bukan topik keseluruhan teks.",
+          "a": 2,
+          "e": "Seluruh tiga paragraf konsisten membahas satu topik: fenomena kota lebih panas dari desa sekitarnya (heat island) dan respons mitigasinya (C). A, B, D hanya mengambil satu detail pendukung dari paragraf kedua/ketiga, bukan topik keseluruhan teks.",
           "topic": "Topic/Subject",
           "ctx": "# Passage 1: Urban Heat Islands\nUrban heat islands occur when cities register significantly higher temperatures than the rural areas surrounding them. Concrete, asphalt, and dark rooftops absorb solar radiation during the day and slowly release it as heat after sunset, while the removal of vegetation reduces the natural cooling effect of evaporation. As a result, a large metropolitan area can be several degrees warmer than nearby farmland on the same night.\n\nThis temperature gap carries real consequences. Air conditioning demand rises sharply during summer months, straining electrical grids and increasing household energy costs. Prolonged heat also poses serious health risks, particularly for elderly residents and those without reliable access to cooling, and can worsen ground-level ozone pollution.\n\nIn response, urban planners have begun adopting targeted countermeasures. Reflective \"cool\" pavements, rooftop gardens, and expanded tree canopy coverage have all been shown to lower surface and air temperatures in pilot neighborhoods. Cities such as Singapore and Medellín have documented measurable cooling effects after integrating green infrastructure into their urban design codes, suggesting that heat islands, while persistent, are not beyond mitigation."
         },
         {
-          "id": "q-my45yfzdmli5b",
+          "id": "q-my468do83zgvr",
           "q": "What is the main idea of the passage?",
           "o": [
-            "Urban heat islands are an unsolvable consequence of modern city design.",
             "Dense building materials and lost vegetation raise city temperatures and create real costs, prompting planners to adopt green-infrastructure responses.",
-            "Reflective pavements have been proven to eliminate urban heat islands entirely.",
-            "Rural areas are becoming hotter than cities due to deforestation."
+            "Rural areas are becoming hotter than cities due to deforestation.",
+            "Urban heat islands are an unsolvable consequence of modern city design.",
+            "Reflective pavements have been proven to eliminate urban heat islands entirely."
           ],
-          "a": 1,
-          "e": "B merangkum ketiga paragraf secara seimbang—sebab (material & minim vegetasi), akibat (biaya & risiko kesehatan), dan respons (infrastruktur hijau). A bertentangan dengan paragraf 3 yang menunjukkan hasil mitigasi nyata (kata ekstrem \"unsolvable\"). C melebih-lebihkan (\"eliminate... entirely\") padahal teks hanya bilang \"measurable cooling effects\". D membalik fakta teks sepenuhnya.",
+          "a": 0,
+          "e": "A merangkum ketiga paragraf secara seimbang—sebab (material & minim vegetasi), akibat (biaya & risiko kesehatan), dan respons (infrastruktur hijau). C bertentangan dengan paragraf 3 yang menunjukkan hasil mitigasi nyata (kata ekstrem \"unsolvable\"). D melebih-lebihkan (\"eliminate... entirely\") padahal teks hanya bilang \"measurable cooling effects\". B membalik fakta teks sepenuhnya.",
           "topic": "Main idea",
           "ctx": "# Passage 1: Urban Heat Islands\nUrban heat islands occur when cities register significantly higher temperatures than the rural areas surrounding them. Concrete, asphalt, and dark rooftops absorb solar radiation during the day and slowly release it as heat after sunset, while the removal of vegetation reduces the natural cooling effect of evaporation. As a result, a large metropolitan area can be several degrees warmer than nearby farmland on the same night.\n\nThis temperature gap carries real consequences. Air conditioning demand rises sharply during summer months, straining electrical grids and increasing household energy costs. Prolonged heat also poses serious health risks, particularly for elderly residents and those without reliable access to cooling, and can worsen ground-level ozone pollution.\n\nIn response, urban planners have begun adopting targeted countermeasures. Reflective \"cool\" pavements, rooftop gardens, and expanded tree canopy coverage have all been shown to lower surface and air temperatures in pilot neighborhoods. Cities such as Singapore and Medellín have documented measurable cooling effects after integrating green infrastructure into their urban design codes, suggesting that heat islands, while persistent, are not beyond mitigation."
         },
         {
-          "id": "q-my45yfzd62ff7",
+          "id": "q-my468do8iptev",
           "q": "With what is the author primarily concerned?",
           "o": [
             "Comparing surface temperatures of asphalt and concrete materials",
             "Explaining why certain populations are more vulnerable to heatwaves",
-            "Describing how a specific urban climate problem arises and the practical responses being used to lessen it",
-            "Arguing that air conditioning should be banned in major cities"
+            "Arguing that air conditioning should be banned in major cities",
+            "Describing how a specific urban climate problem arises and the practical responses being used to lessen it"
           ],
-          "a": 2,
-          "e": "C mencakup keseluruhan alur argumen (sebab→akibat→respons), sementara A dan B hanya menyentuh satu bagian kecil (detail material di P1, detail kerentanan di P2)—terlalu sempit untuk mewakili seluruh teks. D adalah opini ekstrem yang tidak pernah dinyatakan penulis.",
+          "a": 3,
+          "e": "D mencakup keseluruhan alur argumen (sebab→akibat→respons), sementara A dan B hanya menyentuh satu bagian kecil (detail material di P1, detail kerentanan di P2)—terlalu sempit untuk mewakili seluruh teks. C adalah opini ekstrem yang tidak pernah dinyatakan penulis.",
           "topic": "Author's Focus",
           "ctx": "# Passage 1: Urban Heat Islands\nUrban heat islands occur when cities register significantly higher temperatures than the rural areas surrounding them. Concrete, asphalt, and dark rooftops absorb solar radiation during the day and slowly release it as heat after sunset, while the removal of vegetation reduces the natural cooling effect of evaporation. As a result, a large metropolitan area can be several degrees warmer than nearby farmland on the same night.\n\nThis temperature gap carries real consequences. Air conditioning demand rises sharply during summer months, straining electrical grids and increasing household energy costs. Prolonged heat also poses serious health risks, particularly for elderly residents and those without reliable access to cooling, and can worsen ground-level ozone pollution.\n\nIn response, urban planners have begun adopting targeted countermeasures. Reflective \"cool\" pavements, rooftop gardens, and expanded tree canopy coverage have all been shown to lower surface and air temperatures in pilot neighborhoods. Cities such as Singapore and Medellín have documented measurable cooling effects after integrating green infrastructure into their urban design codes, suggesting that heat islands, while persistent, are not beyond mitigation."
         },
         {
-          "id": "q-my45yfzdh9b03",
+          "id": "q-my468do841o66",
           "q": "Which of the following would be the best title for the passage?",
           "o": [
             "The Decline of Urban Air Quality",
@@ -3889,226 +3889,226 @@
           "ctx": "# Passage 1: Urban Heat Islands\nUrban heat islands occur when cities register significantly higher temperatures than the rural areas surrounding them. Concrete, asphalt, and dark rooftops absorb solar radiation during the day and slowly release it as heat after sunset, while the removal of vegetation reduces the natural cooling effect of evaporation. As a result, a large metropolitan area can be several degrees warmer than nearby farmland on the same night.\n\nThis temperature gap carries real consequences. Air conditioning demand rises sharply during summer months, straining electrical grids and increasing household energy costs. Prolonged heat also poses serious health risks, particularly for elderly residents and those without reliable access to cooling, and can worsen ground-level ozone pollution.\n\nIn response, urban planners have begun adopting targeted countermeasures. Reflective \"cool\" pavements, rooftop gardens, and expanded tree canopy coverage have all been shown to lower surface and air temperatures in pilot neighborhoods. Cities such as Singapore and Medellín have documented measurable cooling effects after integrating green infrastructure into their urban design codes, suggesting that heat islands, while persistent, are not beyond mitigation."
         },
         {
-          "id": "q-my45yfzdlok7t",
+          "id": "q-my468do8di7cs",
           "q": "What is the main idea of the passage?",
           "o": [
-            "Mycorrhizal fungi form underground networks connecting many trees, moving nutrients between them and shaping forest resilience, although scientists debate how intentional this exchange really is.",
             "Mycorrhizal fungi are a modern invention of forestry engineers used to treat sick trees.",
             "Trees communicate through underground networks in exactly the same way humans use the internet.",
-            "Mycorrhizal fungi harm trees by taking their sugars without giving anything back."
+            "Mycorrhizal fungi harm trees by taking their sugars without giving anything back.",
+            "Mycorrhizal fungi form underground networks connecting many trees, moving nutrients between them and shaping forest resilience, although scientists debate how intentional this exchange really is."
           ],
-          "a": 0,
-          "e": "A sinkron dengan ketiga paragraf: mekanisme simbiosis, jaringan antarpohon, dan perdebatan ilmiah soal framing-nya. B salah total (fungi bukan buatan manusia). C melebih-lebihkan analogi \"wood wide web\" secara harfiah, padahal teks justru memperingatkan agar tidak demikian. D bertentangan langsung—hubungan ini bersifat mutualisme, bukan merugikan.",
+          "a": 3,
+          "e": "D sinkron dengan ketiga paragraf: mekanisme simbiosis, jaringan antarpohon, dan perdebatan ilmiah soal framing-nya. A salah total (fungi bukan buatan manusia). B melebih-lebihkan analogi \"wood wide web\" secara harfiah, padahal teks justru memperingatkan agar tidak demikian. C bertentangan langsung—hubungan ini bersifat mutualisme, bukan merugikan.",
           "topic": "Main idea",
           "ctx": "# Passage 2: The Wood Wide Web\nMost forest trees do not grow in isolation. Beneath the soil, their roots form partnerships with mycorrhizal fungi, whose thread-like filaments, called hyphae, wrap around or penetrate root cells and dramatically extend the tree's effective root surface. In exchange for sugars produced through photosynthesis, the fungus helps the tree absorb water and scarce soil nutrients such as phosphorus.\n\nResearch led by forest ecologist Suzanne Simard revealed that these fungal threads do more than link a single tree to its fungal partner—they connect entire stands of trees, sometimes of different species, into shared underground networks. Through these pathways, trees have been shown to exchange carbon, nitrogen, and water, and older, well-established \"mother trees\" appear to preferentially channel resources toward nearby seedlings.\n\nThe term \"wood wide web,\" popularized in media coverage of this research, captures the public imagination, but some scientists caution against over-interpreting the networks as deliberate communication in a human sense. Despite this disagreement over framing, most researchers agree that fungal networks measurably influence nutrient distribution and may help forests recover more effectively after disturbances such as logging or wildfire."
         },
         {
-          "id": "q-my45yfzdrymu9",
+          "id": "q-my468do8zz05w",
           "q": "What is the topic of the passage?",
           "o": [
-            "The mutualistic relationship between mycorrhizal fungi and photosynthesis",
             "Underground fungal networks linking forest trees and their effect on nutrient exchange",
+            "The mutualistic relationship between mycorrhizal fungi and photosynthesis",
             "The discovery of new fungus species in logged forests",
             "The dangers of nitrogen depletion in forest soil"
           ],
-          "a": 1,
-          "e": "B mencakup dua gagasan inti teks: jaringan fungi dan dampaknya pada pertukaran nutrisi antarpohon. A hanya detail P1, bukan topik keseluruhan. C dan D adalah hal yang tidak pernah menjadi fokus utama teks—disebut sepintas sebagai konteks (logging, nutrisi), bukan topiknya.",
+          "a": 0,
+          "e": "A mencakup dua gagasan inti teks: jaringan fungi dan dampaknya pada pertukaran nutrisi antarpohon. B hanya detail P1, bukan topik keseluruhan. C dan D adalah hal yang tidak pernah menjadi fokus utama teks—disebut sepintas sebagai konteks (logging, nutrisi), bukan topiknya.",
           "topic": "Topic/Subject",
           "ctx": "# Passage 2: The Wood Wide Web\nMost forest trees do not grow in isolation. Beneath the soil, their roots form partnerships with mycorrhizal fungi, whose thread-like filaments, called hyphae, wrap around or penetrate root cells and dramatically extend the tree's effective root surface. In exchange for sugars produced through photosynthesis, the fungus helps the tree absorb water and scarce soil nutrients such as phosphorus.\n\nResearch led by forest ecologist Suzanne Simard revealed that these fungal threads do more than link a single tree to its fungal partner—they connect entire stands of trees, sometimes of different species, into shared underground networks. Through these pathways, trees have been shown to exchange carbon, nitrogen, and water, and older, well-established \"mother trees\" appear to preferentially channel resources toward nearby seedlings.\n\nThe term \"wood wide web,\" popularized in media coverage of this research, captures the public imagination, but some scientists caution against over-interpreting the networks as deliberate communication in a human sense. Despite this disagreement over framing, most researchers agree that fungal networks measurably influence nutrient distribution and may help forests recover more effectively after disturbances such as logging or wildfire."
         },
         {
-          "id": "q-my45yfzdfh7kt",
+          "id": "q-my468do85erpx",
           "q": "With what is the author primarily concerned?",
           "o": [
             "Proving definitively that trees possess intentional communication abilities similar to animals",
-            "Detailing the biochemical structure of mycorrhizal hyphae",
             "Describing how fungal networks connect and nutritionally support trees, while noting the scientific debate over how the process should be characterized",
+            "Detailing the biochemical structure of mycorrhizal hyphae",
             "Criticizing logging practices for destroying irreplaceable fungal networks"
           ],
-          "a": 2,
-          "e": "C mencakup inti seluruh teks, termasuk unsur debat ilmiah di P3 yang sering terlewat. A adalah jebakan over-reach—persis hal yang menurut teks \"sebagian ilmuwan memperingatkan agar tidak dilebih-lebihkan.\" B terlalu sempit (hanya definisi teknis P1). D melebih-lebihkan—logging hanya disebut sebagai contoh gangguan, bukan sasaran kritik penulis.",
+          "a": 1,
+          "e": "B mencakup inti seluruh teks, termasuk unsur debat ilmiah di P3 yang sering terlewat. A adalah jebakan over-reach—persis hal yang menurut teks \"sebagian ilmuwan memperingatkan agar tidak dilebih-lebihkan.\" C terlalu sempit (hanya definisi teknis P1). D melebih-lebihkan—logging hanya disebut sebagai contoh gangguan, bukan sasaran kritik penulis.",
           "topic": "Author's Focus",
           "ctx": "# Passage 2: The Wood Wide Web\nMost forest trees do not grow in isolation. Beneath the soil, their roots form partnerships with mycorrhizal fungi, whose thread-like filaments, called hyphae, wrap around or penetrate root cells and dramatically extend the tree's effective root surface. In exchange for sugars produced through photosynthesis, the fungus helps the tree absorb water and scarce soil nutrients such as phosphorus.\n\nResearch led by forest ecologist Suzanne Simard revealed that these fungal threads do more than link a single tree to its fungal partner—they connect entire stands of trees, sometimes of different species, into shared underground networks. Through these pathways, trees have been shown to exchange carbon, nitrogen, and water, and older, well-established \"mother trees\" appear to preferentially channel resources toward nearby seedlings.\n\nThe term \"wood wide web,\" popularized in media coverage of this research, captures the public imagination, but some scientists caution against over-interpreting the networks as deliberate communication in a human sense. Despite this disagreement over framing, most researchers agree that fungal networks measurably influence nutrient distribution and may help forests recover more effectively after disturbances such as logging or wildfire."
         },
         {
-          "id": "q-my45yfzdz1zi3",
+          "id": "q-my468do8eqisb",
           "q": "Which of the following would be the best title for the passage?",
           "o": [
-            "The Secret Life of Forest Soil: How Fungal Networks Link and Sustain Trees",
             "Mother Trees: The Hidden Intelligence of Forests",
             "The Chemistry of Mycorrhizal Hyphae",
+            "The Secret Life of Forest Soil: How Fungal Networks Link and Sustain Trees",
             "Logging's Impact on Underground Ecosystems"
           ],
-          "a": 0,
-          "e": "A merangkum keseluruhan isi tanpa melebih-lebihkan. B terdengar menarik tapi memakai bingkai \"intelijen tersembunyi\" yang justru ditolak sebagian ilmuwan dalam teks—jebakan klaim yang terlalu jauh (over-reach). C dan D hanya detail kecil/satu contoh, bukan gambaran utuh teks.",
+          "a": 2,
+          "e": "C merangkum keseluruhan isi tanpa melebih-lebihkan. A terdengar menarik tapi memakai bingkai \"intelijen tersembunyi\" yang justru ditolak sebagian ilmuwan dalam teks—jebakan klaim yang terlalu jauh (over-reach). B dan D hanya detail kecil/satu contoh, bukan gambaran utuh teks.",
           "topic": "Title",
           "ctx": "# Passage 2: The Wood Wide Web\nMost forest trees do not grow in isolation. Beneath the soil, their roots form partnerships with mycorrhizal fungi, whose thread-like filaments, called hyphae, wrap around or penetrate root cells and dramatically extend the tree's effective root surface. In exchange for sugars produced through photosynthesis, the fungus helps the tree absorb water and scarce soil nutrients such as phosphorus.\n\nResearch led by forest ecologist Suzanne Simard revealed that these fungal threads do more than link a single tree to its fungal partner—they connect entire stands of trees, sometimes of different species, into shared underground networks. Through these pathways, trees have been shown to exchange carbon, nitrogen, and water, and older, well-established \"mother trees\" appear to preferentially channel resources toward nearby seedlings.\n\nThe term \"wood wide web,\" popularized in media coverage of this research, captures the public imagination, but some scientists caution against over-interpreting the networks as deliberate communication in a human sense. Despite this disagreement over framing, most researchers agree that fungal networks measurably influence nutrient distribution and may help forests recover more effectively after disturbances such as logging or wildfire."
         },
         {
-          "id": "q-my45yfzd8216h",
+          "id": "q-my468do8c172m",
           "q": "Which of the following would be the best title for the passage?",
           "o": [
-            "Before Gutenberg: Korea's Earlier Movable Type and Why It Didn't Spread Like Europe's",
             "The Life of Johannes Gutenberg",
             "The History of Buddhist Scriptures in Asia",
-            "Bronze Casting Techniques in the Goryeo Dynasty"
+            "Bronze Casting Techniques in the Goryeo Dynasty",
+            "Before Gutenberg: Korea's Earlier Movable Type and Why It Didn't Spread Like Europe's"
           ],
-          "a": 0,
-          "e": "A mencakup dua elemen inti teks: siapa yang lebih dulu (Korea) dan mengapa dampaknya berbeda. B, C, D masing-masing hanya menyentuh satu detail kecil (biografi Gutenberg, isi Jikji, teknik pengecoran)—tidak mewakili keseluruhan perbandingan yang dibahas.",
+          "a": 3,
+          "e": "D mencakup dua elemen inti teks: siapa yang lebih dulu (Korea) dan mengapa dampaknya berbeda. A, B, C masing-masing hanya menyentuh satu detail kecil (biografi Gutenberg, isi Jikji, teknik pengecoran)—tidak mewakili keseluruhan perbandingan yang dibahas.",
           "topic": "Title",
           "ctx": "# Passage 3: Korea's Movable Type\nIt is commonly believed that Johannes Gutenberg invented movable type printing in mid-fifteenth-century Germany, a technology that dramatically accelerated the spread of knowledge across Europe. Yet decades before Gutenberg's press, movable metal type was already being used on the Korean peninsula during the Goryeo dynasty.\n\nThe Jikji, a collection of Buddhist Zen teachings, was printed using movable metal type in 1377—more than seventy years before Gutenberg's famous Bible. It survives today as the oldest known book printed with movable metal type. Korean artisans adapted metal-casting techniques originally developed for bronze coins and temple bells to cast the individual characters used in printing.\n\nDespite this historical precedence, Korean movable type printing never produced the same societal transformation that Gutenberg's press triggered in Europe. One key reason was linguistic: Korean and Chinese-derived characters numbered in the thousands, making large-scale type casting costly and impractical compared with Gutenberg's compact twenty-six-letter Latin alphabet. In addition, Korean printing remained largely confined to state and monastic institutions rather than expanding into a broad commercial marketplace."
         },
         {
-          "id": "q-my45yfzde1k88",
+          "id": "q-my468do87p10l",
           "q": "With what is the author primarily concerned?",
           "o": [
-            "Proving that Gutenberg copied his printing technique from Korea",
             "Comparing Korea's earlier movable type system with Gutenberg's press and explaining why the Korean version had less societal impact",
+            "Proving that Gutenberg copied his printing technique from Korea",
             "Describing the religious practices documented in the Jikji",
             "Criticizing historians for ignoring Asian inventions"
           ],
-          "a": 1,
-          "e": "B sesuai alur argumen tiga paragraf: klaim umum tentang Gutenberg → bukti pendahulu Korea → penjelasan mengapa dampaknya berbeda. A adalah klaim yang tidak pernah dinyatakan teks (tidak ada bukti \"menyalin\"). C dan D bukan fokus penulis—C hanya detail isi Jikji, D adalah opini yang tidak muncul di teks.",
+          "a": 0,
+          "e": "A sesuai alur argumen tiga paragraf: klaim umum tentang Gutenberg → bukti pendahulu Korea → penjelasan mengapa dampaknya berbeda. B adalah klaim yang tidak pernah dinyatakan teks (tidak ada bukti \"menyalin\"). C dan D bukan fokus penulis—C hanya detail isi Jikji, D adalah opini yang tidak muncul di teks.",
           "topic": "Author's Focus",
           "ctx": "# Passage 3: Korea's Movable Type\nIt is commonly believed that Johannes Gutenberg invented movable type printing in mid-fifteenth-century Germany, a technology that dramatically accelerated the spread of knowledge across Europe. Yet decades before Gutenberg's press, movable metal type was already being used on the Korean peninsula during the Goryeo dynasty.\n\nThe Jikji, a collection of Buddhist Zen teachings, was printed using movable metal type in 1377—more than seventy years before Gutenberg's famous Bible. It survives today as the oldest known book printed with movable metal type. Korean artisans adapted metal-casting techniques originally developed for bronze coins and temple bells to cast the individual characters used in printing.\n\nDespite this historical precedence, Korean movable type printing never produced the same societal transformation that Gutenberg's press triggered in Europe. One key reason was linguistic: Korean and Chinese-derived characters numbered in the thousands, making large-scale type casting costly and impractical compared with Gutenberg's compact twenty-six-letter Latin alphabet. In addition, Korean printing remained largely confined to state and monastic institutions rather than expanding into a broad commercial marketplace."
         },
         {
-          "id": "q-my45yfzdy4z7h",
+          "id": "q-my468do8bgurx",
           "q": "What is the topic of the passage?",
           "o": [
             "The global history of printing technology",
-            "Korea's precedence in movable type printing and the reasons its impact differed from Gutenberg's press",
             "The invention of the printing press in Germany",
+            "Korea's precedence in movable type printing and the reasons its impact differed from Gutenberg's press",
             "The spread of Buddhism through printed texts"
           ],
-          "a": 1,
-          "e": "B presisi mencerminkan fokus perbandingan teks. A terlalu luas (too broad)—teks hanya membahas satu babak sejarah percetakan (Korea vs Gutenberg), bukan sejarah percetakan dunia secara umum. D terlalu sempit—isi Buddhis Jikji hanya disebut sebagai contoh, bukan topik utama.",
+          "a": 2,
+          "e": "C presisi mencerminkan fokus perbandingan teks. A terlalu luas (too broad)—teks hanya membahas satu babak sejarah percetakan (Korea vs Gutenberg), bukan sejarah percetakan dunia secara umum. D terlalu sempit—isi Buddhis Jikji hanya disebut sebagai contoh, bukan topik utama. B hanya menyebut satu pihak pembanding, bukan keseluruhan perbandingannya.",
           "topic": "Topic/Subject",
           "ctx": "# Passage 3: Korea's Movable Type\nIt is commonly believed that Johannes Gutenberg invented movable type printing in mid-fifteenth-century Germany, a technology that dramatically accelerated the spread of knowledge across Europe. Yet decades before Gutenberg's press, movable metal type was already being used on the Korean peninsula during the Goryeo dynasty.\n\nThe Jikji, a collection of Buddhist Zen teachings, was printed using movable metal type in 1377—more than seventy years before Gutenberg's famous Bible. It survives today as the oldest known book printed with movable metal type. Korean artisans adapted metal-casting techniques originally developed for bronze coins and temple bells to cast the individual characters used in printing.\n\nDespite this historical precedence, Korean movable type printing never produced the same societal transformation that Gutenberg's press triggered in Europe. One key reason was linguistic: Korean and Chinese-derived characters numbered in the thousands, making large-scale type casting costly and impractical compared with Gutenberg's compact twenty-six-letter Latin alphabet. In addition, Korean printing remained largely confined to state and monastic institutions rather than expanding into a broad commercial marketplace."
         },
         {
-          "id": "q-my45yfzdic6gy",
+          "id": "q-my468do88x7kn",
           "q": "What is the main idea of the passage?",
           "o": [
-            "Korea invented movable metal type printing decades before Gutenberg, and though the technology was real and functional, script complexity and limited institutional use kept it from transforming society the way Gutenberg's press did in Europe.",
             "Korea's printing technology was superior to Gutenberg's in every respect.",
+            "Korea invented movable metal type printing decades before Gutenberg, and though the technology was real and functional, script complexity and limited institutional use kept it from transforming society the way Gutenberg's press did in Europe.",
             "Movable type printing originated simultaneously and independently in Korea and Germany, with no meaningful connection between the two.",
             "The Jikji proves that Buddhist monks invented the first printing press in world history."
           ],
-          "a": 0,
-          "e": "A menangkap keseimbangan argumen teks: pengakuan prioritas historis Korea sekaligus penjelasan mengapa dampaknya terbatas. B memakai bahasa ekstrem (\"superior... in every respect\") yang tidak didukung teks. C salah karena teks justru menegaskan Korea lebih dulu (bukan \"simultan\"). D mendistorsi fakta—teks bicara soal movable metal type, bukan \"percetakan pertama di dunia\" secara umum.",
+          "a": 1,
+          "e": "B menangkap keseimbangan argumen teks: pengakuan prioritas historis Korea sekaligus penjelasan mengapa dampaknya terbatas. A memakai bahasa ekstrem (\"superior... in every respect\") yang tidak didukung teks. C salah karena teks justru menegaskan Korea lebih dulu (bukan \"simultan\"). D mendistorsi fakta—teks bicara soal movable metal type, bukan \"percetakan pertama di dunia\" secara umum.",
           "topic": "Main idea",
           "ctx": "# Passage 3: Korea's Movable Type\nIt is commonly believed that Johannes Gutenberg invented movable type printing in mid-fifteenth-century Germany, a technology that dramatically accelerated the spread of knowledge across Europe. Yet decades before Gutenberg's press, movable metal type was already being used on the Korean peninsula during the Goryeo dynasty.\n\nThe Jikji, a collection of Buddhist Zen teachings, was printed using movable metal type in 1377—more than seventy years before Gutenberg's famous Bible. It survives today as the oldest known book printed with movable metal type. Korean artisans adapted metal-casting techniques originally developed for bronze coins and temple bells to cast the individual characters used in printing.\n\nDespite this historical precedence, Korean movable type printing never produced the same societal transformation that Gutenberg's press triggered in Europe. One key reason was linguistic: Korean and Chinese-derived characters numbered in the thousands, making large-scale type casting costly and impractical compared with Gutenberg's compact twenty-six-letter Latin alphabet. In addition, Korean printing remained largely confined to state and monastic institutions rather than expanding into a broad commercial marketplace."
         },
         {
-          "id": "q-my45yfzdawngl",
+          "id": "q-my468do87vj0w",
           "q": "With what is the author primarily concerned?",
           "o": [
-            "Explaining how the transit method detects exoplanets and discussing its practical limitations",
             "Arguing that the transit method should be replaced by radial-velocity measurements",
             "Describing the biography of astronomers who discovered the first exoplanet",
+            "Explaining how the transit method detects exoplanets and discussing its practical limitations",
             "Listing every exoplanet discovered by NASA's Kepler mission"
           ],
-          "a": 0,
-          "e": "A mencerminkan struktur dua paragraf terakhir teks: cara kerja metode, lalu keterbatasannya. B bertentangan dengan teks—radial-velocity disebut sebagai pelengkap konfirmasi, bukan pengganti. C dan D tidak pernah menjadi fokus teks; keduanya hanya detail yang disinggung sangat singkat di P1.",
+          "a": 2,
+          "e": "C mencerminkan struktur dua paragraf terakhir teks: cara kerja metode, lalu keterbatasannya. A bertentangan dengan teks—radial-velocity disebut sebagai pelengkap konfirmasi, bukan pengganti. B dan D tidak pernah menjadi fokus teks; keduanya hanya detail yang disinggung sangat singkat di P1.",
           "topic": "Author's Focus",
           "ctx": "# Passage 4: The Transit Method\nSince the first exoplanet orbiting a Sun-like star was confirmed in 1995, astronomers have developed several techniques to detect planets beyond our solar system. Among these, the transit method—used extensively by NASA's Kepler and TESS space telescopes—has identified the majority of confirmed exoplanets to date.\n\nThe transit method works by continuously monitoring a star's brightness over time. When a planet passes directly in front of its host star from Earth's point of view, it blocks a tiny fraction of the star's light, producing a small, periodic dip in brightness. The size of this dip reveals the planet's approximate size relative to its star, while the interval between dips reveals its orbital period.\n\nThe method has real limitations, however. It can only detect planets whose orbital plane happens to be aligned edge-on as seen from Earth, meaning it likely misses a substantial number of existing planetary systems entirely. It is also prone to false positives, since stellar activity such as starspots or eclipsing binary stars can mimic a transit signal. For this reason, candidate planets typically require follow-up confirmation through radial-velocity measurements before being formally accepted as confirmed exoplanets."
         },
         {
-          "id": "q-my45yfzdfvnvz",
+          "id": "q-my468do8s2llz",
           "q": "Which of the following would be the best title for the passage?",
           "o": [
-            "Catching the Dip: How the Transit Method Finds Distant Planets",
             "The Discovery of the First Exoplanet in 1995",
             "NASA's Kepler Mission: A Complete History",
-            "Why Most Planetary Systems Remain Undetected"
+            "Why Most Planetary Systems Remain Undetected",
+            "Catching the Dip: How the Transit Method Finds Distant Planets"
           ],
-          "a": 0,
-          "e": "A menangkap mekanisme inti (dip pencahayaan) sekaligus fungsi utamanya (mencari planet). B dan C hanya detail sejarah/misi tertentu, bukan keseluruhan teks. D hanya mencerminkan satu keterbatasan di P3, mengabaikan penjelasan mekanisme di P2 (too narrow).",
+          "a": 3,
+          "e": "D menangkap mekanisme inti (dip pencahayaan) sekaligus fungsi utamanya (mencari planet). A dan B hanya detail sejarah/misi tertentu, bukan keseluruhan teks. C hanya mencerminkan satu keterbatasan di P3, mengabaikan penjelasan mekanisme di P2 (too narrow).",
           "topic": "Title",
           "ctx": "# Passage 4: The Transit Method\nSince the first exoplanet orbiting a Sun-like star was confirmed in 1995, astronomers have developed several techniques to detect planets beyond our solar system. Among these, the transit method—used extensively by NASA's Kepler and TESS space telescopes—has identified the majority of confirmed exoplanets to date.\n\nThe transit method works by continuously monitoring a star's brightness over time. When a planet passes directly in front of its host star from Earth's point of view, it blocks a tiny fraction of the star's light, producing a small, periodic dip in brightness. The size of this dip reveals the planet's approximate size relative to its star, while the interval between dips reveals its orbital period.\n\nThe method has real limitations, however. It can only detect planets whose orbital plane happens to be aligned edge-on as seen from Earth, meaning it likely misses a substantial number of existing planetary systems entirely. It is also prone to false positives, since stellar activity such as starspots or eclipsing binary stars can mimic a transit signal. For this reason, candidate planets typically require follow-up confirmation through radial-velocity measurements before being formally accepted as confirmed exoplanets."
         },
         {
-          "id": "q-my45yfzdxgbvb",
+          "id": "q-my468do8n3a1d",
           "q": "What is the main idea of the passage?",
           "o": [
-            "The transit method has become the leading technique for discovering exoplanets by detecting periodic brightness dips, though its geometric constraints and risk of false positives mean it cannot stand alone without further confirmation.",
             "The transit method can detect every exoplanet in the universe with complete accuracy.",
+            "The transit method has become the leading technique for discovering exoplanets by detecting periodic brightness dips, though its geometric constraints and risk of false positives mean it cannot stand alone without further confirmation.",
             "Radial-velocity measurements have made the transit method completely obsolete.",
             "Binary star systems make exoplanet detection impossible using any current method."
           ],
-          "a": 0,
-          "e": "A merangkum ketiga paragraf secara seimbang—keunggulan metode dan keterbatasannya sekaligus. B memakai klaim ekstrem (\"every... complete accuracy\") yang langsung bertentangan dengan P3. C membalik hubungan sebenarnya—radial-velocity justru dipakai untuk mengonfirmasi kandidat transit, bukan menggantikannya (opposite-meaning trap). D melebih-lebihkan satu kendala (bintang biner) menjadi klaim mustahil secara keseluruhan.",
+          "a": 1,
+          "e": "B merangkum ketiga paragraf secara seimbang—keunggulan metode dan keterbatasannya sekaligus. A memakai klaim ekstrem (\"every... complete accuracy\") yang langsung bertentangan dengan P3. C membalik hubungan sebenarnya—radial-velocity justru dipakai untuk mengonfirmasi kandidat transit, bukan menggantikannya (opposite-meaning trap). D melebih-lebihkan satu kendala (bintang biner) menjadi klaim mustahil secara keseluruhan.",
           "topic": "Main idea",
           "ctx": "# Passage 4: The Transit Method\nSince the first exoplanet orbiting a Sun-like star was confirmed in 1995, astronomers have developed several techniques to detect planets beyond our solar system. Among these, the transit method—used extensively by NASA's Kepler and TESS space telescopes—has identified the majority of confirmed exoplanets to date.\n\nThe transit method works by continuously monitoring a star's brightness over time. When a planet passes directly in front of its host star from Earth's point of view, it blocks a tiny fraction of the star's light, producing a small, periodic dip in brightness. The size of this dip reveals the planet's approximate size relative to its star, while the interval between dips reveals its orbital period.\n\nThe method has real limitations, however. It can only detect planets whose orbital plane happens to be aligned edge-on as seen from Earth, meaning it likely misses a substantial number of existing planetary systems entirely. It is also prone to false positives, since stellar activity such as starspots or eclipsing binary stars can mimic a transit signal. For this reason, candidate planets typically require follow-up confirmation through radial-velocity measurements before being formally accepted as confirmed exoplanets."
         },
         {
-          "id": "q-my45yfzdtyfe3",
+          "id": "q-my468do8plib4",
           "q": "What is the topic of the passage?",
           "o": [
-            "NASA's space telescope missions",
             "The transit method of exoplanet detection, its mechanics, and its limitations",
+            "NASA's space telescope missions",
             "The brightness variations of Sun-like stars",
             "The confirmation of binary star systems"
           ],
-          "a": 1,
-          "e": "B secara presisi mencakup P2 (mekanisme) dan P3 (keterbatasan) sekaligus. A terlalu luas—misi NASA hanya disebut sebagai alat, bukan topik utama. C dan D masing-masing hanya detail kecil dari satu paragraf (too narrow), bukan gambaran keseluruhan teks.",
+          "a": 0,
+          "e": "A secara presisi mencakup P2 (mekanisme) dan P3 (keterbatasan) sekaligus. B terlalu luas—misi NASA hanya disebut sebagai alat, bukan topik utama. C dan D masing-masing hanya detail kecil dari satu paragraf (too narrow), bukan gambaran keseluruhan teks.",
           "topic": "Topic/Subject",
           "ctx": "# Passage 4: The Transit Method\nSince the first exoplanet orbiting a Sun-like star was confirmed in 1995, astronomers have developed several techniques to detect planets beyond our solar system. Among these, the transit method—used extensively by NASA's Kepler and TESS space telescopes—has identified the majority of confirmed exoplanets to date.\n\nThe transit method works by continuously monitoring a star's brightness over time. When a planet passes directly in front of its host star from Earth's point of view, it blocks a tiny fraction of the star's light, producing a small, periodic dip in brightness. The size of this dip reveals the planet's approximate size relative to its star, while the interval between dips reveals its orbital period.\n\nThe method has real limitations, however. It can only detect planets whose orbital plane happens to be aligned edge-on as seen from Earth, meaning it likely misses a substantial number of existing planetary systems entirely. It is also prone to false positives, since stellar activity such as starspots or eclipsing binary stars can mimic a transit signal. For this reason, candidate planets typically require follow-up confirmation through radial-velocity measurements before being formally accepted as confirmed exoplanets."
         },
         {
-          "id": "q-my45yfzdedz6m",
+          "id": "q-my468do85fxfo",
           "q": "What is the topic of the passage?",
           "o": [
-            "Reverse osmosis desalination as a response to water scarcity, along with its benefits and drawbacks",
             "The construction of desalination plants in Saudi Arabia",
             "The history of thermal distillation technology",
-            "Marine ecosystem damage near coastal cities"
+            "Marine ecosystem damage near coastal cities",
+            "Reverse osmosis desalination as a response to water scarcity, along with its benefits and drawbacks"
           ],
-          "a": 0,
-          "e": "A mencakup keseluruhan isi: teknologi, manfaat, dan kekurangannya. B hanya satu contoh negara (too narrow). C adalah teknologi lama yang justru sudah \"overtaken\"—bukan topik utama. D hanya satu dampak sampingan dari P3.",
+          "a": 3,
+          "e": "D mencakup keseluruhan isi: teknologi, manfaat, dan kekurangannya. A hanya satu contoh negara (too narrow). B adalah teknologi lama yang justru sudah \"overtaken\"—bukan topik utama. C hanya satu dampak sampingan dari P3.",
           "topic": "Topic/Subject",
           "ctx": "# Passage 5: Desalination\nFreshwater scarcity, driven by population growth, expanding agricultural demand, and climate change, has pushed many arid and coastal regions to invest heavily in desalination—the process of removing salt from seawater to produce drinkable water. Reverse osmosis (RO), which forces seawater through semi-permeable membranes under high pressure to block salt ions while letting water molecules pass, now dominates large-scale facilities, having largely overtaken older thermal distillation methods.\n\nCountries such as Saudi Arabia, Israel, and Australia have built extensive RO infrastructure. Israel's Sorek plant, one of the largest of its kind, now supplies a substantial share of the country's domestic water, demonstrating that desalination can meaningfully supplement conventional water supplies in water-stressed nations.\n\nDesalination nonetheless carries notable costs. Pressurizing seawater is energy-intensive, raising both operating expenses and carbon emissions unless powered by renewable sources. The process also produces a concentrated brine byproduct that, if improperly discharged, can harm marine ecosystems near outflow sites. For these reasons, many water engineers argue that desalination should supplement—rather than replace—conservation and wastewater-recycling efforts."
         },
         {
-          "id": "q-my45yfzd8f7c7",
+          "id": "q-my468do8tyulf",
           "q": "What is the main idea of the passage?",
           "o": [
             "Desalination fully solves global water scarcity and should replace all other water-management strategies.",
-            "Reverse-osmosis desalination helps supplement freshwater supply in water-stressed countries, but its energy demands and brine disposal issues mean it works best alongside conservation rather than as a complete solution.",
             "Thermal distillation remains the dominant desalination method worldwide today.",
+            "Reverse-osmosis desalination helps supplement freshwater supply in water-stressed countries, but its energy demands and brine disposal issues mean it works best alongside conservation rather than as a complete solution.",
             "Brine byproduct from desalination has no environmental impact."
           ],
-          "a": 1,
-          "e": "B seimbang mencerminkan ketiga paragraf—solusi, bukti keberhasilan, dan batasannya. A memakai klaim ekstrem (\"fully solves... replace all\") yang bertentangan langsung dengan kesimpulan P3. C membalik fakta—RO sudah \"largely overtaken\" distilasi termal. D kontradiksi langsung dengan pernyataan eksplisit teks soal bahaya brine.",
+          "a": 2,
+          "e": "C seimbang mencerminkan ketiga paragraf—solusi, bukti keberhasilan, dan batasannya. A memakai klaim ekstrem (\"fully solves... replace all\") yang bertentangan langsung dengan kesimpulan P3. B membalik fakta—RO sudah \"largely overtaken\" distilasi termal. D kontradiksi langsung dengan pernyataan eksplisit teks soal bahaya brine.",
           "topic": "Main idea",
           "ctx": "# Passage 5: Desalination\nFreshwater scarcity, driven by population growth, expanding agricultural demand, and climate change, has pushed many arid and coastal regions to invest heavily in desalination—the process of removing salt from seawater to produce drinkable water. Reverse osmosis (RO), which forces seawater through semi-permeable membranes under high pressure to block salt ions while letting water molecules pass, now dominates large-scale facilities, having largely overtaken older thermal distillation methods.\n\nCountries such as Saudi Arabia, Israel, and Australia have built extensive RO infrastructure. Israel's Sorek plant, one of the largest of its kind, now supplies a substantial share of the country's domestic water, demonstrating that desalination can meaningfully supplement conventional water supplies in water-stressed nations.\n\nDesalination nonetheless carries notable costs. Pressurizing seawater is energy-intensive, raising both operating expenses and carbon emissions unless powered by renewable sources. The process also produces a concentrated brine byproduct that, if improperly discharged, can harm marine ecosystems near outflow sites. For these reasons, many water engineers argue that desalination should supplement—rather than replace—conservation and wastewater-recycling efforts."
         },
         {
-          "id": "q-my45yfzdk48hj",
+          "id": "q-my468do8i524x",
           "q": "With what is the author primarily concerned?",
           "o": [
-            "Promoting reverse osmosis as the single best solution to the global water crisis",
             "Explaining how desalination technology works and weighing its practical benefits against its environmental and economic costs",
+            "Promoting reverse osmosis as the single best solution to the global water crisis",
             "Criticizing countries like Israel and Saudi Arabia for over-relying on desalination",
             "Detailing the chemical process by which salt ions are filtered from seawater"
           ],
-          "a": 1,
-          "e": "B mencerminkan keseluruhan struktur argumen: mekanisme + manfaat terbukti + biaya/risiko. A adalah over-reach—teks eksplisit bilang \"should supplement, not replace\", bukan \"solusi tunggal terbaik\". C tidak pernah dinyatakan penulis—contoh negara disebut netral, bukan kritik. D hanya detail teknis P1, terlalu sempit untuk mewakili keseluruhan teks.",
+          "a": 0,
+          "e": "A mencerminkan keseluruhan struktur argumen: mekanisme + manfaat terbukti + biaya/risiko. B adalah over-reach—teks eksplisit bilang \"should supplement, not replace\", bukan \"solusi tunggal terbaik\". C tidak pernah dinyatakan penulis—contoh negara disebut netral, bukan kritik. D hanya detail teknis P1, terlalu sempit untuk mewakili keseluruhan teks.",
           "topic": "Author's Focus",
           "ctx": "# Passage 5: Desalination\nFreshwater scarcity, driven by population growth, expanding agricultural demand, and climate change, has pushed many arid and coastal regions to invest heavily in desalination—the process of removing salt from seawater to produce drinkable water. Reverse osmosis (RO), which forces seawater through semi-permeable membranes under high pressure to block salt ions while letting water molecules pass, now dominates large-scale facilities, having largely overtaken older thermal distillation methods.\n\nCountries such as Saudi Arabia, Israel, and Australia have built extensive RO infrastructure. Israel's Sorek plant, one of the largest of its kind, now supplies a substantial share of the country's domestic water, demonstrating that desalination can meaningfully supplement conventional water supplies in water-stressed nations.\n\nDesalination nonetheless carries notable costs. Pressurizing seawater is energy-intensive, raising both operating expenses and carbon emissions unless powered by renewable sources. The process also produces a concentrated brine byproduct that, if improperly discharged, can harm marine ecosystems near outflow sites. For these reasons, many water engineers argue that desalination should supplement—rather than replace—conservation and wastewater-recycling efforts."
         },
         {
-          "id": "q-my45yfzdbmcxh",
+          "id": "q-my468do8fmvby",
           "q": "Which of the following would be the best title for the passage?",
           "o": [
-            "Thirsty Nations, Salty Solutions: The Promise and Price of Desalination",
             "Israel's Sorek Plant: A Model for the World",
+            "Thirsty Nations, Salty Solutions: The Promise and Price of Desalination",
             "The Chemistry of Reverse Osmosis Membranes",
             "Ending Water Scarcity Once and For All"
           ],
-          "a": 0,
-          "e": "A mencakup dua sisi argumen teks—manfaat (\"promise\") dan biaya (\"price\"). B hanya satu contoh pendukung (too narrow). C hanya detail mekanisme P1. D memakai klaim mutlak yang justru ditolak teks sendiri di paragraf penutup.",
+          "a": 1,
+          "e": "B mencakup dua sisi argumen teks—manfaat (\"promise\") dan biaya (\"price\"). A hanya satu contoh pendukung (too narrow). C hanya detail mekanisme P1. D memakai klaim mutlak yang justru ditolak teks sendiri di paragraf penutup.",
           "topic": "Title",
           "ctx": "# Passage 5: Desalination\nFreshwater scarcity, driven by population growth, expanding agricultural demand, and climate change, has pushed many arid and coastal regions to invest heavily in desalination—the process of removing salt from seawater to produce drinkable water. Reverse osmosis (RO), which forces seawater through semi-permeable membranes under high pressure to block salt ions while letting water molecules pass, now dominates large-scale facilities, having largely overtaken older thermal distillation methods.\n\nCountries such as Saudi Arabia, Israel, and Australia have built extensive RO infrastructure. Israel's Sorek plant, one of the largest of its kind, now supplies a substantial share of the country's domestic water, demonstrating that desalination can meaningfully supplement conventional water supplies in water-stressed nations.\n\nDesalination nonetheless carries notable costs. Pressurizing seawater is energy-intensive, raising both operating expenses and carbon emissions unless powered by renewable sources. The process also produces a concentrated brine byproduct that, if improperly discharged, can harm marine ecosystems near outflow sites. For these reasons, many water engineers argue that desalination should supplement—rather than replace—conservation and wastewater-recycling efforts."
         }
