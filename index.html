@@ -72,6 +72,10 @@ h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0 3px;letter-spacing:.5px}
 .pdock~.question .q-text{font-size:12px;line-height:1.45;margin-bottom:8px}.pdock~.question .options{gap:5px}
 .pdock~.question .option{padding:6px 9px;font-size:11.5px;line-height:1.4;gap:7px}.pdock~.question .option input{margin-top:2px;width:13px;height:13px}
 .pdock~.question .explanation{font-size:11.5px}}
+body.rd-run .shell{padding-left:9px;padding-right:9px}
+body.rd-run .pdock{margin-left:-25px;margin-right:-25px;border-left:0;border-right:0;border-radius:0 0 13px 13px;margin-top:-4px}
+body.rd-run .pd-body{padding-left:25px;padding-right:25px}body.rd-run .pd-tabs{padding-left:25px}
+@media(max-width:760px){body.rd-run .pdock{margin-left:-18px;margin-right:-18px;border-radius:0 0 11px 11px}body.rd-run .pd-body{padding-left:18px;padding-right:18px}body.rd-run .pd-tabs{padding-left:18px;padding-right:18px}}
 .q-ctx-pass{margin-bottom:13px;font-size:14px;line-height:1.75}.q-ctx-pass p{margin:0 0 10px}.q-ctx-t{display:block;font-size:15px;margin-bottom:4px}.q-ctx-r{font-size:11px;font-weight:700;color:#697589;margin-bottom:8px}
 .q-ctx{background:#f7f8fb;border-left:4px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.65;color:#434e62}
 .q-text{font-size:14px;line-height:1.65;font-weight:650;margin-bottom:13px}
@@ -431,7 +435,7 @@ function startPage(){
  }catch(_){}
  return "home";
 }
-function showPage(id){
+function showPage(id){document.body.classList.toggle("rd-run",document.body.classList.contains("rd-run")&&id==="run");
  if(id==="home"&&isAdmin())id="admin-home";
  if(run&&id!=="run"&&!leaveRun())return;
  if(id!=="home"&&id!=="admin-home")touchServer();   /* menjelajah fitur = aktivitas belajar */
@@ -835,7 +839,7 @@ R.run=function(){
  const cnt={};QS.forEach(q=>{if(q.ctx)cnt[q.ctx]=(cnt[q.ctx]||0)+1;});
  const isPass=c=>!!c&&(cnt[c]>1||/^#\s/.test(c)||c.length>400);
  const P=[];QS.forEach(q=>{if(isPass(q.ctx)&&P.indexOf(q.ctx)<0)P.push(q.ctx);});
- const PI=P.map((c,n)=>{const ls=String(c).split("\n"),ti=/^#\s/.test(ls[0])?ls.shift().replace(/^#\s*/,""):"Passage "+(n+1);
+ const PI=P.map((c,n)=>{const ls=String(c).split("\n");if(/^#\s/.test(ls[0]))ls.shift();const ti="Passage "+(n+1);
   return {title:ti,html:ls.join("\n").split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("")};});
  const CH='<svg class="pc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
  const dock=P.length?`<div class="pdock"><div class="pd-tabs">${PI.map((p,n)=>`<button type="button" class="pd-tab" data-p="${n}" aria-expanded="false"><span>📄 ${esc(p.title)}</span>${CH}</button>`).join("")}</div><div class="pd-body" id="pd-body"></div></div>`:"";
@@ -848,6 +852,7 @@ R.run=function(){
    <div class="explanation" id="exp-${i}"></div>
   </article>`;};
  $("run-questions").innerHTML=dock+QS.map(qArt).join("");
+ document.body.classList.toggle("rd-run",P.length>0);
  const openP=n=>{const d=document.querySelector("#run-questions .pdock");if(!d)return;const tabs=d.querySelectorAll(".pd-tab"),body=d.querySelector("#pd-body"),was=tabs[n]&&tabs[n].getAttribute("aria-expanded")==="true";
   tabs.forEach((x,j)=>x.setAttribute("aria-expanded",(!was&&j===n)?"true":"false"));
   if(!was&&tabs[n]){const tb=d.querySelector(".pd-tabs");tb.scrollLeft=Math.max(0,tabs[n].offsetLeft-10);}
