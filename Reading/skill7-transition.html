@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Reading Mastery: Skill 7 — Transition Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fefce8; }
+        ::-webkit-scrollbar-thumb { background: #fcd34d; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .rm { color: #e11d48; text-decoration: line-through; }
+        .ad { color: #047857; font-weight: 700; }
+        .hs { color: #b45309; font-weight: 700; }
+        .ho { color: #4338ca; font-weight: 700; }
+        .bad { color: #e11d48; font-weight: 600; }
+        .ok { color: #047857; font-weight: 600; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig + .orig { margin-top: 6px; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #fefce8; border-color: #fde047; } .orig-1 .orig-tag { background: #ca8a04; }
+        .orig-2 { background: #fff7ed; border-color: #fdba74; } .orig-2 .orig-tag { background: #ea580c; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #1c1917; color: #fde047; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #fde68a; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #fefce8; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        /* ---------- penanda penting (callout) ---------- */
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #fefce8; border-color: #facc15; color: #713f12; }
+        .co-trap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .co-key  { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi & kartu langkah ---------- */
+        .hero { background: linear-gradient(120deg, #1c1917, #451a03, #78350f, #1c1917); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #fef08a; color: #713f12; } .fc-pr { background: #fde68a; color: #78350f; } .fc-v { background: #ffedd5; color: #9a3412; }
+        .fc-aj { background: #ecfccb; color: #365314; } .fc-av { background: #fef3c7; color: #92400e; } .fc-cj { background: #e0e7ff; color: #3730a3; }
+
+        /* ---------- HEADER KUNING HIDUP (CAHAYA BERGESER) ---------- */
+        .hdr {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #fde047 0%, #facc15 28%, #eab308 55%, #f59e0b 82%, #fde047 100%);
+            background-size: 260% 260%;
+            animation: yflow 11s ease-in-out infinite;
+        }
+        @keyframes yflow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hdr::before {
+            content: "";
+            position: absolute;
+            inset: -20% -35%;
+            pointer-events: none;
+            background:
+                radial-gradient(360px 150px at 18% 20%, rgba(255,255,255,.68), transparent 68%),
+                radial-gradient(420px 170px at 78% 85%, rgba(254,249,195,.55), transparent 72%),
+                linear-gradient(105deg, transparent 35%, rgba(255,255,255,.42) 50%, transparent 65%);
+            background-size: 100% 100%, 100% 100%, 220% 100%;
+            animation: ybeam 7.5s ease-in-out infinite alternate, ysweep 9s linear infinite;
+            mix-blend-mode: screen;
+        }
+        .hdr::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(251,146,60,.18), transparent 35%, rgba(255,255,255,.22) 65%, rgba(217,119,6,.20));
+            background-size: 240% 100%;
+            animation: ydrift 12s ease-in-out infinite;
+        }
+        @keyframes ybeam {
+            0%   { transform: translate3d(-8%, -4%, 0) scale(1); opacity: .72; }
+            50%  { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 1; }
+            100% { transform: translate3d(10%, -3%, 0) scale(1); opacity: .78; }
+        }
+        @keyframes ysweep {
+            0%   { background-position: -60% 0; }
+            100% { background-position: 160% 0; }
+        }
+        @keyframes ydrift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .hdr > div { position: relative; z-index: 1; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fde047;
+            background: linear-gradient(135deg, #1c1917, #451a03); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(28,25,23,.45); } 70% { box-shadow: 0 0 0 10px rgba(28,25,23,0); } 100% { box-shadow: 0 0 0 0 rgba(28,25,23,0); } }
+        .badge-top { background: rgba(28,25,23,.12); color: #1c1917; border: 1px solid rgba(28,25,23,.25); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(185,28,28,.12); color: #7f1d1d; border: 1px solid rgba(185,28,28,.28); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(28,25,23,.90); border: 1px solid rgba(28,25,23,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #e7e5e4; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #e7e5e4; } 8%, 22% { background: #facc15; color: #1c1917; } }
+        .parr { color: #a8a29e; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #1c1917; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #451a03; transition: all .2s; }
+        .tab-btn:hover { color: #1c1917; background: rgba(28,25,23,.10); }
+        .tab-btn .ti { flex-shrink:0; color:#78350f; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#facc15; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#1c1917; }
+        .tab-btn.on { color: #fde047; background: #1c1917; border-color: #1c1917; box-shadow: 0 4px 14px -4px rgba(28,25,23,.55); }
+        .hbar { height: 4px; background: rgba(28,25,23,.18); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1c1917, #78350f, #ea580c, #1c1917); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #fcd34d; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(180,83,9,.45); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #eab308; color: #854d0e; background: #fefce8; }
+        .wbtn.on { background: #1c1917; color: #fde047; border-color: #1c1917; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #fffbeb; border: 1px dashed #fbbf24; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr, .hdr::before, .hdr::after, .logo, .badge-live i, .pstep, #hbar-fill, .pop { animation: none !important; } }
+        .wg{margin-top:1.25rem}.wg.hidden{display:none}
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-stone-950">
+
+    <header class="hdr text-stone-950 sticky top-0 z-50 border-b border-amber-600/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="logo">S7</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="badge-top">TOEFL Reading Skill 7</span>
+                            <span class="badge-live"><i></i>Belajar interaktif</span>
+                        </div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-stone-950 leading-tight mt-0.5">Transition Questions</h1>
+                        <div class="text-[11px] text-amber-950/85 font-semibold tracking-wide mt-0.5">Preceding &amp; Following Paragraphs, Boundary Anchors &amp; Topic Shifts</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Check Edge</span><span class="parr">→</span><span class="pstep s2">Spot Shift</span><span class="parr">→</span><span class="pstep s3">Predict Link</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-stone-950/15 pt-1.5 pb-1.5">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Gambaran &amp; Bentuk Soal</span></button>
+                <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Strategi Transisi</span></button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Jebakan &amp; Tips</span></button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: GAMBARAN & BENTUK SOAL ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-amber-500/40 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-yellow-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-[10px] font-semibold border border-yellow-400/40">Kategori III: Indirectly Answered Questions (Penutup Kategori III)</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Skill 7: <span class="text-yellow-300">Transition Questions</span></h2>
+                    <p class="text-amber-50/90 text-xs md:text-sm leading-relaxed">
+                        Soal Transition Questions menguji kepekaan Anda terhadap <b>batas wacana</b>: memprediksi topik paragraf yang <b>mendahului</b> (<i>preceding</i>) teks dari kalimat pembuka, atau paragraf yang <b>mengikuti</b> (<i>following</i>) teks dari kalimat penutup.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">preceding paragraph</span>
+                        <span class="fchip fc-pr d2">following paragraph</span>
+                        <span class="fchip fc-v d3">first sentence</span>
+                        <span class="fchip fc-aj d4">last sentence</span>
+                        <span class="fchip fc-av d5">Topic Shift</span>
+                        <span class="fchip fc-cj d6">Discourse Bridge</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">LOCK DIRECTION</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Tentukan arah soal: <i>preceding</i> (lihat kalimat pertama) atau <i>following</i> (lihat kalimat terakhir).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">DECODE SIGNALS</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Perhatikan rujukan <i>this/such/first</i> di awal atau pergeseran fokus/teknologi baru di akhir.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">PROJECT NEXT STEP</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Pilih topik yang melanjutkan jembatan logika—bukan mengulang isi tengah yang sudah selesai.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Hal yang Perlu Diperhatikan</h3>
+                <ol class="space-y-2 text-xs md:text-sm text-slate-700 leading-relaxed list-decimal pl-4">
+                    <li><b>Kunci Arah Soal Dulu:</b> Tentukan apakah soal menanyakan <i>preceding</i> (lihat kalimat pertama) atau <i>following</i> (lihat kalimat terakhir)&mdash;arah yang salah membuat seluruh analisis sia-sia.</li>
+                    <li><b>Dekode Sinyal di Titik Masuk/Keluar:</b> Perhatikan rujukan seperti <i>this/such/first</i> di awal, atau pergeseran fokus/klaim baru di akhir.</li>
+                    <li><b>Kenali Pola Jembatan:</b> Step-by-Step Sequence, Evolution/Shift, Problem&rarr;Mitigation, atau Contrast Anchor&mdash;empat pola ini menjelaskan sebagian besar hubungan antarparagraf yang ditanyakan.</li>
+                    <li><b>Proyeksikan Langkah Berikutnya:</b> Pilih topik yang melanjutkan jembatan logika tersebut&mdash;bukan mengulang isi tengah paragraf yang sudah selesai dibahas.</li>
+                </ol>
+            </div>
+
+            <div class="box space-y-3">
+                <div class="flex flex-wrap items-center gap-2 border-b border-amber-200 pb-2">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">How to Identify the Question</span>
+                    <span class="cons">Bentuk-Bentuk Pertanyaan Transition di TOEFL ITP</span>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Arah Transisi</th><th>Bentuk Pertanyaan (Question Stems)</th><th>Fokus Pembacaan</th></tr>
+                    <tr>
+                        <td><b>Preceding (Sebelum)</b></td>
+                        <td class="font-mono-code">• What probably <b>preceded</b> this passage?<br>• The paragraph <b>before</b> this most likely discussed...</td>
+                        <td><b>Kalimat pertama</b> (terutama kata rujukan, kontras, atau urutan langkah).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Following (Sesudah)</b></td>
+                        <td class="font-mono-code">• What would <b>follow</b> this passage?<br>• The next paragraph would <b>most likely</b> examine...</td>
+                        <td><b>Kalimat terakhir</b> (terutama klaim baru, masalah terbuka, atau solusi lanjutan).</td>
+                    </tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="callout co-key">
+                <b class="ttl">🔑 Hubungan Skill 6 → Skill 7</b>
+                Jika <b>Skill 6</b> menyimpulkan makna dari premis di dalam teks, <b>Skill 7</b> memakai logika yang sama di titik masuk/keluar teks untuk memproyeksikan paragraf tetangga yang paling koheren.
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"></div>
+
+        <!-- ==================== TAB 2: STRATEGI TRANSISI ==================== -->
+        <section id="content-strategy" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Penerapan</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Pola Jembatan Antarparagraf</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Kenali pola transisi berikut agar prediksi paragraf sebelum/sesudah lebih presisi. Ini perincian dari "Hal yang Perlu Diperhatikan": setelah mengunci arah dan mendekode sinyal, cocokkan dengan salah satu pola jembatan ini.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">Pola 1: Step-by-Step Sequence</span><br>
+                        Kalimat pembuka menyebut <i>"first examine X"</i> → paragraf sebelumnya kemungkinan memperkenalkan <i>X</i> secara singkat.
+                    </div>
+                    <div class="orig orig-2">
+                        <span class="orig-tag">Pola 2: Evolution / Shift</span><br>
+                        Kalimat penutup beralih ke sistem baru → paragraf berikutnya membahas mekanisme, keunggulan, atau tantangan sistem baru itu.
+                    </div>
+                    <div class="orig orig-3">
+                        <span class="orig-tag">Pola 3: Problem → Mitigation</span><br>
+                        Kalimat akhir menutup dengan kendala/risiko → paragraf sesudahnya sering memaparkan evaluasi atau solusi.
+                    </div>
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Pola 4: Contrast Anchor</span><br>
+                        Kata <i>unlike, whereas, despite</i> di awal menandakan paragraf sebelumnya membahas sisi pembandingnya.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <h3 class="text-sm font-bold text-slate-900">📖 Dua Contoh Analisis Lengkap (Paragraf Utuh)</h3>
+                    <div class="ex text-xs leading-relaxed">
+                        <b>Following Example:</b> Commercial coffee production has traditionally relied on sun-grown monocultures that maximize yield per hectare but strip tree cover entirely. Over the past fifteen years, many smallholder farms have shifted to shade-grown methods that interplant coffee beneath a canopy of native trees. These shade-grown plots now report higher pollinator activity and noticeably <span class="hs">lower soil erosion than their sun-grown counterparts.</span>
+                    </div>
+                    <div class="ex text-xs leading-relaxed">
+                        <b>Preceding Example:</b> <span class="ho">Despite this growing enthusiasm, few urban apiary programs have tracked colony survival rates over multiple years.</span> Entomologists therefore launched a five-year monitoring project spanning sixty rooftop sites in two major cities, logging hive weight, foraging range, and winter mortality. Early results suggest that colonies above the fourth floor fare measurably worse than those at street level.
+                    </div>
+                    <div class="space-y-1.5 text-xs">
+                        <div class="p-2 rounded-lg bg-white border border-amber-200"><span class="ok">• Following:</span> <b>Economic trade-offs or certification/market premium for shade-grown coffee</b> — kalimat penutup membuka sisi baru (dampak lingkungan positif) yang logis dilanjutkan dengan sisi ekonominya.</div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-400 font-semibold"><span class="ok">• Preceding:</span> <b>Uraian tentang meningkatnya minat/dukungan kebijakan terhadap peternakan lebah perkotaan</b> — frasa rujukan "this growing enthusiasm" hanya bermakna jika sudah dijelaskan sebelumnya.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-strategy" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 3: JEBAKAN & TIPS ==================== -->
+        <section id="content-traps" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trap Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Khas Transition Questions &amp; Tips</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Hindari pengecoh yang mengulang isi teks atau melompat ke topik yang tidak terhubung.</p>
+                </div>
+
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis Jebakan</th><th>Ciri-Ciri Pengecoh</th><th>Cara Menghindarinya</th></tr>
+                    <tr><td><b>1. Recycled-Content Trap</b></td><td>Mengulang topik yang sudah tuntas dibahas di dalam paragraf saat ini.</td><td>Cari kelanjutan atau latar belakang, bukan ringkasan ulang.</td></tr>
+                    <tr><td><b>2. Wrong-Edge Trap</b></td><td>Melihat kalimat akhir untuk soal <i>preceding</i>, atau kalimat awal untuk soal <i>following</i>.</td><td>Lingkari kata <i>preceded</i> atau <i>following</i> sebelum membaca.</td></tr>
+                    <tr><td><b>3. Unbridged-Leap Trap</b></td><td>Melompat ke subtopik acak yang sama sekali tidak dipicu kalimat batas.</td><td>Pastikan ada keterkaitan istilah atau logika kontras.</td></tr>
+                </table>
+                </div>
+
+                <div class="callout co-tip">
+                    <b class="ttl">💡 Tips Eksekusi Praktis</b>
+                    Jangan terseret isi tengah paragraf pada Skill 7—<b>kunci jawaban hampir selalu bersumber dari 1 kalimat batas</b> (awal untuk <i>preceding</i>, akhir untuk <i>following</i>).
+                </div>
+            </div>
+        </section>
+        <div id="w-traps" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 4: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Skill 7 Practice Quiz (Transition Questions)</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">Latihan 10 soal transisi paragraf bergaya TOEFL ITP. Kunci jawaban, jumlah benar, dan pembahasan muncul setelah submit.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-amber-200 py-1.5 text-center text-[8px] text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Reading Skill 7: Transition Questions</div>
+    </footer>
+
+    <script>
+        /* ===================== TAB + PROGRES ===================== */
+        const TABS = ['overview', 'strategy', 'traps', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_rs7_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_rs7_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        const $id = s => document.getElementById(s);
+
+        /* ===================== GENERIC MINI-QUIZ ENGINE ===================== */
+        function shuf(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const order = cfg.fixed ? cfg.items.map((_, i) => i) : shuf(cfg.items.map((_, i) => i));
+            let pos = 0, answered = null, streak = 0, best = 0;
+            try { best = +(localStorage.getItem('lumina_mcq_best_rs7_' + rootId) || 0) || 0; } catch (e) {}
+
+            function render() {
+                const item = cfg.items[order[pos]];
+                root.innerHTML = `
+                  <div class="wcard space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="wtitle">${cfg.title}</div>
+                            <div class="wsub">${cfg.sub}</div>
+                        </div>
+                        <div class="text-[11px] font-mono-code text-slate-500 whitespace-nowrap">Soal ${pos + 1}/${order.length} · Streak ${streak} · Terbaik ${best}</div>
+                    </div>
+                    <div class="box text-xs md:text-sm leading-relaxed">${item.s}</div>
+                    <div class="space-y-1.5" id="${rootId}-opts">
+                        ${item.o.map((t, i) => `<button class="wbtn w-full text-left" data-o="${i}">${t}</button>`).join('')}
+                    </div>
+                    <div class="wout" id="${rootId}-out">Pilih jawaban yang paling tepat.</div>
+                  </div>`;
+            }
+
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                const item = cfg.items[order[pos]];
+                if (b.dataset.o !== undefined) {
+                    if (answered !== null) return;
+                    answered = +b.dataset.o;
+                    const ok = answered === item.a;
+                    if (ok) {
+                        streak++;
+                        if (streak > best) { best = streak; try { localStorage.setItem('lumina_mcq_best_rs7_' + rootId, best); } catch (e) {} }
+                    } else { streak = 0; }
+                    root.querySelectorAll(`#${rootId}-opts button`).forEach((btn, i) => {
+                        btn.disabled = true;
+                        if (i === item.a) btn.classList.add('on');
+                    });
+                    const out = $id(rootId + '-out');
+                    out.className = ok ? 'wout good pop' : 'wout badx pop';
+                    out.innerHTML = `<b>${ok ? '✓ Tepat!' : '✗ Belum tepat.'}</b> ${item.why}
+                        <div class="mt-2"><button class="wbtn" id="${rootId}-next">Soal Berikutnya →</button></div>`;
+                    $id(rootId + '-next').addEventListener('click', () => {
+                        pos = (pos + 1) % order.length;
+                        answered = null;
+                        render();
+                    });
+                }
+            });
+
+            render();
+        }
+
+        /* ===================== DATA: MINI-KUIS TAB OVERVIEW ===================== */
+        const OVERVIEW_ITEMS = [
+            {
+                s: 'Sebuah soal berbunyi: <i>"What probably preceded this passage?"</i> Bagian mana dari paragraf yang paling tepat dibaca ulang untuk menjawabnya?',
+                o: ['Kalimat pertama paragraf', 'Kalimat terakhir paragraf', 'Kalimat tengah yang berisi data statistik', 'Judul/heading bacaan'],
+                a: 0,
+                why: 'Kata <i>preceded</i> menanyakan apa yang ada <b>sebelum</b> teks, sehingga kalimat pembuka (berisi kata rujukan seperti <i>this/such/first</i>) adalah kunci utamanya.'
+            },
+            {
+                s: 'Soal berikutnya berbunyi: <i>"The next paragraph would most likely examine..."</i> Fokus pembacaan yang tepat adalah...',
+                o: ['Kalimat terakhir paragraf', 'Kalimat pertama paragraf', 'Seluruh isi paragraf dari awal sampai akhir', 'Kalimat kedua paragraf'],
+                a: 0,
+                why: 'Kata <i>next paragraph</i> menunjuk ke arah <b>following</b>, sehingga kalimat penutup (biasanya memuat klaim baru atau pergeseran topik) menjadi sumber jawaban.'
+            },
+            {
+                s: 'Kalimat pembuka sebuah paragraf berbunyi: <i>"Such measures were only adopted after several failed pilot programs."</i> Sinyal <i>"such measures"</i> menandakan bahwa paragraf sebelumnya kemungkinan membahas...',
+                o: ['Rincian atau daftar langkah/kebijakan yang dimaksud oleh frasa tersebut', 'Topik yang sama sekali tidak berkaitan', 'Simpulan akhir dari seluruh bacaan', 'Biografi penulis teks'],
+                a: 0,
+                why: 'Frasa rujukan seperti <i>such measures</i> hanya bermakna jika sudah disebutkan sebelumnya—jadi paragraf sebelumnya pasti memaparkan langkah/kebijakan yang dirujuk.'
+            },
+            {
+                s: 'Manakah ciri khas kalimat <b>penutup</b> paragraf yang biasanya mengarah ke soal tipe <i>following</i>?',
+                o: ['Memperkenalkan masalah baru, teknologi baru, atau pertanyaan terbuka', 'Mengulang definisi yang sudah dijelaskan di awal paragraf', 'Menyebutkan nama penulis sumber', 'Memakai kata hubung waktu lampau tanpa konteks baru'],
+                a: 0,
+                why: 'Kalimat penutup yang membuka arah baru (masalah, teknologi, atau solusi yang belum dibahas tuntas) adalah jembatan paling umum menuju paragraf berikutnya.'
+            },
+            {
+                s: 'Chip <i>"Discourse Bridge"</i> pada materi ini paling tepat menggambarkan konsep...',
+                o: ['Kalimat batas (awal/akhir) yang menghubungkan satu paragraf dengan paragraf tetangganya', 'Daftar kosakata sulit dalam bacaan', 'Struktur tata bahasa kalimat kompleks', 'Ringkasan keseluruhan isi passage'],
+                a: 0,
+                why: '"Discourse Bridge" merujuk pada fungsi kalimat batas sebagai penghubung logis antarparagraf—inti dari seluruh strategi Skill 7.'
+            }
+        ];
+
+        /* ===================== DATA: MINI-KUIS TAB JEBAKAN & TIPS ===================== */
+        const TRAPS_ITEMS = [
+            {
+                s: 'Sebuah pilihan jawaban hanya mengulang kembali proses yang sudah dijelaskan tuntas di paragraf yang sedang dibaca. Ini adalah contoh jebakan...',
+                o: ['Recycled-Content Trap', 'Wrong-Edge Trap', 'Unbridged-Leap Trap', 'Bukan termasuk jebakan manapun'],
+                a: 0,
+                why: 'Mengulang topik yang sudah tuntas dibahas di paragraf saat ini adalah ciri khas <b>Recycled-Content Trap</b>—bukan kelanjutan, melainkan ringkasan ulang.'
+            },
+            {
+                s: 'Soal menanyakan arah <i>following</i> (paragraf setelahnya), tetapi salah satu pengecoh justru dibuat berdasarkan kalimat <b>pertama</b> paragraf, bukan kalimat terakhirnya. Jebakan ini disebut...',
+                o: ['Wrong-Edge Trap', 'Recycled-Content Trap', 'Unbridged-Leap Trap', 'Contrast Anchor Trap'],
+                a: 0,
+                why: 'Membaca sisi kalimat yang keliru (awal untuk soal <i>following</i>, atau akhir untuk soal <i>preceding</i>) adalah definisi <b>Wrong-Edge Trap</b>.'
+            },
+            {
+                s: 'Sebuah pilihan jawaban melompat ke subtopik yang sama sekali tidak disinggung oleh kalimat batas (tidak ada kata rujukan maupun kontras yang menghubungkannya). Ini adalah jebakan...',
+                o: ['Unbridged-Leap Trap', 'Wrong-Edge Trap', 'Recycled-Content Trap', 'Semua jenis sekaligus'],
+                a: 0,
+                why: 'Lompatan ke topik acak tanpa jembatan logika atau istilah penghubung adalah ciri <b>Unbridged-Leap Trap</b>.'
+			},
+            {
+                s: 'Cara paling efektif menghindari <b>Wrong-Edge Trap</b> sebelum membaca pilihan jawaban adalah...',
+                o: ['Melingkari kata <i>preceded</i> atau <i>following</i> pada soal agar arah pembacaan jelas', 'Membaca seluruh isi paragraf dari awal hingga akhir berulang kali', 'Mengabaikan kalimat batas dan fokus pada judul', 'Memilih jawaban terpanjang secara otomatis'],
+                a: 0,
+                why: 'Menandai arah soal (<i>preceded</i> vs <i>following</i>) terlebih dahulu memastikan Anda membaca sisi kalimat batas yang tepat, menghindari <b>Wrong-Edge Trap</b>.'
+            },
+            {
+                s: 'Mengapa jebakan <b>Recycled-Content Trap</b> sering terasa "benar" pada pandangan pertama?',
+                o: ['Karena isinya familiar dan memang disebutkan dalam teks, meski bukan kelanjutan logisnya', 'Karena selalu memakai kosakata yang sulit', 'Karena posisinya selalu di pilihan jawaban terakhir', 'Karena menyebutkan nama tokoh baru'],
+                a: 0,
+                why: 'Jebakan ini menipu karena kontennya memang ada di dalam teks (familiar), tetapi bukan arah kelanjutan logis yang diminta soal—melainkan pengulangan isi yang sudah tuntas.'
+            }
+        ];
+
+        /* ===================== WIDGET INTERAKTIF: TRANSITION BRIDGE LAB (tab 2) ===================== */
+        function mountTransitionLab() {
+            const root = $id('w-strategy'); if (!root) return;
+            const cases = [
+                {
+                    label: 'Kasus 1: Following',
+                    edge: 'Traditional single-use packaging made from petroleum-based plastics can persist in marine environments for centuries, fragmenting slowly into microplastics that enter the food chain. To address this, materials scientists have engineered polymer blends that fully biodegrade in seawater within eighteen months under laboratory conditions. Researchers have now tested these biodegradable polymers in coastal pilot trays.',
+                    options: [
+                        { t: 'Field results and durability metrics from the pilot trays', ok: true, note: 'Tepat: kelanjutan alami dari uji coba tahap awal adalah hasil lapangan dan daya tahannya.' },
+                        { t: 'A biography of nineteenth-century chemists', ok: false, note: 'Salah: tidak terhubung dengan kalimat penutup.' },
+                        { t: 'Definition of the word polymer in dictionaries', ok: false, note: 'Salah: terlalu mundur/umum untuk kelanjutan eksperimen.' }
+                    ]
+                },
+                {
+                    label: 'Kasus 2: Preceding',
+                    edge: 'Lithium-ion batteries used in electric vehicles have seen steady gains in energy density over the past decade, allowing automakers to extend driving range without enlarging battery packs. Despite these advances in battery density, charging infrastructure remains uneven across rural and urban regions alike. Many drivers report having to plan long trips around a scarce network of fast chargers.',
+                    options: [
+                        { t: 'Recent improvements in lithium-ion battery energy density', ok: true, note: 'Tepat: frasa "these advances in battery density" merujuk pada bahasan paragraf sebelumnya.' },
+                        { t: 'Future hydrogen aircraft regulations in 2050', ok: false, note: 'Salah: tidak menjadi rujukan "these advances".' },
+                        { t: 'Soil pH levels in boreal forests', ok: false, note: 'Salah: tidak ada jembatan topik.' }
+                    ]
+                },
+                {
+                    label: 'Kasus 3: Following',
+                    edge: 'Vertical farms inside converted warehouses can produce vegetables year-round regardless of outdoor weather conditions, using stacked hydroponic trays under LED lighting. Early facilities, however, consumed enormous amounts of electricity relative to the crop yield they produced. Engineers have since begun pairing these vertical farms with on-site solar arrays to offset their energy demands.',
+                    options: [
+                        { t: 'Performance data comparing solar-powered vertical farms with grid-powered ones', ok: true, note: 'Tepat: kalimat penutup memperkenalkan solusi baru (panel surya), sehingga kelanjutan logisnya adalah data performa solusi itu.' },
+                        { t: 'A history of greenhouse architecture in the nineteenth century', ok: false, note: 'Salah: terlalu mundur, tidak terhubung dengan solusi energi yang baru disebut.' },
+                        { t: 'Regulations governing pesticide use in open-field agriculture', ok: false, note: 'Salah: topik berbeda (pestisida, bukan energi) dan tidak dipicu kalimat penutup.' }
+                    ]
+                },
+                {
+                    label: 'Kasus 4: Preceding',
+                    edge: 'Unlike natural rubber, which must be harvested from latex-producing trees in tropical climates, synthetic rubber can be manufactured in a factory from petroleum derivatives regardless of location or season. This independence from climate and geography made synthetic rubber especially attractive to nations without access to rubber plantations. Production scaled rapidly during periods when natural rubber supply chains were disrupted.',
+                    options: [
+                        { t: 'A description of how natural rubber is harvested and processed', ok: true, note: 'Tepat: kata kontras "Unlike natural rubber..." di kalimat pembuka menandakan paragraf sebelumnya membahas proses produksi karet alam.' },
+                        { t: 'Statistics on global steel production capacity', ok: false, note: 'Salah: tidak ada jembatan kontras ke topik baja.' },
+                        { t: 'The chemical formula for synthetic diamonds', ok: false, note: 'Salah: topik berbeda, tidak dirujuk kalimat pembuka.' }
+                    ]
+                }
+            ];
+            let idx = 0, picked = null;
+            root.innerHTML = `
+              <div class="wcard space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="wtitle">🎮 Transition Bridge Lab</div>
+                        <div class="wsub">Tebak paragraf tetangga yang paling logis berdasarkan kalimat batas.</div>
+                    </div>
+                    <div class="flex gap-1.5" id="tr-tabs"></div>
+                </div>
+                <div class="box font-mono-code text-xs md:text-sm leading-relaxed" id="tr-edge"></div>
+                <div class="space-y-1.5" id="tr-opts"></div>
+                <div class="wout" id="tr-out">Pilih jembatan topik yang paling sesuai.</div>
+              </div>`;
+            function draw() {
+                const c = cases[idx];
+                $id('tr-tabs').innerHTML = cases.map((x, i) => `<button class="wbtn ${i === idx ? 'on' : ''}" data-c="${i}">${x.label}</button>`).join('');
+                $id('tr-edge').textContent = c.edge;
+                $id('tr-opts').innerHTML = c.options.map((o, i) => `<button class="wbtn w-full text-left ${picked === i ? 'on' : ''}" data-o="${i}">${o.t}</button>`).join('');
+                const out = $id('tr-out');
+                if (picked === null) {
+                    out.className = 'wout';
+                    out.textContent = 'Fokus pada rujukan dan arah gerak kalimat batas.';
+                } else {
+                    const chosen = c.options[picked];
+                    out.className = chosen.ok ? 'wout good pop' : 'wout badx pop';
+                    out.innerHTML = `<b>${chosen.ok ? '✓ Nyambung!' : '✗ Terputus.'}</b> ${chosen.note}`;
+                }
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.c !== undefined) { idx = +b.dataset.c; picked = null; draw(); }
+                if (b.dataset.o !== undefined) { picked = +b.dataset.o; draw(); }
+            });
+            draw();
+        }
+
+        /* ===================== KUIS SKILL 7 ===================== */
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const quizQuestions = [
+            {
+                id: 1,
+                passage: "To understand why bilingualism affects executive control, one must first examine childhood language acquisition. Researchers tracked over two hundred children raised in bilingual households from infancy through age ten, measuring task-switching speed at regular intervals. The results showed consistently faster attention shifts among children exposed to two languages before age three.",
+                question: "What probably preceded this passage?",
+                options: [
+                    { text: "A brief mention of bilingualism's cognitive effects", isCorrect: true },
+                    { text: "Detailed pricing of language-learning apps", isCorrect: false },
+                    { text: "A summary of ocean-current modeling", isCorrect: false },
+                    { text: "Instructions for repairing microphones", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Kalimat pembuka ('To understand why bilingualism affects executive control, one must first examine...') merujuk pada fenomena efek kognitif bilingualisme sebelum masuk ke tahap akuisisi bahasa—menandakan paragraf sebelumnya sudah memperkenalkan efek kognitif itu secara singkat."
+            },
+            {
+                id: 2,
+                passage: "Early steam locomotives were plagued by frequent boiler failures that could injure or kill onboard engineers without warning. Railway companies gradually replaced cast-iron boilers with stronger steel alloys, which cut failure rates by more than half within two decades. Modern high-speed rail now relies on electric propulsion systems instead of any combustion process at all.",
+                question: "The paragraph following this passage would most likely discuss",
+                options: [
+                    { text: "advantages or mechanics of electric high-speed rail", isCorrect: true },
+                    { text: "how wooden stagecoaches operated in 1700", isCorrect: false },
+                    { text: "the history of cave paintings", isCorrect: false },
+                    { text: "a repetition of early boiler repair manuals", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Kalimat penutup memperkenalkan propulsi elektrik pada kereta cepat modern sebagai fokus baru yang belum dibahas tuntas—jembatan logisnya menuju detail/keunggulan sistem elektrik tersebut, bukan mengulang isi soal boiler yang sudah selesai dibahas."
+            },
+            {
+                id: 3,
+                passage: "Such limitations prompted botanists to test drought-tolerant cultivars in semi-arid greenhouse conditions. Over three growing seasons, these cultivars produced yields comparable to conventional varieties while using forty percent less irrigation water. Field trials are now underway in two regions that have experienced consecutive years of below-average rainfall.",
+                question: "Which topic was most likely discussed in the preceding paragraph?",
+                options: [
+                    { text: "Vulnerability of conventional crops to water shortages", isCorrect: true },
+                    { text: "Space-station docking procedures", isCorrect: false },
+                    { text: "Acoustic design of concert halls", isCorrect: false },
+                    { text: "Taxation rules for commercial banks", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Frasa rujukan 'Such limitations' di kalimat pembuka hanya bermakna jika paragraf sebelumnya sudah memaparkan keterbatasan/kerentanan tanaman konvensional terhadap kekurangan air."
+            },
+            {
+                id: 4,
+                passage: "Although wind turbines lower operational emissions compared with fossil-fuel plants, their output fluctuates with wind speed, creating a persistent grid-balancing challenge for utility operators. Utility-scale battery storage is currently being deployed at several wind farms to smooth out these fluctuations and store excess power generated during peak wind hours. Early pilot sites report measurable reductions in curtailed energy.",
+                question: "What would the next paragraph most likely examine?",
+                options: [
+                    { text: "Performance, costs, or limits of utility-scale battery storage", isCorrect: true },
+                    { text: "Ancient Roman sundials", isCorrect: false },
+                    { text: "Recipes for sourdough bread", isCorrect: false },
+                    { text: "Re-listing the definition of wind", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Penutup memunculkan penyimpanan baterai skala utilitas sebagai solusi yang baru mulai diterapkan—kelanjutan paling logis adalah menjabarkan performa, biaya, atau keterbatasan solusi itu, bukan mengulang definisi dasar turbin angin."
+            },
+            {
+                id: 5,
+                passage: "Building on the acoustic principles established above, architects now apply porous panels to reduce reverberation in large lecture halls. These panels absorb mid-range frequencies that would otherwise cause spoken words to blur together by the time they reach the back rows. Several universities have reported measurable improvements in student comprehension after installing the panels.",
+                question: "What probably preceded this passage?",
+                options: [
+                    { text: "Fundamental principles of sound wave behavior and acoustics", isCorrect: true },
+                    { text: "Agricultural subsidies for soybean growers", isCorrect: false },
+                    { text: "Classification of deep-sea crustaceans", isCorrect: false },
+                    { text: "Guidelines for filing patent renewals", isCorrect: false }
+                ],
+                explanation: "Benar: (A). 'Building on the acoustic principles established above' secara langsung menunjuk prinsip dasar akustik/gelombang suara yang sudah dijelaskan di paragraf sebelumnya."
+            },
+            {
+                id: 6,
+                passage: "Overuse of broad-spectrum antibiotics in both hospitals and livestock farming has accelerated the emergence of drug-resistant bacterial strains worldwide. Several research hospitals have begun trialing bacteriophage therapy, which uses viruses that target only specific bacterial species, as a narrower alternative. Early case reports describe patients with previously untreatable infections responding well to customized phage cocktails.",
+                question: "The paragraph following this passage would most likely discuss",
+                options: [
+                    { text: "Challenges in scaling up or regulating bacteriophage therapy", isCorrect: true },
+                    { text: "The discovery of penicillin in the 1920s", isCorrect: false },
+                    { text: "Techniques for livestock vaccination against viral disease", isCorrect: false },
+                    { text: "A glossary of general microbiology terms", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Kalimat penutup memaparkan hasil awal yang positif dari terapi fag—kelanjutan logisnya adalah tantangan praktis (skala produksi, regulasi) dari terapi yang baru diperkenalkan itu, bukan mundur ke sejarah antibiotik lama."
+            },
+            {
+                id: 7,
+                passage: "Such concerns led coastal engineers to redesign brine discharge outlets so that concentrated salt water could be diluted before reentering the ocean. Early monitoring at three redesigned outlets found measurably lower salinity spikes near the seafloor compared with older designs. Regulators are now considering similar retrofits at a dozen additional desalination plants.",
+                question: "What was most likely discussed in the paragraph preceding this passage?",
+                options: [
+                    { text: "Environmental harm caused by concentrated brine discharge from desalination plants", isCorrect: true },
+                    { text: "The chemistry of reverse-osmosis membranes in general", isCorrect: false },
+                    { text: "Global reserves of fresh groundwater", isCorrect: false },
+                    { text: "Shipping routes used for bottled water exports", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Frasa rujukan 'Such concerns' di kalimat pembuka menuntut paragraf sebelumnya sudah memaparkan kekhawatiran spesifik—dalam hal ini, dampak lingkungan dari pembuangan brine pekat, bukan topik kimia membran atau cadangan air tanah secara umum."
+            },
+            {
+                id: 8,
+                passage: "Custom-fitted prosthetic limbs traditionally required weeks of manual casting and machining, putting them out of reach for many patients in low-resource settings. Nonprofit clinics have begun using desktop 3D printers to produce functional prosthetic hands within forty-eight hours at a fraction of the previous cost. Patients fitted with these printed devices report comparable grip strength to conventionally manufactured models.",
+                question: "The next paragraph would most likely examine",
+                options: [
+                    { text: "Durability or long-term maintenance needs of 3D-printed prosthetics", isCorrect: true },
+                    { text: "The anatomy of the human hand in general", isCorrect: false },
+                    { text: "A history of prosthetic design before the twentieth century", isCorrect: false },
+                    { text: "Funding models for nonprofit hospitals in general", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Penutup membangun klaim baru (kekuatan genggam setara)—kelanjutan paling logis adalah menguji klaim itu lebih jauh dari sisi lain yang belum dijawab, yaitu daya tahan/perawatan jangka panjang, bukan mundur ke sejarah atau anatomi umum."
+            },
+            {
+                id: 9,
+                passage: "In response to this pattern, several city governments began mandating reflective roofing materials on new commercial construction. Surface temperature readings taken over two summers showed rooftops coated with reflective material running up to fifteen degrees cooler than conventional dark asphalt roofing. Some analysts now argue the policy should be extended to residential buildings as well.",
+                question: "Which topic was most likely discussed in the paragraph preceding this one?",
+                options: [
+                    { text: "A description of rising surface temperatures in dense urban areas (urban heat islands)", isCorrect: true },
+                    { text: "Construction costs of suburban housing developments", isCorrect: false },
+                    { text: "Rainfall patterns in temperate rainforests", isCorrect: false },
+                    { text: "The history of asphalt road paving techniques", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Frasa rujukan 'In response to this pattern' hanya bermakna jika 'pola' tersebut (kenaikan suhu permukaan perkotaan/urban heat island) sudah dipaparkan di paragraf sebelumnya."
+            },
+            {
+                id: 10,
+                passage: "Machine-translation systems built on large language models now produce draft translations for technical manuals in a fraction of the time human translators previously required. Professional translators, however, still review and correct these drafts before publication, since the systems occasionally mistranslate specialized terminology or lose nuance in idiomatic phrases. Several translation agencies have begun restructuring their workflow entirely around this review-and-correct model.",
+                question: "The paragraph following this passage would most likely discuss",
+                options: [
+                    { text: "Specific types of errors that human reviewers must catch in machine-translated drafts", isCorrect: true },
+                    { text: "The grammar rules of one specific foreign language", isCorrect: false },
+                    { text: "The invention of the printing press", isCorrect: false },
+                    { text: "Global shipping costs for printed manuals", isCorrect: false }
+                ],
+                explanation: "Benar: (A). Kalimat penutup memperkenalkan 'review-and-correct model' sebagai alur kerja baru—kelanjutan paling logis adalah merinci jenis kesalahan spesifik yang harus ditangkap penerjemah manusia, bukan melompat ke topik tata bahasa atau sejarah percetakan."
+            }
+        ];
+
+        let userAnswers = {};
+        let submitted = false;
+        let score = 0;
+
+        function recount() {
+            score = 0;
+            quizQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect) score++;
+            });
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            quizContainer.innerHTML = '';
+
+            const bar = document.createElement('div');
+            bar.className = "flex flex-col gap-2";
+            bar.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total} · ${submitted ? 'Sudah Disubmit' : 'Belum Disubmit'}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="submitQuiz()" ${submitted ? 'disabled' : ''} class="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-stone-950 px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Submit Jawaban</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-stone-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs">
+                            <span>Benar: </span><span id="quiz-score" class="text-yellow-300 font-bold text-sm">${submitted ? score + ' / ' + total : '- / ' + total}</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="quiz-feedback" class="text-xs text-slate-600"></div>
+                <div class="h-1.5 rounded-full bg-amber-100 overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-400 to-amber-600" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+
+            quizQuestions.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = "border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-3";
+                let optionsHTML = '';
+                const selectedIdx = userAnswers[q.id];
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-amber-400 text-slate-800";
+                    let badgeExtra = "";
+                    if (submitted) {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>';
+                        } else if (isSelected) {
+                            btnStyle = "bg-rose-50 border-rose-400 text-rose-900";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-rose-700">Pilihan Anda</span>';
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-60";
+                        }
+                    } else if (isSelected) {
+                        btnStyle = "bg-yellow-50 border-amber-500 text-amber-950 font-semibold ring-1 ring-amber-400";
+                        badgeExtra = '<span class="ml-auto text-[11px] font-bold text-amber-800">Dipilih</span>';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-amber-100 flex items-center justify-center font-bold shrink-0 text-amber-900 text-xs">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                            ${badgeExtra}
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = selectedIdx !== undefined && q.options[selectedIdx] && q.options[selectedIdx].isCorrect;
+                    const keyLetter = LETTERS[q.options.findIndex(o => o.isCorrect)];
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${selectedIdx === undefined ? '⚠️ Tidak dijawab.' : (okNow ? '✅ Tepat!' : '❌ Belum tepat.')} Kunci: (${keyLetter}) · 💡 Trap Analysis:</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                        </div>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-stone-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                    </div>
+                    <div class="ex text-xs leading-relaxed text-slate-700">${q.passage}</div>
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (submitted) return;
+            const total = quizQuestions.length;
+            const ans = Object.keys(userAnswers).length;
+            submitted = true;
+            renderQuiz();
+            const fb = document.getElementById('quiz-feedback');
+            if (fb) {
+                if (ans < total) {
+                    fb.className = "text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2";
+                    fb.textContent = `Anda baru menjawab ${ans} dari ${total} soal. Kunci jawaban, jumlah benar (${score}/${total}), dan pembahasan kini ditampilkan.`;
+                } else {
+                    fb.className = "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2";
+                    fb.textContent = `Kuis selesai disubmit! Jumlah benar: ${score} dari ${total} soal.`;
+                }
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            submitted = false;
+            score = 0;
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            mountMcq('w-overview', { title: '🧭 Direction Spotter', sub: 'Kenali arah soal (preceding/following) dan bentuk pertanyaannya.', items: OVERVIEW_ITEMS });
+            mountTransitionLab();
+            mountMcq('w-traps', { title: '⚠️ Trap Classifier', sub: 'Klasifikasikan jenis jebakan khas Transition Questions.', items: TRAPS_ITEMS });
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

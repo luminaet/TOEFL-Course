@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Reading Mastery: Skill 8 — Structural Clues</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fefce8; }
+        ::-webkit-scrollbar-thumb { background: #fcd34d; border-radius: 4px; }
+
+        /* Konten halaman (di luar header dan footer) diperkecil 10% */
+        main { zoom: 0.9; }
+
+        /* ---------- penanda koreksi ---------- */
+        .ok { color: #047857; font-weight: 600; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+
+        /* ---------- kotak & contoh ---------- */
+        .box { border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+
+        .orig { border-radius: 10px; padding: 10px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.65; color: #1e293b; border: 1px solid; transition: transform .2s ease, box-shadow .2s ease; }
+        .orig:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(120,53,15,.4); }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px; }
+        .orig-1 { background: #fefce8; border-color: #fde047; } .orig-1 .orig-tag { background: #ca8a04; }
+        .orig-2 { background: #fff7ed; border-color: #fdba74; } .orig-2 .orig-tag { background: #ea580c; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #1c1917; color: #fde047; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #fde68a; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #fefce8; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #fefce8; border-color: #facc15; color: #713f12; }
+        .co-key  { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+
+        /* ---------- hero materi ---------- */
+        .hero { background: linear-gradient(120deg, #1c1917, #451a03, #78350f, #1c1917); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #fef08a; color: #713f12; } .fc-pr { background: #fde68a; color: #78350f; } .fc-v { background: #ffedd5; color: #9a3412; }
+        .fc-aj { background: #ecfccb; color: #365314; } .fc-av { background: #fef3c7; color: #92400e; } .fc-cj { background: #e0e7ff; color: #3730a3; }
+
+        /* ---------- HEADER KUNING HIDUP (CAHAYA BERGESER) ---------- */
+        .hdr {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #fde047 0%, #facc15 28%, #eab308 55%, #f59e0b 82%, #fde047 100%);
+            background-size: 260% 260%;
+            animation: yflow 11s ease-in-out infinite;
+        }
+        @keyframes yflow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hdr::before {
+            content: "";
+            position: absolute;
+            inset: -20% -35%;
+            pointer-events: none;
+            background:
+                radial-gradient(360px 150px at 18% 20%, rgba(255,255,255,.68), transparent 68%),
+                radial-gradient(420px 170px at 78% 85%, rgba(254,249,195,.55), transparent 72%),
+                linear-gradient(105deg, transparent 35%, rgba(255,255,255,.42) 50%, transparent 65%);
+            background-size: 100% 100%, 100% 100%, 220% 100%;
+            animation: ybeam 7.5s ease-in-out infinite alternate, ysweep 9s linear infinite;
+            mix-blend-mode: screen;
+        }
+        .hdr::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(251,146,60,.18), transparent 35%, rgba(255,255,255,.22) 65%, rgba(217,119,6,.20));
+            background-size: 240% 100%;
+            animation: ydrift 12s ease-in-out infinite;
+        }
+        @keyframes ybeam {
+            0%   { transform: translate3d(-8%, -4%, 0) scale(1); opacity: .72; }
+            50%  { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 1; }
+            100% { transform: translate3d(10%, -3%, 0) scale(1); opacity: .78; }
+        }
+        @keyframes ysweep {
+            0%   { background-position: -60% 0; }
+            100% { background-position: 160% 0; }
+        }
+        @keyframes ydrift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .hdr > div { position: relative; z-index: 1; }
+        .logo { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fde047;
+            background: linear-gradient(135deg, #1c1917, #451a03); animation: ring 2.8s infinite; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(28,25,23,.45); } 70% { box-shadow: 0 0 0 10px rgba(28,25,23,0); } 100% { box-shadow: 0 0 0 0 rgba(28,25,23,0); } }
+        .badge-top { background: rgba(28,25,23,.12); color: #1c1917; border: 1px solid rgba(28,25,23,.25); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(185,28,28,.12); color: #7f1d1d; border: 1px solid rgba(185,28,28,.28); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(28,25,23,.90); border: 1px solid rgba(28,25,23,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #e7e5e4; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #e7e5e4; } 8%, 22% { background: #facc15; color: #1c1917; } }
+        .parr { color: #a8a29e; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #1c1917; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #451a03; transition: all .2s; }
+        .tab-btn:hover { color: #1c1917; background: rgba(28,25,23,.10); }
+        .tab-btn .ti { flex-shrink:0; color:#78350f; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#facc15; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#1c1917; }
+        .tab-btn.on { color: #fde047; background: #1c1917; border-color: #1c1917; box-shadow: 0 4px 14px -4px rgba(28,25,23,.55); }
+        .hbar { height: 4px; background: rgba(28,25,23,.18); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1c1917, #78350f, #ea580c, #1c1917); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+
+        /* ---------- WIDGET INTERAKTIF ---------- */
+        .wcard { background: #fff; border: 1px solid #fcd34d; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(180,83,9,.45); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #eab308; color: #854d0e; background: #fefce8; }
+        .wbtn.on { background: #1c1917; color: #fde047; border-color: #1c1917; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #fffbeb; border: 1px dashed #fbbf24; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* ---------- ADAPTIVE CLUE LENS ---------- */
+        .clue-mark { background: #fef08a; color: #713f12; padding: 1px 4px; border-radius: 4px; font-weight: 700; box-shadow: inset 0 -2px 0 #f59e0b; }
+        .mode-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #1c1917; color: #fde047; }
+
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr, .hdr::before, .hdr::after, .logo, .badge-live i, .pstep, #hbar-fill, .pop { animation: none !important; } }
+        .wg{margin-top:1.25rem}.wg.hidden{display:none}
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-stone-950">
+
+    <header class="hdr text-stone-950 sticky top-0 z-50 border-b border-amber-600/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="logo">S8</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="badge-top">TOEFL Reading Skill 8</span>
+                            <span class="badge-live"><i></i>Adaptif &amp; interaktif</span>
+                        </div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-stone-950 leading-tight mt-0.5">Structural Clues</h1>
+                        <div class="text-[11px] text-amber-950/85 font-semibold tracking-wide mt-0.5">Context Signals, Contrast Anchors &amp; Adaptive Vocabulary Decoding</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Spot Cue</span><span class="parr">→</span><span class="pstep s2">Map Polarity</span><span class="parr">→</span><span class="pstep s3">Lock Meaning</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-stone-950/15 pt-1.5 pb-1.5">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Gambaran &amp; Sinyal</span></button>
+                <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Radar Konteks</span></button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Jebakan &amp; Kalibrasi</span></button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Adaptive Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+
+        <!-- ==================== TAB 1: GAMBARAN & SINYAL ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-amber-500/40 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-yellow-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-[10px] font-semibold border border-yellow-400/40">Kategori IV: Vocabulary Questions (Pembuka Kategori IV)</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Skill 8: <span class="text-yellow-300">Structural Clues</span></h2>
+                    <p class="text-amber-50/90 text-xs md:text-sm leading-relaxed">
+                        Saat bertemu istilah akademik asing di TOEFL ITP, Anda tidak perlu panik. <b>Structural Clues</b> melatih Anda membaca <i>jejak struktur kalimat</i>—definisi, contoh, kontras, restatement, dan aposisi—untuk menebak makna secara akurat.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="fchip fc-n d1">restatement</span>
+                        <span class="fchip fc-pr d2">contrast</span>
+                        <span class="fchip fc-v d3">examples</span>
+                        <span class="fchip fc-aj d4">apposition</span>
+                        <span class="fchip fc-av d5">Polarity Shift</span>
+                        <span class="fchip fc-cj d6">Zero-Guessing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">SCAN PUNCTUATION</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Tanda koma ganda, tanda hubung (—), atau tanda kurung sering membocorkan definisi langsung.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">READ THE HINGE</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Kata <i>although, unlike, whereas</i> membalik polaritas makna; <i>i.e., such as</i> mengunci contoh.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">SUBSTITUTE &amp; TEST</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Masukkan kandidat kata ke kalimat asli—pastikan tata bahasa, register, dan nuansanya pas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Hal yang Perlu Diperhatikan</h3>
+                <ol class="space-y-2 text-xs md:text-sm text-slate-700 leading-relaxed list-decimal pl-4">
+                    <li><b>Pindai Tanda Baca di Sekitar Kata:</b> Koma ganda, tanda hubung (&mdash;), atau tanda kurung sering membocorkan definisi langsung tanpa perlu menebak.</li>
+                    <li><b>Baca "Engsel" Kalimatnya:</b> Kata seperti <i>although, unlike, whereas</i> membalik polaritas makna; <i>i.e., such as</i> justru mengunci contoh konkret.</li>
+                    <li><b>Kenali Jenis Sinyalnya:</b> Restatement/Definition, Contrast/Concession, atau Example/Enumeration&mdash;masing-masing punya cara berbeda untuk menangkap makna kata target.</li>
+                    <li><b>Substitusi &amp; Uji:</b> Masukkan kandidat makna ke kalimat asli, pastikan tata bahasa, register, dan nuansanya pas sebelum memutuskan.</li>
+                </ol>
+            </div>
+
+            <div class="box space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Clue Matrix</span>
+                        <span class="cons">Peta Sinyal Struktural di Teks Akademik</span>
+                    </div>
+                    <span class="mode-pill">Klik filter di Radar Konteks untuk simulasi langsung</span>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jenis Sinyal</th><th>Penanda Khas</th><th>Cara Menangkap Makna</th></tr>
+                    <tr><td><b>Restatement / Definition</b></td><td class="font-mono-code">or, that is, in other words, — ... —</td><td>Ambil padanan langsung yang menyamakan posisi kata target.</td></tr>
+                    <tr><td><b>Contrast / Concession</b></td><td class="font-mono-code">unlike, whereas, yet, despite, in contrast</td><td>Ambil lawan arti dari klausa pembanding yang sudah jelas.</td></tr>
+                    <tr><td><b>Example / Enumeration</b></td><td class="font-mono-code">such as, including, for instance, e.g.</td><td>Satukan kategori umum dari daftar contoh konkretnya.</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="callout co-key">
+                <b class="ttl">⚡ Mode Dinamis Skill 8</b>
+                Alih-alih menghafal daftar kosakata mati, gunakan <b>sinyal di sekitar kata</b> sebagai kompas—lalu uji dengan <b>Adaptive Quiz</b> yang menyesuaikan tingkat kesulitan berdasarkan ketepatan Anda.
+            </div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"></div>
+
+        <!-- ==================== TAB 2: RADAR KONTEKS ==================== -->
+        <section id="content-strategy" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Radar Interaktif</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">4 Lensa Struktur Kalimat</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Lihat bagaimana 4 pola struktur menyingkap arti kata tanpa kamus. Ini penerapan langsung dari "Hal yang Perlu Diperhatikan": kenali jenis sinyalnya, lalu baca engsel kalimat di sekitarnya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="orig orig-1">
+                        <span class="orig-tag">1. Restatement</span><br>
+                        Excavators at the site kept finding pottery shards with no clear date. The <span class="clue-mark">lacuna</span>—a gap in the archaeological record—frustrated historians trying to connect two settlement periods.
+                    </div>
+                    <div class="orig orig-2">
+                        <span class="orig-tag">2. Contrast</span><br>
+                        Marketing slogans and clothing styles rise and fall within a single season. Unlike such <span class="clue-mark">ephemeral</span> trends, classical architectural motifs endure across centuries with barely any change.
+                    </div>
+                    <div class="orig orig-3">
+                        <span class="orig-tag">3. Example</span><br>
+                        Many primates spend their entire lives moving through the forest canopy rather than on the ground. <span class="clue-mark">Arboreal</span> species, such as gibbons and sloths, rarely descend except to find new feeding grounds.
+                    </div>
+                    <div class="orig orig-4">
+                        <span class="orig-tag">4. Cause-Result</span><br>
+                        Gardeners sometimes trim branches too aggressively while shaping a young tree. Excessive pruning can <span class="clue-mark">stunt</span> a sapling's vertical growth, leaving it noticeably shorter than untrimmed trees nearby.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-strategy" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 3: JEBAKAN & KALIBRASI ==================== -->
+        <section id="content-traps" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Calibration</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Klasik &amp; Kalibrasi Kecepatan</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Cegah kesalahan fatal saat menerjemahkan petunjuk struktur.</p>
+                </div>
+
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jebakan</th><th>Gejala</th><th>Koreksi Cepat</th></tr>
+                    <tr><td><b>False Cognate / Sound-alike</b></td><td>Memilih kata yang mirip bunyi/ejaannya dengan bahasa ibu atau kata lain.</td><td>Utamakan fungsi sintaksis &amp; arah klausa di sebelahnya.</td></tr>
+                    <tr><td><b>Flipped Polarity</b></td><td>Lupa membalik makna setelah <i>despite</i> atau <i>rather than</i>.</td><td>Tandai tanda plus (+) atau minus (-) pada dua sisi kalimat.</td></tr>
+                    <tr><td><b>Over-Literal Synonym</b></td><td>Cocok artinya secara kamus, tapi merusak nuansa kalimat.</td><td>Cek kecocokan subjek/objek (manusia, benda, proses).</td></tr>
+                </table>
+                </div>
+
+                <div class="callout co-tip">
+                    <b class="ttl">💡 Kalibrasi Adaptif</b>
+                    Jika Anda menjawab cepat dan tepat di soal <i>Core</i>, naikkan ke <i>Challenge</i> di kuis; jika ragu di sinyal kontras, baca ulang klausa pembandingnya saja.
+                </div>
+            </div>
+        </section>
+        <div id="w-traps" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 4: ADAPTIVE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Adaptive Drill</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Skill 8 Adaptive Quiz</h2>
+                        <p class="text-slate-600 text-xs md:text-sm">Pilih mode <b>All</b>, <b>Core</b>, atau <b>Challenge</b>—atau biarkan <b>Auto-Adapt</b> menyesuaikan level setelah submit.</p>
+                    </div>
+                    <div class="flex gap-1.5" id="diff-controls">
+                        <button onclick="setDiffMode('all')" id="diff-all" class="wbtn on">All (10)</button>
+                        <button onclick="setDiffMode('core')" id="diff-core" class="wbtn">Core</button>
+                        <button onclick="setDiffMode('challenge')" id="diff-challenge" class="wbtn">Challenge</button>
+                    </div>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-amber-200 py-1.5 text-center text-[8px] text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Reading Skill 8: Structural Clues</div>
+    </footer>
+
+    <script>
+        /* ===================== TAB + PROGRES ===================== */
+        const TABS = ['overview', 'strategy', 'traps', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_rs8_visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+        function updateProgress() {
+            let n = 0;
+            TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const activeContent = document.getElementById('content-' + tabId);
+            if (activeContent) activeContent.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId);
+            if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_rs8_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        const $id = s => document.getElementById(s);
+
+        /* ===================== GENERIC MINI-QUIZ ENGINE ===================== */
+        function shuf(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const order = cfg.fixed ? cfg.items.map((_, i) => i) : shuf(cfg.items.map((_, i) => i));
+            let pos = 0, answered = null, streak = 0, best = 0;
+            try { best = +(localStorage.getItem('lumina_mcq_best_rs8_' + rootId) || 0) || 0; } catch (e) {}
+
+            function render() {
+                const item = cfg.items[order[pos]];
+                root.innerHTML = `
+                  <div class="wcard space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="wtitle">${cfg.title}</div>
+                            <div class="wsub">${cfg.sub}</div>
+                        </div>
+                        <div class="text-[11px] font-mono-code text-slate-500 whitespace-nowrap">Soal ${pos + 1}/${order.length} · Streak ${streak} · Terbaik ${best}</div>
+                    </div>
+                    <div class="box text-xs md:text-sm leading-relaxed">${item.s}</div>
+                    <div class="space-y-1.5" id="${rootId}-opts">
+                        ${item.o.map((t, i) => `<button class="wbtn w-full text-left" data-o="${i}">${t}</button>`).join('')}
+                    </div>
+                    <div class="wout" id="${rootId}-out">Pilih jawaban yang paling tepat.</div>
+                  </div>`;
+            }
+
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                const item = cfg.items[order[pos]];
+                if (b.dataset.o !== undefined) {
+                    if (answered !== null) return;
+                    answered = +b.dataset.o;
+                    const ok = answered === item.a;
+                    if (ok) {
+                        streak++;
+                        if (streak > best) { best = streak; try { localStorage.setItem('lumina_mcq_best_rs8_' + rootId, best); } catch (e) {} }
+                    } else { streak = 0; }
+                    root.querySelectorAll(`#${rootId}-opts button`).forEach((btn, i) => {
+                        btn.disabled = true;
+                        if (i === item.a) btn.classList.add('on');
+                    });
+                    const out = $id(rootId + '-out');
+                    out.className = ok ? 'wout good pop' : 'wout badx pop';
+                    out.innerHTML = `<b>${ok ? '✓ Tepat!' : '✗ Belum tepat.'}</b> ${item.why}
+                        <div class="mt-2"><button class="wbtn" id="${rootId}-next">Soal Berikutnya →</button></div>`;
+                    $id(rootId + '-next').addEventListener('click', () => {
+                        pos = (pos + 1) % order.length;
+                        answered = null;
+                        render();
+                    });
+                }
+            });
+
+            render();
+        }
+
+        /* ===================== DATA: MINI-KUIS TAB GAMBARAN & SINYAL ===================== */
+        const OVERVIEW_ITEMS = [
+            {
+                s: 'Paragraf: <i>"Old trade-route maps were often incomplete or inaccurate, so expedition leaders hired specialists to correct them. The <span class="clue-mark">cartographer</span>, or map-maker, surveyed the coastline and redrew the charts used by later sailors."</i> Jenis sinyal struktural apa yang digunakan untuk mengungkap makna kata bergaris bawah?',
+                o: ['Restatement / Definition (ditandai kata "or")', 'Contrast / Concession', 'Example / Enumeration', 'Cause-Result'],
+                a: 0,
+                why: 'Kata penghubung <b>"or"</b> langsung menyamakan "cartographer" dengan padanannya, "map-maker" — ciri khas sinyal <b>restatement</b>.'
+            },
+            {
+                s: 'Paragraf: <i>"Most wild cats hunt and rest alone for their entire lives, defending large individual territories. Unlike <span class="clue-mark">gregarious</span> primates, which travel and forage in tight-knit troops, solitary cats rarely form social bonds with others of their species."</i> Sinyal apa yang membantu menebak makna kata bergaris bawah?',
+                o: ['Contrast / Concession (ditandai kata "Unlike")', 'Restatement / Definition', 'Example / Enumeration', 'Apposition'],
+                a: 0,
+                why: 'Kata <b>"Unlike"</b> membalik makna: karena kucing soliter "rarely form social bonds", maka primata gregarious adalah lawannya—suka berkelompok/sosial.'
+            },
+            {
+                s: 'Paragraf: <i>"Several small mammal species have adapted to life almost entirely underground, carving elaborate networks beneath open grassland. Burrowing rodents, such as <span class="clue-mark">marmots</span> and prairie dogs, dig extensive tunnel systems that can house dozens of individuals."</i> Sinyal apa yang paling membantu di sini?',
+                o: ['Example / Enumeration (ditandai "such as")', 'Contrast / Concession', 'Restatement / Definition', 'Cause-Result'],
+                a: 0,
+                why: 'Frasa <b>"such as"</b> memberi contoh konkret (marmots, prairie dogs) dari kategori umum "burrowing rodents", mengunci makna "marmots" sebagai hewan pengerat penggali.'
+            },
+            {
+                s: 'Paragraf: <i>"Several coastal fishing communities have reported shrinking catches over the past decade. Chronic overfishing can <span class="clue-mark">decimate</span> local fish populations, forcing fleets to travel farther out to sea in search of viable stocks."</i> Sinyal apa yang mengarahkan makna kata bergaris bawah?',
+                o: ['Cause-Result (akibat yang dijelaskan setelahnya)', 'Contrast / Concession', 'Example / Enumeration', 'Restatement / Definition'],
+                a: 0,
+                why: 'Akibat "forcing fleets to travel farther" menunjukkan populasi ikan sangat berkurang—sinyal <b>cause-result</b> mengarah ke makna "decimate" (memusnahkan dalam jumlah besar).'
+            },
+            {
+                s: 'Manakah tanda baca yang paling sering memberi sinyal <b>restatement/definisi langsung</b> di teks akademik TOEFL?',
+                o: ['Tanda hubung ganda (— ... —) atau koma ganda yang mengapit frasa penjelas', 'Tanda tanya di akhir kalimat', 'Huruf kapital pada setiap kata benda', 'Tanda seru untuk penekanan'],
+                a: 0,
+                why: 'Tanda hubung ganda atau koma ganda biasa mengapit frasa aposisi/penjelas yang langsung mendefinisikan kata sebelumnya.'
+            }
+        ];
+
+        /* ===================== DATA: MINI-KUIS TAB JEBAKAN & KALIBRASI ===================== */
+        const TRAPS_ITEMS = [
+            {
+                s: 'Seorang peserta tes memilih kata yang terdengar mirip dengan kata dalam bahasa ibunya, padahal maknanya berbeda jauh dari konteks kalimat. Ini adalah jebakan...',
+                o: ['False Cognate / Sound-alike', 'Flipped Polarity', 'Over-Literal Synonym', 'Bukan termasuk jebakan manapun'],
+                a: 0,
+                why: 'Memilih kata karena kemiripan bunyi/ejaan, bukan karena makna kontekstual, adalah ciri khas <b>False Cognate / Sound-alike Trap</b>.'
+            },
+            {
+                s: 'Kalimat memakai kata <i>"despite"</i>, tetapi peserta tes lupa membalik makna sehingga memilih sinonim yang searah alih-alih berlawanan arah dengan klausa utama. Jebakan ini disebut...',
+                o: ['Flipped Polarity', 'False Cognate / Sound-alike', 'Over-Literal Synonym', 'Example Trap'],
+                a: 0,
+                why: 'Lupa membalik polaritas makna setelah kata konsesi seperti <i>despite</i> atau <i>rather than</i> adalah definisi <b>Flipped Polarity Trap</b>.'
+            },
+            {
+                s: 'Sebuah pilihan jawaban cocok secara arti kamus, tetapi terasa janggal karena subjek/objeknya tidak sesuai (misalnya kata untuk benda dipakai pada manusia). Ini adalah jebakan...',
+                o: ['Over-Literal Synonym', 'Flipped Polarity', 'False Cognate / Sound-alike', 'Semua jenis sekaligus'],
+                a: 0,
+                why: 'Mencocokkan arti secara harfiah/kamus tanpa memperhatikan kecocokan nuansa dan subjek/objek kalimat adalah ciri <b>Over-Literal Synonym Trap</b>.'
+            },
+            {
+                s: 'Cara paling efektif menghindari <b>Flipped Polarity Trap</b> saat membaca kalimat berstruktur konsesi adalah...',
+                o: ['Menandai tanda plus (+) atau minus (-) pada dua sisi kalimat sebelum memilih jawaban', 'Menghafal seluruh daftar sinonim kata sulit', 'Mengabaikan kata penghubung dan fokus ke kata benda saja', 'Memilih jawaban dengan huruf pertama yang sama'],
+                a: 0,
+                why: 'Menandai polaritas (+/-) di kedua sisi klausa konsesi membantu memastikan arah makna tidak terbalik saat memilih jawaban.'
+            },
+            {
+                s: 'Mengapa jebakan <b>Over-Literal Synonym</b> sering mengecoh peserta yang sudah tahu makna kamus kata tersebut?',
+                o: ['Karena makna kamusnya benar, tapi tidak pas dengan nuansa/konteks subjek-objek kalimat', 'Karena kata tersebut tidak ada dalam kamus manapun', 'Karena selalu berada di pilihan jawaban pertama', 'Karena menggunakan huruf kapital semua'],
+                a: 0,
+                why: 'Jebakan ini menipu karena secara leksikal benar, namun gagal cocok dengan konteks kalimat secara keseluruhan—kuncinya adalah mengecek kecocokan subjek/objek, bukan hanya arti kamus.'
+            }
+        ];
+
+        /* ===================== WIDGET INTERAKTIF: CONTEXT RADAR LAB (tab 2) ===================== */
+        function mountContextRadar() {
+            const root = $id('w-strategy'); if (!root) return;
+            const items = [
+                {
+                    cue: 'Restatement',
+                    sentence: 'Medieval monks often reused expensive parchment when fresh material was scarce. The <span class="clue-mark">palimpsest</span>—a manuscript scraped clean to be reused—reveals earlier drafts still faintly visible beneath the newer text.',
+                    clueNote: 'Tanda hubung ganda (— ... —) memberi definisi langsung.',
+                    options: [
+                        { t: 'Reused writing surface', ok: true, note: 'Tepat: "a manuscript scraped clean to be reused" mendefinisikan palimpsest secara langsung lewat aposisi.' },
+                        { t: 'Stone carving tool', ok: false, note: 'Salah: bukan alat pahat — tidak ada kaitan dengan definisi aposisi di kalimat.' },
+                        { t: 'Ink drying rack', ok: false, note: 'Salah: tidak sesuai aposisi yang menjelaskan manuscript, bukan alat pengering tinta.' }
+                    ]
+                },
+                {
+                    cue: 'Contrast',
+                    sentence: 'Early agricultural communities needed a way to store surplus harvests between growing seasons. Whereas <span class="clue-mark">sedentary</span> societies built permanent granaries near their fields, herders following their livestock remained mobile throughout the year.',
+                    clueNote: 'Kata "Whereas" membalikkan sifat "mobile" menjadi menetap.',
+                    options: [
+                        { t: 'Settled in one place', ok: true, note: 'Tepat: kontras langsung dengan "remained mobile" — sedentary berarti lawannya, yaitu menetap.' },
+                        { t: 'Strictly nocturnal', ok: false, note: 'Salah: tidak terkait waktu aktif, kalimat membahas pola pemukiman bukan waktu beraktivitas.' },
+                        { t: 'Unwilling to trade', ok: false, note: 'Salah: di luar kontras utama kalimat, yang hanya membandingkan menetap vs. berpindah.' }
+                    ]
+                },
+                {
+                    cue: 'Example',
+                    sentence: 'Many predators rely on the cover of darkness to approach their prey undetected. Nocturnal <span class="clue-mark">foragers</span>, such as owls and badgers, hunt primarily after dusk when visibility is low for their targets.',
+                    clueNote: 'Frasa "such as" mengaitkan istilah ke perilaku mencari makan.',
+                    options: [
+                        { t: 'Searchers for food', ok: true, note: 'Tepat: "hunt primarily after dusk" mengunci fungsi foragers sebagai pencari makan di malam hari.' },
+                        { t: 'Map cartographers', ok: false, note: 'Salah: tidak relevan dengan contoh owls/badgers atau konteks berburu.' },
+                        { t: 'Seed exporters', ok: false, note: 'Salah: terlalu sempit/menyimpang dari makna "hunt" yang jelas tentang berburu, bukan distribusi benih.' }
+                    ]
+                },
+                {
+                    cue: 'Cause-Effect',
+                    sentence: 'City planners noticed that commuters were abandoning public buses in favor of private cars each year. The steady <span class="clue-mark">attrition</span> of ridership forced the transit authority to cut several routes entirely.',
+                    clueNote: 'Akibat "forced the transit authority to cut routes" menunjukkan penurunan besar jumlah penumpang.',
+                    options: [
+                        { t: 'A gradual loss or reduction', ok: true, note: 'Tepat: akibat pemotongan rute menunjukkan penurunan jumlah penumpang secara bertahap, sesuai makna attrition.' },
+                        { t: 'A sudden increase', ok: false, note: 'Salah: bertentangan dengan akibat "cut several routes", yang menandakan penurunan bukan kenaikan.' },
+                        { t: 'A fixed annual fee', ok: false, note: 'Salah: tidak ada kaitan dengan biaya tetap dalam kalimat.' }
+                    ]
+                }
+            ];
+            let idx = 0, picked = null;
+            root.innerHTML = `
+              <div class="wcard space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="wtitle">🎛️ Context Radar Simulator</div>
+                        <div class="wsub">Ganti tipe sinyal, lalu uji tebakan makna Anda.</div>
+                    </div>
+                    <div class="flex gap-1.5" id="rad-tabs"></div>
+                </div>
+                <div class="box text-sm leading-relaxed" id="rad-sent"></div>
+                <div class="text-xs text-amber-900 font-semibold" id="rad-hint"></div>
+                <div class="space-y-1.5" id="rad-opts"></div>
+                <div class="wout" id="rad-out">Pilih makna yang paling selaras dengan sinyal struktur.</div>
+              </div>`;
+            function draw() {
+                const it = items[idx];
+                $id('rad-tabs').innerHTML = items.map((x, i) => `<button class="wbtn ${i === idx ? 'on' : ''}" data-r="${i}">${x.cue}</button>`).join('');
+                $id('rad-sent').innerHTML = it.sentence;
+                $id('rad-hint').textContent = '🧭 ' + it.clueNote;
+                $id('rad-opts').innerHTML = it.options.map((o, i) => `<button class="wbtn w-full text-left ${picked === i ? 'on' : ''}" data-ro="${i}">${o.t}</button>`).join('');
+                const out = $id('rad-out');
+                if (picked === null) {
+                    out.className = 'wout';
+                    out.textContent = 'Cocokkan polaritas dan kategori kalimat.';
+                } else {
+                    const ch = it.options[picked];
+                    out.className = ch.ok ? 'wout good pop' : 'wout badx pop';
+                    out.innerHTML = `<b>${ch.ok ? '✓ Terkunci!' : '✗ Meleset.'}</b> ${ch.note}`;
+                }
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.r !== undefined) { idx = +b.dataset.r; picked = null; draw(); }
+                if (b.dataset.ro !== undefined) { picked = +b.dataset.ro; draw(); }
+            });
+            draw();
+        }
+
+        /* ===================== ADAPTIVE QUIZ SKILL 8 ===================== */
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const quizQuestions = [
+            {
+                id: 1, level: 'core', cue: 'Restatement',
+                passage: "Archaeologists excavating the abandoned settlement found that nearly two centuries of records between the first and second occupation layers had vanished entirely. The <span class=\"clue-mark\">lacuna</span>—a gap in the archaeological record—led scholars to revise their timeline and reconsider when the site had truly been deserted.",
+                question: "The word 'lacuna' is closest in meaning to",
+                options: [
+                    { text: "missing gap", isCorrect: true },
+                    { text: "polished stone", isCorrect: false },
+                    { text: "royal decree", isCorrect: false },
+                    { text: "coastal tide", isCorrect: false }
+                ],
+                explanation: "Tanda hubung ganda (— ... —) mendefinisikan 'lacuna' secara langsung sebagai 'a gap in the archaeological record'; detail 'two centuries of records...had vanished' di kalimat sebelumnya memperkuat makna kekosongan tersebut."
+            },
+            {
+                id: 2, level: 'core', cue: 'Contrast',
+                passage: "Marketing campaigns and fashion trends often dominate public attention for only a few months before being replaced by the next novelty. Unlike such <span class=\"clue-mark\">ephemeral</span> fashions, foundational scientific laws remain stable across eras, tested and confirmed by generation after generation of researchers.",
+                question: "The word 'ephemeral' most nearly means",
+                options: [
+                    { text: "short-lived", isCorrect: true },
+                    { text: "mandatory", isCorrect: false },
+                    { text: "expensive", isCorrect: false },
+                    { text: "underground", isCorrect: false }
+                ],
+                explanation: "Kata 'Unlike' membalik polaritas: karena hukum ilmiah 'remain stable across eras', maka 'ephemeral' berarti lawannya—sesuatu yang berumur pendek, seperti tren mode yang disebutkan sebelumnya."
+            },
+            {
+                id: 3, level: 'core', cue: 'Example',
+                passage: "On the ocean floor, sunlight never reaches far enough to support plant life, so entire food webs depend on recycling what falls from above. Aquatic <span class=\"clue-mark\">detritivores</span>, such as crabs and sea cucumbers, recycle organic debris on the seafloor, consuming dead plant and animal matter that drifts down from shallower waters.",
+                question: "In this context, 'detritivores' refers to organisms that",
+                options: [
+                    { text: "feed on dead organic matter", isCorrect: true },
+                    { text: "migrate only in freshwater", isCorrect: false },
+                    { text: "generate bioluminescent shells", isCorrect: false },
+                    { text: "avoid benthic habitats", isCorrect: false }
+                ],
+                explanation: "Frasa 'such as' memberi contoh konkret (crabs, sea cucumbers) dari kategori umum 'detritivores', dan klausa 'consuming dead plant and animal matter' mengunci maknanya sebagai pemakan sisa organik."
+            },
+            {
+                id: 4, level: 'core', cue: 'Example',
+                passage: "Each year, as dry-season grasses wither on the savanna, enormous herds abandon their home ranges in search of fresh grazing hundreds of kilometers away. Migratory <span class=\"clue-mark\">ungulates</span>, such as wildebeest and caribou, traverse vast distances seasonally, following rainfall patterns that determine where grass will next be abundant.",
+                question: "In this context, 'ungulates' refers to animals that are",
+                options: [
+                    { text: "hoofed mammals", isCorrect: true },
+                    { text: "burrowing rodents", isCorrect: false },
+                    { text: "flightless birds", isCorrect: false },
+                    { text: "aquatic mammals", isCorrect: false }
+                ],
+                explanation: "Contoh 'wildebeest and caribou'—keduanya mamalia berkuku pemakan rumput—mengunci makna 'ungulates' sebagai hewan berkuku, diperkuat oleh konteks 'grasses' dan 'grazing' sebelumnya."
+            },
+            {
+                id: 5, level: 'core', cue: 'Restatement',
+                passage: "Early explorers crossing miles of cracked, sun-baked plateau were astonished when the trail finally descended into a hidden valley fed by underground springs. The <span class=\"clue-mark\">verdant</span>—lush and densely vegetated—valley attracted early settlers who recognized its potential for farming despite the harsh terrain surrounding it.",
+                question: "The word 'verdant' is closest in meaning to",
+                options: [
+                    { text: "green and lush", isCorrect: true },
+                    { text: "arid and barren", isCorrect: false },
+                    { text: "steep and rocky", isCorrect: false },
+                    { text: "cold and windswept", isCorrect: false }
+                ],
+                explanation: "Tanda hubung ganda mendefinisikan 'verdant' langsung sebagai 'lush and densely vegetated'; kontras dengan 'cracked, sun-baked plateau' sebelumnya memperkuat maknanya sebagai kebalikan dari gersang."
+            },
+            {
+                id: 6, level: 'challenge', cue: 'Concession',
+                passage: "After years of armed conflict over a shared river, representatives from both nations finally signed an agreement meant to guarantee equal access to the water supply. Although the treaty appeared <span class=\"clue-mark\">ameliorative</span> on paper, disputes over water rights persisted for another decade, as neither side fully trusted the other to honor the new terms.",
+                question: "The word 'ameliorative' is closest in meaning to",
+                options: [
+                    { text: "intended to improve conditions", isCorrect: true },
+                    { text: "legally void", isCorrect: false },
+                    { text: "strictly secret", isCorrect: false },
+                    { text: "financially punitive", isCorrect: false }
+                ],
+                explanation: "Kata 'Although' menandai konsesi: niat treaty tampak baik ('ameliorative' = dimaksudkan memperbaiki keadaan), namun hasil sebenarnya ('disputes...persisted') bertentangan dengan harapan itu."
+            },
+            {
+                id: 7, level: 'challenge', cue: 'Apposition',
+                passage: "To understand how a region's climate shifted over millions of years, researchers cannot rely on written records, which rarely extend beyond a few thousand years at most. Geologists use <span class=\"clue-mark\">stratigraphy</span>, the study of rock layers, to reconstruct past climates, examining the thickness, composition, and sequence of sediment deposited over vast stretches of time.",
+                question: "Which phrase best captures 'stratigraphy'?",
+                options: [
+                    { text: "Analysis of layered deposits", isCorrect: true },
+                    { text: "Measurement of wind speed", isCorrect: false },
+                    { text: "Cataloging of volcanic ash", isCorrect: false },
+                    { text: "Mapping of ocean trenches", isCorrect: false }
+                ],
+                explanation: "Aposisi 'the study of rock layers' langsung mendefinisikan stratigraphy; klausa 'examining the thickness, composition, and sequence of sediment' memperkuat maknanya sebagai analisis lapisan endapan."
+            },
+            {
+                id: 8, level: 'challenge', cue: 'Cause-Effect',
+                passage: "In coastal regions where seawater gradually seeps into irrigated fields, the mineral balance of the topsoil shifts dramatically over just a few growing seasons. Unchecked salinity can <span class=\"clue-mark\">deplete</span> soil fertility, forcing farmers to rotate crops or abandon fields entirely once yields fall below a sustainable threshold.",
+                question: "The word 'deplete' most nearly means",
+                options: [
+                    { text: "gradually exhaust", isCorrect: true },
+                    { text: "artificially warm", isCorrect: false },
+                    { text: "chemically sterilize", isCorrect: false },
+                    { text: "permanently widen", isCorrect: false }
+                ],
+                explanation: "Akibat 'forcing farmers to rotate crops or abandon fields' menunjukkan kesuburan tanah sangat berkurang—sinyal cause-effect ini mengarah ke makna 'deplete' (menguras secara bertahap)."
+            },
+            {
+                id: 9, level: 'challenge', cue: 'Concession',
+                passage: "City officials introduced a new subsidy program designed to make fresh produce affordable for every household in the district. Despite being <span class=\"clue-mark\">laudable</span> in intent, the policy produced unintended shortages, as demand far outpaced the limited supply that local farms could provide.",
+                question: "The word 'laudable' most nearly means",
+                options: [
+                    { text: "praiseworthy", isCorrect: true },
+                    { text: "illegal", isCorrect: false },
+                    { text: "temporary", isCorrect: false },
+                    { text: "costly", isCorrect: false }
+                ],
+                explanation: "'Despite' menandai konsesi, namun tetap mendeskripsikan niat awal kebijakan secara positif ('designed to make fresh produce affordable')—sehingga 'laudable' berarti patut dipuji, meski hasilnya (shortages) tidak sesuai harapan."
+            },
+            {
+                id: 10, level: 'challenge', cue: 'Cause-Effect',
+                passage: "Farmers in the region had already struggled for two consecutive years with below-average rainfall and increasingly cracked, exposed topsoil. Prolonged drought can <span class=\"clue-mark\">exacerbate</span> soil erosion, compounding losses for farmers who depend on stable growing conditions to recover their investment each season.",
+                question: "The word 'exacerbate' most nearly means",
+                options: [
+                    { text: "make worse", isCorrect: true },
+                    { text: "gradually reverse", isCorrect: false },
+                    { text: "accurately predict", isCorrect: false },
+                    { text: "briefly delay", isCorrect: false }
+                ],
+                explanation: "Frasa 'compounding losses' dan konteks 'already struggled...cracked, exposed topsoil' menandakan efek yang semakin parah, sejalan dengan makna 'exacerbate' (memperburuk keadaan yang sudah buruk)."
+            }
+        ];
+
+        let diffMode = 'all';
+        let userAnswers = {};
+        let submitted = false;
+        let score = 0;
+
+        function visibleQuestions() {
+            if (diffMode === 'all') return quizQuestions;
+            return quizQuestions.filter(q => q.level === diffMode);
+        }
+
+        function setDiffMode(mode) {
+            diffMode = mode;
+            ['all', 'core', 'challenge'].forEach(m => {
+                const b = $id('diff-' + m);
+                if (b) b.classList.toggle('on', m === mode);
+            });
+            renderQuiz();
+        }
+
+        function recount() {
+            const list = visibleQuestions();
+            score = 0;
+            list.forEach(q => {
+                if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]] && q.options[userAnswers[q.id]].isCorrect) score++;
+            });
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            if (!quizContainer) return;
+            const list = visibleQuestions();
+            recount();
+            const total = list.length;
+            const ans = list.filter(q => userAnswers[q.id] !== undefined).length;
+            quizContainer.innerHTML = '';
+
+            const bar = document.createElement('div');
+            bar.className = "flex flex-col gap-2";
+            bar.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-500">Mode: <span class="text-amber-900 uppercase">${diffMode}</span> · Terjawab ${ans} / ${total} · ${submitted ? 'Sudah Disubmit' : 'Belum Disubmit'}</div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="submitQuiz()" ${submitted ? 'disabled' : ''} class="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-stone-950 px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Submit Jawaban</button>
+                        <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button>
+                        <div class="bg-stone-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs">
+                            <span>Benar: </span><span id="quiz-score" class="text-yellow-300 font-bold text-sm">${submitted ? score + ' / ' + total : '- / ' + total}</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="quiz-feedback" class="text-xs text-slate-600"></div>
+                <div class="h-1.5 rounded-full bg-amber-100 overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-400 to-amber-600" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            quizContainer.appendChild(bar);
+
+            list.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = "border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-3";
+                let optionsHTML = '';
+                const selectedIdx = userAnswers[q.id];
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let btnStyle = "bg-white border-slate-200 hover:border-amber-400 text-slate-800";
+                    let badgeExtra = "";
+                    if (submitted) {
+                        if (opt.isCorrect) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>';
+                        } else if (isSelected) {
+                            btnStyle = "bg-rose-50 border-rose-400 text-rose-900";
+                            badgeExtra = '<span class="ml-auto text-[11px] font-bold text-rose-700">Pilihan Anda</span>';
+                        } else {
+                            btnStyle = "bg-white border-slate-200 text-slate-400 opacity-60";
+                        }
+                    } else if (isSelected) {
+                        btnStyle = "bg-yellow-50 border-amber-500 text-amber-950 font-semibold ring-1 ring-amber-400";
+                        badgeExtra = '<span class="ml-auto text-[11px] font-bold text-amber-800">Dipilih</span>';
+                    }
+                    optionsHTML += `
+                        <button onclick="handleSelectOption(${q.id}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${btnStyle}">
+                            <span class="w-5 h-5 rounded bg-amber-100 flex items-center justify-center font-bold shrink-0 text-amber-900 text-xs">${LETTERS[optIdx]}</span>
+                            <span>${opt.text}</span>
+                            ${badgeExtra}
+                        </button>`;
+                });
+
+                let explanationHTML = '';
+                if (submitted) {
+                    const okNow = selectedIdx !== undefined && q.options[selectedIdx] && q.options[selectedIdx].isCorrect;
+                    const keyLetter = LETTERS[q.options.findIndex(o => o.isCorrect)];
+                    explanationHTML = `
+                        <div class="bg-white border ${okNow ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1">
+                            <span class="font-bold text-slate-900 block">${selectedIdx === undefined ? '⚠️ Tidak dijawab.' : (okNow ? '✅ Tepat!' : '❌ Belum tepat.')} Kunci: (${keyLetter}) · 💡 Cue (${q.cue}):</span>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                        </div>`;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-stone-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded">Soal ${index + 1}</span>
+                        <span class="bg-amber-200 text-amber-950 text-[10px] font-bold px-2 py-0.5 rounded uppercase">${q.level}</span>
+                        <span class="text-[10px] font-semibold text-slate-500">Sinyal: ${q.cue}</span>
+                    </div>
+                    <div class="ex text-xs leading-relaxed text-slate-700">${q.passage}</div>
+                    <p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p>
+                    <div class="space-y-1.5">${optionsHTML}</div>
+                    ${explanationHTML}`;
+                quizContainer.appendChild(qCard);
+            });
+        }
+
+        function handleSelectOption(qId, optIdx) {
+            if (submitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            if (submitted) return;
+            const list = visibleQuestions();
+            const total = list.length;
+            const ans = list.filter(q => userAnswers[q.id] !== undefined).length;
+            submitted = true;
+            renderQuiz();
+            const ratio = total ? score / total : 0;
+            const rec = ratio >= 0.8 ? 'Challenge' : 'Core';
+            const fb = document.getElementById('quiz-feedback');
+            if (fb) {
+                const base = ans < total
+                    ? `Terjawab ${ans}/${total} (Benar ${score}/${total}). `
+                    : `Selesai! Benar ${score}/${total}. `;
+                fb.className = "text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-2";
+                fb.innerHTML = base + `Rekomendasi adaptif berikutnya: <b>${rec}</b> <button onclick="resetQuiz();setDiffMode('${rec.toLowerCase()}')" class="underline ml-1">Terapkan sekarang</button>.`;
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            submitted = false;
+            score = 0;
+            renderQuiz();
+        }
+
+        window.onload = function () {
+            mountMcq('w-overview', { title: '🔎 Clue Spotter', sub: 'Kenali jenis sinyal struktural di sekitar kata target.', items: OVERVIEW_ITEMS });
+            mountContextRadar();
+            mountMcq('w-traps', { title: '⚠️ Trap Classifier', sub: 'Klasifikasikan jenis jebakan khas Structural Clues.', items: TRAPS_ITEMS });
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>

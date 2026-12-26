@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Reading Mastery: Skill 9 — Word Parts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-code { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fefce8; }
+        ::-webkit-scrollbar-thumb { background: #fcd34d; border-radius: 4px; }
+        main { zoom: 0.9; }
+        .ok { color: #047857; font-weight: 600; }
+        .box { border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; padding: 16px; }
+        .ex { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; }
+        .ex + .ex { margin-top: 6px; }
+        .cons { font-family: 'Fira Code', monospace; font-size: 11px; color: #64748b; }
+        .orig { border-radius: 8px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.7; color: #1e293b; border: 1px solid; }
+        .orig-tag { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; color: #fff; margin-bottom: 3px; }
+        .orig-1 { background: #fefce8; border-color: #fde047; } .orig-1 .orig-tag { background: #ca8a04; }
+        .orig-2 { background: #fff7ed; border-color: #fdba74; } .orig-2 .orig-tag { background: #ea580c; }
+        .orig-3 { background: #eef2ff; border-color: #c7d2fe; } .orig-3 .orig-tag { background: #4f46e5; }
+        .orig-4 { background: #ecfdf5; border-color: #a7f3d0; } .orig-4 .orig-tag { background: #059669; }
+        .orig-5 { background: #fdf2f8; border-color: #f9a8d4; } .orig-5 .orig-tag { background: #db2777; }
+        table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.cmp th { background: #1c1917; color: #fde047; padding: 6px 8px; text-align: left; font-weight: 700; }
+        table.cmp td { border: 1px solid #fde68a; padding: 6px 8px; background: #fff; vertical-align: top; line-height: 1.6; }
+        table.cmp tr:nth-child(even) td { background: #fefce8; }
+        .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+        .callout { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.75; border: 1px solid; }
+        .co-tip  { background: #fefce8; border-color: #facc15; color: #713f12; }
+        .co-key  { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+        .callout b.ttl { display: block; font-size: 12px; margin-bottom: 2px; }
+        .hero { background: linear-gradient(120deg, #1c1917, #451a03, #78350f, #1c1917); background-size: 300% 300%; animation: heroflow 14s ease infinite; }
+        @keyframes heroflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .fchip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; animation: floaty 4.2s ease-in-out infinite; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+        .fchip.d1 { animation-delay: -.4s; } .fchip.d2 { animation-delay: -1.1s; } .fchip.d3 { animation-delay: -1.9s; } .fchip.d4 { animation-delay: -2.6s; }
+        .fchip.d5 { animation-delay: -3.3s; } .fchip.d6 { animation-delay: -.8s; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .fc-n { background: #fef08a; color: #713f12; } .fc-pr { background: #fde68a; color: #78350f; } .fc-v { background: #ffedd5; color: #9a3412; }
+        .fc-aj { background: #ecfccb; color: #365314; } .fc-av { background: #fef3c7; color: #92400e; } .fc-cj { background: #e0e7ff; color: #3730a3; }
+
+        /* HEADER KUNING HIDUP (CAHAYA BERGESER) */
+        .hdr { position: relative; overflow: hidden; background: linear-gradient(115deg, #fde047 0%, #facc15 28%, #eab308 55%, #f59e0b 82%, #fde047 100%); background-size: 260% 260%; animation: yflow 11s ease-in-out infinite; }
+        @keyframes yflow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hdr::before {
+            content: ""; position: absolute; inset: -20% -35%; pointer-events: none;
+            background: radial-gradient(360px 150px at 18% 20%, rgba(255,255,255,.68), transparent 68%),
+                        radial-gradient(420px 170px at 78% 85%, rgba(254,249,195,.55), transparent 72%),
+                        linear-gradient(105deg, transparent 35%, rgba(255,255,255,.42) 50%, transparent 65%);
+            background-size: 100% 100%, 100% 100%, 220% 100%;
+            animation: ybeam 7.5s ease-in-out infinite alternate, ysweep 9s linear infinite;
+            mix-blend-mode: screen;
+        }
+        .hdr::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(90deg, rgba(251,146,60,.18), transparent 35%, rgba(255,255,255,.22) 65%, rgba(217,119,6,.20));
+            background-size: 240% 100%; animation: ydrift 12s ease-in-out infinite;
+        }
+        @keyframes ybeam { 0% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: .72; } 50% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 1; } 100% { transform: translate3d(10%, -3%, 0) scale(1); opacity: .78; } }
+        @keyframes ysweep { 0% { background-position: -60% 0; } 100% { background-position: 160% 0; } }
+        @keyframes ydrift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .hdr > div { position: relative; z-index: 1; }
+        .logo { width: 38px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #fde047; background: linear-gradient(135deg, #1c1917, #451a03); animation: ring 2.8s infinite; padding: 0 6px; }
+        @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(28,25,23,.45); } 70% { box-shadow: 0 0 0 10px rgba(28,25,23,0); } 100% { box-shadow: 0 0 0 0 rgba(28,25,23,0); } }
+        .badge-top { background: rgba(28,25,23,.12); color: #1c1917; border: 1px solid rgba(28,25,23,.25); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live { display: inline-flex; align-items: center; gap: 5px; background: rgba(185,28,28,.12); color: #7f1d1d; border: 1px solid rgba(185,28,28,.28); font-size: 9px; font-weight: 700; padding: 1px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+        .badge-live i { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; animation: blink 1.4s infinite; }
+        @keyframes blink { 50% { opacity: .25; } }
+        .pathbox { display: flex; align-items: center; gap: 6px; background: rgba(28,25,23,.90); border: 1px solid rgba(28,25,23,.25); border-radius: 12px; padding: 5px 11px; font-size: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+        .pstep { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: #e7e5e4; animation: pstep 6s infinite; }
+        .pstep.s2 { animation-delay: 2s; } .pstep.s3 { animation-delay: 4s; }
+        @keyframes pstep { 0%, 28%, 100% { background: transparent; color: #e7e5e4; } 8%, 22% { background: #facc15; color: #1c1917; } }
+        .parr { color: #a8a29e; }
+        .tab-btn, button { -webkit-tap-highlight-color: transparent; }
+        .tab-btn:focus, button:focus { outline: none; }
+        .tab-btn:focus-visible, button:focus-visible { outline: 2px solid #1c1917; outline-offset: 2px; }
+        .tab-btn { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; color: #451a03; transition: all .2s; }
+        .tab-btn:hover { color: #1c1917; background: rgba(28,25,23,.10); }
+        .tab-btn .ti { flex-shrink:0; color:#78350f; transition:color .2s, transform .2s; }
+        .tab-btn.on .ti { color:#facc15; transform:scale(1.12); }
+        .tab-btn:hover .ti { color:#1c1917; }
+        .tab-btn.on { color: #fde047; background: #1c1917; border-color: #1c1917; box-shadow: 0 4px 14px -4px rgba(28,25,23,.55); }
+        .hbar { height: 4px; background: rgba(28,25,23,.18); position: relative; }
+        #hbar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1c1917, #78350f, #ea580c, #1c1917); background-size: 200% 100%; animation: flow 4s linear infinite; transition: width .5s; }
+        @keyframes flow { to { background-position: 200% 0; } }
+        .wcard { background: #fff; border: 1px solid #fcd34d; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px -18px rgba(180,83,9,.45); position: relative; overflow: hidden; }
+        .wcard::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c); }
+        .wtitle { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .wsub { font-size: 12px; color: #64748b; line-height: 1.6; }
+        .wbtn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; }
+        .wbtn:hover { border-color: #eab308; color: #854d0e; background: #fefce8; }
+        .wbtn.on { background: #1c1917; color: #fde047; border-color: #1c1917; }
+        .wbtn:disabled { opacity: .5; cursor: default; }
+        .wout { border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.7; background: #fffbeb; border: 1px dashed #fbbf24; }
+        .wout.good { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+        .wout.badx { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; }
+        .pop { animation: pop .3s; } @keyframes pop { 0% { transform: scale(.9); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+        .mstep { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; font-weight: 800; font-size: 10px; color: #fff; }
+        .mstep.pfx { background: #dc2626; } .mstep.rt { background: #4f46e5; } .mstep.sfx { background: #059669; }
+        @media (prefers-reduced-motion: reduce) { .hero, .fchip, .hdr, .hdr::before, .hdr::after, .logo, .badge-live i, .pstep, #hbar-fill, .pop { animation: none !important; } }
+        .wg{margin-top:1.25rem}.wg.hidden{display:none}
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-stone-950">
+    <header class="hdr text-stone-950 sticky top-0 z-50 border-b border-amber-600/40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between md:items-center py-2 gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="logo">S9</div>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="badge-top">TOEFL Reading Skill 9</span>
+                            <span class="badge-live"><i></i>Belajar interaktif</span>
+                        </div>
+                        <h1 class="text-[14px] md:text-base font-extrabold tracking-tight text-stone-950 leading-tight mt-0.5">Word Parts</h1>
+                        <div class="text-[11px] text-amber-950/85 font-semibold tracking-wide mt-0.5">Morphology: Prefix, Root, Suffix &amp; Meaning Decoding</div>
+                    </div>
+                </div>
+                <div class="pathbox hidden sm:flex self-start md:self-auto">
+                    <span class="pstep s1">Split Word</span><span class="parr">→</span><span class="pstep s2">Decode Root</span><span class="parr">→</span><span class="pstep s3">Check Class</span>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto gap-1 border-t border-stone-950/15 pt-1.5 pb-1.5">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn on"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Gambaran &amp; Bentuk Soal</span></button>
+                <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Strategi &amp; Analisis</span></button>
+                <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Jebakan &amp; Tips</span></button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn"><svg class="ti" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 3.5-4M8.5 17.5h7"/></svg><span>Practice Quiz</span></button>
+            </nav>
+        </div>
+        <div class="hbar"><div id="hbar-fill"></div></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex-grow">
+        <!-- ==================== TAB 1: GAMBARAN & BENTUK SOAL ==================== -->
+        <section id="content-overview" class="tab-content space-y-4">
+            <div class="hero rounded-2xl p-4 md:p-6 text-white border border-amber-500/40 shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-200 text-[10px] font-semibold border border-yellow-400/40">Kategori IV: Vocabulary Questions — Skill 9</div>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Skill 9: <span class="text-yellow-300">Word Parts</span></h2>
+                    <p class="text-amber-50/90 text-xs md:text-sm leading-relaxed">Menguraikan makna kata melalui morfologi (<b>prefix</b>, <b>root</b>, <b>suffix</b>) ketika kosakata akademik terasa asing. Setiap kata akademik panjang sebenarnya adalah gabungan 2-3 "blok bangunan" kecil yang masing-masing punya arti sendiri—tugas Anda adalah membongkarnya satu per satu, bukan menebak secara acak.</p>
+                    <div class="flex flex-wrap gap-2 pt-1"><span class="fchip fc-n d1">prefix</span> <span class="fchip fc-n d2">root</span> <span class="fchip fc-n d3">suffix</span> <span class="fchip fc-n d4">ambi- (dua)</span> <span class="fchip fc-n d5">mit- (lembut/ringan)</span> <span class="fchip fc-n d6">false cognates</span></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-red-50 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">01</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">SPLIT PREFIX</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Prefix mengubah arah, jumlah, atau polaritas makna (mis. <i>ambi-, un-, sub-, pre-, inter-</i>). Selalu pisahkan prefix dari sisa kata terlebih dahulu.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">02</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">DECODE ROOT</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Root membawa inti konsep utama (mis. <i>cred-, spec-, port-, dict-, terr-</i>). Inilah bagian yang paling menentukan makna dasar kata.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">03</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-xs">CHECK SUFFIX</h3>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">Suffix menandai kelas kata (noun, verb, adjective, adverb) dan membantu memastikan jawaban Anda tata-bahasanya pas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-slate-900">Hal yang Perlu Diperhatikan</h3>
+                <ol class="space-y-2 text-xs md:text-sm text-slate-700 leading-relaxed list-decimal pl-4">
+                    <li><b>Pisahkan Prefix Terlebih Dahulu:</b> Prefix mengubah arah, jumlah, atau polaritas makna (mis. <i>ambi-, un-, sub-, pre-, inter-</i>)&mdash;selalu bongkar bagian ini lebih dulu.</li>
+                    <li><b>Decode Root:</b> Root membawa inti konsep utama (mis. <i>cred-, spec-, port-, dict-, terr-</i>) dan paling menentukan makna dasar kata.</li>
+                    <li><b>Cek Suffix:</b> Suffix menandai kelas kata (noun, verb, adjective, adverb)&mdash;pastikan makna hasil gabungan Anda sesuai dengan posisi kata tersebut dalam kalimat.</li>
+                    <li><b>Gabungkan Berurutan:</b> Satukan arti prefix + root + suffix menjadi satu frasa makna, lalu cari padanan kata yang paling dekat&mdash;bukan terjemahan harfiah tiap blok.</li>
+                    <li><b>Waspadai False Cognates:</b> Beberapa kata terlihat mirip kata lain tapi maknanya berbeda (mis. <i>indifferent</i> bukan "tidak berbeda")&mdash;selalu cek lewat konteks kalimat, bukan hanya bentuk kata.</li>
+                </ol>
+            </div>
+
+            <div class="box space-y-3">
+                <div class="flex flex-wrap items-center gap-2 border-b border-amber-200 pb-2">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Reference Bank</span>
+                    <span class="cons">Daftar Prefix, Root &amp; Suffix Paling Sering Muncul di TOEFL ITP</span>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Prefix</th><th>Makna</th><th>Contoh Kata</th></tr>
+                    <tr><td class="font-mono-code"><b>un-, in-, im-, dis-, non-</b></td><td>Negasi (tidak/bukan)</td><td class="font-mono-code">unprecedented, imbalance, disloyal, nonrenewable</td></tr>
+                    <tr><td class="font-mono-code"><b>ambi-, bi-, uni-, multi-</b></td><td>Jumlah (dua/satu/banyak)</td><td class="font-mono-code">ambiguous, bilateral, unilateral, multifaceted</td></tr>
+                    <tr><td class="font-mono-code"><b>sub-, super-, inter-, trans-, circum-</b></td><td>Arah/Posisi (bawah/atas/antara/melintas/keliling)</td><td class="font-mono-code">subterranean, superimpose, interact, transport, circumvent</td></tr>
+                    <tr><td class="font-mono-code"><b>pre-, post-, ante-, retro-</b></td><td>Waktu (sebelum/sesudah/mundur)</td><td class="font-mono-code">precede, postpone, antecedent, retrospective</td></tr>
+                    <tr><td class="font-mono-code"><b>mal-, mis-, bene-, eu-</b></td><td>Kualitas (buruk/salah/baik)</td><td class="font-mono-code">malfunction, misinterpret, benefit, euphoria</td></tr>
+                </table>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Root</th><th>Makna</th><th>Contoh Kata</th></tr>
+                    <tr><td class="font-mono-code"><b>cred-</b></td><td>Percaya</td><td class="font-mono-code">credible, incredulous</td></tr>
+                    <tr><td class="font-mono-code"><b>mitig- / mit-</b></td><td>Melunakkan / meringankan</td><td class="font-mono-code">mitigate, mitigation</td></tr>
+                    <tr><td class="font-mono-code"><b>spec-, spect-</b></td><td>Melihat</td><td class="font-mono-code">spectator, inspect, retrospective</td></tr>
+                    <tr><td class="font-mono-code"><b>port-</b></td><td>Membawa</td><td class="font-mono-code">transport, portable</td></tr>
+                    <tr><td class="font-mono-code"><b>duc-, duct-</b></td><td>Memimpin / menarik</td><td class="font-mono-code">conduct, induce, deduce</td></tr>
+                    <tr><td class="font-mono-code"><b>dict-</b></td><td>Berbicara / berkata</td><td class="font-mono-code">predict, dictate</td></tr>
+                    <tr><td class="font-mono-code"><b>scrib-, script-</b></td><td>Menulis</td><td class="font-mono-code">describe, manuscript</td></tr>
+                    <tr><td class="font-mono-code"><b>fract-, frag-</b></td><td>Memecah</td><td class="font-mono-code">fracture, fragment</td></tr>
+                    <tr><td class="font-mono-code"><b>terr-</b></td><td>Tanah</td><td class="font-mono-code">subterranean, terrain</td></tr>
+                    <tr><td class="font-mono-code"><b>vent- (venire)</b></td><td>Datang</td><td class="font-mono-code">circumvent, intervene</td></tr>
+                </table>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Suffix</th><th>Kelas Kata</th><th>Contoh Kata</th></tr>
+                    <tr><td class="font-mono-code"><b>-ous, -ious, -ful, -ive</b></td><td>Adjective (kata sifat)</td><td class="font-mono-code">ambiguous, introspective</td></tr>
+                    <tr><td class="font-mono-code"><b>-ate, -ify, -ize</b></td><td>Verb (kata kerja)</td><td class="font-mono-code">mitigate, clarify, stabilize</td></tr>
+                    <tr><td class="font-mono-code"><b>-tion, -sion, -ment, -ity</b></td><td>Noun (kata benda)</td><td class="font-mono-code">mitigation, ambiguity, malfunction</td></tr>
+                    <tr><td class="font-mono-code"><b>-able, -ible</b></td><td>Adjective (bisa di-...)</td><td class="font-mono-code">credible, portable</td></tr>
+                    <tr><td class="font-mono-code"><b>-ly</b></td><td>Adverb (kata keterangan)</td><td class="font-mono-code">briefly, gradually</td></tr>
+                </table>
+                </div>
+            </div>
+
+            <div class="box space-y-2">
+                <div class="flex flex-wrap items-center gap-2 border-b border-amber-200 pb-2">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Worked Example</span>
+                    <span class="cons">Analisis Langkah demi Langkah: "unprecedented"</span>
+                </div>
+                <div class="ex text-xs leading-relaxed space-y-1.5">
+                    <div><span class="mstep pfx">PFX</span> <b>un-</b> = tidak</div>
+                    <div><span class="mstep pfx">PFX</span> <b>pre-</b> = sebelum</div>
+                    <div><span class="mstep rt">ROOT</span> <b>-ced-</b> (dari <i>cedere</i>, "berjalan/terjadi")</div>
+                    <div><span class="mstep sfx">SFX</span> <b>-ent</b> = kelas kata adjective</div>
+                    <div class="pt-1 text-slate-700">Gabungan: "tidak" + "sebelum" + "terjadi" + (adj) → <b>"tidak pernah terjadi sebelumnya"</b> → makna paling dekat: <span class="ok font-semibold">never before seen</span>.</div>
+                </div>
+            </div>
+
+            <div class="callout co-key"><b class="ttl">🔑 Penjelasan Inti Skill 9</b>Prefix mengubah makna/arah, root membawa inti konsep, suffix menandai kelas kata. Selalu bongkar kata dalam urutan ini—jangan menebak dari tampilan kata secara utuh.</div>
+        </section>
+        <div id="w-overview" class="wg space-y-4"></div>
+
+        <!-- ==================== TAB 2: STRATEGI & ANALISIS ==================== -->
+        <section id="content-strategy" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Penerapan</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">5 Kategori Prefix &amp; Cara Menggabungkannya</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Kelompokkan prefix berdasarkan fungsinya agar lebih mudah diingat dan diterapkan secara konsisten. Ini perincian dari "Hal yang Perlu Diperhatikan": pisahkan prefix, decode root, lalu cek suffix sebelum menggabungkan maknanya.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="orig orig-1"><span class="orig-tag">Pola 1: Negasi</span><br><i>un-, in-, im-, dis-, non-</i> membalik makna kata dasar menjadi lawannya. Contoh: <b>disloyal</b> = tidak setia; <b>nonrenewable</b> = tidak dapat diperbarui.</div>
+                    <div class="orig orig-2"><span class="orig-tag">Pola 2: Jumlah (ambi-/bi-)</span><br><i>ambi-, bi-, uni-, multi-</i> menunjukkan jumlah. Contoh: <b>ambiguous</b> = bermakna ganda; <b>multifaceted</b> = memiliki banyak sisi.</div>
+                    <div class="orig orig-3"><span class="orig-tag">Pola 3: Arah/Posisi</span><br><i>sub-, super-, inter-, trans-, circum-</i> menunjukkan posisi/arah fisik atau abstrak. Contoh: <b>subterranean</b> = di bawah tanah; <b>circumvent</b> = mengitari/menghindari.</div>
+                    <div class="orig orig-4"><span class="orig-tag">Pola 4: Waktu</span><br><i>pre-, post-, ante-, retro-</i> menunjukkan urutan waktu. Contoh: <b>antecedent</b> = yang mendahului; <b>retrospective</b> = menoleh ke belakang.</div>
+                    <div class="orig orig-5"><span class="orig-tag">Pola 5: Cek Kelas Kata (Suffix)</span><br>Suffix <i>-ous</i> menuntut jawaban adjective; <i>-ate/-ify/-ize</i> menuntut verb; <i>-tion/-ment</i> menuntut noun. Cocokkan dengan posisi kata dalam kalimat soal.</div>
+                </div>
+
+                <div class="box space-y-3">
+                    <h3 class="text-sm font-bold text-slate-900">📖 Tiga Contoh Analisis Lengkap (Langkah demi Langkah)</h3>
+                    <div class="ex text-xs leading-relaxed space-y-1.5">
+                        <div class="font-semibold text-slate-900">1) "mitigate"</div>
+                        <div><span class="mstep rt">ROOT</span> <b>mitig-</b> = melunakkan/meringankan &nbsp; <span class="mstep sfx">SFX</span> <b>-ate</b> = verb</div>
+                        <div>Passage: "Researchers sought to <b>mitigate</b> flood risks."</div>
+                        <div class="pt-1 text-slate-700">Gabungan: meringankan + (kata kerja) → <b>mengurangi/meredakan</b> → makna paling dekat: <span class="ok font-semibold">lessen</span>.</div>
+                    </div>
+                    <div class="ex text-xs leading-relaxed space-y-1.5">
+                        <div class="font-semibold text-slate-900">2) "subterranean"</div>
+                        <div><span class="mstep pfx">PFX</span> <b>sub-</b> = bawah &nbsp; <span class="mstep rt">ROOT</span> <b>terra-</b> = tanah &nbsp; <span class="mstep sfx">SFX</span> <b>-an</b> = adjective</div>
+                        <div>Passage: "Engineers designed a <b>subterranean</b> tunnel beneath the river."</div>
+                        <div class="pt-1 text-slate-700">Gabungan: bawah + tanah + (kata sifat) → <b>berada di bawah tanah</b> → makna paling dekat: <span class="ok font-semibold">underground</span>.</div>
+                    </div>
+                    <div class="ex text-xs leading-relaxed space-y-1.5">
+                        <div class="font-semibold text-slate-900">3) "circumvent"</div>
+                        <div><span class="mstep pfx">PFX</span> <b>circum-</b> = keliling/sekitar &nbsp; <span class="mstep rt">ROOT</span> <b>vent-</b> (dari <i>venire</i>, "datang")</div>
+                        <div>Passage: "Lobbyists attempted to <b>circumvent</b> the new regulations."</div>
+                        <div class="pt-1 text-slate-700">Gabungan: "datang berkeliling" → secara kiasan berarti <b>menghindari dengan memutar</b> → makna paling dekat: <span class="ok font-semibold">to avoid by going around</span>.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="w-strategy" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 3: JEBAKAN & TIPS ==================== -->
+        <section id="content-traps" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trap Analysis</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Jebakan Khas &amp; Tips Menjawab</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Tiga jebakan paling sering membuat analisis morfologi meleset, lengkap dengan contoh nyata.</p>
+                </div>
+                <div class="tbl-wrap">
+                <table class="cmp">
+                    <tr><th>Jebakan</th><th>Ciri-Ciri &amp; Contoh</th><th>Cara Menghindari</th></tr>
+                    <tr><td><b>1. False Cognates</b></td><td>Bunyi mirip dengan kata dari bahasa lain yang akarnya berbeda. Contoh: <i>embarrass</i> (malu) vs bahasa Spanyol <i>embarazada</i> (hamil)—akar dan makna sama sekali tidak berkaitan.</td><td>Uji makna gabungan root + prefix terhadap konteks kalimat, bukan hanya kemiripan bunyi.</td></tr>
+                    <tr><td><b>2. Mismatch Kelas Kata</b></td><td>Makna dekat, tetapi kelas kata salah. Contoh: pilihan jawaban berupa noun <i>"improvement"</i> padahal kalimat butuh verb seperti <i>"improve"</i>.</td><td>Cek suffix dan posisi kata (subjek/predikat/objek) di kalimat.</td></tr>
+                    <tr><td><b>3. Partial Root Confusion</b></td><td>Mengenali sebagian kata yang tampak familiar lalu menebak salah. Contoh: <i>indifferent</i> terlihat mengandung kata "different", tapi maknanya bukan "tidak berbeda"—melainkan <b>"tidak peduli/acuh tak acuh"</b>.</td><td>Jangan berhenti di satu suku kata yang familiar; selesaikan analisis root + konteks kalimat secara penuh.</td></tr>
+                </table>
+                </div>
+                <div class="callout co-tip"><b class="ttl">💡 Tips Menjawab</b>Gabungkan makna root + prefix, cek apakah kelas katanya cocok dengan posisi di kalimat, dan jangan tertipu oleh kata yang "terlihat" familiar sebelum menyelesaikan analisis penuh.</div>
+            </div>
+        </section>
+        <div id="w-traps" class="wg hidden space-y-4"></div>
+
+        <!-- ==================== TAB 4: PRACTICE QUIZ ==================== -->
+        <section id="content-practice" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <span class="bg-yellow-200 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Uji Mandiri</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Skill 9 Practice Quiz</h2>
+                    <p class="text-slate-600 text-xs md:text-sm">Latihan 10 soal bergaya TOEFL ITP. Kunci jawaban, jumlah benar, dan pembahasan morfologi lengkap muncul setelah submit.</p>
+                </div>
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+        <div id="w-practice" class="wg hidden space-y-4"></div>
+    </main>
+
+    <footer class="bg-white border-t border-amber-200 py-1.5 text-center text-[8px] text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto px-4">LUMINA PROJECT 2026 • TOEFL Preparation Mastery • Reading Skill 9: Word Parts</div>
+    </footer>
+
+    <script>
+        const TABS = ['overview', 'strategy', 'traps', 'practice'];
+        let visited = {};
+        try { visited = JSON.parse(localStorage.getItem('lumina_rs9_wp_visited') || '{}') || {}; } catch (e) { visited = {}; }
+        function updateProgress() {
+            let n = 0; TABS.forEach(t => { if (visited[t]) n++; });
+            const f = document.getElementById('hbar-fill');
+            if (f) f.style.width = (n / TABS.length * 100) + '%';
+        }
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.wg').forEach(c => c.classList.add('hidden'));
+            const ac = document.getElementById('content-' + tabId); if (ac) ac.classList.remove('hidden');
+            const w = document.getElementById('w-' + tabId); if (w) w.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.id === 'tab-' + tabId));
+            visited[tabId] = 1;
+            try { localStorage.setItem('lumina_rs9_wp_visited', JSON.stringify(visited)); } catch (e) {}
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        const $id = s => document.getElementById(s);
+
+        /* ===================== GENERIC MINI-QUIZ ENGINE ===================== */
+        function shuf(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function mountMcq(rootId, cfg) {
+            const root = $id(rootId); if (!root) return;
+            const order = cfg.fixed ? cfg.items.map((_, i) => i) : shuf(cfg.items.map((_, i) => i));
+            let pos = 0, answered = null, streak = 0, best = 0;
+            try { best = +(localStorage.getItem('lumina_mcq_best_rs9_wp_' + rootId) || 0) || 0; } catch (e) {}
+
+            function render() {
+                const item = cfg.items[order[pos]];
+                root.innerHTML = `
+                  <div class="wcard space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="wtitle">${cfg.title}</div>
+                            <div class="wsub">${cfg.sub}</div>
+                        </div>
+                        <div class="text-[11px] font-mono-code text-slate-500 whitespace-nowrap">Soal ${pos + 1}/${order.length} · Streak ${streak} · Terbaik ${best}</div>
+                    </div>
+                    <div class="box text-xs md:text-sm leading-relaxed">${item.s}</div>
+                    <div class="space-y-1.5" id="${rootId}-opts">
+                        ${item.o.map((t, i) => `<button class="wbtn w-full text-left" data-o="${i}">${t}</button>`).join('')}
+                    </div>
+                    <div class="wout" id="${rootId}-out">Pilih jawaban yang paling tepat.</div>
+                  </div>`;
+            }
+
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                const item = cfg.items[order[pos]];
+                if (b.dataset.o !== undefined) {
+                    if (answered !== null) return;
+                    answered = +b.dataset.o;
+                    const ok = answered === item.a;
+                    if (ok) {
+                        streak++;
+                        if (streak > best) { best = streak; try { localStorage.setItem('lumina_mcq_best_rs9_wp_' + rootId, best); } catch (e) {} }
+                    } else { streak = 0; }
+                    root.querySelectorAll(`#${rootId}-opts button`).forEach((btn, i) => {
+                        btn.disabled = true;
+                        if (i === item.a) btn.classList.add('on');
+                    });
+                    const out = $id(rootId + '-out');
+                    out.className = ok ? 'wout good pop' : 'wout badx pop';
+                    out.innerHTML = `<b>${ok ? '✓ Tepat!' : '✗ Belum tepat.'}</b> ${item.why}
+                        <div class="mt-2"><button class="wbtn" id="${rootId}-next">Soal Berikutnya →</button></div>`;
+                    $id(rootId + '-next').addEventListener('click', () => {
+                        pos = (pos + 1) % order.length;
+                        answered = null;
+                        render();
+                    });
+                }
+            });
+
+            render();
+        }
+
+        /* ===================== DATA: MINI-KUIS TAB GAMBARAN & BENTUK SOAL ===================== */
+        const OVERVIEW_ITEMS = [
+            {
+                s: 'Apa fungsi utama <b>PREFIX</b> dalam sebuah kata akademik?',
+                o: ['Mengubah makna, arah, jumlah, atau waktu (mis. negasi, dua/ganda, sebelum/sesudah)', 'Menentukan kelas kata (noun/verb/adjective)', 'Menambahkan akhiran waktu lampau', 'Menunjukkan asal bahasa kata tersebut'],
+                a: 0,
+                why: 'Prefix seperti <i>ambi-, un-, sub-, pre-, inter-</i> mengubah nuansa, arah, atau waktu dari kata dasar—bukan menentukan kelas katanya (itu tugas suffix).'
+            },
+            {
+                s: 'Bagian kata manakah yang membawa <b>inti konsep utama</b> dari makna sebuah kata, seperti pada <i>cred-, spec-, port-, dict-</i>?',
+                o: ['Root (akar kata)', 'Prefix', 'Suffix', 'Infix'],
+                a: 0,
+                why: 'Root adalah inti konsep kata (mis. <i>cred-</i> = percaya, <i>port-</i> = membawa); prefix dan suffix hanya menambah nuansa arah makna dan kelas kata di sekitarnya.'
+            },
+            {
+                s: 'Pada kata <i>"ambiguous"</i>, suffix <b>-ous</b> menandakan bahwa kata tersebut termasuk kelas kata...',
+                o: ['Adjective (kata sifat)', 'Noun (kata benda)', 'Verb (kata kerja)', 'Adverb (kata keterangan)'],
+                a: 0,
+                why: 'Suffix <i>-ous</i> adalah penanda umum kelas kata adjective (bandingkan dengan <i>-tion/-ment</i> untuk noun, atau <i>-ate/-ify/-ize</i> untuk verb).'
+            },
+            {
+                s: 'Prefix <b>ambi-</b> pada kata <i>"ambiguous"</i> paling dekat bermakna...',
+                o: ['Dua / ganda', 'Sebelum', 'Di bawah', 'Tidak'],
+                a: 0,
+                why: '"Ambi-" berarti dua/ganda (lihat juga tabel: ambi-, bi-, uni-, multi- = kategori jumlah), sehingga "ambiguous" bermakna dapat ditafsirkan lebih dari satu cara.'
+            },
+            {
+                s: 'Root <b>mitig-</b> pada kata <i>"mitigate"</i> paling dekat bermakna...',
+                o: ['Melunakkan / meringankan', 'Mempercepat', 'Memperkuat', 'Memperluas'],
+                a: 0,
+                why: 'Root <i>mitig-</i> merujuk pada pelunakan/peringanan, sehingga "mitigate" berarti meredakan atau mengurangi (misalnya risiko)—lihat juga Worked Example di tab Strategi.'
+            },
+            {
+                s: 'Kata <i>"subterranean"</i> dibentuk dari prefix <b>sub-</b> (bawah) + root <b>terra-</b> (tanah) + suffix <b>-an</b> (adjective). Makna paling tepat untuk kata ini adalah...',
+                o: ['Berada di bawah permukaan tanah', 'Berada di permukaan laut', 'Bergerak sangat cepat', 'Berwarna gelap'],
+                a: 0,
+                why: 'Gabungan sub- (bawah) + terra- (tanah) secara harfiah berarti "di bawah tanah", sesuai makna "underground".'
+            }
+        ];
+
+        /* ===================== DATA: MINI-KUIS TAB JEBAKAN & TIPS ===================== */
+        const TRAPS_ITEMS = [
+            {
+                s: 'Kata Inggris <i>"embarrass"</i> (malu) sering salah ditebak maknanya oleh penutur bahasa Spanyol karena mirip kata <i>"embarazada"</i> (hamil), padahal akarnya berbeda total. Ini adalah contoh klasik dari jebakan...',
+                o: ['False Cognates', 'Mismatch Kelas Kata', 'Partial Root Confusion', 'Bukan termasuk jebakan manapun'],
+                a: 0,
+                why: 'Memilih makna karena kemiripan bunyi dengan kata dari bahasa lain, padahal akarnya berbeda, adalah ciri khas <b>False Cognates Trap</b>.'
+            },
+            {
+                s: 'Sebuah kalimat butuh kata kerja (verb) di posisi tertentu, tetapi pilihan jawaban berupa kata benda (noun) seperti <i>"improvement"</i> alih-alih <i>"improve"</i>. Jebakan ini disebut...',
+                o: ['Mismatch Kelas Kata', 'False Cognates', 'Partial Root Confusion', 'Flipped Polarity'],
+                a: 0,
+                why: 'Kesalahan memilih kelas kata meski maknanya dekat adalah ciri <b>Mismatch Kelas Kata Trap</b>—suffix dan posisi kata dalam kalimat perlu dicek ulang.'
+            },
+            {
+                s: 'Kata <i>"indifferent"</i> terlihat mengandung kata "different" sehingga sering ditebak bermakna "tidak berbeda", padahal makna sebenarnya adalah "tidak peduli/acuh tak acuh". Ini adalah contoh jebakan...',
+                o: ['Partial Root Confusion', 'False Cognates', 'Mismatch Kelas Kata', 'Over-Literal Synonym'],
+                a: 0,
+                why: 'Mengenali hanya sebagian kata yang tampak familiar ("different") lalu berhenti menganalisis adalah ciri <b>Partial Root Confusion Trap</b>—analisis harus diselesaikan penuh berdasarkan konteks kalimat.'
+            },
+            {
+                s: 'Cara tercepat memastikan tidak terjadi <b>Mismatch Kelas Kata</b> saat memilih jawaban adalah...',
+                o: ['Mengecek suffix kata dan posisinya dalam kalimat (subjek/predikat/objek)', 'Menghafal seluruh daftar akar kata bahasa Latin', 'Mengabaikan prefix dan fokus pada root saja', 'Memilih jawaban dengan ejaan terpanjang'],
+                a: 0,
+                why: 'Suffix menandai kelas kata, sehingga mengecek suffix dan posisi kata dalam kalimat memastikan kelas katanya sesuai kebutuhan kalimat.'
+            },
+            {
+                s: 'Cara paling efektif menghindari <b>False Cognates Trap</b> adalah...',
+                o: ['Menguji gabungan makna root + prefix terhadap konteks kalimat, bukan hanya kemiripan bunyi', 'Memilih kata yang bunyinya paling familiar', 'Mengandalkan terjemahan literal dari bahasa ibu', 'Mengabaikan konteks dan fokus pada ejaan kata'],
+                a: 0,
+                why: 'Menguji makna gabungan root + prefix terhadap konteks kalimat mencegah kekeliruan akibat kemiripan bunyi semata (False Cognates).'
+            }
+        ];
+
+        function mountLab() {
+            const root = $id('w-strategy'); if (!root) return;
+            const cases = [
+                { label: "Kasus 1: ambiguous", passage: "Passage: \"Lawyers on both sides disagreed about what the clause actually required once the contract reached a dispute. The committee rejected the ambiguous clause and asked the drafting team to rewrite it in plainer terms.\" Breakdown: ambi- (dua/ganda) + -ous (adj)", options: [
+                    { t: "open to more than one interpretation", ok: true, note: "Tepat: ambi- berarti dua/ganda, sehingga maknanya bisa ditafsirkan lebih dari satu cara—konsisten dengan dua pihak yang berbeda pendapat soal isi klausanya." },
+                    { t: "completely impossible to read", ok: false, note: "Salah: bukan tidak terbaca (readability), melainkan bermakna ganda (interpretasi)." }
+                ]},
+                { label: "Kasus 2: mitigate", passage: "Passage: \"Several low-lying neighborhoods had flooded badly during the last two storm seasons, prompting city officials to act. Researchers sought to mitigate flood risks by recommending new drainage channels before the next monsoon arrived.\" Breakdown: mitig- (melunakkan) + -ate (verb)", options: [
+                    { t: "lessen", ok: true, note: "Tepat: akar mitig- merujuk pada pelunakan/pengurangan risiko—sejalan dengan tujuan merekomendasikan saluran drainase baru." },
+                    { t: "accelerate", ok: false, note: "Salah: berlawanan arah makna—mempercepat risiko, bukan meredakannya." }
+                ]},
+                { label: "Kasus 3: nonrenewable", passage: "Passage: \"Unlike sunlight and wind, which replenish continuously, certain energy sources took millions of years to form underground. Fossil fuels are classified as nonrenewable resources because once extracted and burned, the same reserves cannot be regenerated within a human timescale.\" Breakdown: non- (tidak) + renew- (memperbarui) + -able (adj, bisa di-)", options: [
+                    { t: "incapable of being replenished", ok: true, note: "Tepat: non- membalik makna 'renewable' (dapat diperbarui) menjadi tidak dapat diperbarui—konsisten dengan kontras terhadap sinar matahari & angin yang terus terbarukan." },
+                    { t: "extremely expensive to produce", ok: false, note: "Salah: tidak terkait dengan biaya, melainkan ketidakmampuan diperbarui dalam skala waktu manusia." }
+                ]},
+                { label: "Kasus 4: indifferent", passage: "Passage: \"The defense attorney had hoped a heartfelt personal account would sway at least some sympathy from the panel deciding the case. The jury remained indifferent to the defendant's emotional plea, basing their verdict solely on the physical evidence presented.\" Jebakan: terlihat mengandung 'different' tapi BUKAN berarti 'tidak berbeda'.", options: [
+                    { t: "showing no particular interest or concern", ok: true, note: "Tepat: 'indifferent' berarti acuh tak peduli—juri tidak tergerak oleh pembelaan emosional dan tetap berpegang pada bukti fisik. Bukan 'tidak berbeda'; ini contoh Partial Root Confusion." },
+                    { t: "completely distinct from one another", ok: false, note: "Salah: ini jebakan klasik—jangan berhenti di kemiripan dengan kata 'different'." }
+                ]}
+            ];
+            let idx = 0, picked = null;
+            root.innerHTML = `<div class="wcard space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="wtitle">🎮 Word Parts Decoder Lab</div><div class="wsub">Uji pemahaman strategi sebelum masuk ke kuis.</div></div><div class="flex gap-1.5 flex-wrap" id="lab-tabs"></div></div><div class="box font-mono-code text-xs md:text-sm leading-relaxed" id="lab-p"></div><div class="space-y-1.5" id="lab-o"></div><div class="wout" id="lab-out">Pilih salah satu opsi.</div></div>`;
+            function draw() {
+                const c = cases[idx];
+                $id('lab-tabs').innerHTML = cases.map((x, i) => `<button class="wbtn ${i === idx ? 'on' : ''}" data-c="${i}">${x.label}</button>`).join('');
+                $id('lab-p').textContent = c.passage;
+                $id('lab-o').innerHTML = c.options.map((o, i) => `<button class="wbtn w-full text-left ${picked === i ? 'on' : ''}" data-o="${i}">${o.t}</button>`).join('');
+                const out = $id('lab-out');
+                if (picked === null) { out.className = 'wout'; out.textContent = 'Pilih salah satu opsi untuk melihat evaluasi.'; }
+                else { const ch = c.options[picked]; out.className = ch.ok ? 'wout good pop' : 'wout badx pop'; out.innerHTML = `<b>${ch.ok ? '✓ Tepat!' : '✗ Kurang tepat.'}</b> ${ch.note}`; }
+            }
+            root.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.c !== undefined) { idx = +b.dataset.c; picked = null; draw(); }
+                if (b.dataset.o !== undefined) { picked = +b.dataset.o; draw(); }
+            });
+            draw();
+        }
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const quizQuestions = [
+            {
+                id: 1,
+                passage: "\"Coastal towns had suffered worsening flood damage after each passing storm season, prompting local governments to commission a study. Researchers sought to mitigate flood risks by recommending new drainage channels and elevated levees before the next monsoon arrived.\"",
+                question: "\"Mitigate\" is closest to...",
+                options: [
+                    { text: "lessen", isCorrect: true },
+                    { text: "intensify", isCorrect: false },
+                    { text: "ignore", isCorrect: false },
+                    { text: "measure", isCorrect: false }
+                ],
+                explanation: "Breakdown: root <b>mitig-</b> (melunakkan/meringankan) + suffix <b>-ate</b> (verb). Konteks 'worsening flood damage' dan solusi 'drainage channels and elevated levees' menunjukkan upaya meringankan risiko → makna paling dekat adalah <b>lessen</b> (mengurangi). Pilihan 'intensify' justru berlawanan arah."
+            },
+            {
+                id: 2,
+                passage: "\"Lawyers reviewing the new contract found that one clause could be read in two completely different ways depending on which party interpreted it. The committee rejected the ambiguous clause and asked the drafting team to rewrite it with a single, unmistakable meaning.\"",
+                question: "\"Ambiguous\" most nearly means...",
+                options: [
+                    { text: "open to more than one interpretation", isCorrect: true },
+                    { text: "strictly enforced", isCorrect: false },
+                    { text: "financially costly", isCorrect: false },
+                    { text: "historically accurate", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>ambi-</b> (dua/ganda) + suffix <b>-ous</b> (adj). Konteks 'could be read in two completely different ways' mengunci makna dapat ditafsirkan lebih dari satu cara → 'open to more than one interpretation'."
+            },
+            {
+                id: 3,
+                passage: "\"For decades, astronomers had cataloged supernovae following a handful of familiar patterns in brightness and decay. The telescope revealed an unprecedented supernova whose light curve matched nothing in the existing records, forcing researchers to propose an entirely new explosion mechanism.\"",
+                question: "\"Unprecedented\" is closest in meaning to...",
+                options: [
+                    { text: "never before seen", isCorrect: true },
+                    { text: "frequently repeated", isCorrect: false },
+                    { text: "carefully predicted", isCorrect: false },
+                    { text: "poorly documented", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>un-</b> (tidak) + prefix <b>pre-</b> (sebelum) + root <b>-ced-</b> (terjadi/berjalan) + suffix <b>-ent</b> (adj). Konteks 'matched nothing in the existing records' menunjukkan sesuatu yang tidak pernah terjadi sebelumnya → 'never before seen'. Lihat Worked Example lengkap di tab Gambaran."
+            },
+            {
+                id: 4,
+                passage: "\"City planners needed a way to connect two districts separated by a wide, heavily trafficked river without disrupting shipping lanes above. Engineers designed a subterranean tunnel beneath the river, carving through bedrock more than thirty meters below the waterline.\"",
+                question: "\"Subterranean\" most nearly means...",
+                options: [
+                    { text: "underground", isCorrect: true },
+                    { text: "overhead", isCorrect: false },
+                    { text: "temporary", isCorrect: false },
+                    { text: "floating", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>sub-</b> (bawah) + root <b>terra-</b> (tanah) + suffix <b>-an</b> (adj). Konteks 'carving through bedrock...below the waterline' menegaskan posisi di bawah tanah → 'underground'."
+            },
+            {
+                id: 5,
+                passage: "\"Investigators had dismissed several early theories about the bridge's collapse for lacking any supporting evidence. The report offered a credible explanation supported by data, tracing the failure to a single corroded support beam identified through laboratory testing.\"",
+                question: "\"Credible\" is closest to...",
+                options: [
+                    { text: "believable", isCorrect: true },
+                    { text: "exaggerated", isCorrect: false },
+                    { text: "secretive", isCorrect: false },
+                    { text: "outdated", isCorrect: false }
+                ],
+                explanation: "Breakdown: root <b>cred-</b> (percaya) + suffix <b>-ible</b> (adj, bisa di-). Kontras dengan teori awal yang 'dismissed...for lacking any supporting evidence' menegaskan 'credible' berarti dapat dipercaya → 'believable'."
+            },
+            {
+                id: 6,
+                passage: "\"Workers on the factory floor noticed the robotic arms freezing mid-cycle without any warning lights or alarms. A sudden malfunction halted the assembly line for several hours, costing the plant thousands of units in lost production before technicians traced the fault to a corrupted software update.\"",
+                question: "\"Malfunction\" most nearly means...",
+                options: [
+                    { text: "a failure to work correctly", isCorrect: true },
+                    { text: "a scheduled maintenance check", isCorrect: false },
+                    { text: "an increase in production output", isCorrect: false },
+                    { text: "a formal safety certification", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>mal-</b> (buruk) + root <b>funct-</b> (fungsi) + suffix <b>-ion</b> (noun). Konteks 'freezing mid-cycle' dan 'costing the plant thousands of units' menunjukkan kegagalan fungsi → 'a failure to work correctly'."
+            },
+            {
+                id: 7,
+                passage: "\"Unlike sunlight and wind, which replenish continuously and can be harnessed indefinitely, certain energy sources took millions of years to form underground. Fossil fuels are classified as nonrenewable resources because once extracted and burned, the same reserves cannot be regenerated within a human timescale.\"",
+                question: "\"Nonrenewable\" is closest in meaning to...",
+                options: [
+                    { text: "incapable of being replenished once used up", isCorrect: true },
+                    { text: "extremely expensive to extract", isCorrect: false },
+                    { text: "widely available across regions", isCorrect: false },
+                    { text: "recently discovered by scientists", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>non-</b> (tidak) + root <b>renew-</b> (memperbarui) + suffix <b>-able</b> (adj, bisa di-). Kontras dengan sumber yang 'replenish continuously' dan konteks 'cannot be regenerated within a human timescale' mengunci makna tidak dapat diperbarui → 'incapable of being replenished'."
+            },
+            {
+                id: 8,
+                passage: "\"The defense attorney had hoped that a heartfelt personal account would sway at least some sympathy from the panel deciding the case. The jury remained indifferent to the defendant's emotional plea, basing their verdict solely on the physical evidence presented during the trial.\"",
+                question: "\"Indifferent\" most nearly means",
+                options: [
+                    { text: "showing no particular interest or concern", isCorrect: true },
+                    { text: "completely distinct from one another", isCorrect: false },
+                    { text: "highly enthusiastic and supportive", isCorrect: false },
+                    { text: "legally bound to remain neutral", isCorrect: false }
+                ],
+                explanation: "Jebakan Partial Root Confusion: kata ini terlihat mengandung 'different', tapi maknanya BUKAN 'tidak berbeda'. Konteks 'basing their verdict solely on the physical evidence'—mengabaikan permohonan emosional—menunjukkan sikap acuh tak acuh/tidak peduli → 'showing no particular interest or concern'."
+            },
+            {
+                id: 9,
+                passage: "\"Facing strict new limits on industrial emissions, several manufacturing firms searched for loopholes that would let them continue operating without costly upgrades. Lobbyists attempted to circumvent the new environmental regulations by exploiting an exemption originally intended for small family-owned farms.\"",
+                question: "\"Circumvent\" is closest in meaning to",
+                options: [
+                    { text: "to avoid by going around", isCorrect: true },
+                    { text: "to strictly enforce", isCorrect: false },
+                    { text: "to publicly support", isCorrect: false },
+                    { text: "to formally document", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>circum-</b> (keliling/sekitar) + root <b>vent-</b> (dari <i>venire</i>, 'datang'). Konteks 'searched for loopholes...exploiting an exemption' menunjukkan upaya menghindari aturan dengan memutar → 'to avoid by going around'."
+            },
+            {
+                id: 10,
+                passage: "\"Rather than driving the story through dialogue or action with other characters, the book spends most of its pages inside a single mind. The novel's introspective narrator rarely interacts with other characters, instead devoting long passages to memory, doubt, and private reflection.\"",
+                question: "\"Introspective\" most nearly means",
+                options: [
+                    { text: "inclined to examine one's own thoughts and feelings", isCorrect: true },
+                    { text: "extremely talkative in social settings", isCorrect: false },
+                    { text: "physically active and energetic", isCorrect: false },
+                    { text: "historically accurate in detail", isCorrect: false }
+                ],
+                explanation: "Breakdown: prefix <b>intro-</b> (ke dalam) + root <b>spect-</b> (melihat) + suffix <b>-ive</b> (adj). Konteks 'devoting long passages to memory, doubt, and private reflection' menegaskan makna melihat ke dalam diri sendiri → 'inclined to examine one's own thoughts and feelings'."
+            }
+        ];
+        let userAnswers = {}, submitted = false, score = 0;
+        function recount() { score = 0; quizQuestions.forEach(q => { if (userAnswers[q.id] !== undefined && q.options[userAnswers[q.id]]?.isCorrect) score++; }); }
+        function renderQuiz() {
+            const c = document.getElementById('quiz-container'); if (!c) return;
+            recount();
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            c.innerHTML = '';
+            const bar = document.createElement('div');
+            bar.className = "flex flex-col gap-2";
+            bar.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs font-bold text-slate-500">Terjawab ${ans} / ${total} · ${submitted ? 'Sudah Disubmit' : 'Belum Disubmit'}</div><div class="flex items-center gap-2"><button onclick="submitQuiz()" ${submitted ? 'disabled' : ''} class="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-stone-950 px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Submit Jawaban</button><button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold">↺ Ulangi</button><div class="bg-stone-900 text-white px-3 py-1.5 rounded-xl text-center font-mono-code text-xs"><span>Benar: </span><span id="quiz-score" class="text-yellow-300 font-bold text-sm">${submitted ? score + ' / ' + total : '- / ' + total}</span></div></div></div><div id="quiz-feedback" class="text-xs text-slate-600"></div><div class="h-1.5 rounded-full bg-amber-100 overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-400 to-amber-600" style="width:${total ? ans / total * 100 : 0}%"></div></div>`;
+            c.appendChild(bar);
+            quizQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-3";
+                const sel = userAnswers[q.id];
+                let opts = '';
+                q.options.forEach((opt, oi) => {
+                    const isSel = sel === oi;
+                    let cls = "bg-white border-slate-200 hover:border-amber-400 text-slate-800", badge = "";
+                    if (submitted) {
+                        if (opt.isCorrect) { cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold"; badge = '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci Jawaban</span>'; }
+                        else if (isSel) { cls = "bg-rose-50 border-rose-400 text-rose-900"; badge = '<span class="ml-auto text-[11px] font-bold text-rose-700">Pilihan Anda</span>'; }
+                        else cls = "bg-white border-slate-200 text-slate-400 opacity-60";
+                    } else if (isSel) { cls = "bg-yellow-50 border-amber-500 text-amber-950 font-semibold ring-1 ring-amber-400"; badge = '<span class="ml-auto text-[11px] font-bold text-amber-800">Dipilih</span>'; }
+                    opts += `<button onclick="handleSelectOption(${q.id},${oi})" ${submitted ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center gap-3 text-xs md:text-sm ${cls}"><span class="w-5 h-5 rounded bg-amber-100 flex items-center justify-center font-bold shrink-0 text-amber-900 text-xs">${LETTERS[oi]}</span><span>${opt.text}</span>${badge}</button>`;
+                });
+                let exp = '';
+                if (submitted) {
+                    const ok = sel !== undefined && q.options[sel]?.isCorrect;
+                    const kl = LETTERS[q.options.findIndex(o => o.isCorrect)];
+                    exp = `<div class="bg-white border ${ok ? 'border-emerald-300' : 'border-rose-300'} rounded-lg p-3 text-xs space-y-1"><span class="font-bold text-slate-900 block">${sel === undefined ? '⚠️ Tidak dijawab.' : (ok ? '✅ Tepat!' : '❌ Belum tepat.')} Kunci: (${kl}) · 💡 Morphology Breakdown:</span><p class="text-slate-600 leading-relaxed">${q.explanation}</p></div>`;
+                }
+                card.innerHTML = `<div class="flex flex-wrap items-center gap-2"><span class="bg-stone-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded">Soal ${idx + 1}</span></div><div class="ex text-xs leading-relaxed text-slate-700">${q.passage}</div><p class="text-xs md:text-sm text-slate-900 font-semibold leading-relaxed">${q.question}</p><div class="space-y-1.5">${opts}</div>${exp}`;
+                c.appendChild(card);
+            });
+        }
+        function handleSelectOption(qId, oi) { if (!submitted) { userAnswers[qId] = oi; renderQuiz(); } }
+        function submitQuiz() {
+            if (submitted) return;
+            const total = quizQuestions.length, ans = Object.keys(userAnswers).length;
+            submitted = true; renderQuiz();
+            const fb = document.getElementById('quiz-feedback');
+            if (fb) {
+                fb.className = ans < total ? "text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2" : "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2";
+                fb.textContent = ans < total ? `Anda baru menjawab ${ans} dari ${total} soal. Kunci jawaban, jumlah benar (${score}/${total}), dan pembahasan kini ditampilkan.` : `Kuis selesai disubmit! Jumlah benar: ${score} dari ${total} soal.`;
+            }
+        }
+        function resetQuiz() { userAnswers = {}; submitted = false; score = 0; renderQuiz(); }
+        window.onload = function () {
+            mountMcq('w-overview', { title: '🧩 Morphology Spotter', sub: 'Kenali fungsi prefix/root/suffix dan maknanya.', items: OVERVIEW_ITEMS });
+            mountLab();
+            mountMcq('w-traps', { title: '⚠️ Trap Classifier', sub: 'Klasifikasikan jenis jebakan khas Word Parts.', items: TRAPS_ITEMS });
+            renderQuiz();
+            const h = (location.hash || '').slice(1);
+            switchTab(TABS.indexOf(h) >= 0 ? h : 'overview');
+        };
+    </script>
+    <script src="lumina-core.js"></script>
+    <script src="lumina-skill-editor.js"></script>
+</body>
+</html>
