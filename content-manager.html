@@ -290,7 +290,7 @@ function toggleBold(ta){if(!ta)return;const s=ta.selectionStart,e=ta.selectionEn
  else if(v.slice(s-2,s)==="**"&&v.slice(e,e+2)==="**"){ta.value=v.slice(0,s-2)+sel+v.slice(e+2);ta.setSelectionRange(s-2,s-2+sel.length);}
  else{ta.value=v.slice(0,s)+"**"+sel+"**"+v.slice(e);ta.setSelectionRange(s+2,s+2+sel.length);}ta.focus();}
 
-function ctxParts(c){const ls=String(c||"").split("\n");let t="";if(/^#\s/.test(ls[0]))t=ls.shift().replace(/^#\s*/,"");return {title:t,body:ls.join("\n").trim()};}
+function ctxParts(c){c=String(c||"");const vi=c.indexOf("\n@@VOCAB\n");const vocab=vi<0?"":c.slice(vi+9);if(vi>=0)c=c.slice(0,vi);const ls=c.split("\n");let t="";if(/^#\s/.test(ls[0]))t=ls.shift().replace(/^#\s*/,"");return {title:t,body:ls.join("\n").trim(),vocab};}
 function peHTML(body){return String(body||"").split(/\n\s*\n/).filter(x=>x.trim()).map(p=>"<p>"+esc(p).replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>").join("")||"<p><br></p>";}
 function peText(body){const out=[];body.querySelectorAll(":scope>p,:scope>div").forEach(p=>{const c=p.cloneNode(true);c.querySelectorAll("b,strong").forEach(b=>{if(b.textContent)b.replaceWith("**"+b.textContent+"**");else b.remove();});c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));const t=c.textContent.replace(/\*\*\*\*/g,"").replace(/\u00a0/g," ").replace(/[ \t]+\n/g,"\n").trim();if(t)out.push(t);});return out.join("\n\n");}
 function peNum(wrap){wrap.querySelectorAll(".pe-ln").forEach(x=>x.remove());const b=wrap.querySelector(".pe-body"),cs=getComputedStyle(b),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.5;let n=0;
@@ -1291,13 +1291,13 @@ const A={
   const q=arr.find(z=>z.id===id);if(!q)return;const old=q.ctx;
   const pt=ctxParts(old);
   modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini. Tampilan sama seperti di latihan/pre-test.</p>
-   <label>Judul (hanya untuk Anda, tidak tampil ke mahasiswa)<input id="gp-title" value="${esc(pt.title)}" maxlength="120"></label>
-   <div class="pe-bar"><button type="button" class="btn secondary small" data-pebold title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="sep"></span><span class="hint">Tampilan:</span><button type="button" class="btn secondary small" data-pemode="m">📱 HP</button><button type="button" class="btn secondary small" data-pemode="d">🖥️ Desktop</button></div>
+   <div class="pe-bar"><button type="button" class="btn secondary small" data-pebold title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="sep"></span><span class="hint">Tampilan:</span><button type="button" class="btn secondary small" data-pemode="m">📱 HP</button><button type="button" class="btn secondary small" data-pemode="d">🖥️ Desktop</button><span class="sep"></span><input id="gp-title" value="${esc(pt.title)}" maxlength="120" placeholder="Judul passage" title="Judul passage (tidak tampil ke mahasiswa)" style="flex:1;min-width:150px;margin:0"></div>
    <div class="pe-wrap" id="gp-wrap"><div class="pe-body" id="gp-t" contenteditable="true">${peHTML(pt.body)}</div></div>
+   <label>Kosakata teks ini <span class="hint">(opsional, hanya tampil di latihan — satu baris satu kata, pola: <code>kata (n) = terjemah</code>, mis. <code>evaporate (v) = menguap</code>)</span><textarea id="gp-v" rows="5" style="width:100%" placeholder="evaporate (v) = menguap&#10;vapor (n) = uap">${esc(pt.vocab)}</textarea></label>
    <p class="hint">Nomor baris (5, 10, 15…) dihitung dari baris yang tampil, jadi berbeda antara HP dan desktop. Enter = paragraf baru, Shift+Enter = baris baru.</p>
    <div class="row" style="margin-top:10px"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div>`,()=>{
    peMount("gp-wrap","m");$("#gp-no").onclick=closeModal;
-   $("#gp-ok").onclick=()=>{const body=peText($("#gp-t")),ti=$("#gp-title").value.trim();if(!body){alert("Teks tidak boleh kosong.");return;}const t=(ti?"# "+ti+"\n":"")+body;let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
+   $("#gp-ok").onclick=()=>{const body=peText($("#gp-t")),ti=$("#gp-title").value.trim();if(!body){alert("Teks tidak boleh kosong.");return;}const vo=$("#gp-v").value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");const t=(ti?"# "+ti+"\n":"")+body+(vo?"\n@@VOCAB\n"+vo:"");let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
   },"xl");
  },
  qSave(){
