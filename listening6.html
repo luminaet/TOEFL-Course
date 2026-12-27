@@ -365,13 +365,13 @@
                 <div>
                     <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
                     <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
-                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta contoh tambahan untuk ketidakpastian dan keterkejutan.</p>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Lima contoh berlabel (Contoh 1&ndash;5) lengkap dengan rumus atau pola, audio, opsi jawaban, dan analisis.</p>
                 </div>
 
                 <!-- Contoh Utama dari User -->
                 <div class="box space-y-3">
                     <div class="orig orig-1">
-                        <span class="orig-tag">Contoh Utama • Idiom Persetujuan (Agreement)</span><br>
+                        <button type="button" data-ex-btn="ex0" onclick="playExampleAudio('ex0')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 1: Idiom Persetujuan (Agreement)</span><br>
                         <b>Woman:</b> <i>The acoustics in this new auditorium are incredible.</i><br>
                         <b>Man:</b> <i><span class="kw">You can say that again!</span></i><br>
                         <b>Narrator:</b> <i>What does the man mean?</i>
@@ -388,7 +388,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis</span><br>
+                        <span class="orig-tag">Analisis Contoh 1</span><br>
                         <span class="kw">You can say that again!</span> adalah ungkapan idiomatik untuk menyatakan persetujuan penuh (<span class="syn">completely agrees</span>). Jawaban tepat adalah <b>(B)</b>.
                     </div>
                 </div>
@@ -396,7 +396,7 @@
                 <!-- Contoh Tambahan 1: Surprise -->
                 <div class="box space-y-3">
                     <div class="orig orig-2">
-                        <span class="orig-tag">Contoh Tambahan 1 • Penekanan Keterkejutan (Surprise)</span><br>
+                        <button type="button" data-ex-btn="ex1" onclick="playExampleAudio('ex1')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 2: Penekanan Keterkejutan (Surprise)</span><br>
                         <b>Man:</b> <i>I thought Professor Clark wasn't going to curve the midterm grades.</i><br>
                         <b>Woman:</b> <i>So he <span class="trap">DID</span> decide to adjust the scores after all!</i><br>
                         <b>Narrator:</b> <i>What had the woman assumed?</i>
@@ -413,7 +413,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        <span class="orig-tag">Analisis Contoh 2</span><br>
                         Penekanan pada kata bantu <span class="trap">DID</span> menunjukkan bahwa pembicara perempuan terkejut; sebelumnya ia berasumsi sebaliknya, yaitu bahwa Profesor Clark <span class="syn">tidak akan mengubah nilai</span> ujian tengah semester (opsi <b>(B)</b>).
                     </div>
                 </div>
@@ -421,7 +421,7 @@
                 <!-- Contoh Tambahan 2: Uncertainty -->
                 <div class="box space-y-3">
                     <div class="orig orig-3">
-                        <span class="orig-tag">Contoh Tambahan 2 • Ketidakpastian (Uncertainty)</span><br>
+                        <button type="button" data-ex-btn="ex2" onclick="playExampleAudio('ex2')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 3: Ketidakpastian (Uncertainty)</span><br>
                         <b>Woman:</b> <i>Do you know whether the library is open during spring break?</i><br>
                         <b>Man:</b> <i><span class="syn">As far as I know</span>, it stays open with reduced hours.</i><br>
                         <b>Narrator:</b> <i>What does the man mean?</i>
@@ -438,10 +438,52 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        <span class="orig-tag">Analisis Contoh 3</span><br>
                         Ungkapan <span class="syn">As far as I know</span> menandakan keyakinan terbatas (pembicara tidak 100% yakin), sedangkan <i>reduced hours</i> bermakna <span class="kw">limited schedule</span> (opsi <b>(B)</b>).
                     </div>
                 </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <button type="button" data-ex-btn="ex3" onclick="playExampleAudio('ex3')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 4: Neither + auxiliary + S (persetujuan negatif)</span><br>
+                        <b>Woman:</b> <i>I can't understand a word of this economics lecture.</i><br><b>Man:</b> <i><span class="kw">Neither can I.</span></i><br><b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) He understands it well.</li><li>(B) He wants her to explain the lecture.</li><li class="ok">(C) He also finds the lecture hard to understand.</li><li>(D) He will skip the lecture.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 4</span><br>
+                        <span class="kw">Neither can I</span> berarti ia juga tidak bisa memahami, sehingga <span class="syn">he also finds the lecture hard to understand</span> pada opsi <b>(C)</b> benar. Padanan positifnya adalah <i>So can I</i>.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <button type="button" data-ex-btn="ex4" onclick="playExampleAudio('ex4')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 5: I never would have guessed (Keterkejutan)</span><br>
+                        <b>Man:</b> <i>I got a perfect score on the organic chemistry exam.</i><br><b>Woman:</b> <i>Wow, I <span class="kw">never would have guessed</span>!</i><br><b>Narrator:</b> <i>What does the woman mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) She guessed all the answers on her exam.</li><li>(B) She expected him to get a perfect score.</li><li class="ok">(C) She did not expect him to score so well.</li><li>(D) She wants to see his answers.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 5</span><br>
+                        <span class="kw">I never would have guessed</span> menyatakan terkejut karena hal itu tidak terduga. Maka <span class="syn">she did not expect him to score so well</span> pada opsi <b>(C)</b> benar. Opsi (A) menjebak lewat arti harfiah <span class="trap">guessed</span>.
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2"><h3 class="font-bold text-slate-900 text-sm">Pelajaran Penting dari Contoh Tambahan</h3><ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1"><li><b><i>Neither / Nor + auxiliary + S</i> = persetujuan atas pernyataan negatif.</b></li>
+                        <li><b>Ungkapan terkejut = asumsi awal yang salah:</b> cari apa yang sebelumnya dikira pembicara.</li>
+                        </ul></div>
             </div>
         </section>
 
@@ -1070,6 +1112,49 @@
             prepareQuiz();
             renderQuiz();
         };
+    
+        /* ==================== PLAY AUDIO CONTOH & ANALISIS ==================== */
+        const EXAMPLE_AUDIO_SEGMENTS = {"ex0": [{"role": "woman", "text": "The acoustics in this new auditorium are incredible."}, {"role": "man", "text": "You can say that again!"}, {"role": "narrator", "text": "What does the man mean?"}], "ex1": [{"role": "man", "text": "I thought Professor Clark wasn't going to curve the midterm grades."}, {"role": "woman", "text": "So he DID decide to adjust the scores after all!"}, {"role": "narrator", "text": "What had the woman assumed?"}], "ex2": [{"role": "woman", "text": "Do you know whether the library is open during spring break?"}, {"role": "man", "text": "As far as I know, it stays open with reduced hours."}, {"role": "narrator", "text": "What does the man mean?"}], "ex3": [{"role": "woman", "text": "I can't understand a word of this economics lecture."}, {"role": "man", "text": "Neither can I."}, {"role": "narrator", "text": "What does the man mean?"}], "ex4": [{"role": "man", "text": "I got a perfect score on the organic chemistry exam."}, {"role": "woman", "text": "Wow, I never would have guessed!"}, {"role": "narrator", "text": "What does the woman mean?"}]};
+        let exPlaying = null, exRun = 0;
+        function exLabel() {
+            document.querySelectorAll('[data-ex-btn]').forEach(b => {
+                const on = b.getAttribute('data-ex-btn') === exPlaying;
+                const s = b.querySelector('span');
+                if (s) s.textContent = on ? 'Stop' : 'Play';
+                b.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold border shadow-xs cursor-pointer transition ' + (on ? 'bg-amber-400 text-red-950 border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border-red-950');
+            });
+        }
+        const _origStopAudio = stopAudio;
+        stopAudio = function () { exRun++; exPlaying = null; _origStopAudio(); exLabel(); };
+        const _origPlayQ = playQuestionAudio;
+        playQuestionAudio = function (id) { if (exPlaying) { exRun++; exPlaying = null; exLabel(); } _origPlayQ(id); };
+        function playExampleAudio(key) {
+            if (exPlaying === key) { stopAudio(); return; }
+            stopAudio();
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+            const segs = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segs) return;
+            exPlaying = key; exLabel();
+            const me = exRun, voices = window.speechSynthesis.getVoices();
+            let i = 0;
+            const next = () => {
+                if (me !== exRun) return;
+                if (i >= segs.length) { exPlaying = null; exLabel(); return; }
+                const seg = segs[i++], u = new SpeechSynthesisUtterance(seg.text);
+                u.lang = 'en-US';
+                const v = pickEnglishVoice(voices, seg.role);
+                if (v) u.voice = v;
+                u.pitch = seg.role === 'woman' ? 1.15 : seg.role === 'man' ? 0.88 : 1.0;
+                u.rate = seg.role === 'narrator' ? 0.98 : 0.96;
+                u.onend = () => setTimeout(next, 300);
+                u.onerror = () => { if (me === exRun) { exPlaying = null; exLabel(); } };
+                window.speechSynthesis.speak(u);
+            };
+            next();
+        }
     </script>
     <script src="lumina-core.js"></script>
     <script src="lumina-skill-editor.js"></script>

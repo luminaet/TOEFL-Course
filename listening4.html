@@ -327,13 +327,13 @@
                 <div>
                     <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
                     <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
-                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta contoh tambahan transformasi aktif ↔ pasif dan jebakan pembalikan peran.</p>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Lima contoh berlabel (Contoh 1&ndash;5) lengkap dengan rumus atau pola, audio, opsi jawaban, dan analisis.</p>
                 </div>
 
                 <!-- Contoh Utama dari User -->
                 <div class="box space-y-3">
                     <div class="orig orig-1">
-                        <span class="orig-tag">Contoh Utama • Pasif → Aktif</span><br>
+                        <button type="button" data-ex-btn="ex0" onclick="playExampleAudio('ex0')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 1: Pasif → Aktif</span><br>
                         <b>Woman:</b> <i>Did you hear about the new policy on late assignments?</i><br>
                         <b>Man:</b> <i>Yes, the new guidelines <span class="kw">were distributed by the department chair</span> this morning.</i><br>
                         <b>Narrator:</b> <i>What does the man mean?</i>
@@ -350,7 +350,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis</span><br>
+                        <span class="orig-tag">Analisis Contoh 1</span><br>
                         Kalimat pasif <span class="kw">were distributed by the department chair</span> diubah menjadi kalimat aktif pada opsi <b>(A)</b>: <span class="syn">The department chair handed out...</span>.
                     </div>
                 </div>
@@ -358,7 +358,7 @@
                 <!-- Contoh Tambahan 1: Aktif -> Pasif -->
                 <div class="box space-y-3">
                     <div class="orig orig-2">
-                        <span class="orig-tag">Contoh Tambahan 1 • Aktif → Pasif (Role Reversal)</span><br>
+                        <button type="button" data-ex-btn="ex1" onclick="playExampleAudio('ex1')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 2: Aktif → Pasif (Role Reversal)</span><br>
                         <b>Woman:</b> <i>Did you get your fall class list signed?</i><br>
                         <b>Man:</b> <i>Yes, <span class="kw">the advisor approved Tom's schedule</span> yesterday.</i><br>
                         <b>Narrator:</b> <i>What does the man mean?</i>
@@ -375,7 +375,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        <span class="orig-tag">Analisis Contoh 2</span><br>
                         Kalimat aktif <span class="kw">the advisor approved Tom's schedule</span> diparafrasakan ke bentuk pasif <span class="syn">Tom's schedule was approved by the advisor</span> pada opsi <b>(B)</b>. Opsi (A) adalah jebakan pembalikan peran (<i>role reversal</i>) karena menukar subjek dan objek.
                     </div>
                 </div>
@@ -383,7 +383,7 @@
                 <!-- Contoh Tambahan 2: Pasif -> Aktif -->
                 <div class="box space-y-3">
                     <div class="orig orig-3">
-                        <span class="orig-tag">Contoh Tambahan 2 • Pasif Tanpa Agent yang Menipu</span><br>
+                        <button type="button" data-ex-btn="ex2" onclick="playExampleAudio('ex2')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 3: Pasif Tanpa Agent yang Menipu</span><br>
                         <b>Man:</b> <i>Who is giving the keynote speech at the seminar?</i><br>
                         <b>Woman:</b> <i>The guest speaker <span class="kw">was invited by the dean</span> last week.</i><br>
                         <b>Narrator:</b> <i>What does the woman say?</i>
@@ -400,10 +400,52 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        <span class="orig-tag">Analisis Contoh 3</span><br>
                         Pelaku tindakan berada setelah <i>by</i>, yaitu <b>the dean</b>. Maka bentuk aktif yang tepat adalah <span class="syn">The dean asked the guest speaker to come</span> pada opsi <b>(B)</b>.
                     </div>
                 </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <button type="button" data-ex-btn="ex3" onclick="playExampleAudio('ex3')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 4: Pasif dengan Modal (must be + V3)</span><br>
+                        <b>Man:</b> <i>Is the lab report due on Friday?</i><br><b>Woman:</b> <i>It <span class="kw">must be submitted online</span> before noon.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) The report must be printed and handed in.</li><li>(B) The report was submitted yesterday.</li><li>(C) The professor will submit the report.</li><li class="ok">(D) Students have to turn in the report online.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 4</span><br>
+                        <span class="kw">Must be submitted online</span> adalah pasif bermodal tanpa pelaku. Pelakunya adalah mahasiswa, sehingga <span class="syn">students have to turn in the report online</span> pada opsi <b>(D)</b> benar. Opsi (C) menukar pelaku.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <button type="button" data-ex-btn="ex4" onclick="playExampleAudio('ex4')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 5: Pasif Kausatif (have + object + V3)</span><br>
+                        <b>Woman:</b> <i>Your bike looks brand new.</i><br><b>Man:</b> <i>I <span class="kw">had it repaired</span> at the shop on Main Street.</i><br><b>Narrator:</b> <i>What does the man mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) He repaired the bike himself.</li><li class="ok">(B) A mechanic fixed his bike.</li><li>(C) He bought a new bike.</li><li>(D) He sold his bike at the shop.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 5</span><br>
+                        <span class="kw">Had it repaired</span> berarti ia meminta orang lain memperbaiki, bukan memperbaiki sendiri. Maka <span class="syn">a mechanic fixed his bike</span> pada opsi <b>(B)</b> benar, dan (A) menjadi jebakan pelaku.
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2"><h3 class="font-bold text-slate-900 text-sm">Pelajaran Penting dari Contoh Tambahan</h3><ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1"><li><b>Pasif tanpa <i>by</i>:</b> tentukan sendiri siapa pelaku yang logis dari konteks.</li>
+                        <li><b><i>Have + object + V3</i> ≠ mengerjakan sendiri:</b> pelaku aksinya orang lain.</li>
+                        </ul></div>
             </div>
         </section>
 
@@ -1032,6 +1074,49 @@
             prepareQuiz();
             renderQuiz();
         };
+    
+        /* ==================== PLAY AUDIO CONTOH & ANALISIS ==================== */
+        const EXAMPLE_AUDIO_SEGMENTS = {"ex0": [{"role": "woman", "text": "Did you hear about the new policy on late assignments?"}, {"role": "man", "text": "Yes, the new guidelines were distributed by the department chair this morning."}, {"role": "narrator", "text": "What does the man mean?"}], "ex1": [{"role": "woman", "text": "Did you get your fall class list signed?"}, {"role": "man", "text": "Yes, the advisor approved Tom's schedule yesterday."}, {"role": "narrator", "text": "What does the man mean?"}], "ex2": [{"role": "man", "text": "Who is giving the keynote speech at the seminar?"}, {"role": "woman", "text": "The guest speaker was invited by the dean last week."}, {"role": "narrator", "text": "What does the woman say?"}], "ex3": [{"role": "man", "text": "Is the lab report due on Friday?"}, {"role": "woman", "text": "It must be submitted online before noon."}, {"role": "narrator", "text": "What does the woman mean?"}], "ex4": [{"role": "woman", "text": "Your bike looks brand new."}, {"role": "man", "text": "I had it repaired at the shop on Main Street."}, {"role": "narrator", "text": "What does the man mean?"}]};
+        let exPlaying = null, exRun = 0;
+        function exLabel() {
+            document.querySelectorAll('[data-ex-btn]').forEach(b => {
+                const on = b.getAttribute('data-ex-btn') === exPlaying;
+                const s = b.querySelector('span');
+                if (s) s.textContent = on ? 'Stop' : 'Play';
+                b.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold border shadow-xs cursor-pointer transition ' + (on ? 'bg-amber-400 text-red-950 border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border-red-950');
+            });
+        }
+        const _origStopAudio = stopAudio;
+        stopAudio = function () { exRun++; exPlaying = null; _origStopAudio(); exLabel(); };
+        const _origPlayQ = playQuestionAudio;
+        playQuestionAudio = function (id) { if (exPlaying) { exRun++; exPlaying = null; exLabel(); } _origPlayQ(id); };
+        function playExampleAudio(key) {
+            if (exPlaying === key) { stopAudio(); return; }
+            stopAudio();
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+            const segs = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segs) return;
+            exPlaying = key; exLabel();
+            const me = exRun, voices = window.speechSynthesis.getVoices();
+            let i = 0;
+            const next = () => {
+                if (me !== exRun) return;
+                if (i >= segs.length) { exPlaying = null; exLabel(); return; }
+                const seg = segs[i++], u = new SpeechSynthesisUtterance(seg.text);
+                u.lang = 'en-US';
+                const v = pickEnglishVoice(voices, seg.role);
+                if (v) u.voice = v;
+                u.pitch = seg.role === 'woman' ? 1.15 : seg.role === 'man' ? 0.88 : 1.0;
+                u.rate = seg.role === 'narrator' ? 0.98 : 0.96;
+                u.onend = () => setTimeout(next, 300);
+                u.onerror = () => { if (me === exRun) { exPlaying = null; exLabel(); } };
+                window.speechSynthesis.speak(u);
+            };
+            next();
+        }
     </script>
     <script src="lumina-core.js"></script>
     <script src="lumina-skill-editor.js"></script>

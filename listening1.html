@@ -331,13 +331,13 @@
             <div class="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
                 <div>
                     <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Example</span>
-                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">Contoh &amp; Analisis</h2>
-                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Bedah dialog pendek, identifikasi kata kunci pada baris kedua, dan evaluasi setiap opsi jawaban.</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Lima contoh berlabel (Contoh 1&ndash;5) lengkap dengan rumus atau pola, audio, opsi jawaban, dan analisis.</p>
                 </div>
 
                 <div class="box space-y-3">
                     <div class="orig orig-1">
-                        <span class="orig-tag">Skrip Audio</span><br>
+                        <button type="button" data-ex-btn="ex0" onclick="playExampleAudio('ex0')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 1: Sinonim: completely overlooked ≈ ignored</span><br>
                         <b>Woman:</b> <i>Why was Mark so upset after the meeting?</i><br>
                         <b>Man:</b> <i>He realized his proposal had been <span class="kw">completely overlooked</span>.</i><br>
                         <b>Narrator:</b> <i>What does the man mean?</i>
@@ -354,8 +354,84 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis</span><br>
+                        <span class="orig-tag">Analisis Contoh 1</span><br>
                         Kata kunci pada pembicara kedua adalah <span class="kw">completely overlooked</span> (diabaikan sepenuhnya). Sinonim yang tepat adalah <span class="syn">ignored</span> pada opsi <b>(B)</b>. Opsi (A) mengecoh dengan kata <span class="trap">looked over</span> (memeriksa), yang berlawanan makna dengan <i>overlooked</i>.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <button type="button" data-ex-btn="ex1" onclick="playExampleAudio('ex1')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 2: Kata sifat → Sinonim</span><br>
+                        <b>Man:</b> <i>How was the hike you took on Sunday?</i><br><b>Woman:</b> <i>It was really <span class="kw">tough</span>; my legs were sore for two days.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) The trail was closed on Sunday.</li><li>(B) She plans to hike again on Monday.</li><li class="ok">(C) The hike was physically demanding.</li><li>(D) The scenery was disappointing.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 2</span><br>
+                        <span class="kw">Tough</span> dan <i>my legs were sore for two days</i> menunjukkan pendakian yang berat. Padanan maknanya adalah <span class="syn">physically demanding</span> pada opsi <b>(C)</b>. Opsi lain tidak didukung oleh baris kedua.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-3">
+                        <button type="button" data-ex-btn="ex2" onclick="playExampleAudio('ex2')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 3: Kata kerja → Parafrasa</span><br>
+                        <b>Woman:</b> <i>Has the library changed its schedule for finals week?</i><br><b>Man:</b> <i>Yes, it will <span class="kw">stay open until midnight</span> starting Monday.</i><br><b>Narrator:</b> <i>What does the man say about the library?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) It will close earlier than usual.</li><li class="ok">(B) It will have longer hours during finals.</li><li>(C) It will be closed on Monday.</li><li>(D) It hired more staff for finals week.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 3</span><br>
+                        <span class="kw">Stay open until midnight</span> berarti jam buka diperpanjang, dan ini diparafrasakan menjadi <span class="syn">longer hours</span> pada opsi <b>(B)</b>. Opsi (C) mengecoh dengan kata <span class="trap">Monday</span> yang hanya menunjukkan kapan jadwal mulai berlaku.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <button type="button" data-ex-btn="ex3" onclick="playExampleAudio('ex3')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 4: Frasa benda → Klausa</span><br>
+                        <b>Man:</b> <i>Why is Laura so relieved?</i><br><b>Woman:</b> <i>She finally got <span class="kw">approval for her thesis topic</span>.</i><br><b>Narrator:</b> <i>What does the woman mean?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li class="ok">(A) Her thesis topic was accepted.</li><li>(B) She changed her thesis topic.</li><li>(C) She finished writing her thesis.</li><li>(D) Her advisor rejected her topic.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 4</span><br>
+                        <span class="kw">Got approval for her thesis topic</span> sama artinya dengan <span class="syn">her thesis topic was accepted</span> pada opsi <b>(A)</b>. Opsi (D) adalah kebalikan makna, sedangkan (B) dan (C) memakai kata <span class="trap">thesis</span> dan <span class="trap">topic</span> tanpa makna yang sesuai.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <button type="button" data-ex-btn="ex4" onclick="playExampleAudio('ex4')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 5: Exact-Word Trap</span><br>
+                        <b>Woman:</b> <i>Are you going to buy the new physics textbook?</i><br><b>Man:</b> <i>I'd <span class="kw">rather borrow a copy from the library</span> than pay that much.</i><br><b>Narrator:</b> <i>What will the man probably do?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) Purchase the textbook at the bookstore.</li><li class="ok">(B) Get the textbook without buying it.</li><li>(C) Return a book to the library.</li><li>(D) Ask the professor for a refund.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 5</span><br>
+                        <span class="kw">Rather borrow a copy from the library</span> berarti ia memilih meminjam, yaitu <span class="syn">get the textbook without buying it</span> pada opsi <b>(B)</b>. Opsi (A) memakai kata <span class="trap">buy/pay</span> dari dialog tetapi memutarbalikkan keputusan pria itu.
                     </div>
                 </div>
 
@@ -365,7 +441,11 @@
                         <li><b><i>Overlooked</i> ≠ <i>Looked over</i>:</b> Perubahan partikel/konteks mengubah arti secara drastis (diabaikan vs. diperiksa).</li>
                         <li><b>Sinonim sebagai Kunci:</b> <i>His proposal had been completely overlooked</i> diparafrasakan menjadi <i>The committee ignored Mark’s suggestion</i>.</li>
                         <li><b>Waspada Konteks Terbalik:</b> Opsi (C) dan (D) memakai unsur dari dialog (<i>upset, meeting, proposal</i>) tetapi tidak sesuai dengan inti jawaban pembicara kedua.</li>
-                    </ul>
+                    <li><b><i>Tough</i> = <i>physically demanding</i>:</b> kata sifat pada baris kedua dicocokkan dengan sinonim, bukan dengan kata yang sama persis.</li>
+                        <li><b>Detail jadwal → ringkasan makna:</b> <i>stay open until midnight</i> diringkas menjadi <i>longer hours</i>.</li>
+                        <li><b>Struktur berbeda, makna sama:</b> <i>got approval</i> diparafrasakan menjadi <i>was accepted</i>.</li>
+                        <li><b>Kata yang muncul di dialog bisa menjadi umpan:</b> opsi yang mengulang <i>buy</i> atau <i>library</i> belum tentu sesuai dengan keputusan pembicara.</li>
+                        </ul>
                 </div>
             </div>
         </section>
@@ -864,6 +944,49 @@
             prepareQuiz();
             renderQuiz();
         };
+    
+        /* ==================== PLAY AUDIO CONTOH & ANALISIS ==================== */
+        const EXAMPLE_AUDIO_SEGMENTS = {"ex0": [{"role": "woman", "text": "Why was Mark so upset after the meeting?"}, {"role": "man", "text": "He realized his proposal had been completely overlooked."}, {"role": "narrator", "text": "What does the man mean?"}], "ex1": [{"role": "man", "text": "How was the hike you took on Sunday?"}, {"role": "woman", "text": "It was really tough; my legs were sore for two days."}, {"role": "narrator", "text": "What does the woman mean?"}], "ex2": [{"role": "woman", "text": "Has the library changed its schedule for finals week?"}, {"role": "man", "text": "Yes, it will stay open until midnight starting Monday."}, {"role": "narrator", "text": "What does the man say about the library?"}], "ex3": [{"role": "man", "text": "Why is Laura so relieved?"}, {"role": "woman", "text": "She finally got approval for her thesis topic."}, {"role": "narrator", "text": "What does the woman mean?"}], "ex4": [{"role": "woman", "text": "Are you going to buy the new physics textbook?"}, {"role": "man", "text": "I'd rather borrow a copy from the library than pay that much."}, {"role": "narrator", "text": "What will the man probably do?"}]};
+        let exPlaying = null, exRun = 0;
+        function exLabel() {
+            document.querySelectorAll('[data-ex-btn]').forEach(b => {
+                const on = b.getAttribute('data-ex-btn') === exPlaying;
+                const s = b.querySelector('span');
+                if (s) s.textContent = on ? 'Stop' : 'Play';
+                b.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold border shadow-xs cursor-pointer transition ' + (on ? 'bg-amber-400 text-red-950 border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border-red-950');
+            });
+        }
+        const _origStopAudio = stopAudio;
+        stopAudio = function () { exRun++; exPlaying = null; _origStopAudio(); exLabel(); };
+        const _origPlayQ = playQuestionAudio;
+        playQuestionAudio = function (id) { if (exPlaying) { exRun++; exPlaying = null; exLabel(); } _origPlayQ(id); };
+        function playExampleAudio(key) {
+            if (exPlaying === key) { stopAudio(); return; }
+            stopAudio();
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+            const segs = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segs) return;
+            exPlaying = key; exLabel();
+            const me = exRun, voices = window.speechSynthesis.getVoices();
+            let i = 0;
+            const next = () => {
+                if (me !== exRun) return;
+                if (i >= segs.length) { exPlaying = null; exLabel(); return; }
+                const seg = segs[i++], u = new SpeechSynthesisUtterance(seg.text);
+                u.lang = 'en-US';
+                const v = pickEnglishVoice(voices, seg.role);
+                if (v) u.voice = v;
+                u.pitch = seg.role === 'woman' ? 1.15 : seg.role === 'man' ? 0.88 : 1.0;
+                u.rate = seg.role === 'narrator' ? 0.98 : 0.96;
+                u.onend = () => setTimeout(next, 300);
+                u.onerror = () => { if (me === exRun) { exPlaying = null; exLabel(); } };
+                window.speechSynthesis.speak(u);
+            };
+            next();
+        }
     </script>
     <script src="lumina-core.js"></script>
     <script src="lumina-skill-editor.js"></script>

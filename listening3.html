@@ -333,13 +333,13 @@
                 <div>
                     <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Worked Examples</span>
                     <h2 class="text-xl font-bold text-slate-900 mt-1.5">3. Contoh &amp; Analisis</h2>
-                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Contoh utama dari materi Anda beserta contoh tambahan untuk variasi formula saran lainnya.</p>
+                    <p class="text-slate-600 text-xs md:text-sm mt-0.5">Lima contoh berlabel (Contoh 1&ndash;5) lengkap dengan rumus atau pola, audio, opsi jawaban, dan analisis.</p>
                 </div>
 
                 <!-- Contoh Utama dari User -->
                 <div class="box space-y-3">
                     <div class="orig orig-1">
-                        <span class="orig-tag">Contoh Utama • Formula Why not + V1...?</span><br>
+                        <button type="button" data-ex-btn="ex0" onclick="playExampleAudio('ex0')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 1: Why not + V1...?</span><br>
                         <b>Man:</b> <i>My laptop keeps freezing whenever I open more than three tabs.</i><br>
                         <b>Woman:</b> <i><span class="kw">Why not take it to</span> the campus tech support center?</i><br>
                         <b>Narrator:</b> <i>What does the woman suggest?</i>
@@ -356,7 +356,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis</span><br>
+                        <span class="orig-tag">Analisis Contoh 1</span><br>
                         <span class="kw">Why not take it to...</span> adalah saran. Opsi <b>(C)</b> memarafrasakan saran membawa laptop ke pusat bantuan teknis kampus (<span class="syn">Having the computer checked by campus technicians</span>).
                     </div>
                 </div>
@@ -364,7 +364,7 @@
                 <!-- Contoh Tambahan 1 -->
                 <div class="box space-y-3">
                     <div class="orig orig-2">
-                        <span class="orig-tag">Contoh Tambahan 1 • Formula You might want to...</span><br>
+                        <button type="button" data-ex-btn="ex1" onclick="playExampleAudio('ex1')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 2: You might want to...</span><br>
                         <b>Woman:</b> <i>I keep forgetting the deadline for my term paper.</i><br>
                         <b>Man:</b> <i><span class="kw">You might want to</span> set a reminder on your phone.</i><br>
                         <b>Narrator:</b> <i>What does the man suggest?</i>
@@ -381,7 +381,7 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 1</span><br>
+                        <span class="orig-tag">Analisis Contoh 2</span><br>
                         <span class="kw">You might want to</span> digunakan untuk memberi saran halus. Intinya adalah memasang pengingat di ponsel (<span class="syn">Using her phone to track the due date</span>) pada opsi <b>(B)</b>.
                     </div>
                 </div>
@@ -389,7 +389,7 @@
                 <!-- Contoh Tambahan 2 -->
                 <div class="box space-y-3">
                     <div class="orig orig-3">
-                        <span class="orig-tag">Contoh Tambahan 2 • Formula It might be a good idea to...</span><br>
+                        <button type="button" data-ex-btn="ex2" onclick="playExampleAudio('ex2')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 3: It might be a good idea to...</span><br>
                         <b>Man:</b> <i>I didn’t understand the second half of today’s lecture.</i><br>
                         <b>Woman:</b> <i><span class="kw">It might be a good idea to</span> visit the professor during office hours.</i><br>
                         <b>Narrator:</b> <i>What does the woman suggest?</i>
@@ -406,10 +406,52 @@
                     </div>
 
                     <div class="orig orig-4">
-                        <span class="orig-tag">Analisis Tambahan 2</span><br>
+                        <span class="orig-tag">Analisis Contoh 3</span><br>
                         <span class="kw">It might be a good idea to</span> mengajukan rekomendasi agar ia menemui dosen pada jam kerja (<span class="syn">Talking with the professor for clarification</span>) pada opsi <b>(B)</b>.
                     </div>
                 </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-1">
+                        <button type="button" data-ex-btn="ex3" onclick="playExampleAudio('ex3')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 4: Let's + V1</span><br>
+                        <b>Woman:</b> <i>I'm so tired of eating in the cafeteria.</i><br><b>Man:</b> <i><span class="kw">Let's try</span> that new Thai place off campus tonight.</i><br><b>Narrator:</b> <i>What does the man suggest?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) Cooking dinner at home.</li><li>(B) Skipping dinner tonight.</li><li>(C) Asking the cafeteria to change its menu.</li><li class="ok">(D) Having dinner at a restaurant near campus.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 4</span><br>
+                        <span class="kw">Let's try</span> adalah ajakan melakukan sesuatu bersama. Tempat makan Thai di luar kampus diparafrasakan menjadi <span class="syn">a restaurant near campus</span> pada opsi <b>(D)</b>.
+                    </div>
+                </div>
+
+                <div class="box space-y-3">
+                    <div class="orig orig-2">
+                        <button type="button" data-ex-btn="ex4" onclick="playExampleAudio('ex4')" style="float:right;margin:0 0 4px 8px" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-900 hover:bg-red-800 text-white border border-red-950 shadow-xs cursor-pointer transition"><svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.86l10.86-6.86a1 1 0 000-1.72L9.52 4.28A1 1 0 008 5.14z"></path></svg><span>Play</span></button><span class="orig-tag">Contoh 5: How about + V-ing...?</span><br>
+                        <b>Man:</b> <i>I can't concentrate in my dorm room.</i><br><b>Woman:</b> <i><span class="kw">How about studying</span> in the quiet section of the library?</i><br><b>Narrator:</b> <i>What does the woman suggest?</i>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                        <p class="text-xs font-bold text-slate-900">Opsi Jawaban:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 font-mono-code">
+                            <li>(A) Switching to a different dorm.</li><li class="ok">(B) Studying in a quieter place.</li><li>(C) Quitting his study group.</li><li>(D) Asking the librarian for a book.</li>
+                        </ul>
+                    </div>
+
+                    <div class="orig orig-4">
+                        <span class="orig-tag">Analisis Contoh 5</span><br>
+                        <span class="kw">How about studying</span> adalah saran. Bagian <i>quiet section of the library</i> diparafrasakan menjadi <span class="syn">a quieter place</span> pada opsi <b>(B)</b>.
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2"><h3 class="font-bold text-slate-900 text-sm">Pelajaran Penting dari Contoh Tambahan</h3><ul class="text-xs text-slate-700 leading-relaxed list-disc pl-5 space-y-1"><li><b><i>Let's + V1</i> = ajakan:</b> cari tindakan yang diajukan, bukan alasan.</li>
+                        <li><b><i>How about + V-ing</i> tidak menanyakan cara:</b> ini usulan tindakan.</li>
+                        </ul></div>
             </div>
         </section>
 
@@ -1051,6 +1093,49 @@
             prepareQuiz();
             renderQuiz();
         };
+    
+        /* ==================== PLAY AUDIO CONTOH & ANALISIS ==================== */
+        const EXAMPLE_AUDIO_SEGMENTS = {"ex0": [{"role": "man", "text": "My laptop keeps freezing whenever I open more than three tabs."}, {"role": "woman", "text": "Why not take it to the campus tech support center?"}, {"role": "narrator", "text": "What does the woman suggest?"}], "ex1": [{"role": "woman", "text": "I keep forgetting the deadline for my term paper."}, {"role": "man", "text": "You might want to set a reminder on your phone."}, {"role": "narrator", "text": "What does the man suggest?"}], "ex2": [{"role": "man", "text": "I didn't understand the second half of today's lecture."}, {"role": "woman", "text": "It might be a good idea to visit the professor during office hours."}, {"role": "narrator", "text": "What does the woman suggest?"}], "ex3": [{"role": "woman", "text": "I'm so tired of eating in the cafeteria."}, {"role": "man", "text": "Let's try that new Thai place off campus tonight."}, {"role": "narrator", "text": "What does the man suggest?"}], "ex4": [{"role": "man", "text": "I can't concentrate in my dorm room."}, {"role": "woman", "text": "How about studying in the quiet section of the library?"}, {"role": "narrator", "text": "What does the woman suggest?"}]};
+        let exPlaying = null, exRun = 0;
+        function exLabel() {
+            document.querySelectorAll('[data-ex-btn]').forEach(b => {
+                const on = b.getAttribute('data-ex-btn') === exPlaying;
+                const s = b.querySelector('span');
+                if (s) s.textContent = on ? 'Stop' : 'Play';
+                b.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold border shadow-xs cursor-pointer transition ' + (on ? 'bg-amber-400 text-red-950 border-amber-500' : 'bg-red-900 hover:bg-red-800 text-white border-red-950');
+            });
+        }
+        const _origStopAudio = stopAudio;
+        stopAudio = function () { exRun++; exPlaying = null; _origStopAudio(); exLabel(); };
+        const _origPlayQ = playQuestionAudio;
+        playQuestionAudio = function (id) { if (exPlaying) { exRun++; exPlaying = null; exLabel(); } _origPlayQ(id); };
+        function playExampleAudio(key) {
+            if (exPlaying === key) { stopAudio(); return; }
+            stopAudio();
+            if (!('speechSynthesis' in window)) {
+                showTtsNotice("Browser Anda tidak mendukung Web Speech API (TTS).");
+                return;
+            }
+            const segs = EXAMPLE_AUDIO_SEGMENTS[key];
+            if (!segs) return;
+            exPlaying = key; exLabel();
+            const me = exRun, voices = window.speechSynthesis.getVoices();
+            let i = 0;
+            const next = () => {
+                if (me !== exRun) return;
+                if (i >= segs.length) { exPlaying = null; exLabel(); return; }
+                const seg = segs[i++], u = new SpeechSynthesisUtterance(seg.text);
+                u.lang = 'en-US';
+                const v = pickEnglishVoice(voices, seg.role);
+                if (v) u.voice = v;
+                u.pitch = seg.role === 'woman' ? 1.15 : seg.role === 'man' ? 0.88 : 1.0;
+                u.rate = seg.role === 'narrator' ? 0.98 : 0.96;
+                u.onend = () => setTimeout(next, 300);
+                u.onerror = () => { if (me === exRun) { exPlaying = null; exLabel(); } };
+                window.speechSynthesis.speak(u);
+            };
+            next();
+        }
     </script>
     <script src="lumina-core.js"></script>
     <script src="lumina-skill-editor.js"></script>
