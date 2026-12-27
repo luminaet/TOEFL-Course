@@ -5,13 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#981f34">
-<meta name="description" content="Platform latihan TOEFL Lumina Project: materi per skill, latihan, Pre-Test, dan pemantauan belajar.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lumina">
 <title>TOEFL Exercise | Lumina Project</title>
 <style>
 :root{
@@ -846,16 +839,17 @@ R.run=function(){
  const QS=run.questions;
  /* Teks bacaan = ctx yang dipakai >=2 soal, berjudul "# ...", atau panjang (>400 huruf). ctx pendek lain tetap tampil di atas soalnya. */
  const cnt={};QS.forEach(q=>{if(q.ctx)cnt[q.ctx]=(cnt[q.ctx]||0)+1;});
+ const bd=t=>t.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>");
  const isPass=c=>!!c&&(cnt[c]>1||/^#\s/.test(c)||c.length>400);
  const P=[];QS.forEach(q=>{if(isPass(q.ctx)&&P.indexOf(q.ctx)<0)P.push(q.ctx);});
  const PI=P.map((c,n)=>{const ls=String(c).split("\n");if(/^#\s/.test(ls[0]))ls.shift();const ti="Passage "+(n+1);
-  return {title:ti,html:ls.join("\n").split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("")};});
+  return {title:ti,html:ls.join("\n").split(/\n\s*\n/).map(p=>"<p>"+bd(esc(p)).replace(/\n/g,"<br>")+"</p>").join("")};});
  const CH='<svg class="pc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
  const dock=P.length?`<div class="pdock"><div class="pd-tabs">${PI.map((p,n)=>`<button type="button" class="pd-tab" data-p="${n}" aria-expanded="false"><span>📄 ${esc(p.title)}</span>${CH}</button>`).join("")}</div><div class="pd-body" id="pd-body"></div></div>`:"";
  const qArt=(item,i)=>{const pn=P.indexOf(item.ctx);return `
   <article class="question" data-q="${i}">
    <div class="q-meta">Question ${i+1} of ${QS.length}${item.topic?" · "+esc(item.topic):""}${pn>=0?` <button type="button" class="q-pref" data-p="${pn}">📄 ${esc(PI[pn].title)}</button>`:""}</div>
-   ${item.ctx&&pn<0?`<div class="q-ctx">${esc(item.ctx)}</div>`:""}
+   ${item.ctx&&pn<0?`<div class="q-ctx">${bd(esc(item.ctx))}</div>`:""}
    <div class="q-text">${esc(item.q)}</div>
    <div class="options">${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="rq-${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${esc(opt)}</span></label>`).join("")}</div>
    <div class="explanation" id="exp-${i}"></div>
@@ -1064,11 +1058,5 @@ window.addEventListener("lumina-restored",()=>{try{
 <script src="lumina-app.js?v=20261228"></script>
 <script src="lumina-board.js?v=20261229"></script>
 <script src="lumina-pretest.js?v=20261229"></script>
-<script>
-/* PWA: daftarkan service worker (hanya di HTTPS atau localhost) */
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
- window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});
-}
-</script>
 </body>
 </html>

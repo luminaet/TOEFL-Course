@@ -271,6 +271,14 @@ function bulletHTML(p,i){
 }
 
 /* ---------- editor teks (warna & sorotan) ---------- */
+function boldBar(f){return `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><button type="button" class="btn secondary small" data-bold="${f}" title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="hint">Pilih kata lalu klik B (ditulis **kata**)</span></div>`}
+document.addEventListener("mousedown",e=>{if(e.target.closest("[data-bold]"))e.preventDefault();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bold]");if(b)toggleBold(document.getElementById(b.dataset.bold));});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="b"&&e.target.id&&(e.target.id==="q-ctx"||e.target.id==="gp-t")){e.preventDefault();toggleBold(e.target);}});
+function toggleBold(ta){if(!ta)return;const s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,sel=v.slice(s,e);if(!sel){ta.focus();return;}
+ if(/^\*\*[\s\S]+\*\*$/.test(sel)){const r=sel.slice(2,-2);ta.value=v.slice(0,s)+r+v.slice(e);ta.setSelectionRange(s,s+r.length);}
+ else if(v.slice(s-2,s)==="**"&&v.slice(e,e+2)==="**"){ta.value=v.slice(0,s-2)+sel+v.slice(e+2);ta.setSelectionRange(s-2,s-2+sel.length);}
+ else{ta.value=v.slice(0,s)+"**"+sel+"**"+v.slice(e);ta.setSelectionRange(s+2,s+2+sel.length);}ta.focus();}
 function editorHTML(id,html){
  const sw=(a,c)=>`<button type="button" class="sw" data-${a}="${c}" style="background:${c}" title="${a==='hl'?'Sorot':'Warna teks'}"></button>`;
  return `<div class="rte" id="${id}"><div class="rte-bar">
@@ -480,7 +488,7 @@ function curQs(){
 }
 function qForm(q){
  return `<div class="box"><h3>${qEdit==="new"?"Soal baru":"Edit soal"}</h3><div class="form">
-  <label>Teks pendukung / bacaan <span class="hint">(opsional — soal berurutan dengan teks yang sama otomatis tampil sebagai satu bacaan. Baris pertama berawalan <code># </code> dipakai sebagai judul)</span><textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>
+  <label>Teks pendukung / bacaan <span class="hint">(opsional — soal berurutan dengan teks yang sama otomatis tampil sebagai satu bacaan. Baris pertama berawalan <code># </code> dipakai sebagai judul)</span></label>${boldBar("q-ctx")}<label style="margin-top:0"><textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>
   <label>Pertanyaan<textarea id="q-q" rows="2" placeholder="Tulis soal. Untuk Structure gunakan _____ sebagai bagian kosong.">${esc(q.q)}</textarea></label>
   <div class="grid2">${[0,1,2,3].map(i=>`<label>Pilihan ${"ABCD"[i]}<input id="q-o${i}" value="${esc(q.o[i]||"")}"></label>`).join("")}</div>
   <div class="grid2"><label>Jawaban benar<select id="q-a">${[0,1,2,3].map(i=>`<option value="${i}" ${i===q.a?"selected":""}>${"ABCD"[i]}</option>`).join("")}</select></label><label>Topik (opsional)<input id="q-topic" value="${esc(q.topic||"")}" placeholder="mis. Subject-Verb Agreement"></label></div>
@@ -1253,7 +1261,7 @@ const A={
  qGrpEdit(id){
   const arr=curQs();if(!arr)return;autoSaveSet();
   const q=arr.find(z=>z.id===id);if(!q)return;const old=q.ctx;
-  modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini.</p><div class="form"><textarea id="gp-t" rows="14" style="width:100%">${esc(old)}</textarea><div class="row"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div></div>`,()=>{
+  modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini.</p><div class="form">${boldBar("gp-t")}<textarea id="gp-t" rows="14" style="width:100%">${esc(old)}</textarea><div class="row"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div></div>`,()=>{
    $("#gp-no").onclick=closeModal;
    $("#gp-ok").onclick=()=>{const t=$("#gp-t").value.replace(/\r/g,"").trim();let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
   },true);
