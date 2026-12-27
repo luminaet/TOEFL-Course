@@ -1,9 +1,9 @@
 /* Lumina service worker.
    - Halaman, skrip, dan data: jaringan dulu (isi selalu terbaru), cadangan dari cache saat offline.
-   - Gambar, ikon, font sendiri: cache dulu.
+   - Gambar, ikon, font sendiri: cache dulu lalu diperbarui di latar belakang.
    - Apps Script, font Google, CDN: tidak disentuh (tetap lewat browser).
    Naikkan nomor VER bila ingin memaksa semua perangkat membuang cache lama. */
-const VER = "lumina-pwa-v1";
+const VER = "lumina-pwa-v2";
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 const NET_TIMEOUT = 6000;
 
@@ -48,8 +48,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (/\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf)$/i.test(url.pathname)) {
+    /* tampilkan cache dulu, tetapi selalu perbarui di latar belakang (ikon/logo yang diganti ikut berubah) */
     e.respondWith(
-      fromCache(req).then((c) => c || fetch(req).then((r) => keep(req, r)))
+      fromCache(req).then((c) => {
+        const net = fetch(req).then((r) => keep(req, r)).catch(() => c);
+        if (c) e.waitUntil(net.catch(() => {}));
+        return c || net;
+      })
     );
     return;
   }
