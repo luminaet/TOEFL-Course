@@ -122,6 +122,16 @@ th{font-size:11px;letter-spacing:.8px;color:#8993a4;border-top:0}
 .modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:50;padding:20px}
 .modal-card{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:380px;max-height:92vh;overflow:auto}
 .modal-card.wide{max-width:600px}
+.modal-card.xl{max-width:960px}
+.pe-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pe-bar .on{background:#981f34;color:#fff;border-color:#981f34}
+.pe-wrap{position:relative;margin:0 auto;max-width:100%;max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+.pe-body{outline:none;min-height:180px;padding:4px 25px 12px;font-size:14px;line-height:1.75;color:#434e62}
+.pe-body p{margin:10px 0 0}
+.pe-wrap.m .pe-body{padding:2px 18px 8px;font-size:12px;line-height:1.5}.pe-wrap.m .pe-body p{margin:7px 0 0}
+.pe-ln{position:absolute;left:3px;width:15px;text-align:right;font-size:9px;font-weight:600;color:#9aa3b5;user-select:none;pointer-events:none}
+.pe-wrap.m .pe-ln{left:2px;width:13px;font-size:8.5px}
+
 .modal-card h3{margin:0 0 12px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#20283a;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -226,7 +236,7 @@ function commit(msg,opts){
  if(!L.save(D)){alert("Gagal menyimpan: penyimpanan browser penuh atau diblokir.");return false;}
  toast(msg||"Tersimpan ✓");renderBanner();return true;
 }
-function modal(html,onMount,wide){const m=$("#modal");m.innerHTML=`<div class="modal-card${wide?" wide":""}">${html}</div>`;m.classList.remove("hidden");onMount&&onMount(m);}
+function modal(html,onMount,wide){const m=$("#modal");m.innerHTML=`<div class="modal-card${wide==="xl"?" xl":wide?" wide":""}">${html}</div>`;m.classList.remove("hidden");onMount&&onMount(m);}
 /* Tutup keyboard HP: lepas fokus dari input yang sedang aktif.
    Pada Android, input readonly+blur memaksa keyboard virtual menutup. */
 function hideKb(){
@@ -279,6 +289,24 @@ function toggleBold(ta){if(!ta)return;const s=ta.selectionStart,e=ta.selectionEn
  if(/^\*\*[\s\S]+\*\*$/.test(sel)){const r=sel.slice(2,-2);ta.value=v.slice(0,s)+r+v.slice(e);ta.setSelectionRange(s,s+r.length);}
  else if(v.slice(s-2,s)==="**"&&v.slice(e,e+2)==="**"){ta.value=v.slice(0,s-2)+sel+v.slice(e+2);ta.setSelectionRange(s-2,s-2+sel.length);}
  else{ta.value=v.slice(0,s)+"**"+sel+"**"+v.slice(e);ta.setSelectionRange(s+2,s+2+sel.length);}ta.focus();}
+
+function ctxParts(c){const ls=String(c||"").split("\n");let t="";if(/^#\s/.test(ls[0]))t=ls.shift().replace(/^#\s*/,"");return {title:t,body:ls.join("\n").trim()};}
+function peHTML(body){return String(body||"").split(/\n\s*\n/).filter(x=>x.trim()).map(p=>"<p>"+esc(p).replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>").join("")||"<p><br></p>";}
+function peText(body){const out=[];body.querySelectorAll(":scope>p,:scope>div").forEach(p=>{const c=p.cloneNode(true);c.querySelectorAll("b,strong").forEach(b=>{if(b.textContent)b.replaceWith("**"+b.textContent+"**");else b.remove();});c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));const t=c.textContent.replace(/\*\*\*\*/g,"").replace(/\u00a0/g," ").replace(/[ \t]+\n/g,"\n").trim();if(t)out.push(t);});return out.join("\n\n");}
+function peNum(wrap){wrap.querySelectorAll(".pe-ln").forEach(x=>x.remove());const b=wrap.querySelector(".pe-body"),cs=getComputedStyle(b),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.5;let n=0;
+ b.querySelectorAll(":scope>p").forEach(p=>{const k=Math.max(1,Math.round(p.offsetHeight/lh));for(let i=0;i<k;i++){n++;if(n%5===0){const sp=document.createElement("span");sp.className="pe-ln";sp.contentEditable="false";sp.textContent=n;sp.style.top=(p.offsetTop+i*lh)+"px";sp.style.lineHeight=lh+"px";wrap.appendChild(sp);}}});}
+function peMount(wrapId,mode){const w=document.getElementById(wrapId);if(!w)return;const b=w.querySelector(".pe-body");
+ const set=m=>{w.classList.toggle("m",m==="m");w.style.width=(m==="m"?372:895)+"px";document.querySelectorAll("[data-pemode]").forEach(x=>x.classList.toggle("on",x.dataset.pemode===m));peNum(w);};
+ let tm;const re=()=>{clearTimeout(tm);tm=setTimeout(()=>peNum(w),60);};
+ b.addEventListener("input",re);window.addEventListener("resize",re);
+ b.addEventListener("paste",e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain").replace(/\r/g,"");document.execCommand("insertText",false,t);});
+ b.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="b"){e.preventDefault();document.execCommand("bold");re();}
+  else if((e.ctrlKey||e.metaKey)&&["i","u"].includes(e.key.toLowerCase()))e.preventDefault();
+  else if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.execCommand("insertParagraph");re();}});
+ document.querySelectorAll("[data-pemode]").forEach(x=>x.onclick=()=>set(x.dataset.pemode));
+ document.querySelector("[data-pebold]").onmousedown=e=>e.preventDefault();
+ document.querySelector("[data-pebold]").onclick=()=>{b.focus();document.execCommand("bold");re();};
+ document.execCommand("defaultParagraphSeparator",false,"p");set(mode||"m");w.__set=set;}
 function editorHTML(id,html){
  const sw=(a,c)=>`<button type="button" class="sw" data-${a}="${c}" style="background:${c}" title="${a==='hl'?'Sorot':'Warna teks'}"></button>`;
  return `<div class="rte" id="${id}"><div class="rte-bar">
@@ -1261,10 +1289,16 @@ const A={
  qGrpEdit(id){
   const arr=curQs();if(!arr)return;autoSaveSet();
   const q=arr.find(z=>z.id===id);if(!q)return;const old=q.ctx;
-  modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini.</p><div class="form">${boldBar("gp-t")}<textarea id="gp-t" rows="14" style="width:100%">${esc(old)}</textarea><div class="row"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div></div>`,()=>{
-   $("#gp-no").onclick=closeModal;
-   $("#gp-ok").onclick=()=>{const t=$("#gp-t").value.replace(/\r/g,"").trim();let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
-  },true);
+  const pt=ctxParts(old);
+  modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini. Tampilan sama seperti di latihan/pre-test.</p>
+   <label>Judul (hanya untuk Anda, tidak tampil ke mahasiswa)<input id="gp-title" value="${esc(pt.title)}" maxlength="120"></label>
+   <div class="pe-bar"><button type="button" class="btn secondary small" data-pebold title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="sep"></span><span class="hint">Tampilan:</span><button type="button" class="btn secondary small" data-pemode="m">📱 HP</button><button type="button" class="btn secondary small" data-pemode="d">🖥️ Desktop</button></div>
+   <div class="pe-wrap" id="gp-wrap"><div class="pe-body" id="gp-t" contenteditable="true">${peHTML(pt.body)}</div></div>
+   <p class="hint">Nomor baris (5, 10, 15…) dihitung dari baris yang tampil, jadi berbeda antara HP dan desktop. Enter = paragraf baru, Shift+Enter = baris baru.</p>
+   <div class="row" style="margin-top:10px"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div>`,()=>{
+   peMount("gp-wrap","m");$("#gp-no").onclick=closeModal;
+   $("#gp-ok").onclick=()=>{const body=peText($("#gp-t")),ti=$("#gp-title").value.trim();if(!body){alert("Teks tidak boleh kosong.");return;}const t=(ti?"# "+ti+"\n":"")+body;let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
+  },"xl");
  },
  qSave(){
   const arr=curQs();if(!arr)return;
