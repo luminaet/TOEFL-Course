@@ -549,6 +549,11 @@ D) making
 Answer: C
 Explain: 'Yesterday' requires the simple past.
 Topic: Verb tense</pre>
+  <p class="sub" style="margin-top:12px"><b>Part B (Written Expression / Error Analysis):</b> tandai 4 bagian bergaris bawah dengan <code>__kata__</code>. Pilihan A–D dibuat otomatis dari 4 bagian itu (urut A, B, C, D), jadi baris A) B) C) D) tidak perlu ditulis.</p>
+  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The __researcher__ collected the data __careful__, so the results __were__ __reliable__.
+Answer: B
+Topic: Adverbs
+Explain: (opsional) Seharusnya "carefully".</pre>
 `:sc==="pretest"?`  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The committee _____ the final decision yesterday.
 A) make
 B) makes
@@ -589,6 +594,7 @@ A) …</pre>
  return h;
 }
 const Q_RE=/^\s*(?:Q(?:uestion)?|Soal)\s*\d*\s*[:.)\-]\s*(.*)$/i;
+const segsOf=t=>[...String(t).matchAll(/__(.+?)__/g)].map(m=>m[1].trim());
 function parseBlock(b){
  const it={q:"",o:["","","",""],a:-1,e:"",topic:"",ctx:""};let cur=null,m;
  b.split("\n").forEach(line=>{
@@ -601,6 +607,7 @@ function parseBlock(b){
   else if(cur){it[cur]+=" "+line.trim();}
  });
  ["q","e","topic","ctx"].forEach(k=>it[k]=it[k].trim());
+ if(it.o.some(x=>!x)){const sg=segsOf(it.q);if(sg.length===4)it.o=sg;}
  return (!it.q||it.o.some(x=>!x)||it.a<0)?null:it;
 }
 /* Format lama: soal dipisah baris kosong. Format kelompok (ada baris ###): satu teks bacaan untuk beberapa soal. */
@@ -1321,7 +1328,8 @@ const A={
  qSave(){
   const arr=curQs();if(!arr)return;
   const o=[0,1,2,3].map(i=>$("#q-o"+i).value.trim()), q=$("#q-q").value.trim();
-  if(!q||o.some(x=>!x)){alert("Lengkapi pertanyaan dan keempat pilihan.");return;}
+  if(q&&o.every(x=>!x)&&segsOf(q).length===4)segsOf(q).forEach((x,i)=>o[i]=x);
+  if(!q||o.some(x=>!x)){alert("Lengkapi pertanyaan dan keempat pilihan (atau tandai 4 bagian bergaris bawah dengan __kata__).");return;}
   const item={q,o,a:Number($("#q-a").value),e:$("#q-e").value.trim(),topic:$("#q-topic").value.trim(),ctx:$("#q-ctx").value.trim()};
   if(qEdit==="new")arr.push({id:L.uid("q"),...item});
   else{const x=arr.find(z=>z.id===qEdit);Object.assign(x,item);}
