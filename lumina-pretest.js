@@ -79,14 +79,13 @@ css.textContent+=
 "body.exam-mode #exam .q-meta{font-size:9.5px}"+
 "body.exam-mode #exam .ex-dir{font-size:11.5px}"+
 "body.exam-mode #exam .ex-flag,body.exam-mode #exam .ex-q-foot .btn{font-size:11px}"+
-"body.exam-mode #exam .pass-body{font-size:11px}"+
-"body.exam-mode #exam .pass-body p{line-height:17px;margin-bottom:6px}"+
-"body.exam-mode #exam .pass-body .ln{line-height:17px;font-size:10px}"+
+"body.exam-mode #exam .pass-body{font-size:var(--pf,11px);padding-left:1.8em}"+
+"body.exam-mode #exam .pass-body p{line-height:1.545;margin-bottom:.545em}"+
+"body.exam-mode #exam .pass-body .ln{font-size:.91em}"+
 "body.exam-mode #exam .qb{font-size:11px;height:28px}";
 css.textContent+=
-"#exam .pass-body{padding-left:20px}"+
-"#exam .pass-body:before{left:17px}"+
-"#exam .pass-body .ln{width:15px}";
+"#exam .pass-body:before{left:1.55em}"+
+"#exam .pass-body .ln{width:1.36em}";
 css.textContent+=
 "@media(min-width:901px){"+
 "#exam .ex-grid{grid-template-columns:minmax(980px) 250px;justify-content:center}"+
@@ -122,8 +121,7 @@ css.textContent+=
 "body.exam-mode .shell{padding-left:11px;padding-right:11px}"+
 "body.exam-mode .panel{padding:6px 7px}"+
 "body.exam-mode .question{padding:5px 7px}"+
-"body.exam-mode #exam .ex-pass{padding:4px 5px}"+
-"body.exam-mode #exam .pass-body{padding-left:20px}"+
+"body.exam-mode #exam .ex-pass{padding:4px 5px;margin-left:auto;margin-right:auto}"+
 "}";
 document.head.appendChild(css);
 var sec=document.createElement("section");sec.id="exam";sec.className="panel page hidden";sec.innerHTML='<div id="exam-body"></div>';
@@ -143,8 +141,23 @@ function fmtMin(sec){return Math.floor(sec/60)+" min "+String(sec%60).padStart(2
 function dateTxt(ts){return new Date(ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
 function fmt(t){return String(t).replace(/\*\*([^*\s](?:[^*]*?[^*\s])?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s](?:[^*]*?[^*\s])?)\*(?!\*)/g,"$1<em>$2</em>");}
 function passHTML(txt){return String(txt||"").split(/\n\s*\n/).map(function(p){p=p.replace(/\s*\n\s*/g," ").trim();return p?"<p>"+fmt(esc(p))+"</p>":"";}).join("");}
+/* Ukuran font & lebar kotak teks Reading disetel otomatis: kolom teks = 34 em, jumlah baris sama di semua perangkat (rujukan: font 14 px, kolom 34 em) */
+function fitPass(){
+ var body=$("pass-body");if(!body)return;var box=body.parentNode,main=box.parentNode,host=$("exam");
+ body.style.fontSize="";box.style.maxWidth="";
+ var cs=getComputedStyle(box),padX=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2,REF=14,E=35.8;
+ var F=Math.min(REF,(main.clientWidth-padX)/E);if(!(F>0))return;
+ var ref=document.createElement("div");ref.className="pass-body";ref.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;box-sizing:border-box;width:"+(E*REF)+"px;font-size:"+REF+"px";
+ ref.innerHTML=body.innerHTML.replace(/<span class="ln"[^>]*>[^<]*<\/span>/g,"");host.appendChild(ref);
+ var rl=Array.prototype.map.call(ref.querySelectorAll("p"),function(p){return Math.round(p.offsetHeight/(REF*1.545));});host.removeChild(ref);
+ var ps=body.querySelectorAll("p"),best=F;
+ for(var f=Math.min(REF,F*1.05);f>=F*0.85;f-=0.05){body.style.fontSize=f.toFixed(2)+"px";
+  var ok=true;for(var i=0;i<ps.length;i++){if(Math.round(ps[i].offsetHeight/(f*1.545))!==rl[i]){ok=false;break;}}
+  if(ok){best=f;break;}}
+ body.style.fontSize=best.toFixed(2)+"px";box.style.maxWidth=Math.ceil(E*best+padX)+"px";
+}
 function numberLines(){
- var body=$("pass-body");if(!body||!ex||!body.offsetHeight)return;
+ var body=$("pass-body");if(!body||!ex||!body.offsetHeight)return;fitPass();
  Array.prototype.forEach.call(body.querySelectorAll(".ln"),function(n){n.remove();});
  var every=ex.cfg.settings.lineEvery;if(!every)return;
  var p0=body.querySelector("p"),lh=p0?parseFloat(getComputedStyle(p0).lineHeight):0,g=0;if(!(lh>0))lh=17;
