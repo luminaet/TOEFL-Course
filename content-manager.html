@@ -600,7 +600,7 @@ Passage: …
 Q: According to the passage, which of the following is NOT true?
 A) …</pre>
 `:""}  <div class="form"><textarea id="q-imp" rows="9" placeholder="Tempel soal di sini…"></textarea><div class="row"><button class="btn" data-act="qImpRun">Impor</button></div></div></div>`})();
- h+=`<div class="box">`+(list.length?list.map((q,i)=>(q.ctx&&(qSec()==="reading"||qSec()==="pretest")&&q.ctx!==(i?list[i-1].ctx:"")?`<div class="item" style="background:#f7f8fb;border-left:4px solid #cbd5e1"><div class="main"><div class="t">📄 ${esc(q.ctx.replace(/^#\s*/,"").split("\n")[0].slice(0,90))}</div><div class="s">${(()=>{let k=i;while(k<list.length&&list[k].ctx===q.ctx)k++;return "Soal "+(i+1)+(k-1>i?"–"+k:"")+" memakai teks ini ("+q.ctx.length+" karakter)";})()}</div></div><div class="acts"><button class="btn secondary small" data-act="qGrpEdit" data-id="${q.id}">Ubah teks</button></div></div>`:"")+`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
+ h+=`<div class="box">`+(list.length?list.map((q,i)=>(q.ctx&&(qSec()==="reading"||qSec()==="pretest")&&q.ctx!==(i?list[i-1].ctx:"")?`<div class="item" style="background:#f7f8fb;border-left:4px solid #cbd5e1"><div class="main"><div class="t">📄 ${esc(q.ctx.replace(/^#\s*/,"").split("\n")[0].slice(0,90))}</div><div class="s">${(()=>{let k=i;while(k<list.length&&list[k].ctx===q.ctx)k++;return "Soal "+(i+1)+(k-1>i?"–"+k:"")+" memakai teks ini ("+q.ctx.length+" karakter)";})()}</div></div><div class="acts"><button class="btn secondary small" data-act="qGrpEdit" data-id="${q.id}">Ubah teks</button> <button class="btn danger small" data-act="qGrpDel" data-id="${q.id}">Hapus teks</button></div></div>`:"")+`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
    <div class="acts"><button class="btn secondary small" data-act="qUp" data-id="${q.id}" ${i===0?"disabled":""}>↑</button><button class="btn secondary small" data-act="qDown" data-id="${q.id}" ${i===list.length-1?"disabled":""}>↓</button><button class="btn secondary small" data-act="qEdit" data-id="${q.id}">Edit</button><button class="btn danger small" data-act="qDel" data-id="${q.id}">Hapus</button></div></div>`).join(""):`<div class="empty">Belum ada soal.</div>`)+`</div>`;
  return h;
 }
@@ -1321,6 +1321,14 @@ const A={
   if(r.errs.length&&!confirm(r.items.length+" soal terbaca, "+r.errs.length+" blok dilewati (soal/blok ke-"+r.errs.join(", ")+") karena tidak lengkap. Lanjutkan impor?"))return;
   r.items.forEach(it=>arr.push({id:L.uid("q"),...it}));
   qImport=false;if(commit(r.items.length+" soal diimpor"))render();
+ },
+ qGrpDel(id){
+  const arr=curQs();if(!arr)return;autoSaveSet();
+  const q=arr.find(z=>z.id===id);if(!q||!q.ctx)return;const old=q.ctx;
+  const n=arr.filter(z=>z.ctx===old).length;
+  if(!confirm("Hapus teks bacaan (termasuk kosakata) ini? Soal-soalnya ("+n+" soal) tetap ada, hanya teksnya yang dihapus."))return;
+  arr.forEach(z=>{if(z.ctx===old)z.ctx="";});
+  if(commit("Teks dihapus ("+n+" soal)"))render();
  },
  qGrpEdit(id){
   const arr=curQs();if(!arr)return;autoSaveSet();
