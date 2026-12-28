@@ -510,13 +510,14 @@ function openPageModal(id){
 }
 
 /* ---------- SOAL: bagian umum (dipakai latihan & pre-test) ---------- */
+const qSec=()=>tab==="practice"?pracSection:"pretest";
 function curQs(){
  if(tab==="practice")return pracSkill&&findPage(pracSkill)?getSet(pracSkill).questions:null;
  return D.pretest[ptLevel].questions;
 }
 function qForm(q){
  return `<div class="box"><h3>${qEdit==="new"?"Soal baru":"Edit soal"}</h3><div class="form">
-  <label>Teks pendukung / bacaan <span class="hint">(opsional — soal berurutan dengan teks yang sama otomatis tampil sebagai satu bacaan. Baris pertama berawalan <code># </code> dipakai sebagai judul)</span></label>${boldBar("q-ctx")}<label style="margin-top:0"><textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>
+  ${(()=>{const sc=qSec();if(sc==="swo"&&!q.ctx)return "";if(sc==="listening")return `<label>Naskah audio (opsional)<textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>`;if(sc==="swo")return `<label>Teks pendukung (opsional)<textarea id="q-ctx" rows="4">${esc(q.ctx||"")}</textarea></label>`;return `<label>Teks pendukung / bacaan <span class="hint">(opsional — soal berurutan dengan teks yang sama otomatis tampil sebagai satu bacaan. Baris pertama berawalan <code># </code> dipakai sebagai judul)</span></label>${boldBar("q-ctx")}<label style="margin-top:0"><textarea id="q-ctx" rows="7">${esc(q.ctx||"")}</textarea></label>`;})()}
   <label>Pertanyaan<textarea id="q-q" rows="2" placeholder="Tulis soal. Untuk Structure gunakan _____ sebagai bagian kosong.">${esc(q.q)}</textarea></label>
   <div class="grid2">${[0,1,2,3].map(i=>`<label>Pilihan ${"ABCD"[i]}<input id="q-o${i}" value="${esc(q.o[i]||"")}"></label>`).join("")}</div>
   <div class="grid2"><label>Jawaban benar<select id="q-a">${[0,1,2,3].map(i=>`<option value="${i}" ${i===q.a?"selected":""}>${"ABCD"[i]}</option>`).join("")}</select></label><label>Topik (opsional)<input id="q-topic" value="${esc(q.topic||"")}" placeholder="mis. Subject-Verb Agreement"></label></div>
@@ -530,8 +531,25 @@ function qBlock(list){
   return qForm(q);
  }
  let h=`<div class="row" style="margin-bottom:10px"><button class="btn" data-act="qNew">＋ Soal baru</button><button class="btn secondary" data-act="qImpToggle">${qImport?"Tutup impor":"⬆ Impor banyak soal (teks)"}</button></div>`;
- if(qImport)h+=`<div class="box"><h3>Impor soal dari teks</h3><p class="sub">Pisahkan tiap soal dengan satu baris kosong. Format:</p>
-  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The committee _____ the final decision yesterday.
+ if(qImport)h+=(()=>{const sc=qSec(),rd=sc==="reading"||sc==="pretest";return `<div class="box"><h3>Impor soal dari teks</h3><p class="sub">Pisahkan tiap soal dengan satu baris kosong. Format:</p>
+${sc==="listening"?`  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The committee _____ the final decision yesterday.
+A) make
+B) makes
+C) made
+D) making
+Answer: C
+Explain: 'Yesterday' requires the simple past.
+Topic: Verb tense
+Context: (opsional) naskah audio</pre>
+`:sc==="swo"?`  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The committee _____ the final decision yesterday.
+A) make
+B) makes
+C) made
+D) making
+Answer: C
+Explain: 'Yesterday' requires the simple past.
+Topic: Verb tense</pre>
+`:sc==="pretest"?`  <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">Q: The committee _____ the final decision yesterday.
 A) make
 B) makes
 C) made
@@ -540,7 +558,7 @@ Answer: C
 Explain: 'Yesterday' requires the simple past.
 Topic: Verb tense
 Context: (opsional) teks pendukung</pre>
-  <p class="sub" style="margin-top:12px"><b>Format Reading: satu teks untuk beberapa soal.</b> Awali tiap teks dengan baris <code>###</code> (boleh diikuti judul). Teks ditulis setelah <code>Passage:</code> (boleh banyak paragraf dan baris kosong). Tiap soal diawali <code>Q:</code>; baris kosong antarsoal tidak wajib. Nomor soal otomatis berurutan.</p>
+`:""}${rd?`  <p class="sub" style="margin-top:12px"><b>Format Reading: satu teks untuk beberapa soal.</b> Awali tiap teks dengan baris <code>###</code> (boleh diikuti judul). Teks ditulis setelah <code>Passage:</code> (boleh banyak paragraf dan baris kosong). Tiap soal diawali <code>Q:</code>; baris kosong antarsoal tidak wajib. Nomor soal otomatis berurutan.</p>
   <pre style="background:#f7f8fb;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.6;overflow:auto;margin:0 0 10px">### Passage 1: The Water Cycle
 Passage: Water moves continuously between the oceans, the air, and the land…
 
@@ -565,8 +583,8 @@ Topic: Vocabulary
 Passage: …
 Q: According to the passage, which of the following is NOT true?
 A) …</pre>
-  <div class="form"><textarea id="q-imp" rows="9" placeholder="Tempel soal di sini…"></textarea><div class="row"><button class="btn" data-act="qImpRun">Impor</button></div></div></div>`;
- h+=`<div class="box">`+(list.length?list.map((q,i)=>(q.ctx&&q.ctx!==(i?list[i-1].ctx:"")?`<div class="item" style="background:#f7f8fb;border-left:4px solid #cbd5e1"><div class="main"><div class="t">📄 ${esc(q.ctx.replace(/^#\s*/,"").split("\n")[0].slice(0,90))}</div><div class="s">${(()=>{let k=i;while(k<list.length&&list[k].ctx===q.ctx)k++;return "Soal "+(i+1)+(k-1>i?"–"+k:"")+" memakai teks ini ("+q.ctx.length+" karakter)";})()}</div></div><div class="acts"><button class="btn secondary small" data-act="qGrpEdit" data-id="${q.id}">Ubah teks</button></div></div>`:"")+`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
+`:""}  <div class="form"><textarea id="q-imp" rows="9" placeholder="Tempel soal di sini…"></textarea><div class="row"><button class="btn" data-act="qImpRun">Impor</button></div></div></div>`})();
+ h+=`<div class="box">`+(list.length?list.map((q,i)=>(q.ctx&&(qSec()==="reading"||qSec()==="pretest")&&q.ctx!==(i?list[i-1].ctx:"")?`<div class="item" style="background:#f7f8fb;border-left:4px solid #cbd5e1"><div class="main"><div class="t">📄 ${esc(q.ctx.replace(/^#\s*/,"").split("\n")[0].slice(0,90))}</div><div class="s">${(()=>{let k=i;while(k<list.length&&list[k].ctx===q.ctx)k++;return "Soal "+(i+1)+(k-1>i?"–"+k:"")+" memakai teks ini ("+q.ctx.length+" karakter)";})()}</div></div><div class="acts"><button class="btn secondary small" data-act="qGrpEdit" data-id="${q.id}">Ubah teks</button></div></div>`:"")+`<div class="item"><div class="main"><div class="t">${i+1}. ${esc(q.q)}${q.topic?` <span class="tag">${esc(q.topic)}</span>`:""}</div><div class="opts">${q.o.map((o,j)=>`<span class="${j===q.a?"ok":""}">${"ABCD"[j]}. ${esc(o)}${j===q.a?" ✓":""}</span>`).join("")}</div></div>
    <div class="acts"><button class="btn secondary small" data-act="qUp" data-id="${q.id}" ${i===0?"disabled":""}>↑</button><button class="btn secondary small" data-act="qDown" data-id="${q.id}" ${i===list.length-1?"disabled":""}>↓</button><button class="btn secondary small" data-act="qEdit" data-id="${q.id}">Edit</button><button class="btn danger small" data-act="qDel" data-id="${q.id}">Hapus</button></div></div>`).join(""):`<div class="empty">Belum ada soal.</div>`)+`</div>`;
  return h;
 }
@@ -588,7 +606,7 @@ function parseBlock(b){
 /* Format lama: soal dipisah baris kosong. Format kelompok (ada baris ###): satu teks bacaan untuk beberapa soal. */
 function parseQuestions(text){
  const raw=String(text).replace(/\r/g,"");
- if(/^\s*###/m.test(raw))return parseGrouped(raw);
+ if((qSec()==="reading"||qSec()==="pretest")&&/^\s*###/m.test(raw))return parseGrouped(raw);
  const blocks=raw.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean),items=[],errs=[];
  blocks.forEach((b,bi)=>{const it=parseBlock(b);if(it)items.push(it);else errs.push(bi+1);});
  return {items,errs};
