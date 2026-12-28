@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798430343455,
+  "updatedAt": 1798444278457,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -6669,6 +6669,295 @@
       "audioPlays": 0,
       "minutes": 10,
       "questions": []
+    },
+    "p-mxxutlgydvij0": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-my6za4uojbupg",
+          "q": "The tone of the passage is best described as",
+          "o": [
+            "objective and informative",
+            "alarmed and urgent",
+            "enthusiastic and promotional",
+            "skeptical and dismissive"
+          ],
+          "a": 0,
+          "e": "Teks memaparkan fakta dan data lapangan tanpa kata-kata emosional atau mendesak — sesuai pola dasar Skill 12 bahwa teks akademik TOEFL ITP hampir selalu bersikap netral/faktual. B, C, D terlalu ekstrem/emosional untuk gaya penulisan ini.",
+          "topic": "Tone",
+          "ctx": "# Passage 1: Soil Erosion Control\nSoil erosion on agricultural land occurs when wind or water displaces the uppermost, nutrient-rich layer of topsoil faster than natural processes can replace it. Left unmanaged, this process can reduce a field's productivity by a measurable percentage within a single growing season, particularly on sloped terrain or in regions with sparse vegetative cover.\n\nSeveral low-cost interventions have proven effective at slowing this process. Contour plowing, in which furrows are cut along the natural curves of a slope rather than straight up and down it, slows water runoff and allows more moisture to be absorbed into the soil. Planting cover crops between growing seasons similarly anchors topsoil with root systems while adding organic matter once the cover crop is tilled under.\n\nComparative field trials across several regions have found that combining contour plowing with cover cropping typically reduces measurable soil loss by a substantially greater margin than either practice applied on its own, though the exact improvement varies considerably depending on local soil composition and rainfall patterns.\n\n@@VOCAB\nerosion (wearing away, degradation) = proses pengikisan tanah secara bertahap\ndisplaces (dislodges, shifts) = memindahkan/menggeser dari posisi asal\nsparse (scant, thin) = jarang/tipis, tidak lebat\nvegetative (plant-related, botanical) = berkaitan dengan tumbuhan/vegetasi\nintervention (measure, action) = tindakan/upaya penanganan\nfurrows (grooves, trenches) = alur/parit kecil di tanah\nanchors (secures, fastens) = mengikat/menahan kuat di tempatnya\ntilled (plowed, cultivated) = dibajak/diolah ke dalam tanah\nsubstantially (considerably, significantly) = secara signifikan/besar\ncomposition (makeup, constitution) = susunan/komposisi unsur penyusun"
+        },
+        {
+          "id": "q-my6za4uo3jkg0",
+          "q": "What is the author's primary purpose in this passage?",
+          "o": [
+            "to criticize farmers for ignoring soil erosion",
+            "to describe the causes of soil erosion and explain methods used to reduce it",
+            "to argue that cover crops are superior to every other erosion-control method",
+            "to recount the history of agricultural policy"
+          ],
+          "a": 1,
+          "e": "Teks menjelaskan penyebab erosi lalu memaparkan dua metode penanganannya secara berimbang — tindakan komunikatifnya adalah \"menjelaskan\", bukan menyalahkan (A) atau berargumen memihak satu metode (C). D tidak dibahas sama sekali.",
+          "topic": "Purpose",
+          "ctx": "# Passage 1: Soil Erosion Control\nSoil erosion on agricultural land occurs when wind or water displaces the uppermost, nutrient-rich layer of topsoil faster than natural processes can replace it. Left unmanaged, this process can reduce a field's productivity by a measurable percentage within a single growing season, particularly on sloped terrain or in regions with sparse vegetative cover.\n\nSeveral low-cost interventions have proven effective at slowing this process. Contour plowing, in which furrows are cut along the natural curves of a slope rather than straight up and down it, slows water runoff and allows more moisture to be absorbed into the soil. Planting cover crops between growing seasons similarly anchors topsoil with root systems while adding organic matter once the cover crop is tilled under.\n\nComparative field trials across several regions have found that combining contour plowing with cover cropping typically reduces measurable soil loss by a substantially greater margin than either practice applied on its own, though the exact improvement varies considerably depending on local soil composition and rainfall patterns.\n\n@@VOCAB\nerosion (wearing away, degradation) = proses pengikisan tanah secara bertahap\ndisplaces (dislodges, shifts) = memindahkan/menggeser dari posisi asal\nsparse (scant, thin) = jarang/tipis, tidak lebat\nvegetative (plant-related, botanical) = berkaitan dengan tumbuhan/vegetasi\nintervention (measure, action) = tindakan/upaya penanganan\nfurrows (grooves, trenches) = alur/parit kecil di tanah\nanchors (secures, fastens) = mengikat/menahan kuat di tempatnya\ntilled (plowed, cultivated) = dibajak/diolah ke dalam tanah\nsubstantially (considerably, significantly) = secara signifikan/besar\ncomposition (makeup, constitution) = susunan/komposisi unsur penyusun"
+        },
+        {
+          "id": "q-my6za4uo2uekl",
+          "q": "This passage would most likely be assigned in a course on",
+          "o": [
+            "Marine Biology",
+            "Art History",
+            "Agricultural Science / Soil Conservation",
+            "Monetary Economics"
+          ],
+          "a": 2,
+          "e": "Istilah inti seperti \"topsoil\", \"contour plowing\", \"cover crops\" jelas berasal dari bidang ilmu pertanian/konservasi tanah. A, B, D tidak sesuai dengan jargon teknis yang muncul.",
+          "topic": "Course",
+          "ctx": "# Passage 1: Soil Erosion Control\nSoil erosion on agricultural land occurs when wind or water displaces the uppermost, nutrient-rich layer of topsoil faster than natural processes can replace it. Left unmanaged, this process can reduce a field's productivity by a measurable percentage within a single growing season, particularly on sloped terrain or in regions with sparse vegetative cover.\n\nSeveral low-cost interventions have proven effective at slowing this process. Contour plowing, in which furrows are cut along the natural curves of a slope rather than straight up and down it, slows water runoff and allows more moisture to be absorbed into the soil. Planting cover crops between growing seasons similarly anchors topsoil with root systems while adding organic matter once the cover crop is tilled under.\n\nComparative field trials across several regions have found that combining contour plowing with cover cropping typically reduces measurable soil loss by a substantially greater margin than either practice applied on its own, though the exact improvement varies considerably depending on local soil composition and rainfall patterns.\n\n@@VOCAB\nerosion (wearing away, degradation) = proses pengikisan tanah secara bertahap\ndisplaces (dislodges, shifts) = memindahkan/menggeser dari posisi asal\nsparse (scant, thin) = jarang/tipis, tidak lebat\nvegetative (plant-related, botanical) = berkaitan dengan tumbuhan/vegetasi\nintervention (measure, action) = tindakan/upaya penanganan\nfurrows (grooves, trenches) = alur/parit kecil di tanah\nanchors (secures, fastens) = mengikat/menahan kuat di tempatnya\ntilled (plowed, cultivated) = dibajak/diolah ke dalam tanah\nsubstantially (considerably, significantly) = secara signifikan/besar\ncomposition (makeup, constitution) = susunan/komposisi unsur penyusun"
+        },
+        {
+          "id": "q-my6za4uo8ntze",
+          "q": "Why does the author mention that the improvement from combining both methods \"varies considerably depending on local soil composition and rainfall patterns\"?",
+          "o": [
+            "to argue that the combined method is ultimately ineffective",
+            "to suggest that farmers should rely on rainfall alone rather than active intervention",
+            "to introduce an entirely new, unrelated erosion-control method",
+            "to qualify the claim by acknowledging that results are not uniform across all conditions"
+          ],
+          "a": 3,
+          "e": "Klausa ini berfungsi sebagai pembatas/kualifikasi terhadap klaim sebelumnya, bukan penolakan terhadap metode tersebut (A) atau anjuran pasif (B). C tidak relevan dengan klausa ini.",
+          "topic": "Purpose",
+          "ctx": "# Passage 1: Soil Erosion Control\nSoil erosion on agricultural land occurs when wind or water displaces the uppermost, nutrient-rich layer of topsoil faster than natural processes can replace it. Left unmanaged, this process can reduce a field's productivity by a measurable percentage within a single growing season, particularly on sloped terrain or in regions with sparse vegetative cover.\n\nSeveral low-cost interventions have proven effective at slowing this process. Contour plowing, in which furrows are cut along the natural curves of a slope rather than straight up and down it, slows water runoff and allows more moisture to be absorbed into the soil. Planting cover crops between growing seasons similarly anchors topsoil with root systems while adding organic matter once the cover crop is tilled under.\n\nComparative field trials across several regions have found that combining contour plowing with cover cropping typically reduces measurable soil loss by a substantially greater margin than either practice applied on its own, though the exact improvement varies considerably depending on local soil composition and rainfall patterns.\n\n@@VOCAB\nerosion (wearing away, degradation) = proses pengikisan tanah secara bertahap\ndisplaces (dislodges, shifts) = memindahkan/menggeser dari posisi asal\nsparse (scant, thin) = jarang/tipis, tidak lebat\nvegetative (plant-related, botanical) = berkaitan dengan tumbuhan/vegetasi\nintervention (measure, action) = tindakan/upaya penanganan\nfurrows (grooves, trenches) = alur/parit kecil di tanah\nanchors (secures, fastens) = mengikat/menahan kuat di tempatnya\ntilled (plowed, cultivated) = dibajak/diolah ke dalam tanah\nsubstantially (considerably, significantly) = secara signifikan/besar\ncomposition (makeup, constitution) = susunan/komposisi unsur penyusun"
+        },
+        {
+          "id": "q-my6za4uoly05k",
+          "q": "According to the passage, what is contour plowing?",
+          "o": [
+            "Cutting furrows along the natural curves of a slope rather than straight up and down it",
+            "Planting cover crops between growing seasons",
+            "Tilling organic matter directly into the topsoil",
+            "Measuring seasonal rainfall patterns"
+          ],
+          "a": 0,
+          "e": "",
+          "topic": "Atribut Spesifik (Skill 3 Review)",
+          "ctx": "# Passage 1: Soil Erosion Control\nSoil erosion on agricultural land occurs when wind or water displaces the uppermost, nutrient-rich layer of topsoil faster than natural processes can replace it. Left unmanaged, this process can reduce a field's productivity by a measurable percentage within a single growing season, particularly on sloped terrain or in regions with sparse vegetative cover.\n\nSeveral low-cost interventions have proven effective at slowing this process. Contour plowing, in which furrows are cut along the natural curves of a slope rather than straight up and down it, slows water runoff and allows more moisture to be absorbed into the soil. Planting cover crops between growing seasons similarly anchors topsoil with root systems while adding organic matter once the cover crop is tilled under.\n\nComparative field trials across several regions have found that combining contour plowing with cover cropping typically reduces measurable soil loss by a substantially greater margin than either practice applied on its own, though the exact improvement varies considerably depending on local soil composition and rainfall patterns.\n\n@@VOCAB\nerosion (wearing away, degradation) = proses pengikisan tanah secara bertahap\ndisplaces (dislodges, shifts) = memindahkan/menggeser dari posisi asal\nsparse (scant, thin) = jarang/tipis, tidak lebat\nvegetative (plant-related, botanical) = berkaitan dengan tumbuhan/vegetasi\nintervention (measure, action) = tindakan/upaya penanganan\nfurrows (grooves, trenches) = alur/parit kecil di tanah\nanchors (secures, fastens) = mengikat/menahan kuat di tempatnya\ntilled (plowed, cultivated) = dibajak/diolah ke dalam tanah\nsubstantially (considerably, significantly) = secara signifikan/besar\ncomposition (makeup, constitution) = susunan/komposisi unsur penyusun"
+        },
+        {
+          "id": "q-my6za4uodysyz",
+          "q": "The tone of the passage is best described as",
+          "o": [
+            "concerned and worried",
+            "objective and informative",
+            "persuasive and argumentative",
+            "nostalgic and reflective"
+          ],
+          "a": 1,
+          "e": "Teks memaparkan mekanisme biologis secara faktual berdasarkan penelitian, tanpa nada khawatir atau ajakan — khas gaya akademik netral. A, C, D tidak sesuai dengan diksi yang digunakan.",
+          "topic": "Tone",
+          "ctx": "# Passage 2: The Stages of Human Sleep\nHuman sleep is organized into repeating cycles of roughly ninety minutes, each cycle moving through several distinct stages identifiable by characteristic patterns of brain activity recorded through electroencephalography. Early stages involve a gradual slowing of brain waves as the body transitions from wakefulness into light, then progressively deeper, sleep.\n\nThe deepest stage, often called slow-wave sleep, is associated with the slowest, highest-amplitude brain waves of the entire cycle and is thought to play a central role in physical restoration, including the release of growth hormone and the consolidation of certain types of memory. Rapid eye movement (REM) sleep, by contrast, produces brain activity resembling wakefulness and is the stage most closely associated with vivid dreaming.\n\nAlthough the exact proportion of each stage shifts somewhat across a typical night, researchers have observed that slow-wave sleep tends to dominate earlier cycles, while REM periods generally lengthen as the night progresses, a pattern that remains broadly consistent across healthy adults regardless of minor individual variation.\n@@VOCAB\nelectroencephalography (EEG, brainwave recording) = teknik perekaman aktivitas gelombang otak\namplitude (magnitude, intensity) = besaran/tinggi suatu gelombang\nconsolidation (strengthening, solidifying) = penguatan/pemantapan, misalnya pada memori\nrestoration (recovery, repair) = pemulihan\nproportion (ratio, share) = porsi/perbandingan bagian\ndominate (prevail, predominate) = mendominasi/lebih banyak muncul\nvariation (difference, fluctuation) = variasi/perbedaan\nresembling (similar to, akin to) = menyerupai\ndistinct (separate, distinguishable) = berbeda/dapat dibedakan dengan jelas\ntransitions (shifts, changes) = peralihan/perpindahan"
+        },
+        {
+          "id": "q-my6za4uorepeh",
+          "q": "What is the author's primary purpose in this passage?",
+          "o": [
+            "to warn readers about the dangers of sleep deprivation",
+            "to compare human sleep patterns with those of other animals",
+            "to describe the stages of human sleep and their general characteristics",
+            "to argue for a specific bedtime routine"
+          ],
+          "a": 2,
+          "e": "Seluruh teks memaparkan tahapan tidur dan ciri-cirinya secara berurutan — tindakan \"mendeskripsikan\", bukan memperingatkan (A), membandingkan spesies (B), atau menganjurkan rutinitas (D) yang tidak pernah disinggung.",
+          "topic": "Purpose",
+          "ctx": "# Passage 2: The Stages of Human Sleep\nHuman sleep is organized into repeating cycles of roughly ninety minutes, each cycle moving through several distinct stages identifiable by characteristic patterns of brain activity recorded through electroencephalography. Early stages involve a gradual slowing of brain waves as the body transitions from wakefulness into light, then progressively deeper, sleep.\n\nThe deepest stage, often called slow-wave sleep, is associated with the slowest, highest-amplitude brain waves of the entire cycle and is thought to play a central role in physical restoration, including the release of growth hormone and the consolidation of certain types of memory. Rapid eye movement (REM) sleep, by contrast, produces brain activity resembling wakefulness and is the stage most closely associated with vivid dreaming.\n\nAlthough the exact proportion of each stage shifts somewhat across a typical night, researchers have observed that slow-wave sleep tends to dominate earlier cycles, while REM periods generally lengthen as the night progresses, a pattern that remains broadly consistent across healthy adults regardless of minor individual variation.\n@@VOCAB\nelectroencephalography (EEG, brainwave recording) = teknik perekaman aktivitas gelombang otak\namplitude (magnitude, intensity) = besaran/tinggi suatu gelombang\nconsolidation (strengthening, solidifying) = penguatan/pemantapan, misalnya pada memori\nrestoration (recovery, repair) = pemulihan\nproportion (ratio, share) = porsi/perbandingan bagian\ndominate (prevail, predominate) = mendominasi/lebih banyak muncul\nvariation (difference, fluctuation) = variasi/perbedaan\nresembling (similar to, akin to) = menyerupai\ndistinct (separate, distinguishable) = berbeda/dapat dibedakan dengan jelas\ntransitions (shifts, changes) = peralihan/perpindahan"
+        },
+        {
+          "id": "q-my6za4uo88o4p",
+          "q": "This passage would most likely be assigned in a course on",
+          "o": [
+            "Art History",
+            "International Trade",
+            "Civil Engineering",
+            "Neuroscience / Physiology / Sleep Science"
+          ],
+          "a": 3,
+          "e": "Istilah seperti \"electroencephalography\", \"slow-wave sleep\", dan \"REM sleep\" jelas berasal dari bidang neurosains/fisiologi tidur. A, B, C tidak sesuai dengan jargon teknis tersebut.",
+          "topic": "Course",
+          "ctx": "# Passage 2: The Stages of Human Sleep\nHuman sleep is organized into repeating cycles of roughly ninety minutes, each cycle moving through several distinct stages identifiable by characteristic patterns of brain activity recorded through electroencephalography. Early stages involve a gradual slowing of brain waves as the body transitions from wakefulness into light, then progressively deeper, sleep.\n\nThe deepest stage, often called slow-wave sleep, is associated with the slowest, highest-amplitude brain waves of the entire cycle and is thought to play a central role in physical restoration, including the release of growth hormone and the consolidation of certain types of memory. Rapid eye movement (REM) sleep, by contrast, produces brain activity resembling wakefulness and is the stage most closely associated with vivid dreaming.\n\nAlthough the exact proportion of each stage shifts somewhat across a typical night, researchers have observed that slow-wave sleep tends to dominate earlier cycles, while REM periods generally lengthen as the night progresses, a pattern that remains broadly consistent across healthy adults regardless of minor individual variation.\n@@VOCAB\nelectroencephalography (EEG, brainwave recording) = teknik perekaman aktivitas gelombang otak\namplitude (magnitude, intensity) = besaran/tinggi suatu gelombang\nconsolidation (strengthening, solidifying) = penguatan/pemantapan, misalnya pada memori\nrestoration (recovery, repair) = pemulihan\nproportion (ratio, share) = porsi/perbandingan bagian\ndominate (prevail, predominate) = mendominasi/lebih banyak muncul\nvariation (difference, fluctuation) = variasi/perbedaan\nresembling (similar to, akin to) = menyerupai\ndistinct (separate, distinguishable) = berbeda/dapat dibedakan dengan jelas\ntransitions (shifts, changes) = peralihan/perpindahan"
+        },
+        {
+          "id": "q-my6za4uo1gcew",
+          "q": "Why does the author mention that REM sleep \"produces brain activity resembling wakefulness\"?",
+          "o": [
+            "to highlight a contrast between REM sleep and slow-wave sleep in terms of brain activity",
+            "to argue that REM sleep is not a genuine form of sleep",
+            "to suggest that REM sleep is dangerous to physical health",
+            "to prove that dreams can be consciously controlled"
+          ],
+          "a": 0,
+          "e": "Frasa \"by contrast\" secara eksplisit menandai perbandingan dengan aktivitas otak pada slow-wave sleep yang baru dijelaskan sebelumnya. B, C, D adalah klaim berlebihan yang tidak didukung teks.",
+          "topic": "Purpose",
+          "ctx": "# Passage 2: The Stages of Human Sleep\nHuman sleep is organized into repeating cycles of roughly ninety minutes, each cycle moving through several distinct stages identifiable by characteristic patterns of brain activity recorded through electroencephalography. Early stages involve a gradual slowing of brain waves as the body transitions from wakefulness into light, then progressively deeper, sleep.\n\nThe deepest stage, often called slow-wave sleep, is associated with the slowest, highest-amplitude brain waves of the entire cycle and is thought to play a central role in physical restoration, including the release of growth hormone and the consolidation of certain types of memory. Rapid eye movement (REM) sleep, by contrast, produces brain activity resembling wakefulness and is the stage most closely associated with vivid dreaming.\n\nAlthough the exact proportion of each stage shifts somewhat across a typical night, researchers have observed that slow-wave sleep tends to dominate earlier cycles, while REM periods generally lengthen as the night progresses, a pattern that remains broadly consistent across healthy adults regardless of minor individual variation.\n@@VOCAB\nelectroencephalography (EEG, brainwave recording) = teknik perekaman aktivitas gelombang otak\namplitude (magnitude, intensity) = besaran/tinggi suatu gelombang\nconsolidation (strengthening, solidifying) = penguatan/pemantapan, misalnya pada memori\nrestoration (recovery, repair) = pemulihan\nproportion (ratio, share) = porsi/perbandingan bagian\ndominate (prevail, predominate) = mendominasi/lebih banyak muncul\nvariation (difference, fluctuation) = variasi/perbedaan\nresembling (similar to, akin to) = menyerupai\ndistinct (separate, distinguishable) = berbeda/dapat dibedakan dengan jelas\ntransitions (shifts, changes) = peralihan/perpindahan"
+        },
+        {
+          "id": "q-my6za4uo23oqd",
+          "q": "According to the passage, all of the following are associated with slow-wave sleep EXCEPT",
+          "o": [
+            "the slowest, highest-amplitude brain waves of the cycle",
+            "vivid dreaming",
+            "the release of growth hormone",
+            "the consolidation of certain types of memory"
+          ],
+          "a": 1,
+          "e": "Teks menyebutkan \"vivid dreaming\" sebagai ciri khas REM sleep, bukan slow-wave sleep; A, C, D justru disebutkan secara eksplisit sebagai ciri slow-wave sleep.",
+          "topic": "Pengecualian (Skill 4 Review)",
+          "ctx": "# Passage 2: The Stages of Human Sleep\nHuman sleep is organized into repeating cycles of roughly ninety minutes, each cycle moving through several distinct stages identifiable by characteristic patterns of brain activity recorded through electroencephalography. Early stages involve a gradual slowing of brain waves as the body transitions from wakefulness into light, then progressively deeper, sleep.\n\nThe deepest stage, often called slow-wave sleep, is associated with the slowest, highest-amplitude brain waves of the entire cycle and is thought to play a central role in physical restoration, including the release of growth hormone and the consolidation of certain types of memory. Rapid eye movement (REM) sleep, by contrast, produces brain activity resembling wakefulness and is the stage most closely associated with vivid dreaming.\n\nAlthough the exact proportion of each stage shifts somewhat across a typical night, researchers have observed that slow-wave sleep tends to dominate earlier cycles, while REM periods generally lengthen as the night progresses, a pattern that remains broadly consistent across healthy adults regardless of minor individual variation.\n@@VOCAB\nelectroencephalography (EEG, brainwave recording) = teknik perekaman aktivitas gelombang otak\namplitude (magnitude, intensity) = besaran/tinggi suatu gelombang\nconsolidation (strengthening, solidifying) = penguatan/pemantapan, misalnya pada memori\nrestoration (recovery, repair) = pemulihan\nproportion (ratio, share) = porsi/perbandingan bagian\ndominate (prevail, predominate) = mendominasi/lebih banyak muncul\nvariation (difference, fluctuation) = variasi/perbedaan\nresembling (similar to, akin to) = menyerupai\ndistinct (separate, distinguishable) = berbeda/dapat dibedakan dengan jelas\ntransitions (shifts, changes) = peralihan/perpindahan"
+        },
+        {
+          "id": "q-my6za4uoy5p8f",
+          "q": "The tone of the passage is best described as",
+          "o": [
+            "critical and cynical",
+            "celebratory and triumphant",
+            "objective and expository",
+            "apologetic"
+          ],
+          "a": 2,
+          "e": "Teks menjelaskan prinsip ekonomi secara netral dengan contoh sederhana, tanpa memihak atau merayakan satu sisi — khas gaya ekspositori akademik. A, B, D tidak sesuai dengan diksi yang digunakan.",
+          "topic": "Tone",
+          "ctx": "# Passage 3: Comparative Advantage\nThe principle of comparative advantage holds that a country benefits from specializing in producing the goods it can make at a relatively lower opportunity cost compared with other goods, even if another country can produce every good more efficiently in absolute terms. Two trading partners can therefore both gain from trade even when one is more productive across the board.\n\nConsider a simplified example involving two countries producing only textiles and electronics. If Country A can produce either good with less labor than Country B in absolute terms, it still makes economic sense for Country A to specialize in whichever good it produces relatively more efficiently, and for Country B to specialize in the other, trading the surplus between them.\n\nThis principle underlies much of the theoretical justification for international trade and specialization, though real-world factors such as transportation costs, tariffs, and shifting labor markets can complicate how cleanly the theory translates into practice.\n\n@@VOCAB\nspecializing (focusing on, concentrating on) = mengkhususkan diri pada satu bidang\nefficiently (productively, effectively) = secara efisien/hemat sumber daya\nsurplus (excess, extra amount) = kelebihan hasil produksi\ntheoretical (conceptual, abstract) = bersifat teori/konseptual\njustification (rationale, reasoning) = dasar pembenaran/alasan\ntariffs (import taxes, duties) = bea/pajak impor\ncomplicate (hinder, muddle) = mempersulit/merumitkan\nsimplified (streamlined, basic) = disederhanakan\nproductive (efficient, high-output) = produktif\nunderlies (forms the basis of, supports) = menjadi dasar/landasan"
+        },
+        {
+          "id": "q-my6za4uo4ihd1",
+          "q": "What is the author's primary purpose in this passage?",
+          "o": [
+            "to argue that free trade benefits all countries equally in every case",
+            "to criticize tariffs as inherently economically harmful",
+            "to describe the history of international trade agreements",
+            "to explain the economic principle of comparative advantage using a simplified example"
+          ],
+          "a": 3,
+          "e": "Teks secara eksplisit menjelaskan satu prinsip ekonomi disertai contoh ilustratif — tindakan \"menjelaskan\". A terlalu absolut (klaim \"equally in every case\" tidak didukung), B dan C tidak dibahas.",
+          "topic": "Purpose",
+          "ctx": "# Passage 3: Comparative Advantage\nThe principle of comparative advantage holds that a country benefits from specializing in producing the goods it can make at a relatively lower opportunity cost compared with other goods, even if another country can produce every good more efficiently in absolute terms. Two trading partners can therefore both gain from trade even when one is more productive across the board.\n\nConsider a simplified example involving two countries producing only textiles and electronics. If Country A can produce either good with less labor than Country B in absolute terms, it still makes economic sense for Country A to specialize in whichever good it produces relatively more efficiently, and for Country B to specialize in the other, trading the surplus between them.\n\nThis principle underlies much of the theoretical justification for international trade and specialization, though real-world factors such as transportation costs, tariffs, and shifting labor markets can complicate how cleanly the theory translates into practice.\n\n@@VOCAB\nspecializing (focusing on, concentrating on) = mengkhususkan diri pada satu bidang\nefficiently (productively, effectively) = secara efisien/hemat sumber daya\nsurplus (excess, extra amount) = kelebihan hasil produksi\ntheoretical (conceptual, abstract) = bersifat teori/konseptual\njustification (rationale, reasoning) = dasar pembenaran/alasan\ntariffs (import taxes, duties) = bea/pajak impor\ncomplicate (hinder, muddle) = mempersulit/merumitkan\nsimplified (streamlined, basic) = disederhanakan\nproductive (efficient, high-output) = produktif\nunderlies (forms the basis of, supports) = menjadi dasar/landasan"
+        },
+        {
+          "id": "q-my6za4uoail7p",
+          "q": "This passage would most likely be assigned in a course on",
+          "o": [
+            "Economics / International Trade",
+            "Marine Biology",
+            "Music Theory",
+            "Structural Engineering"
+          ],
+          "a": 0,
+          "e": "Istilah \"opportunity cost\", \"specializing\", \"trading the surplus\" jelas berasal dari bidang ekonomi/perdagangan internasional. B, C, D tidak sesuai dengan jargon teknis tersebut.",
+          "topic": "Course",
+          "ctx": "# Passage 3: Comparative Advantage\nThe principle of comparative advantage holds that a country benefits from specializing in producing the goods it can make at a relatively lower opportunity cost compared with other goods, even if another country can produce every good more efficiently in absolute terms. Two trading partners can therefore both gain from trade even when one is more productive across the board.\n\nConsider a simplified example involving two countries producing only textiles and electronics. If Country A can produce either good with less labor than Country B in absolute terms, it still makes economic sense for Country A to specialize in whichever good it produces relatively more efficiently, and for Country B to specialize in the other, trading the surplus between them.\n\nThis principle underlies much of the theoretical justification for international trade and specialization, though real-world factors such as transportation costs, tariffs, and shifting labor markets can complicate how cleanly the theory translates into practice.\n\n@@VOCAB\nspecializing (focusing on, concentrating on) = mengkhususkan diri pada satu bidang\nefficiently (productively, effectively) = secara efisien/hemat sumber daya\nsurplus (excess, extra amount) = kelebihan hasil produksi\ntheoretical (conceptual, abstract) = bersifat teori/konseptual\njustification (rationale, reasoning) = dasar pembenaran/alasan\ntariffs (import taxes, duties) = bea/pajak impor\ncomplicate (hinder, muddle) = mempersulit/merumitkan\nsimplified (streamlined, basic) = disederhanakan\nproductive (efficient, high-output) = produktif\nunderlies (forms the basis of, supports) = menjadi dasar/landasan"
+        },
+        {
+          "id": "q-my6za4uouwhh0",
+          "q": "What is the main idea of the passage?",
+          "o": [
+            "Countries should avoid trading with less efficient partners.",
+            "Comparative advantage shows that countries can benefit from trade by specializing according to relative efficiency, even when one is more productive overall.",
+            "Absolute advantage is the only factor that determines trade benefits.",
+            "Tariffs always improve a country's economic position."
+          ],
+          "a": 1,
+          "e": "Seluruh teks menjelaskan satu gagasan utuh: keuntungan dari spesialisasi berdasarkan efisiensi relatif, bukan absolut. A, C, D bertentangan dengan atau tidak didukung oleh teks.",
+          "topic": "Main Idea (Skill 1 Review)",
+          "ctx": "# Passage 3: Comparative Advantage\nThe principle of comparative advantage holds that a country benefits from specializing in producing the goods it can make at a relatively lower opportunity cost compared with other goods, even if another country can produce every good more efficiently in absolute terms. Two trading partners can therefore both gain from trade even when one is more productive across the board.\n\nConsider a simplified example involving two countries producing only textiles and electronics. If Country A can produce either good with less labor than Country B in absolute terms, it still makes economic sense for Country A to specialize in whichever good it produces relatively more efficiently, and for Country B to specialize in the other, trading the surplus between them.\n\nThis principle underlies much of the theoretical justification for international trade and specialization, though real-world factors such as transportation costs, tariffs, and shifting labor markets can complicate how cleanly the theory translates into practice.\n\n@@VOCAB\nspecializing (focusing on, concentrating on) = mengkhususkan diri pada satu bidang\nefficiently (productively, effectively) = secara efisien/hemat sumber daya\nsurplus (excess, extra amount) = kelebihan hasil produksi\ntheoretical (conceptual, abstract) = bersifat teori/konseptual\njustification (rationale, reasoning) = dasar pembenaran/alasan\ntariffs (import taxes, duties) = bea/pajak impor\ncomplicate (hinder, muddle) = mempersulit/merumitkan\nsimplified (streamlined, basic) = disederhanakan\nproductive (efficient, high-output) = produktif\nunderlies (forms the basis of, supports) = menjadi dasar/landasan"
+        },
+        {
+          "id": "q-my6za4uo934z2",
+          "q": "What is the relationship between the second paragraph and the third paragraph?",
+          "o": [
+            "The third paragraph contradicts the example given in the second paragraph.",
+            "The third paragraph repeats the same information using different wording.",
+            "The third paragraph generalizes the principle illustrated by the specific example in the second paragraph and notes real-world complications.",
+            "The third paragraph shifts to an entirely unrelated topic about currency exchange rates."
+          ],
+          "a": 2,
+          "e": "Paragraf kedua memberi contoh konkret, dan paragraf ketiga menarik generalisasi prinsip tersebut sekaligus menambahkan catatan tentang faktor dunia nyata yang mempersulitnya. A, B, D tidak sesuai dengan hubungan generalisasi-kualifikasi ini.",
+          "topic": "Hubungan Antarparagraf (Skill 2 Review)",
+          "ctx": "# Passage 3: Comparative Advantage\nThe principle of comparative advantage holds that a country benefits from specializing in producing the goods it can make at a relatively lower opportunity cost compared with other goods, even if another country can produce every good more efficiently in absolute terms. Two trading partners can therefore both gain from trade even when one is more productive across the board.\n\nConsider a simplified example involving two countries producing only textiles and electronics. If Country A can produce either good with less labor than Country B in absolute terms, it still makes economic sense for Country A to specialize in whichever good it produces relatively more efficiently, and for Country B to specialize in the other, trading the surplus between them.\n\nThis principle underlies much of the theoretical justification for international trade and specialization, though real-world factors such as transportation costs, tariffs, and shifting labor markets can complicate how cleanly the theory translates into practice.\n\n@@VOCAB\nspecializing (focusing on, concentrating on) = mengkhususkan diri pada satu bidang\nefficiently (productively, effectively) = secara efisien/hemat sumber daya\nsurplus (excess, extra amount) = kelebihan hasil produksi\ntheoretical (conceptual, abstract) = bersifat teori/konseptual\njustification (rationale, reasoning) = dasar pembenaran/alasan\ntariffs (import taxes, duties) = bea/pajak impor\ncomplicate (hinder, muddle) = mempersulit/merumitkan\nsimplified (streamlined, basic) = disederhanakan\nproductive (efficient, high-output) = produktif\nunderlies (forms the basis of, supports) = menjadi dasar/landasan"
+        },
+        {
+          "id": "q-my6za4uonkia1",
+          "q": "The tone of the passage is best described as",
+          "o": [
+            "reverent and worshipful",
+            "dismissive",
+            "sentimental",
+            "objective and informative"
+          ],
+          "a": 3,
+          "e": "Teks menjelaskan teknik musik dan sejarah perkembangannya secara netral dan faktual, tanpa memuja Bach secara berlebihan atau bersikap merendahkan era lain. A, B, C tidak sesuai dengan diksi yang digunakan.",
+          "topic": "Tone",
+          "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        },
+        {
+          "id": "q-my6za4uopovfw",
+          "q": "What is the author's primary purpose in this passage?",
+          "o": [
+            "to explain the technique of counterpoint and illustrate it with reference to Baroque music",
+            "to argue that Baroque music is superior to Classical music",
+            "to criticize composers who abandoned counterpoint",
+            "to provide a biography of Johann Sebastian Bach"
+          ],
+          "a": 0,
+          "e": "Teks mendefinisikan kontrapung lalu mengilustrasikannya lewat contoh fuga Bach — tindakan \"menjelaskan\". B dan C adalah penilaian yang tidak didukung teks, dan D terlalu sempit karena teks hanya menyebut Bach sebagai contoh, bukan menulis biografinya.",
+          "topic": "Purpose",
+          "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        },
+        {
+          "id": "q-my6za4uouigwa",
+          "q": "This passage would most likely be assigned in a course on",
+          "o": [
+            "Agricultural Science",
+            "Music Theory / Music History",
+            "Neuroscience",
+            "International Economics"
+          ],
+          "a": 1,
+          "e": "Istilah \"counterpoint\", \"melodic lines\", \"fugues\" jelas berasal dari bidang teori/sejarah musik. A, C, D tidak sesuai dengan jargon teknis tersebut.",
+          "topic": "Course",
+          "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        },
+        {
+          "id": "q-my6za4uoi9bcj",
+          "q": "It can be inferred from the passage that during the Classical period, counterpoint was...",
+          "o": [
+            "banned entirely by composers during the Classical period",
+            "more complex during the Classical period than it had been in the Baroque period",
+            "used less frequently than it had been during the Baroque period, though it did not vanish completely",
+            "the dominant musical texture in all Classical-period compositions"
+          ],
+          "a": 2,
+          "e": "Teks menyatakan era Klasik \"shifted toward simpler... textures\" namun \"counterpoint never disappeared entirely\"—menyiratkan penggunaannya berkurang, bukan hilang sama sekali. A, B, D bertentangan dengan pernyataan ini.",
+          "topic": "Kesimpulan Eksplisit-Logis (Skill 6 Review)",
+          "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        },
+        {
+          "id": "q-my6za4uoklhzi",
+          "q": "What would most likely follow this passage?",
+          "o": [
+            "a history of the invention of musical notation",
+            "an explanation of how sound waves travel through air",
+            "a discussion of unrelated visual art techniques",
+            "a discussion of specific composers in later eras who revived or drew on contrapuntal techniques"
+          ],
+          "a": 3,
+          "e": "Paragraf terakhir menutup dengan menyebut \"composers across many subsequent eras have continued to draw on contrapuntal techniques\"—mengundang kelanjutan logis berupa contoh-contoh spesifik komposer tersebut. A, B, C tidak terhubung dengan klausa penutup ini.",
+          "topic": "Following (Skill 7 Review)",
+          "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        }
+      ]
     }
   },
   "pretest": {
