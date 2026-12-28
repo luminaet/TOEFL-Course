@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798411962622,
+  "updatedAt": 1798430343455,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -6364,6 +6364,311 @@
           "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
         }
       ]
+    },
+    "p-my2fl220545e9": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 12,
+      "questions": [
+        {
+          "id": "q-my6qustl61v5f",
+          "q": "Dr. Hall _____ at this university since 2018.",
+          "o": [
+            "teaches",
+            "taught",
+            "has taught",
+            "is teaching"
+          ],
+          "a": 2,
+          "e": "\"Since 2018\" menuntut present perfect (has + V3).",
+          "topic": "Present perfect",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustlhm4d2",
+          "q": "The bridge _____ by engineers when the storm began.",
+          "o": [
+            "was building",
+            "was being built",
+            "has built",
+            "is built"
+          ],
+          "a": 1,
+          "e": "Aksi sedang berlangsung di masa lalu (past continuous) dan bridge menerima aksi, jadi was being + V3.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustlh5onr",
+          "q": "If the experiment _____ successful, the team will publish the results next month.",
+          "o": [
+            "will be",
+            "would be",
+            "had been",
+            "is"
+          ],
+          "a": 3,
+          "e": "Dalam if-clause tipe 1, verb memakai simple present; will tidak dipakai setelah if.",
+          "topic": "Conditional",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustl6s5jr",
+          "q": "The students _____ for two hours when the fire alarm rang.",
+          "o": [
+            "had been studying",
+            "have been studying",
+            "were study",
+            "studied"
+          ],
+          "a": 0,
+          "e": "Aktivitas berlangsung sebelum kejadian lampau lain (alarm rang), jadi past perfect continuous.",
+          "topic": "Past perfect continuous",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustl4mp7i",
+          "q": "The results of the survey _____ in the journal next month.",
+          "o": [
+            "will publish",
+            "publish",
+            "will be published",
+            "have published"
+          ],
+          "a": 2,
+          "e": "Results menerima aksi publish dan waktunya future, jadi will be + V3.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustlhj44r",
+          "q": "She _____ the report before the meeting started.",
+          "o": [
+            "finishes",
+            "had finished",
+            "has finished",
+            "finishing"
+          ],
+          "a": 1,
+          "e": "Dua kejadian lampau; yang lebih dulu memakai past perfect.",
+          "topic": "Past perfect",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustl468ka",
+          "q": "The patient _____ to the hospital as soon as the ambulance arrived.",
+          "o": [
+            "has taken",
+            "is taking",
+            "will be taken",
+            "was taken"
+          ],
+          "a": 3,
+          "e": "Kejadian lampau dan patient menerima aksi, jadi simple past passive.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustluzx39",
+          "q": "The window is broken, so someone _____ it by accident.",
+          "o": [
+            "must have broken",
+            "must break",
+            "must be broke",
+            "must have been break"
+          ],
+          "a": 0,
+          "e": "Dugaan tentang masa lalu = modal + have + V3.",
+          "topic": "Perfect modal",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustl9j4np",
+          "q": "By next June, the company _____ in this city for fifty years.",
+          "o": [
+            "operates",
+            "will have operated",
+            "has operated",
+            "operated"
+          ],
+          "a": 1,
+          "e": "\"By next June\" + durasi menuntut future perfect.",
+          "topic": "Future perfect",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qustlxiy0b",
+          "q": "The ancient manuscript _____ in a cave in 1947.",
+          "o": [
+            "discovered",
+            "has discovered",
+            "was discovered",
+            "was discovering"
+          ],
+          "a": 2,
+          "e": "Manuscript menerima aksi; \"in 1947\" menuntut simple past passive.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplatakb",
+          "q": "Sales _____ steadily since the new manager took over.",
+          "o": [
+            "increased",
+            "have been increasing",
+            "are increased",
+            "will increase"
+          ],
+          "a": 1,
+          "e": "\"Since\" menuntut present perfect; aktivitas berlanjut hingga sekarang, jadi have been increasing.",
+          "topic": "Present perfect continuous",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplz60ja",
+          "q": "The documents _____ when the power went out.",
+          "o": [
+            "typed",
+            "were typing",
+            "have typed",
+            "were being typed"
+          ],
+          "a": 3,
+          "e": "Aksi sedang berlangsung di masa lalu dan documents menerima aksi: were being + V3.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplb3jbm",
+          "q": "Please call me as soon as the plane _____.",
+          "o": [
+            "lands",
+            "will land",
+            "landing",
+            "is landed"
+          ],
+          "a": 0,
+          "e": "Dalam time clause (as soon as), future diganti simple present; land adalah intransitive sehingga tidak pasif.",
+          "topic": "Time clause",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplx3j43",
+          "q": "The teacher asked why the students _____ the assignment.",
+          "o": [
+            "don't finish",
+            "didn't finished",
+            "hadn't finished",
+            "haven't finish"
+          ],
+          "a": 2,
+          "e": "Setelah asked (past), kejadian yang lebih dulu memakai past perfect.",
+          "topic": "Past perfect",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplgbpgr",
+          "q": "Nobody knows when the ancient city _____.",
+          "o": [
+            "built",
+            "was built",
+            "has built",
+            "was building"
+          ],
+          "a": 1,
+          "e": "City menerima aksi pada masa lalu: simple past passive.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplhpo2v",
+          "q": "At this moment, the astronauts _____ experiments on the space station.",
+          "o": [
+            "are conducting",
+            "conduct",
+            "conducted",
+            "have conducted"
+          ],
+          "a": 0,
+          "e": "\"At this moment\" menuntut present continuous.",
+          "topic": "Present continuous",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcpliqfmm",
+          "q": "By the time he retires, he _____ for the company for thirty years.",
+          "o": [
+            "works",
+            "worked",
+            "has worked",
+            "will have worked"
+          ],
+          "a": 3,
+          "e": "\"By the time\" + durasi di masa depan menuntut future perfect.",
+          "topic": "Future perfect",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcpl632vd",
+          "q": "I would have attended the lecture if I _____ about it earlier.",
+          "o": [
+            "know",
+            "knew",
+            "had known",
+            "would know"
+          ],
+          "a": 2,
+          "e": "Conditional tipe 3: if + past perfect, would have + V3.",
+          "topic": "Conditional",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcpljkac7",
+          "q": "The vase _____ by the child while the guests were having dinner.",
+          "o": [
+            "was broken",
+            "broke",
+            "has broken",
+            "was breaking"
+          ],
+          "a": 0,
+          "e": "Vase menerima aksi di masa lalu: simple past passive.",
+          "topic": "Passive voice",
+          "ctx": ""
+        },
+        {
+          "id": "q-my6qzcplr44ne",
+          "q": "The species _____ extinct about 65 million years ago.",
+          "o": [
+            "has become",
+            "becomes",
+            "is becoming",
+            "became"
+          ],
+          "a": 3,
+          "e": "\"Ago\" menuntut simple past.",
+          "topic": "Simple past",
+          "ctx": ""
+        }
+      ]
+    },
+    "p-mxxus3jdkz3jc": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": []
+    },
+    "p-mxragv4h3767n": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": []
     }
   },
   "pretest": {
