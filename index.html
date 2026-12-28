@@ -873,8 +873,15 @@ R.run=function(){
   </article>`;};
  $("run-questions").innerHTML=dock+QS.map(qArt).join("");
  document.body.classList.toggle("rd-run",P.length>0);
+const fitF=body=>{body.style.fontSize="";if(innerWidth>760)return;const ps=[...body.querySelectorAll(":scope>p")];if(!ps.length)return;
+ const ref=document.createElement("div");ref.className="pd-body show";ref.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;display:block;max-height:none;overflow:visible;width:532px;box-sizing:border-box;font-size:15px;line-height:1.75;padding:.286em 1.786em .857em";
+ ref.innerHTML=body.innerHTML.replace(/<span class="pd-ln">[^<]*<\/span>/g,"");document.body.appendChild(ref);
+ const rl=[...ref.querySelectorAll(":scope>p")].map(p=>Math.round(p.offsetHeight/26.25));ref.remove();
+ const f0=parseFloat(getComputedStyle(body).fontSize);let best=f0;
+ for(let f=f0*1.12;f>=f0*0.8;f-=0.05){body.style.fontSize=f.toFixed(2)+"px";if(ps.every((p,i)=>Math.round(p.offsetHeight/(f*1.75))===rl[i])){best=f;break;}}
+ body.style.fontSize=best.toFixed(2)+"px";};
 const numLn=body=>{
-  body.querySelectorAll(".pd-ln").forEach(x=>x.remove());
+  body.querySelectorAll(".pd-ln").forEach(x=>x.remove());fitF(body);
   const cs=getComputedStyle(body),fs=parseFloat(cs.fontSize)||14,lh=(parseFloat(cs.lineHeight)>0?parseFloat(cs.lineHeight):fs*1.6);
   let n=0;
   body.querySelectorAll("p").forEach(p=>{
