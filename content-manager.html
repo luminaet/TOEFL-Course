@@ -302,7 +302,7 @@ function peFit(wrap,b){b.style.fontSize="";if(!wrap.classList.contains("m"))retu
 function peNum(wrap){wrap.querySelectorAll(".pe-ln").forEach(x=>x.remove());const b=wrap.querySelector(".pe-body");peFit(wrap,b);const cs=getComputedStyle(b),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.5;let n=0;
  b.querySelectorAll(":scope>p").forEach(p=>{const k=Math.max(1,Math.round(p.offsetHeight/lh));for(let i=0;i<k;i++){n++;if(n%5===0){const sp=document.createElement("span");sp.className="pe-ln";sp.contentEditable="false";sp.textContent=n;sp.style.top=(p.offsetTop+i*lh)+"px";sp.style.lineHeight=lh+"px";wrap.appendChild(sp);}}});}
 function peMount(wrapId,mode){const w=document.getElementById(wrapId);if(!w)return;const b=w.querySelector(".pe-body");
- const set=m=>{w.classList.toggle("m",m==="m");w.style.width=(m==="m"?372:534)+"px";document.querySelectorAll("[data-pemode]").forEach(x=>x.classList.toggle("on",x.dataset.pemode===m));peNum(w);};
+ const set=m=>{window.__peMode=m;w.classList.toggle("m",m==="m");w.style.width=(m==="m"?372:534)+"px";document.querySelectorAll("[data-pemode]").forEach(x=>x.classList.toggle("on",x.dataset.pemode===m));peNum(w);};
  let tm;const re=()=>{clearTimeout(tm);tm=setTimeout(()=>peNum(w),60);};
  b.addEventListener("input",re);window.addEventListener("resize",re);
  b.addEventListener("paste",e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain").replace(/\r/g,"");document.execCommand("insertText",false,t);});
@@ -1334,14 +1334,20 @@ const A={
   const arr=curQs();if(!arr)return;autoSaveSet();
   const q=arr.find(z=>z.id===id);if(!q)return;const old=q.ctx;
   const pt=ctxParts(old);
+  const grp=[];arr.forEach((z,i)=>{if(z.ctx&&!grp.some(g=>g.ctx===z.ctx))grp.push({ctx:z.ctx,id:z.id,first:i+1,n:0});});
+  arr.forEach(z=>{const g=grp.find(g=>g.ctx===z.ctx);if(g&&z.ctx)g.n++;});
+  const grpOpts=grp.map((g,k)=>{const x=ctxParts(g.ctx);const lab=(x.title||x.body.replace(/\s+/g," ").slice(0,40)+"…");return `<option value="${esc(g.id)}"${g.ctx===old?" selected":""}>Teks ${k+1} — ${esc(lab)} (soal ${g.n>1?g.first+"–"+(g.first+g.n-1):g.first})</option>`;}).join("");
   modal(`<h3>Ubah teks bacaan</h3><p class="hint">Berlaku untuk semua soal yang memakai teks ini. Tampilan sama seperti di latihan/pre-test.</p>
-   <div class="pe-bar"><button type="button" class="btn secondary small" data-pebold title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="sep"></span><span class="hint">Tampilan:</span><button type="button" class="btn secondary small" data-pemode="m">📱 HP</button><button type="button" class="btn secondary small" data-pemode="d">🖥️ Desktop</button><span class="sep"></span><input id="gp-title" value="${esc(pt.title)}" maxlength="120" placeholder="Judul passage" title="Judul passage (tidak tampil ke mahasiswa)" style="flex:1;min-width:150px;margin:0"></div>
+   <div class="pe-bar"><button type="button" class="btn secondary small" data-pebold title="Tebalkan teks terpilih (Ctrl+B)"><b>B</b> Tebal</button><span class="sep"></span><span class="hint">Tampilan:</span><button type="button" class="btn secondary small" data-pemode="m">📱 HP</button><button type="button" class="btn secondary small" data-pemode="d">🖥️ Desktop</button><span class="sep"></span><select id="gp-sel" title="Pilih teks yang diubah" style="flex:1;min-width:150px;margin:0">${grpOpts}</select></div>
    <div class="pe-wrap" id="gp-wrap"><div class="pe-body" id="gp-t" contenteditable="true">${peHTML(pt.body)}</div></div>
    <label>Kosakata teks ini <span class="hint">(opsional, hanya tampil di latihan — satu baris satu kata, pola: <code>kata (n) = terjemah</code>, mis. <code>evaporate (v) = menguap</code>)</span><textarea id="gp-v" rows="5" style="width:100%" placeholder="evaporate (v) = menguap&#10;vapor (n) = uap">${esc(pt.vocab)}</textarea></label>
    <p class="hint">Nomor baris (5, 10, 15…) dihitung dari baris yang tampil, jadi berbeda antara HP dan desktop. Enter = paragraf baru, Shift+Enter = baris baru.</p>
    <div class="row" style="margin-top:10px"><button class="btn" type="button" id="gp-ok">Simpan</button><button class="btn secondary" type="button" id="gp-no">Batal</button></div>`,()=>{
-   peMount("gp-wrap","m");$("#gp-no").onclick=closeModal;
-   $("#gp-ok").onclick=()=>{const body=peText($("#gp-t")),ti=$("#gp-title").value.trim();if(!body){alert("Teks tidak boleh kosong.");return;}const vo=$("#gp-v").value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");const t=(ti?"# "+ti+"\n":"")+body+(vo?"\n@@VOCAB\n"+vo:"");let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
+   peMount("gp-wrap",window.__peMode||"m");$("#gp-no").onclick=closeModal;
+   const curSer=()=>{const v=$("#gp-v").value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");return peText($("#gp-t"))+"\n@@"+v;};
+   const base0=curSer();
+   $("#gp-sel").onchange=e=>{const to=e.target.value;if(curSer()!==base0&&!confirm("Perubahan pada teks ini belum disimpan dan akan hilang. Pindah ke teks lain?")){e.target.value=(grp.find(g=>g.ctx===old)||{}).id;return;}closeModal();A.qGrpEdit(to);};
+   $("#gp-ok").onclick=()=>{const body=peText($("#gp-t")),ti=pt.title;if(!body){alert("Teks tidak boleh kosong.");return;}const vo=$("#gp-v").value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");const t=(ti?"# "+ti+"\n":"")+body+(vo?"\n@@VOCAB\n"+vo:"");let n=0;arr.forEach(z=>{if(z.ctx===old){z.ctx=t;n++;}});closeModal();if(commit("Teks diperbarui ("+n+" soal)"))render();};
   },"xl");
  },
  qSave(){
