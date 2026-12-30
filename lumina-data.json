@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798544517285,
+  "updatedAt": 1798593622368,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -7237,6 +7237,435 @@
           "e": "Paragraf terakhir menutup dengan menyebut \"composers across many subsequent eras have continued to draw on contrapuntal techniques\"—mengundang kelanjutan logis berupa contoh-contoh spesifik komposer tersebut. A, B, C tidak terhubung dengan klausa penutup ini.",
           "topic": "Following (Skill 7 Review)",
           "ctx": "# Passage 4: Counterpoint in Baroque Music\nCounterpoint refers to the technique of combining two or more independent melodic lines so that each retains its own distinct character while still sounding harmonically coherent when played together. The technique reached a particularly sophisticated level of development during the Baroque period, roughly 1600 to 1750.\n\nJohann Sebastian Bach's fugues are frequently cited as among the most intricate examples of contrapuntal writing, often introducing a single melodic subject in one voice before layering additional voices that enter with the same subject at staggered intervals, creating a dense, interwoven musical texture.\n\nAlthough later musical eras, particularly the Classical period, shifted toward simpler melody-and-accompaniment textures, counterpoint never disappeared entirely, and composers across many subsequent eras have continued to draw on contrapuntal techniques when a denser, more intricate texture suits their musical goals.\n\n@@VOCAB\nmelodic (tuneful, musical) = berkaitan dengan melodi\ncoherent (consistent, unified) = padu/selaras\nsophisticated (advanced, refined) = canggih/rumit tingkat tinggi\ncontrapuntal (counterpoint-based) = bersifat kontrapung, melodi berlapis\nstaggered (offset, spaced out) = bertahap/berselang\ninterwoven (intertwined, interlaced) = saling terjalin\ntexture (fabric, quality of sound) = tekstur, kualitas lapisan bunyi\nintricate (elaborate, complex) = rumit/berlapis detail\nera (period, age) = era/zaman\nshifted (moved, transitioned) = beralih/berpindah"
+        }
+      ]
+    },
+    "p-mxsmlyvn0u98e": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-my9g7cynkoeci",
+          "q": "The _____ of the new policy surprised everyone.",
+          "o": [
+            "decide",
+            "decisive",
+            "decision",
+            "decisively"
+          ],
+          "a": 2,
+          "e": "Setelah article 'the' dan sebelum 'of' dibutuhkan noun: decision.",
+          "topic": "Word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn4kn6c",
+          "q": "The students need some _____ about the scholarship.",
+          "o": [
+            "informations",
+            "information",
+            "an information",
+            "a information"
+          ],
+          "a": 1,
+          "e": "'Information' uncountable: tidak memakai a/an dan tidak jamak.",
+          "topic": "Countable vs uncountable",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynhcxd3",
+          "q": "She works as _____ engineer at a large company.",
+          "o": [
+            "an",
+            "a",
+            "the",
+            "some"
+          ],
+          "a": 0,
+          "e": "'Engineer' diawali bunyi vokal, sehingga memakai 'an'.",
+          "topic": "Articles",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynwmzue",
+          "q": "The prize was shared between you and _____.",
+          "o": [
+            "I",
+            "myself",
+            "mine",
+            "me"
+          ],
+          "a": 3,
+          "e": "Setelah preposisi 'between' dipakai object case: me.",
+          "topic": "Pronouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynhnwl2",
+          "q": "_____ students in the class passed the exam, so the teacher was disappointed.",
+          "o": [
+            "A few",
+            "Few",
+            "A little",
+            "Little"
+          ],
+          "a": 1,
+          "e": "'Few' (hampir tidak ada) + countable plural sesuai dengan 'disappointed'. 'Little' dipakai untuk uncountable.",
+          "topic": "Quantifiers",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn6gze6",
+          "q": "The results seem _____ after three separate experiments.",
+          "o": [
+            "accuracy",
+            "accurately",
+            "accurate",
+            "accuracies"
+          ],
+          "a": 2,
+          "e": "Setelah linking verb 'seem' dibutuhkan adjective: accurate.",
+          "topic": "Word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynwwjig",
+          "q": "_____ the heavy rain, the match continued as scheduled.",
+          "o": [
+            "Despite",
+            "Although",
+            "Because",
+            "Unless"
+          ],
+          "a": 0,
+          "e": "Diikuti noun phrase (the heavy rain), jadi preposition: despite. 'Although' harus diikuti klausa S + V.",
+          "topic": "Prepositions vs conjunctions",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynvp1uu",
+          "q": "The number of students who failed the exam _____ surprisingly small.",
+          "o": [
+            "were",
+            "are",
+            "have been",
+            "was"
+          ],
+          "a": 3,
+          "e": "Kepala subject adalah 'the number' (singular), bukan 'students'; verb: was.",
+          "topic": "Subject-verb agreement",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn19i3c",
+          "q": "He gave her _____ for her birthday.",
+          "o": [
+            "a leather small red bag",
+            "a small red leather bag",
+            "a red small leather bag",
+            "a leather red small bag"
+          ],
+          "a": 1,
+          "e": "Urutan: size → colour → material → noun (small red leather).",
+          "topic": "Order of adjectives",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynh6638",
+          "q": "The manager _____ announced the results to the staff.",
+          "o": [
+            "him",
+            "he",
+            "himself",
+            "his"
+          ],
+          "a": 2,
+          "e": "Reflexive 'himself' untuk penekanan; 'he' akan menggandakan subject.",
+          "topic": "Pronouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn56wwi",
+          "q": "The committee made a _____ effort to reduce costs, and the savings were significant.",
+          "o": [
+            "considerate",
+            "considering",
+            "consideration",
+            "considerable"
+          ],
+          "a": 3,
+          "e": "'Considerable' = cukup besar; 'considerate' = penuh perhatian.",
+          "topic": "Word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynxtgdg",
+          "q": "There is no _____ for more chairs in this small office.",
+          "o": [
+            "rooms",
+            "a room",
+            "room",
+            "the rooms"
+          ],
+          "a": 2,
+          "e": "'Room' bermakna ruang kosong bersifat uncountable (tanpa a/an dan tanpa -s).",
+          "topic": "Dual-meaning nouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cync1qut",
+          "q": "The engineers __worked__ __hard__ to __complete__ the project __successful__ before the deadline.",
+          "o": [
+            "worked",
+            "hard",
+            "complete",
+            "successful"
+          ],
+          "a": 3,
+          "e": "Penerang verb 'complete' adalah adverb: successfully.",
+          "topic": "Adverbs",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynpi0jl",
+          "q": "The professor gave the students __several__ __useful__ __advices__ about __writing__ their theses.",
+          "o": [
+            "several",
+            "useful",
+            "advices",
+            "writing"
+          ],
+          "a": 2,
+          "e": "'Advice' uncountable: tidak memakai -s (several pieces of advice).",
+          "topic": "Countable vs uncountable",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyndcav6",
+          "q": "The prize was __shared__ __between__ Rina and __I__, so __we__ celebrated together.",
+          "o": [
+            "shared",
+            "between",
+            "I",
+            "we"
+          ],
+          "a": 2,
+          "e": "Setelah 'between' dipakai object case: between Rina and me.",
+          "topic": "Pronouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn4haka",
+          "q": "The __significance__ of the new findings __is__ __clearly__ __evidence__ in the report.",
+          "o": [
+            "significance",
+            "is",
+            "clearly",
+            "evidence"
+          ],
+          "a": 3,
+          "e": "Setelah adverb 'clearly' dibutuhkan adjective: evident.",
+          "topic": "Word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynei5t7",
+          "q": "Mr. Hasan shared __an__ information __about__ the project and also plays __the__ piano in __a__ local orchestra.",
+          "o": [
+            "an",
+            "about",
+            "the",
+            "a"
+          ],
+          "a": 0,
+          "e": "'Information' uncountable, tidak memakai a/an.",
+          "topic": "Articles",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynk9wc7",
+          "q": "The new software produces __less__ errors and __requires__ __less__ time than the __old__ one.",
+          "o": [
+            "less",
+            "requires",
+            "less",
+            "old"
+          ],
+          "a": 0,
+          "e": "'Errors' countable plural: fewer errors. 'Less time' sudah benar.",
+          "topic": "Fewer vs less",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynbwuei",
+          "q": "Each of the __students__ __have__ submitted __his or her__ essay __already__.",
+          "o": [
+            "students",
+            "have",
+            "his or her",
+            "already"
+          ],
+          "a": 1,
+          "e": "'Each of + plural' memakai verb singular: has.",
+          "topic": "Subject-verb agreement",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynbzw8v",
+          "q": "__Despite__ it __was__ raining, the farmers __continued__ to __harvest__ the rice.",
+          "o": [
+            "Despite",
+            "was",
+            "continued",
+            "harvest"
+          ],
+          "a": 0,
+          "e": "Diikuti klausa (it was raining), jadi conjunction: Although.",
+          "topic": "Prepositions vs conjunctions",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn93a2i",
+          "q": "The report is __clear__, __concise__, and __persuasion__ for the __intended__ audience.",
+          "o": [
+            "clear",
+            "concise",
+            "persuasion",
+            "intended"
+          ],
+          "a": 2,
+          "e": "Dalam daftar paralel semua adjective: clear, concise, persuasive.",
+          "topic": "Parallel word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynkkjn1",
+          "q": "She wrote __a__ __five-pages__ report about __the__ __global__ economy.",
+          "o": [
+            "a",
+            "five-pages",
+            "the",
+            "global"
+          ],
+          "a": 1,
+          "e": "Compound modifier dengan angka memakai noun tunggal: five-page.",
+          "topic": "Compound modifiers",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynxzf11",
+          "q": "Her __friendly__ attitude __made__ the new students __feel__ __welcomely__ in the class.",
+          "o": [
+            "friendly",
+            "made",
+            "feel",
+            "welcomely"
+          ],
+          "a": 3,
+          "e": "Setelah 'feel' dipakai adjective: welcome.",
+          "topic": "Adjectives after linking verbs",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynhij2p",
+          "q": "The interviews __were__ delayed because __a number of__ applicants __was__ __late__.",
+          "o": [
+            "were",
+            "a number of",
+            "was",
+            "late"
+          ],
+          "a": 2,
+          "e": "'A number of' + plural noun memakai verb plural: were.",
+          "topic": "Subject-verb agreement",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynp2cy3",
+          "q": "The committee __announced__ __their__ decision __after__ a __long__ meeting.",
+          "o": [
+            "announced",
+            "their",
+            "after",
+            "long"
+          ],
+          "a": 1,
+          "e": "Committee dianggap satu kesatuan, pronoun: its.",
+          "topic": "Pronouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyndyujy",
+          "q": "__Because of__ the manager __arrived__ late, the staff __started__ the meeting __without__ him.",
+          "o": [
+            "Because of",
+            "arrived",
+            "started",
+            "without"
+          ],
+          "a": 0,
+          "e": "Diikuti klausa (S + V) dibutuhkan conjunction: Because.",
+          "topic": "Prepositions vs conjunctions",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn5tfgy",
+          "q": "In __recent__ years, the company has made __considerate__ progress in __reducing__ __its__ costs.",
+          "o": [
+            "recent",
+            "considerate",
+            "reducing",
+            "its"
+          ],
+          "a": 1,
+          "e": "'Considerable' = cukup besar; 'considerate' = penuh perhatian.",
+          "topic": "Word forms",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cynjw5ll",
+          "q": "The __director__ __himself__ __told__ Rina and __myself__ about the new schedule.",
+          "o": [
+            "director",
+            "himself",
+            "told",
+            "myself"
+          ],
+          "a": 3,
+          "e": "Setelah 'told Rina and' dibutuhkan object pronoun: me.",
+          "topic": "Pronouns",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyn1w8o3",
+          "q": "__The__ __number__ of students who are studying abroad __have__ increased __rapidly__.",
+          "o": [
+            "The",
+            "number",
+            "have",
+            "rapidly"
+          ],
+          "a": 2,
+          "e": "'The number of' memakai verb singular: has increased.",
+          "topic": "Subject-verb agreement",
+          "ctx": ""
+        },
+        {
+          "id": "q-my9g7cyng7oow",
+          "q": "According to __the__ __most__ __recent__ __researches__, sleep improves memory.",
+          "o": [
+            "the",
+            "most",
+            "recent",
+            "researches"
+          ],
+          "a": 3,
+          "e": "'Research' uncountable: tidak memakai -s.",
+          "topic": "Countable vs uncountable",
+          "ctx": ""
         }
       ]
     }
