@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798593622368,
+  "updatedAt": 1798839276168,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -6095,7 +6095,7 @@
           "a": 0,
           "e": "Seluruh paragraf menelusuri alur: tujuan kanal, kegagalan Prancis akibat penyakit, keberhasilan Amerika, hingga perluasan modern—mendukung gagasan utama tentang kanal yang terus berkembang mengatasi tantangan awal. B, C, D bertentangan dengan atau tidak didukung teks.",
           "topic": "Main Idea (Skill 1 Review)",
-          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade."
+          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade.\n@@VOCAB\nisthmus (land bridge, narrow strip) = tanah genting, jalur sempit penghubung dua daratan\nlocks (lock chambers, water gates) = pintu air, ruang pengatur ketinggian air kanal\nchambers (compartments, enclosed spaces) = ruang/bilik tertutup\nterrain (landscape, topography) = medan/bentuk permukaan tanah\ncollapsed (failed, fell apart) = gagal total/runtuh\ntropical (equatorial, hot-climate) = beriklim tropis\ntransmission (spread, transfer) = penularan/penyebaran\naggressive (intensive, forceful) = secara intensif/gencar\ncrucially (critically, vitally) = secara krusial/sangat penting\ncargo (freight, goods) = muatan barang\ntreaty (agreement, pact) = perjanjian/traktat\nvessels (ships, watercraft) = kapal\nnautical (maritime, naval) = berkaitan dengan pelayaran laut\naccommodate (fit, house) = menampung/mengakomodasi"
         },
         {
           "id": "q-my6fwutc5v23y",
@@ -6109,7 +6109,7 @@
           "a": 1,
           "e": "Paragraf pertama menyatakan secara langsung \"shortening a voyage... by roughly 8,000 nautical miles.\" A, C, D tidak disebutkan dalam teks.",
           "topic": "Penyebutan/Indikasi (Skill 3 Review)",
-          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade."
+          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade.\n@@VOCAB\nisthmus (land bridge, narrow strip) = tanah genting, jalur sempit penghubung dua daratan\nlocks (lock chambers, water gates) = pintu air, ruang pengatur ketinggian air kanal\nchambers (compartments, enclosed spaces) = ruang/bilik tertutup\nterrain (landscape, topography) = medan/bentuk permukaan tanah\ncollapsed (failed, fell apart) = gagal total/runtuh\ntropical (equatorial, hot-climate) = beriklim tropis\ntransmission (spread, transfer) = penularan/penyebaran\naggressive (intensive, forceful) = secara intensif/gencar\ncrucially (critically, vitally) = secara krusial/sangat penting\ncargo (freight, goods) = muatan barang\ntreaty (agreement, pact) = perjanjian/traktat\nvessels (ships, watercraft) = kapal\nnautical (maritime, naval) = berkaitan dengan pelayaran laut\naccommodate (fit, house) = menampung/mengakomodasi"
         },
         {
           "id": "q-my6fwutcr7bvw",
@@ -6123,7 +6123,7 @@
           "a": 2,
           "e": "\"These measures proved just as critical\" merujuk ke \"mosquito-control measures\" yang baru disebut sebagai tindakan spesifik Amerika. A, B, D tidak sesuai secara gramatikal dengan klausa tersebut.",
           "topic": "Personal & Possessive (Skill 5 Review)",
-          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade."
+          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade.\n@@VOCAB\nisthmus (land bridge, narrow strip) = tanah genting, jalur sempit penghubung dua daratan\nlocks (lock chambers, water gates) = pintu air, ruang pengatur ketinggian air kanal\nchambers (compartments, enclosed spaces) = ruang/bilik tertutup\nterrain (landscape, topography) = medan/bentuk permukaan tanah\ncollapsed (failed, fell apart) = gagal total/runtuh\ntropical (equatorial, hot-climate) = beriklim tropis\ntransmission (spread, transfer) = penularan/penyebaran\naggressive (intensive, forceful) = secara intensif/gencar\ncrucially (critically, vitally) = secara krusial/sangat penting\ncargo (freight, goods) = muatan barang\ntreaty (agreement, pact) = perjanjian/traktat\nvessels (ships, watercraft) = kapal\nnautical (maritime, naval) = berkaitan dengan pelayaran laut\naccommodate (fit, house) = menampung/mengakomodasi"
         },
         {
           "id": "q-my6fwutce0ycl",
@@ -6137,7 +6137,7 @@
           "a": 3,
           "e": "Teks menyatakan penyakit tropis \"whose cause—transmission by mosquitoes—was not yet understood at the time,\" dan keberhasilan Amerika justru datang setelah menerapkan kontrol nyamuk—menyiratkan kegagalan Prancis terkait langsung dengan ketidaktahuan ini. A, B, C tidak didukung teks.",
           "topic": "Kesimpulan Eksplisit-Logis (Skill 6 Review)",
-          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade."
+          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade.\n@@VOCAB\nisthmus (land bridge, narrow strip) = tanah genting, jalur sempit penghubung dua daratan\nlocks (lock chambers, water gates) = pintu air, ruang pengatur ketinggian air kanal\nchambers (compartments, enclosed spaces) = ruang/bilik tertutup\nterrain (landscape, topography) = medan/bentuk permukaan tanah\ncollapsed (failed, fell apart) = gagal total/runtuh\ntropical (equatorial, hot-climate) = beriklim tropis\ntransmission (spread, transfer) = penularan/penyebaran\naggressive (intensive, forceful) = secara intensif/gencar\ncrucially (critically, vitally) = secara krusial/sangat penting\ncargo (freight, goods) = muatan barang\ntreaty (agreement, pact) = perjanjian/traktat\nvessels (ships, watercraft) = kapal\nnautical (maritime, naval) = berkaitan dengan pelayaran laut\naccommodate (fit, house) = menampung/mengakomodasi"
         },
         {
           "id": "q-my6fwutcyg0o7",
@@ -6151,7 +6151,7 @@
           "a": 0,
           "e": "Prefix \"inter-\" berarti \"antara\", digabung root \"nation\" (negara) dan suffix \"-al\" (kata sifat)—menghasilkan makna \"melibatkan/lintas berbagai negara\". B, C, D tidak sesuai dengan gabungan makna tersebut.",
           "topic": "Word Parts (Skill 9 Review)",
-          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade."
+          "ctx": "# Passage 1: The Panama Canal\nConnecting the Atlantic and Pacific Oceans through a narrow strip of land in Central America, the Panama Canal eliminates the need for ships to sail around the entire southern tip of South America, shortening a voyage from New York to San Francisco by roughly 8,000 nautical miles. The canal relies on a system of locks—enormous chambers that raise and lower ships between different water levels—to carry vessels over the mountainous terrain of the isthmus.\n\nAn earlier attempt to build a sea-level canal across Panama, led by French engineer Ferdinand de Lesseps in the 1880s, collapsed after thousands of workers died from tropical diseases such as malaria and yellow fever, diseases whose cause—transmission by mosquitoes—was not yet understood at the time. The United States took over the project in 1904, incorporating a lock-based design and, crucially, implementing aggressive mosquito-control measures that dramatically reduced worker deaths. **These** measures proved just as critical to the canal's completion as the engineering innovations themselves.\n\nWhen the canal finally opened in 1914, it transformed global shipping almost overnight, allowing cargo ships to avoid the dangerous waters of Cape Horn entirely. Panama regained full control of the canal from the United States in 1999, following a treaty signed two decades earlier, and the canal authority has since undertaken a major expansion project to accommodate the much larger container ships common in modern **international** trade.\n@@VOCAB\nisthmus (land bridge, narrow strip) = tanah genting, jalur sempit penghubung dua daratan\nlocks (lock chambers, water gates) = pintu air, ruang pengatur ketinggian air kanal\nchambers (compartments, enclosed spaces) = ruang/bilik tertutup\nterrain (landscape, topography) = medan/bentuk permukaan tanah\ncollapsed (failed, fell apart) = gagal total/runtuh\ntropical (equatorial, hot-climate) = beriklim tropis\ntransmission (spread, transfer) = penularan/penyebaran\naggressive (intensive, forceful) = secara intensif/gencar\ncrucially (critically, vitally) = secara krusial/sangat penting\ncargo (freight, goods) = muatan barang\ntreaty (agreement, pact) = perjanjian/traktat\nvessels (ships, watercraft) = kapal\nnautical (maritime, naval) = berkaitan dengan pelayaran laut\naccommodate (fit, house) = menampung/mengakomodasi"
         },
         {
           "id": "q-my6fwutc8clw2",
@@ -6165,7 +6165,7 @@
           "a": 1,
           "e": "Paragraf pertama memperkenalkan jebakan sebagai alat penangkap serangga, dan paragraf kedua menjelaskan mekanisme spesifik yang mencegah jebakan menutup pada benda bukan mangsa. A, C, D tidak sesuai dengan hubungan penjelasan-lanjutan ini.",
           "topic": "Hubungan Antarparagraf (Skill 2 Review)",
-          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system."
+          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system.\n@@VOCAB\ncarnivorous (meat-eating, predatory) = pemakan daging/karnivora\nhinged (jointed, pivoting) = berengsel/dapat membuka-menutup\ntrigger hairs (sensory bristles, sensitive hairs) = rambut pemicu sensitif\nsupplements (adds to, complements) = menambahkan/melengkapi\nnutrients (nourishment, nutritional substances) = zat gizi/nutrisi\nacidic (sour, low-pH) = bersifat asam\nbogs (marshes, wetlands) = rawa gambut\nsafeguard (protection, precaution) = perlindungan/tindakan pengaman\ndebris (fragments, loose matter) = puing/serpihan\nsecreting (releasing, excreting) = mengeluarkan/menyekresikan\nenzymes (biological catalysts, digestive proteins) = enzim, protein pemercepat reaksi kimia\ntissue (biological matter, cellular material) = jaringan tubuh\nreplacement (substitute, new version) = pengganti"
         },
         {
           "id": "q-my6fwutci9wc5",
@@ -6179,7 +6179,7 @@
           "a": 2,
           "e": "Paragraf kedua menyebutkan \"raindrops, falling debris, or a single accidental touch\" sebagai hal yang tidak memicu penutupan jebakan; \"a spider building a web inside the trap\" tidak pernah disebutkan dalam teks.",
           "topic": "Pengecualian (Skill 4 Review)",
-          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system."
+          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system.\n@@VOCAB\ncarnivorous (meat-eating, predatory) = pemakan daging/karnivora\nhinged (jointed, pivoting) = berengsel/dapat membuka-menutup\ntrigger hairs (sensory bristles, sensitive hairs) = rambut pemicu sensitif\nsupplements (adds to, complements) = menambahkan/melengkapi\nnutrients (nourishment, nutritional substances) = zat gizi/nutrisi\nacidic (sour, low-pH) = bersifat asam\nbogs (marshes, wetlands) = rawa gambut\nsafeguard (protection, precaution) = perlindungan/tindakan pengaman\ndebris (fragments, loose matter) = puing/serpihan\nsecreting (releasing, excreting) = mengeluarkan/menyekresikan\nenzymes (biological catalysts, digestive proteins) = enzim, protein pemercepat reaksi kimia\ntissue (biological matter, cellular material) = jaringan tubuh\nreplacement (substitute, new version) = pengganti"
         },
         {
           "id": "q-my6fwutcw7cl5",
@@ -6193,7 +6193,7 @@
           "a": 3,
           "e": "Paragraf terakhir menutup dengan menjelaskan siklus hidup jebakan dan regenerasinya; topik alami selanjutnya adalah aspek praktis tanaman ini di luar habitat asli, seperti perawatannya sebagai tanaman hias. A, B, C tidak terhubung langsung dengan klausa penutup tersebut.",
           "topic": "Following (Skill 7 Review)",
-          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system."
+          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system.\n@@VOCAB\ncarnivorous (meat-eating, predatory) = pemakan daging/karnivora\nhinged (jointed, pivoting) = berengsel/dapat membuka-menutup\ntrigger hairs (sensory bristles, sensitive hairs) = rambut pemicu sensitif\nsupplements (adds to, complements) = menambahkan/melengkapi\nnutrients (nourishment, nutritional substances) = zat gizi/nutrisi\nacidic (sour, low-pH) = bersifat asam\nbogs (marshes, wetlands) = rawa gambut\nsafeguard (protection, precaution) = perlindungan/tindakan pengaman\ndebris (fragments, loose matter) = puing/serpihan\nsecreting (releasing, excreting) = mengeluarkan/menyekresikan\nenzymes (biological catalysts, digestive proteins) = enzim, protein pemercepat reaksi kimia\ntissue (biological matter, cellular material) = jaringan tubuh\nreplacement (substitute, new version) = pengganti"
         },
         {
           "id": "q-my6fwutcrzrzh",
@@ -6207,7 +6207,7 @@
           "a": 0,
           "e": "Kalimat pembuka menjelaskan bahwa tanaman ini \"captures insects using a pair of hinged, trap-like leaves\"—penjelasan ini langsung me-restatement makna \"carnivorous\" sebagai mampu menangkap dan memakan mangsa hewani. B, C, D tidak didukung oleh konteks tersebut.",
           "topic": "Restatement / Definition (Skill 8 Review)",
-          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system."
+          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system.\n@@VOCAB\ncarnivorous (meat-eating, predatory) = pemakan daging/karnivora\nhinged (jointed, pivoting) = berengsel/dapat membuka-menutup\ntrigger hairs (sensory bristles, sensitive hairs) = rambut pemicu sensitif\nsupplements (adds to, complements) = menambahkan/melengkapi\nnutrients (nourishment, nutritional substances) = zat gizi/nutrisi\nacidic (sour, low-pH) = bersifat asam\nbogs (marshes, wetlands) = rawa gambut\nsafeguard (protection, precaution) = perlindungan/tindakan pengaman\ndebris (fragments, loose matter) = puing/serpihan\nsecreting (releasing, excreting) = mengeluarkan/menyekresikan\nenzymes (biological catalysts, digestive proteins) = enzim, protein pemercepat reaksi kimia\ntissue (biological matter, cellular material) = jaringan tubuh\nreplacement (substitute, new version) = pengganti"
         },
         {
           "id": "q-my6fwutcjpxdv",
@@ -6221,7 +6221,7 @@
           "a": 1,
           "e": "Paragraf kedua menyatakan secara langsung \"a trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other.\" A, C, D tidak disebutkan dalam teks.",
           "topic": "Atribut Spesifik (Skill 3 Review)",
-          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system."
+          "ctx": "# Passage 2: The Venus Flytrap\nThe Venus flytrap, a small **carnivorous** plant native to a limited region of coastal wetlands in North and South Carolina, captures insects using a pair of hinged, trap-like leaves lined with short trigger hairs. Although it still performs photosynthesis like ordinary plants, the flytrap supplements its diet with insects to obtain nutrients, particularly nitrogen, that are scarce in the acidic, nutrient-poor bogs where it grows.\n\nA trap snaps shut only when an insect brushes against two of the trigger hairs within about twenty seconds of each other, a built-in safeguard that prevents the plant from wasting energy closing on raindrops, falling debris, or a single accidental touch. Once a trap has closed around genuine prey, the leaf edges seal tightly, and the plant begins secreting digestive enzymes that break down the insect's soft tissue over the course of several days.\n\nEach individual trap can only close and reopen a limited number of times—generally no more than a handful—before it loses the ability to function and eventually turns black and dies, after which the plant simply grows a replacement trap elsewhere on the same root system.\n@@VOCAB\ncarnivorous (meat-eating, predatory) = pemakan daging/karnivora\nhinged (jointed, pivoting) = berengsel/dapat membuka-menutup\ntrigger hairs (sensory bristles, sensitive hairs) = rambut pemicu sensitif\nsupplements (adds to, complements) = menambahkan/melengkapi\nnutrients (nourishment, nutritional substances) = zat gizi/nutrisi\nacidic (sour, low-pH) = bersifat asam\nbogs (marshes, wetlands) = rawa gambut\nsafeguard (protection, precaution) = perlindungan/tindakan pengaman\ndebris (fragments, loose matter) = puing/serpihan\nsecreting (releasing, excreting) = mengeluarkan/menyekresikan\nenzymes (biological catalysts, digestive proteins) = enzim, protein pemercepat reaksi kimia\ntissue (biological matter, cellular material) = jaringan tubuh\nreplacement (substitute, new version) = pengganti"
         },
         {
           "id": "q-my6fwutcx3se8",
@@ -6235,7 +6235,7 @@
           "a": 2,
           "e": "Seluruh paragraf menelusuri transformasi bertahap cokelat dari minuman pahit Mesoamerika, menjadi kudapan manis Eropa, hingga batangan cokelat terjangkau modern. A, B, D bertentangan dengan atau tidak didukung teks.",
           "topic": "Main Idea (Skill 1 Review)",
-          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy."
+          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy.\n@@VOCAB\nfrothy (foamy, bubbly) = berbusa\nbitter (sour, harsh-tasting) = pahit\ntribute (payment, offering to a ruler) = upeti\nconquistadors (Spanish conquerors, colonizers) = penakluk Spanyol\nunappealing (unattractive, distasteful) = tidak menarik/tidak disukai\nfashionable (trendy, popular) = populer/menjadi tren\naristocracy (nobility, upper class) = kaum bangsawan\nconfectioners (candy makers, sweet-makers) = pembuat permen/cokelat\nextract (draw out, derive) = mengekstrak/mengambil sari\ncocoa butter (cacao fat, chocolate fat) = lemak kakao\nluxury (extravagance, indulgence) = barang mewah\ndelicacy (treat, specialty food) = makanan istimewa\ncurrency (money, medium of exchange) = alat tukar/mata uang"
         },
         {
           "id": "q-my6fwutc3919m",
@@ -6249,7 +6249,7 @@
           "a": 3,
           "e": "\"cacao beans were so highly valued that they were also used as a form of currency\"—\"they\" merujuk ke \"cacao beans\" yang baru disebut sebagai subjek kalimat. A, B, C tidak sesuai secara gramatikal dengan klausa tersebut.",
           "topic": "Personal & Possessive (Skill 5 Review)",
-          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy."
+          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy.\n@@VOCAB\nfrothy (foamy, bubbly) = berbusa\nbitter (sour, harsh-tasting) = pahit\ntribute (payment, offering to a ruler) = upeti\nconquistadors (Spanish conquerors, colonizers) = penakluk Spanyol\nunappealing (unattractive, distasteful) = tidak menarik/tidak disukai\nfashionable (trendy, popular) = populer/menjadi tren\naristocracy (nobility, upper class) = kaum bangsawan\nconfectioners (candy makers, sweet-makers) = pembuat permen/cokelat\nextract (draw out, derive) = mengekstrak/mengambil sari\ncocoa butter (cacao fat, chocolate fat) = lemak kakao\nluxury (extravagance, indulgence) = barang mewah\ndelicacy (treat, specialty food) = makanan istimewa\ncurrency (money, medium of exchange) = alat tukar/mata uang"
         },
         {
           "id": "q-my6fwutcffsz9",
@@ -6263,7 +6263,7 @@
           "a": 0,
           "e": "Paragraf ketiga menyatakan transformasi abad ke-19 \"made chocolate affordable and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy,\" menyiratkan bahwa sebelumnya cokelat adalah barang mewah. B, C, D bertentangan dengan atau tidak didukung oleh teks.",
           "topic": "Kesimpulan Eksplisit-Logis (Skill 6 Review)",
-          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy."
+          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy.\n@@VOCAB\nfrothy (foamy, bubbly) = berbusa\nbitter (sour, harsh-tasting) = pahit\ntribute (payment, offering to a ruler) = upeti\nconquistadors (Spanish conquerors, colonizers) = penakluk Spanyol\nunappealing (unattractive, distasteful) = tidak menarik/tidak disukai\nfashionable (trendy, popular) = populer/menjadi tren\naristocracy (nobility, upper class) = kaum bangsawan\nconfectioners (candy makers, sweet-makers) = pembuat permen/cokelat\nextract (draw out, derive) = mengekstrak/mengambil sari\ncocoa butter (cacao fat, chocolate fat) = lemak kakao\nluxury (extravagance, indulgence) = barang mewah\ndelicacy (treat, specialty food) = makanan istimewa\ncurrency (money, medium of exchange) = alat tukar/mata uang"
         },
         {
           "id": "q-my6fwutcl1ii0",
@@ -6277,7 +6277,7 @@
           "a": 1,
           "e": "Suffix \"-able\" berarti \"bisa/dapat\", digabung root \"afford\" (mampu membayar)—menghasilkan makna \"dapat dijangkau/dibeli tanpa beban finansial berlebihan\". A, C, D tidak sesuai dengan gabungan makna tersebut.",
           "topic": "Word Parts (Skill 9 Review)",
-          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy."
+          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy.\n@@VOCAB\nfrothy (foamy, bubbly) = berbusa\nbitter (sour, harsh-tasting) = pahit\ntribute (payment, offering to a ruler) = upeti\nconquistadors (Spanish conquerors, colonizers) = penakluk Spanyol\nunappealing (unattractive, distasteful) = tidak menarik/tidak disukai\nfashionable (trendy, popular) = populer/menjadi tren\naristocracy (nobility, upper class) = kaum bangsawan\nconfectioners (candy makers, sweet-makers) = pembuat permen/cokelat\nextract (draw out, derive) = mengekstrak/mengambil sari\ncocoa butter (cacao fat, chocolate fat) = lemak kakao\nluxury (extravagance, indulgence) = barang mewah\ndelicacy (treat, specialty food) = makanan istimewa\ncurrency (money, medium of exchange) = alat tukar/mata uang"
         },
         {
           "id": "q-my6fwutca39w9",
@@ -6291,7 +6291,7 @@
           "a": 2,
           "e": "Paragraf kedua menjelaskan bagaimana Eropa mulai memaniskan cokelat, dan paragraf ketiga menunjukkan perkembangan teknologi lanjutan (abad ke-19) yang membangun di atas tradisi tersebut hingga menghasilkan batangan cokelat padat. A, B, D tidak sesuai dengan hubungan kelanjutan ini.",
           "topic": "Hubungan Antarparagraf (Skill 2 Review)",
-          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy."
+          "ctx": "# Passage 3: The History of Chocolate\nLong before chocolate became the sweet, solid candy familiar today, the Maya and later the Aztec civilizations of Mesoamerica prepared cacao beans as a bitter, frothy beverage, often mixed with chili peppers, cornmeal, and spices rather than sugar, which had not yet reached the region. Among the Aztecs, cacao beans were so highly valued that **they** were also used as a form of currency, exchanged for goods and even paid as tribute to rulers.\n\nWhen Spanish conquistadors encountered this beverage in the sixteenth century, they found its bitter, spicy flavor unappealing at first, but they eventually began adding sugar and cinnamon to suit European tastes, transforming the drink into a sweetened delicacy that quickly became fashionable among European aristocracy upon its introduction to Spain and, later, the rest of the continent.\n\nIt was not until the nineteenth century that chemists and confectioners developed techniques to extract cocoa butter from roasted cacao beans and recombine it with sugar and solid cocoa to produce the smooth, solid chocolate bars recognizable today, a transformation that made chocolate **affordable** and accessible to ordinary consumers rather than remaining a luxury reserved for the wealthy.\n@@VOCAB\nfrothy (foamy, bubbly) = berbusa\nbitter (sour, harsh-tasting) = pahit\ntribute (payment, offering to a ruler) = upeti\nconquistadors (Spanish conquerors, colonizers) = penakluk Spanyol\nunappealing (unattractive, distasteful) = tidak menarik/tidak disukai\nfashionable (trendy, popular) = populer/menjadi tren\naristocracy (nobility, upper class) = kaum bangsawan\nconfectioners (candy makers, sweet-makers) = pembuat permen/cokelat\nextract (draw out, derive) = mengekstrak/mengambil sari\ncocoa butter (cacao fat, chocolate fat) = lemak kakao\nluxury (extravagance, indulgence) = barang mewah\ndelicacy (treat, specialty food) = makanan istimewa\ncurrency (money, medium of exchange) = alat tukar/mata uang"
         },
         {
           "id": "q-my6fwutc29qix",
@@ -6305,7 +6305,7 @@
           "a": 3,
           "e": "Paragraf kedua menyatakan secara langsung \"a total eclipse happens somewhere on Earth roughly every 18 months.\" A, B, C merujuk ke angka lain dalam teks yang berarti berbeda (frekuensi di satu lokasi tertentu, bukan di seluruh Bumi).",
           "topic": "Penyebutan/Indikasi (Skill 3 Review)",
-          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
+          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered.\n@@VOCAB\neclipse (blocking of light, obscuring event) = gerhana\ndisk (circular face, round surface) = cakram/permukaan bundar\npath of totality (totality zone, shadow track) = jalur totalitas gerhana\ninfrequently (rarely, seldom) = jarang terjadi\norbit (path, trajectory) = garis edar/orbit\ntilted (slanted, inclined) = miring/condong\nretina (eye's light-sensing layer, inner eye lining) = retina, lapisan peka cahaya pada mata\nreceptors (sensors, detecting cells) = reseptor, sel penerima rangsangan\nspecialized (purpose-built, dedicated) = khusus dirancang untuk tujuan tertentu\ntotality (full eclipse phase, complete coverage) = fase totalitas, saat matahari tertutup penuh\nobservers (viewers, watchers) = pengamat\npartial (incomplete, fractional) = sebagian"
         },
         {
           "id": "q-my6fwutcg6x10",
@@ -6319,7 +6319,7 @@
           "a": 0,
           "e": "Paragraf pertama dan kedua menyebutkan orbit Bulan yang tidak bulat sempurna, kemiringan orbit, dan jalur totalitas yang sempit sebagai penyebab kelangkaan gerhana total di satu lokasi; \"Bulan berubah warna setiap orbit\" tidak pernah disebutkan dalam teks.",
           "topic": "Pengecualian (Skill 4 Review)",
-          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
+          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered.\n@@VOCAB\neclipse (blocking of light, obscuring event) = gerhana\ndisk (circular face, round surface) = cakram/permukaan bundar\npath of totality (totality zone, shadow track) = jalur totalitas gerhana\ninfrequently (rarely, seldom) = jarang terjadi\norbit (path, trajectory) = garis edar/orbit\ntilted (slanted, inclined) = miring/condong\nretina (eye's light-sensing layer, inner eye lining) = retina, lapisan peka cahaya pada mata\nreceptors (sensors, detecting cells) = reseptor, sel penerima rangsangan\nspecialized (purpose-built, dedicated) = khusus dirancang untuk tujuan tertentu\ntotality (full eclipse phase, complete coverage) = fase totalitas, saat matahari tertutup penuh\nobservers (viewers, watchers) = pengamat\npartial (incomplete, fractional) = sebagian"
         },
         {
           "id": "q-my6fwutc7lpx6",
@@ -6333,7 +6333,7 @@
           "a": 1,
           "e": "Paragraf pertama langsung menjelaskan definisi gerhana matahari total tanpa pengantar lebih jauh, sehingga logis bila sebelumnya dibahas dasar mekanika orbit Bulan-Matahari-Bumi yang memungkinkan fenomena ini. A, C, D tidak terhubung langsung dengan kalimat pembuka tersebut.",
           "topic": "Preceding (Skill 7 Review)",
-          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
+          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered.\n@@VOCAB\neclipse (blocking of light, obscuring event) = gerhana\ndisk (circular face, round surface) = cakram/permukaan bundar\npath of totality (totality zone, shadow track) = jalur totalitas gerhana\ninfrequently (rarely, seldom) = jarang terjadi\norbit (path, trajectory) = garis edar/orbit\ntilted (slanted, inclined) = miring/condong\nretina (eye's light-sensing layer, inner eye lining) = retina, lapisan peka cahaya pada mata\nreceptors (sensors, detecting cells) = reseptor, sel penerima rangsangan\nspecialized (purpose-built, dedicated) = khusus dirancang untuk tujuan tertentu\ntotality (full eclipse phase, complete coverage) = fase totalitas, saat matahari tertutup penuh\nobservers (viewers, watchers) = pengamat\npartial (incomplete, fractional) = sebagian"
         },
         {
           "id": "q-my6fwutchd9sa",
@@ -6347,7 +6347,7 @@
           "a": 2,
           "e": "Paragraf pertama menyatakan gerhana total terjadi ketika Bulan \"completely blocking the Sun's bright disk,\" dan paragraf ketiga menegaskan ulang \"when the Sun's disk is completely covered\" sebagai definisi totalitas—pola restatement yang konsisten. A, B, D tidak sesuai dengan definisi tersebut.",
           "topic": "Restatement / Definition (Skill 8 Review)",
-          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
+          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered.\n@@VOCAB\neclipse (blocking of light, obscuring event) = gerhana\ndisk (circular face, round surface) = cakram/permukaan bundar\npath of totality (totality zone, shadow track) = jalur totalitas gerhana\ninfrequently (rarely, seldom) = jarang terjadi\norbit (path, trajectory) = garis edar/orbit\ntilted (slanted, inclined) = miring/condong\nretina (eye's light-sensing layer, inner eye lining) = retina, lapisan peka cahaya pada mata\nreceptors (sensors, detecting cells) = reseptor, sel penerima rangsangan\nspecialized (purpose-built, dedicated) = khusus dirancang untuk tujuan tertentu\ntotality (full eclipse phase, complete coverage) = fase totalitas, saat matahari tertutup penuh\nobservers (viewers, watchers) = pengamat\npartial (incomplete, fractional) = sebagian"
         },
         {
           "id": "q-my6fwutcu48qj",
@@ -6361,7 +6361,7 @@
           "a": 3,
           "e": "\"observers must keep them on at all times\" merujuk ke \"eclipse glasses\" yang baru disebut sebagai subjek yang harus dikenakan. A, B, C tidak sesuai secara gramatikal dengan klausa \"keep... on\" (mengenakan).",
           "topic": "Personal & Possessive (Skill 5 Review)",
-          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered."
+          "ctx": "# Passage 4: Solar Eclipses\nA total solar eclipse occurs when the Moon passes directly between the Sun and Earth, completely blocking the Sun's bright disk and briefly casting a narrow shadow, called the path of **totality**, across a limited strip of Earth's surface. Outside this narrow path, observers see only a partial eclipse, in which the Moon covers just a portion of the Sun.\n\nBecause the Moon's orbit around Earth is not perfectly circular and is slightly tilted relative to Earth's orbit around the Sun, total solar eclipses occur relatively infrequently at any single location on Earth, with the average spot on the planet experiencing totality only once every 300 to 400 years, even though a total eclipse happens somewhere on Earth roughly every 18 months.\n\nLooking directly at the Sun during any phase of a partial eclipse, or even briefly during the moments before and after totality, can cause permanent eye damage, since the retina contains no pain receptors to warn of harm. Specialized eclipse glasses, far darker than ordinary sunglasses, are required for safe direct viewing, and observers must keep **them** on at all times except during the brief period of full totality itself, when the Sun's disk is completely covered.\n@@VOCAB\neclipse (blocking of light, obscuring event) = gerhana\ndisk (circular face, round surface) = cakram/permukaan bundar\npath of totality (totality zone, shadow track) = jalur totalitas gerhana\ninfrequently (rarely, seldom) = jarang terjadi\norbit (path, trajectory) = garis edar/orbit\ntilted (slanted, inclined) = miring/condong\nretina (eye's light-sensing layer, inner eye lining) = retina, lapisan peka cahaya pada mata\nreceptors (sensors, detecting cells) = reseptor, sel penerima rangsangan\nspecialized (purpose-built, dedicated) = khusus dirancang untuk tujuan tertentu\ntotality (full eclipse phase, complete coverage) = fase totalitas, saat matahari tertutup penuh\nobservers (viewers, watchers) = pengamat\npartial (incomplete, fractional) = sebagian"
         }
       ]
     },
@@ -6949,7 +6949,218 @@
       "audioScript": "",
       "audioPlays": 0,
       "minutes": 10,
-      "questions": []
+      "questions": [
+        {
+          "id": "q-mydhowiuhe097",
+          "q": "What does the man mean?",
+          "o": [
+            "Only a few people registered.",
+            "Everyone registered already.",
+            "No one has registered yet.",
+            "The class is full."
+          ],
+          "a": 2,
+          "e": "Not a single person means zero people, so no one has registered.",
+          "topic": "Explicit negative",
+          "ctx": "# Audio 1\nWoman: Did anyone sign up for the early morning class?\nMan: Not a single person has registered so far.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuqz2yn",
+          "q": "What does the woman mean?",
+          "o": [
+            "The museum might well extend its hours.",
+            "The museum definitely will not extend its hours.",
+            "The museum has already extended its hours.",
+            "Tourists dislike the current hours."
+          ],
+          "a": 0,
+          "e": "Not unlikely is a double negative with a weak positive meaning: it is fairly likely.",
+          "topic": "Double negative",
+          "ctx": "# Audio 2\nMan: Do you think the museum will extend its hours?\nWoman: It's not unlikely, given how many tourists are coming.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiu1qcf5",
+          "q": "How often does the man take the subway?",
+          "o": [
+            "Almost every day.",
+            "Only on weekends.",
+            "Twice a day.",
+            "Almost never."
+          ],
+          "a": 3,
+          "e": "Hardly ever means almost never. Usually bike confirms it.",
+          "topic": "Almost negative (frequency)",
+          "ctx": "# Audio 3\nWoman: Do you take the subway to work?\nMan: Hardly ever. I usually bike.\nNarrator: How often does the man take the subway?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiu7l0fu",
+          "q": "What does the woman mean?",
+          "o": [
+            "She finished most of it.",
+            "She did very little of it.",
+            "She skipped the problem set.",
+            "She started it early."
+          ],
+          "a": 1,
+          "e": "Barely started means she did almost nothing, not that she started easily.",
+          "topic": "Almost negative (degree)",
+          "ctx": "# Audio 4\nMan: Did you finish the entire problem set?\nWoman: I barely started it.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuip57q",
+          "q": "What does the man say about banks near the dormitory?",
+          "o": [
+            "None are close enough to walk to.",
+            "One is a short walk away.",
+            "He does not know any banks.",
+            "The nearest bank just closed."
+          ],
+          "a": 0,
+          "e": "None within walking distance means no bank is close enough to reach on foot.",
+          "topic": "Explicit negative",
+          "ctx": "# Audio 5\nWoman: Is there a bank near the dormitory?\nMan: There's none within walking distance.\nNarrator: What does the man say about banks near the dormitory?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiu7bxc6",
+          "q": "How does the woman feel about the restaurant?",
+          "o": [
+            "She was disappointed.",
+            "She could not remember it.",
+            "She was unable to eat there.",
+            "She was somewhat impressed."
+          ],
+          "a": 3,
+          "e": "Can't say I wasn't impressed means she was, in fact, impressed.",
+          "topic": "Double negative",
+          "ctx": "# Audio 6\nMan: Did you like the restaurant Sam recommended?\nWoman: I can't say I wasn't impressed.\nNarrator: How does the woman feel about the restaurant?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuah1t8",
+          "q": "What does the man imply?",
+          "o": [
+            "Nobody eats at the cafeteria.",
+            "Most people like the food.",
+            "Complaints are common.",
+            "The food is expensive."
+          ],
+          "a": 1,
+          "e": "Rarely hear complaints means complaints are uncommon, so people are generally satisfied.",
+          "topic": "Almost negative (frequency)",
+          "ctx": "# Audio 7\nWoman: Is the cafeteria food any good?\nMan: I rarely hear anyone complain about it.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuhftse",
+          "q": "What does the woman mean?",
+          "o": [
+            "She understood everything clearly.",
+            "She moved to the front row.",
+            "She understood very little.",
+            "The speaker did not talk."
+          ],
+          "a": 2,
+          "e": "Hardly make out a word means she could understand almost nothing.",
+          "topic": "Almost negative (degree)",
+          "ctx": "# Audio 8\nMan: Was the guest speaker easy to follow from the back row?\nWoman: I could hardly make out a word she said.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuoi6ht",
+          "q": "What does the man mean?",
+          "o": [
+            "He could not find Kevin.",
+            "Kevin was in the study room.",
+            "He did not look for Kevin.",
+            "Kevin found him first."
+          ],
+          "a": 0,
+          "e": "Nowhere to be found means he could not locate Kevin, even though he looked.",
+          "topic": "Explicit negative",
+          "ctx": "# Audio 9\nWoman: Did you see Kevin at the study group?\nMan: I looked everywhere, but he was nowhere to be found.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuq2tgg",
+          "q": "What does the woman mean?",
+          "o": [
+            "It cannot be done.",
+            "It is already finished.",
+            "It could be done with a lot of effort.",
+            "It will be easy."
+          ],
+          "a": 2,
+          "e": "Not impossible means possible, and but we'd have to work all night shows how hard it is.",
+          "topic": "Double negative",
+          "ctx": "# Audio 10\nMan: Is it possible to finish the project by tomorrow?\nWoman: It's not impossible, but we'd have to work all night.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuml6hd",
+          "q": "What does the man mean?",
+          "o": [
+            "There is plenty of money left.",
+            "Printing costs have gone down.",
+            "The club has no budget at all.",
+            "Only just enough money remains."
+          ],
+          "a": 3,
+          "e": "Scarcely enough means barely enough, not a comfortable amount.",
+          "topic": "Almost negative (degree)",
+          "ctx": "# Audio 11\nWoman: How much money is left in the club's budget?\nMan: Scarcely enough to cover the printing costs.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiub3tvv",
+          "q": "What will the woman probably do?",
+          "o": [
+            "Register for another night class.",
+            "Avoid night classes.",
+            "Take one more night class.",
+            "Teach a night class."
+          ],
+          "a": 1,
+          "e": "Never sign up again means she will not take night classes.",
+          "topic": "Explicit negative",
+          "ctx": "# Audio 12\nMan: Will you take a night class again next semester?\nWoman: I'll never sign up for one again.\nNarrator: What will the woman probably do?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiucscw5",
+          "q": "What does the man say about getting lost?",
+          "o": [
+            "It happens fairly often at first.",
+            "It rarely happens.",
+            "It only happens in the second week.",
+            "It never happens to new students."
+          ],
+          "a": 0,
+          "e": "Not uncommon means fairly common.",
+          "topic": "Double negative",
+          "ctx": "# Audio 13\nWoman: Is it common for students to get lost on campus?\nMan: It's not uncommon during the first week.\nNarrator: What does the man say about getting lost?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiu8p92m",
+          "q": "What does the woman say about her roommate?",
+          "o": [
+            "She cooks every night.",
+            "She rarely cooks at home.",
+            "She enjoys cooking for friends.",
+            "She moved out of the dorm."
+          ],
+          "a": 1,
+          "e": "Seldom means rarely, and eats out most nights supports it.",
+          "topic": "Almost negative (frequency)",
+          "ctx": "# Audio 14\nMan: Does your roommate cook dinner at home?\nWoman: Seldom. She eats out most nights.\nNarrator: What does the woman say about her roommate?\nPause: 12"
+        },
+        {
+          "id": "q-mydhowiuas24a",
+          "q": "What does the woman imply about the bookstore?",
+          "o": [
+            "It is crowded.",
+            "It has not opened yet.",
+            "Its prices are low.",
+            "It has had little business."
+          ],
+          "a": 3,
+          "e": "Few people means almost no one, so business is slow.",
+          "topic": "Almost negative (quantity)",
+          "ctx": "# Audio 15\nMan: Is the new bookstore busy?\nWoman: Few people have stopped by since it opened.\nNarrator: What does the woman imply about the bookstore?\nPause: 12"
+        }
+      ]
     },
     "p-mxxutlgydvij0": {
       "passage": "",
@@ -7666,6 +7877,1837 @@
           "e": "'Research' uncountable: tidak memakai -s.",
           "topic": "Countable vs uncountable",
           "ctx": ""
+        }
+      ]
+    },
+    "p-mxtiqnzh75ir4": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-myatxx5tbr41g",
+          "q": "The researchers _____ their experiment to confirm the results.",
+          "o": [
+            "repeat again",
+            "repeated again",
+            "repeated",
+            "repeating again"
+          ],
+          "a": 2,
+          "e": "\"Repeat\" already means \"do again,\" so \"again\" is redundant. The past tense \"repeated\" fits the sentence.",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tbf4wj",
+          "q": "_____ the heavy rain, the match was postponed until Sunday.",
+          "o": [
+            "Due to the fact that",
+            "Because",
+            "Despite",
+            "Because of"
+          ],
+          "a": 3,
+          "e": "A noun phrase (the heavy rain) follows \"Because of.\" \"Because\" needs a clause, and \"Despite\" gives the opposite meaning.",
+          "topic": "Wordiness",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t2zx3w",
+          "q": "_____ the road was icy, the driver reached the town safely.",
+          "o": [
+            "Although",
+            "Although, but",
+            "But although",
+            "Despite"
+          ],
+          "a": 0,
+          "e": "One logical relation needs one connector. \"Although\" alone introduces the clause; \"but\" cannot be added, and \"Despite\" cannot be followed by a clause.",
+          "topic": "Double conjunction",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tqb0zk",
+          "q": "The reason the experiment failed _____ the equipment was faulty.",
+          "o": [
+            "is because",
+            "was because",
+            "is that",
+            "is why"
+          ],
+          "a": 2,
+          "e": "\"The reason\" is followed by \"that,\" not \"because\" (\"because\" repeats the idea of reason).",
+          "topic": "The reason ... that",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tdajbb",
+          "q": "This painting is _____ in the entire collection.",
+          "o": [
+            "the most unique",
+            "unique",
+            "more unique",
+            "uniquest"
+          ],
+          "a": 1,
+          "e": "\"Unique\" means \"one of a kind,\" so it does not take \"more\" or \"most.\"",
+          "topic": "Absolute adjective",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5thh3pu",
+          "q": "The two laboratories _____ in 2019 to form a single research institute.",
+          "o": [
+            "merged together",
+            "merged",
+            "merge together",
+            "merging"
+          ],
+          "a": 1,
+          "e": "\"Merge\" already means \"come together,\" so \"together\" is redundant. The past tense is needed because of \"in 2019.\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5txkhzi",
+          "q": "Students must submit the final report _____ the end of the semester.",
+          "o": [
+            "by",
+            "in order to",
+            "in the event that",
+            "at the point in time when"
+          ],
+          "a": 0,
+          "e": "\"By\" is the short, correct preposition of time. The other options are either ungrammatical here or unnecessarily long.",
+          "topic": "Wordiness",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tubvn0",
+          "q": "My supervisor, Dr. Lee, _____ at a university in Boston.",
+          "o": [
+            "she works",
+            "he works",
+            "is work",
+            "works"
+          ],
+          "a": 3,
+          "e": "The subject (Dr. Lee) is already stated, so a pronoun must not repeat it. The verb \"works\" agrees with the singular subject.",
+          "topic": "Duplicate subject",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tzut43",
+          "q": "__At 9 a.m. in the morning__, the class __begins__ __and__ __lasts__ two hours.",
+          "o": [
+            "At 9 a.m. in the morning",
+            "begins",
+            "and",
+            "lasts"
+          ],
+          "a": 0,
+          "e": "\"9 a.m.\" already means morning, so \"in the morning\" is redundant. Correct: \"At 9 a.m., ...\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tlms6p",
+          "q": "The company decided to __return back__ the __unused__ funds __to__ the __investors__.",
+          "o": [
+            "return back",
+            "unused",
+            "to",
+            "investors"
+          ],
+          "a": 0,
+          "e": "\"Return\" already means \"go or give back.\" Correct: \"return the unused funds.\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t4ibzc",
+          "q": "__Although__ the experiment was expensive, __but__ the team __decided__ to __continue__ it.",
+          "o": [
+            "Although",
+            "but",
+            "decided",
+            "continue"
+          ],
+          "a": 1,
+          "e": "\"Although\" and \"but\" express the same contrast, so only one is used. Remove \"but.\"",
+          "topic": "Double conjunction",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tu0sjn",
+          "q": "The article __that__ the professor __recommended__ __it__ __was__ informative.",
+          "o": [
+            "that",
+            "recommended",
+            "it",
+            "was"
+          ],
+          "a": 2,
+          "e": "\"That\" already stands for the object of \"recommended,\" so \"it\" repeats it. Correct: \"The article that the professor recommended was informative.\"",
+          "topic": "Duplicate pronoun",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t0u0id",
+          "q": "The __reason__ the flight was delayed __is because__ __heavy__ fog reduced __visibility__.",
+          "o": [
+            "reason",
+            "is because",
+            "heavy",
+            "visibility"
+          ],
+          "a": 1,
+          "e": "\"The reason\" is followed by \"that,\" not \"because.\" Correct: \"The reason ... is that heavy fog reduced visibility.\"",
+          "topic": "The reason ... that",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t1b8oz",
+          "q": "In the __main__ hall, the museum __displays__ the __past history__ of the __region__.",
+          "o": [
+            "main",
+            "displays",
+            "past history",
+            "region"
+          ],
+          "a": 2,
+          "e": "\"History\" already refers to the past, so \"past\" is redundant. Correct: \"the history of the region.\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tivu8m",
+          "q": "__Because__ it __was__ raining, __so__ the match __was postponed__.",
+          "o": [
+            "Because",
+            "was",
+            "so",
+            "was postponed"
+          ],
+          "a": 2,
+          "e": "\"Because\" and \"so\" both mark the logical relation, so one of them must be removed. Correct: \"Because it was raining, the match was postponed.\"",
+          "topic": "Double conjunction",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tpic5m",
+          "q": "This year's results are __more better__ than __those__ of __last year__ because of __improved__ methods.",
+          "o": [
+            "more better",
+            "those",
+            "last year",
+            "improved"
+          ],
+          "a": 0,
+          "e": "\"Better\" is already comparative, so \"more\" must not be added. Correct: \"are better than those of last year.\"",
+          "topic": "Double comparative",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5tnt3be",
+          "q": "The architect created __a__ design that is __unlike__ __any other__, and it is __very unique__.",
+          "o": [
+            "a",
+            "unlike",
+            "any other",
+            "very unique"
+          ],
+          "a": 3,
+          "e": "\"Unique\" is an absolute adjective and cannot be modified by \"very.\" Correct: \"and it is unique.\"",
+          "topic": "Absolute adjective",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t241q0",
+          "q": "The two departments __were__ __merged__ __in 2018__ and now __cooperate together__.",
+          "o": [
+            "were",
+            "merged",
+            "in 2018",
+            "cooperate together"
+          ],
+          "a": 3,
+          "e": "\"Cooperate\" already means \"work together.\" Correct: \"and now cooperate.\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5t7kyq6",
+          "q": "__After__ months of __talks__, the __union__ announced the __end result__.",
+          "o": [
+            "After",
+            "talks",
+            "union",
+            "end result"
+          ],
+          "a": 3,
+          "e": "\"Result\" already means the end of a process, so \"end\" is redundant. Correct: \"announced the result.\"",
+          "topic": "Redundancy",
+          "ctx": ""
+        },
+        {
+          "id": "q-myatxx5td1ifw",
+          "q": "The __doctor__ __she__ __works__ at a __small__ clinic near the station.",
+          "o": [
+            "doctor",
+            "she",
+            "works",
+            "small"
+          ],
+          "a": 1,
+          "e": "The subject \"doctor\" is already stated, so the pronoun \"she\" must be removed. Correct: \"The doctor works at a small clinic ...\"",
+          "topic": "Duplicate subject",
+          "ctx": ""
+        }
+      ]
+    },
+    "p-mxreapncd2jvm": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": []
+    },
+    "p-mxragv4hhe4qm": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydhlw7z8f80t",
+          "q": "What does the man mean?",
+          "o": [
+            "He has not opened the book.",
+            "He read part of it quickly.",
+            "He read the whole chapter carefully.",
+            "He will finish it tonight."
+          ],
+          "a": 1,
+          "e": "Skimmed means read quickly, and only the first few pages means only part of the chapter.",
+          "topic": "Synonym",
+          "ctx": "# Audio 1\nWoman: Did you finish reading the assigned chapter?\nMan: I only skimmed the first few pages.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zcld2i",
+          "q": "What does the woman say about Julia?",
+          "o": [
+            "She was very tired.",
+            "She had to start work again.",
+            "She disliked the music.",
+            "She forgot her keys."
+          ],
+          "a": 0,
+          "e": "Exhausted is a synonym of very tired. The night shift is the reason, not a plan to work again.",
+          "topic": "Synonym",
+          "ctx": "# Audio 2\nMan: Why did Julia leave the party so early?\nWoman: She was exhausted after her night shift.\nNarrator: What does the woman say about Julia?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7z41u4n",
+          "q": "What does the man mean?",
+          "o": [
+            "His calculator is broken.",
+            "He already lent it to someone.",
+            "He does not have it with him.",
+            "He plans to buy a new one."
+          ],
+          "a": 2,
+          "e": "Left it at home means it is not with him now.",
+          "topic": "Restatement",
+          "ctx": "# Audio 3\nWoman: Can you lend me your calculator for the exam?\nMan: I left it at home this morning.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zxcmze",
+          "q": "What does the woman mean?",
+          "o": [
+            "The interview was cancelled.",
+            "She felt unprepared.",
+            "The result was disappointing.",
+            "The interview was very successful."
+          ],
+          "a": 3,
+          "e": "Better than I could have hoped describes an excellent result.",
+          "topic": "Restatement",
+          "ctx": "# Audio 4\nMan: How was your interview this morning?\nWoman: It went better than I could have hoped.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7ziwdyn",
+          "q": "What does the man say about the gym?",
+          "o": [
+            "Anyone may walk in freely.",
+            "Students must sign up first.",
+            "It is located at the front desk.",
+            "It is closed for repairs."
+          ],
+          "a": 1,
+          "e": "Registered at the front desk is restated as sign up first. Front desk is only a repeated word, not the location of the gym.",
+          "topic": "Restatement",
+          "ctx": "# Audio 5\nWoman: Is the new gym open to all students?\nMan: Only those who have registered at the front desk.\nNarrator: What does the man say about the gym?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zkm6mp",
+          "q": "What does the woman imply?",
+          "o": [
+            "They should practice more tomorrow.",
+            "The presentation was cancelled.",
+            "They are ready to present.",
+            "She does not like the topic."
+          ],
+          "a": 2,
+          "e": "Rehearsed enough implies that more practice is not needed.",
+          "topic": "Implication",
+          "ctx": "# Audio 6\nMan: Do you want to go over the presentation again?\nWoman: I think we've rehearsed it enough.\nNarrator: What does the woman imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zg6ynd",
+          "q": "Where is the printer paper?",
+          "o": [
+            "On a shelf over the copier.",
+            "Under the copier.",
+            "Beside the printer.",
+            "In the supply closet."
+          ],
+          "a": 0,
+          "e": "Above is restated as over. Printer in an option is an exact-word trap.",
+          "topic": "Synonym",
+          "ctx": "# Audio 7\nWoman: Where did you put the printer paper?\nMan: It's on the shelf above the copier.\nNarrator: Where is the printer paper?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7z2ifxn",
+          "q": "What does the woman mean?",
+          "o": [
+            "The results were posted on Friday.",
+            "The scholarship was cancelled.",
+            "She already received the scholarship.",
+            "The results should be available by Friday."
+          ],
+          "a": 3,
+          "e": "Supposed to be posted means they are expected to be posted.",
+          "topic": "Restatement",
+          "ctx": "# Audio 8\nMan: Have you heard anything about the scholarship results?\nWoman: They're supposed to be posted by Friday.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zl0tt0",
+          "q": "What can be inferred about Tom's car?",
+          "o": [
+            "It was sold.",
+            "It is being fixed.",
+            "It ran out of gas.",
+            "It was stolen."
+          ],
+          "a": 1,
+          "e": "In the shop for repairs means the car is being fixed.",
+          "topic": "Inference",
+          "ctx": "# Audio 9\nWoman: Why is Tom taking the bus today?\nMan: His car is in the shop for repairs.\nNarrator: What can be inferred about Tom's car?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zc0gp1",
+          "q": "How does the woman feel about the lecture?",
+          "o": [
+            "She learned more than she expected.",
+            "It was too long for her.",
+            "She could not hear it well.",
+            "She found it boring."
+          ],
+          "a": 0,
+          "e": "Far more informative than anticipated means she learned more than she expected.",
+          "topic": "Opinion",
+          "ctx": "# Audio 10\nMan: What did you think of the lecture on climate change?\nWoman: It was far more informative than I anticipated.\nNarrator: How does the woman feel about the lecture?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7z7i74u",
+          "q": "How much is the bus pass?",
+          "o": [
+            "Thirty dollars.",
+            "Fifteen dollars.",
+            "Thirteen dollars.",
+            "Three dollars."
+          ],
+          "a": 2,
+          "e": "Thirteen (stress on the last syllable) sounds like thirty (stress on the first). Listen for the stress.",
+          "topic": "Sound-alike trap",
+          "ctx": "# Audio 11\nWoman: How much is a one-day bus pass?\nMan: It costs thirteen dollars.\nNarrator: How much is the bus pass?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zba0ro",
+          "q": "What will the woman probably do?",
+          "o": [
+            "Rent it from the bookstore.",
+            "Buy a new copy.",
+            "Skip the reading.",
+            "Get the book from a friend."
+          ],
+          "a": 3,
+          "e": "Borrow a copy from a classmate is restated as get the book from a friend. Rent is an exact-word trap.",
+          "topic": "Next action",
+          "ctx": "# Audio 12\nMan: Are you going to buy the textbook or rent it?\nWoman: I'd rather borrow a copy from a classmate.\nNarrator: What will the woman probably do?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7z7zph8",
+          "q": "What does the man mean?",
+          "o": [
+            "He expected colder weather.",
+            "He left his jacket at the office.",
+            "He plans to buy a lighter jacket.",
+            "The weather has not changed."
+          ],
+          "a": 0,
+          "e": "Warmer than expected means he had expected it to be colder.",
+          "topic": "Restatement",
+          "ctx": "# Audio 13\nWoman: How come you're not wearing your jacket?\nMan: It's much warmer outside than I expected.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7z0m4rd",
+          "q": "What does the man mean?",
+          "o": [
+            "The committee asked him to change the topic.",
+            "The committee increased his budget.",
+            "The committee refused to approve it.",
+            "The committee will vote next week."
+          ],
+          "a": 2,
+          "e": "Turned down is a phrasal verb meaning rejected.",
+          "topic": "Synonym",
+          "ctx": "# Audio 14\nWoman: Did the committee approve your project?\nMan: They turned it down.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhlw7zdmbfl",
+          "q": "What does the woman mean?",
+          "o": [
+            "Her advisor chose the new major for her.",
+            "Engineering is a better match for her.",
+            "Engineering is an easier major.",
+            "She dislikes all of her classes."
+          ],
+          "a": 1,
+          "e": "Suits my interests better is restated as a better match.",
+          "topic": "Paraphrase",
+          "ctx": "# Audio 15\nMan: Why did you change your major?\nWoman: Engineering suits my interests much better.\nNarrator: What does the woman mean?\nPause: 12"
+        }
+      ],
+      "part": "A"
+    },
+    "p-mxragv4hu9syn": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydht8shzabte",
+          "q": "What does the man suggest?",
+          "o": [
+            "Reading a little every evening.",
+            "Skipping class until she finishes.",
+            "Reading during the lectures.",
+            "Buying the books online."
+          ],
+          "a": 0,
+          "e": "Why don't you + verb is a suggestion: set aside an hour each night means reading a little every evening.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 1\nWoman: I never finish my reading before class.\nMan: Why don't you set aside an hour each night for it?\nNarrator: What does the man suggest?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8sh0hw9h",
+          "q": "What advice does the woman give?",
+          "o": [
+            "Buy a new laptop.",
+            "Postpone the presentation.",
+            "Borrow a friend's computer.",
+            "Have it checked at the help desk."
+          ],
+          "a": 3,
+          "e": "If I were you, I'd... is advice. The action is taking the laptop to the help desk.",
+          "topic": "Advice",
+          "ctx": "# Audio 2\nMan: My laptop keeps freezing during my presentations.\nWoman: I'd take it to the campus help desk if I were you.\nNarrator: What advice does the woman give?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shdexk7",
+          "q": "What does the man want to do?",
+          "o": [
+            "Wait for the rain to return.",
+            "Have lunch outside.",
+            "Cook lunch at the picnic.",
+            "Study inside."
+          ],
+          "a": 1,
+          "e": "Let's proposes a shared activity: eating lunch at the picnic tables means eating outdoors.",
+          "topic": "Let's",
+          "ctx": "# Audio 3\nWoman: The sun's finally out after a week of rain.\nMan: Let's eat lunch at the picnic tables.\nNarrator: What does the man want to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shoe760",
+          "q": "What does the woman invite the man to do?",
+          "o": [
+            "Help her cook dinner.",
+            "Sell vegetables at a stall.",
+            "Go to the market with her.",
+            "Drive her to the station."
+          ],
+          "a": 2,
+          "e": "Do you want to come along? is an invitation to join her at the market.",
+          "topic": "Invitation",
+          "ctx": "# Audio 4\nMan: What are you up to this weekend?\nWoman: I'm heading to the farmers' market. Do you want to come along?\nNarrator: What does the woman invite the man to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8sht2nh0",
+          "q": "What will the man probably do?",
+          "o": [
+            "Study alone.",
+            "Invite classmates to join.",
+            "Drop the course.",
+            "Ask the professor for notes."
+          ],
+          "a": 1,
+          "e": "He accepts the idea (That sounds great) and plans to ask classmates.",
+          "topic": "Response to suggestion",
+          "ctx": "# Audio 5\nWoman: How about forming a study group for organic chemistry?\nMan: That sounds great. I'll ask a few classmates tomorrow.\nNarrator: What will the man probably do?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shi102j",
+          "q": "What does the woman suggest?",
+          "o": [
+            "Moving to a warmer city.",
+            "Turning up the heat all night.",
+            "Buying heavier curtains.",
+            "Covering the floor with a rug."
+          ],
+          "a": 3,
+          "e": "What about + verb-ing introduces a suggestion: putting a rug on the floor.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 6\nMan: Our apartment is so cold in the winter.\nWoman: What about putting a rug on the floor?\nNarrator: What does the woman suggest?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8sh5mcux",
+          "q": "What does the man imply?",
+          "o": [
+            "He cannot go because he must study.",
+            "He dislikes movies.",
+            "He will bring snacks.",
+            "He will come after the exam."
+          ],
+          "a": 0,
+          "e": "I'd love to, but... is a polite refusal. The exam is the reason.",
+          "topic": "Declining an invitation",
+          "ctx": "# Audio 7\nWoman: We're having a movie night at my place. Want to join?\nMan: I'd love to, but I have a chemistry exam tomorrow.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shcafis",
+          "q": "What does the woman suggest?",
+          "o": [
+            "Rewriting it completely.",
+            "Submitting it early.",
+            "Asking someone to check the essay.",
+            "Shortening the essay."
+          ],
+          "a": 2,
+          "e": "You might want to... is a soft suggestion. Proofread means check for errors.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 8\nMan: I'm not sure my essay is clear enough.\nWoman: You might want to have someone proofread it.\nNarrator: What does the woman suggest?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shqrb67",
+          "q": "What does the man offer to do?",
+          "o": [
+            "Help carry the boxes.",
+            "Buy lighter boxes.",
+            "Show her where the elevator is.",
+            "Call a moving company."
+          ],
+          "a": 0,
+          "e": "Would you like me to...? is an offer. Give you a hand means help.",
+          "topic": "Offer",
+          "ctx": "# Audio 9\nWoman: These boxes are too heavy for me to carry upstairs.\nMan: Would you like me to give you a hand?\nNarrator: What does the man offer to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8sh126qk",
+          "q": "What does the woman suggest?",
+          "o": [
+            "Quitting without another job.",
+            "Looking for work at the library.",
+            "Asking for more hours at the cafe.",
+            "Studying at the cafe."
+          ],
+          "a": 1,
+          "e": "Have you thought about + verb-ing is a suggestion: applying at the library.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 10\nMan: I'm not enjoying my part-time job at the cafe.\nWoman: Have you thought about applying at the library?\nNarrator: What does the woman suggest?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shqh4l2",
+          "q": "What does the man recommend?",
+          "o": [
+            "Buying a new helmet.",
+            "Riding on smoother roads.",
+            "Walking to school.",
+            "Changing the tires."
+          ],
+          "a": 3,
+          "e": "It might be a good idea to... introduces a recommendation: replace the old tires.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 11\nWoman: My bike gets a flat tire every other week.\nMan: It might be a good idea to replace those old tires.\nNarrator: What does the man recommend?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shykgw9",
+          "q": "What will the woman probably do?",
+          "o": [
+            "Organize a different trip.",
+            "Stay home on Sunday.",
+            "Go on the hike.",
+            "Ask to reschedule the hike."
+          ],
+          "a": 2,
+          "e": "She says sure and plans what to bring, so she accepts.",
+          "topic": "Accepting an invitation",
+          "ctx": "# Audio 12\nMan: I'm organizing a hike this Sunday. Care to join us?\nWoman: Sure, I'll bring my hiking boots.\nNarrator: What will the woman probably do?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shg265o",
+          "q": "What does the man propose?",
+          "o": [
+            "Meeting in the reading room.",
+            "Meeting at the student union.",
+            "Canceling the meeting.",
+            "Meeting at his apartment."
+          ],
+          "a": 0,
+          "e": "Why not try... instead? proposes another place. Student union is only a repeated phrase.",
+          "topic": "Alternative suggestion",
+          "ctx": "# Audio 13\nWoman: Should we meet at the student union?\nMan: It's always packed. Why not try the reading room instead?\nNarrator: What does the man propose?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8she3u9x",
+          "q": "How does the woman respond to the invitation?",
+          "o": [
+            "She has already been there.",
+            "She is eager to go.",
+            "She prefers a different museum.",
+            "She is too busy this week."
+          ],
+          "a": 1,
+          "e": "Been wanting to go for weeks shows she is eager to accept.",
+          "topic": "Response to invitation",
+          "ctx": "# Audio 14\nMan: I was wondering if you'd like to see the new exhibit at the art museum.\nWoman: I've been wanting to go for weeks!\nNarrator: How does the woman respond to the invitation?\nPause: 12"
+        },
+        {
+          "id": "q-mydht8shvfhnh",
+          "q": "What does the man suggest?",
+          "o": [
+            "Skipping some exams.",
+            "Studying through the night.",
+            "Taking breaks to walk.",
+            "Finding a quiet place to sleep."
+          ],
+          "a": 2,
+          "e": "Maybe you should... is a suggestion: short walks between study sessions mean taking breaks.",
+          "topic": "Suggestion",
+          "ctx": "# Audio 15\nWoman: I'm so stressed about finals.\nMan: Maybe you should take a short walk between study sessions.\nNarrator: What does the man suggest?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4hh0pw4": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydhtvvvo2oqe",
+          "q": "What does the woman mean?",
+          "o": [
+            "The professor installed it.",
+            "The graduate students installed it.",
+            "The graduate students will install it next week.",
+            "The equipment is still in boxes."
+          ],
+          "a": 1,
+          "e": "Was installed by the graduate students becomes the graduate students installed it.",
+          "topic": "Passive to active",
+          "ctx": "# Audio 1\nMan: Who set up the equipment for the lab?\nWoman: It was installed by the graduate students last week.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvv35952",
+          "q": "What does the man say about the auditorium?",
+          "o": [
+            "An electrician is using it today.",
+            "Students damaged the lights.",
+            "It will reopen tomorrow.",
+            "An electrician is fixing the lights."
+          ],
+          "a": 3,
+          "e": "Are being repaired by an electrician means an electrician is repairing them now.",
+          "topic": "Passive in progress",
+          "ctx": "# Audio 2\nWoman: Why can't we use the auditorium?\nMan: Its lights are being repaired by an electrician.\nNarrator: What does the man say about the auditorium?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvpni9n",
+          "q": "Who wrote most of the proposal?",
+          "o": [
+            "Her adviser.",
+            "The woman.",
+            "The conference committee.",
+            "The man."
+          ],
+          "a": 0,
+          "e": "Drafted by my adviser: the agent comes after by.",
+          "topic": "Agent identification",
+          "ctx": "# Audio 3\nMan: Did you write the conference proposal by yourself?\nWoman: No, most of it was drafted by my adviser.\nNarrator: Who wrote most of the proposal?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvh71jf",
+          "q": "What does the man mean?",
+          "o": [
+            "Professor Lin wrote the essays.",
+            "The students graded the essays.",
+            "All of the essays have been graded.",
+            "The essays will be graded soon."
+          ],
+          "a": 2,
+          "e": "Professor Lin has graded all of them becomes all of the essays have been graded.",
+          "topic": "Active to passive",
+          "ctx": "# Audio 4\nWoman: Has anyone looked at our essays yet?\nMan: Professor Lin has already graded all of them.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvze0fb",
+          "q": "What does the woman mean?",
+          "o": [
+            "She fixed the bike herself.",
+            "A friend fixed her bike.",
+            "She bought a new bike.",
+            "A shop fixed her bike."
+          ],
+          "a": 3,
+          "e": "Got it repaired means someone else did the repair: the shop.",
+          "topic": "Agent confusion",
+          "ctx": "# Audio 5\nMan: Your bicycle looks as good as new.\nWoman: I got it repaired at the shop near campus.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvo8bfg",
+          "q": "Who conducted the interview?",
+          "o": [
+            "The assistant manager.",
+            "The manager.",
+            "The applicant.",
+            "The hiring committee."
+          ],
+          "a": 0,
+          "e": "The agent after by is the assistant manager, not the manager in the question.",
+          "topic": "Agent identification",
+          "ctx": "# Audio 6\nMan: Did the manager interview the new applicant?\nWoman: No, the applicant was interviewed by the assistant manager.\nNarrator: Who conducted the interview?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvyt0p7",
+          "q": "What can be inferred from the man's answer?",
+          "o": [
+            "The projector is broken.",
+            "The seminar was cancelled.",
+            "Someone moved the projector.",
+            "The projector was stolen."
+          ],
+          "a": 2,
+          "e": "Passive without by still implies an unnamed person took the projector.",
+          "topic": "Inference from passive",
+          "ctx": "# Audio 7\nWoman: Why did the seminar start late?\nMan: The projector was taken to another room.\nNarrator: What can be inferred from the man's answer?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvver5yc",
+          "q": "What does the woman mean?",
+          "o": [
+            "The woman was chosen for the internship.",
+            "Karen received the internship.",
+            "Karen chose the internship.",
+            "The woman told Karen about the list."
+          ],
+          "a": 1,
+          "e": "She was chosen refers to Karen. The woman only was told.",
+          "topic": "Receiver confusion",
+          "ctx": "# Audio 8\nMan: Did you see Karen's name on the list?\nWoman: I was told that she was chosen for the internship.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvv70p2i",
+          "q": "What does the man mean?",
+          "o": [
+            "He was allowed more time.",
+            "He gave his professor more time.",
+            "He submitted the paper on Monday.",
+            "His professor wrote the paper."
+          ],
+          "a": 0,
+          "e": "My professor gave me more time becomes I was given more time. The professor is the giver.",
+          "topic": "Active to passive",
+          "ctx": "# Audio 9\nWoman: Is your term paper due today?\nMan: My professor gave me until Monday to hand it in.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvo1ts8",
+          "q": "What does the woman say?",
+          "o": [
+            "The new management closed it.",
+            "It is still closed.",
+            "The new management reopened it.",
+            "The old management reopened it."
+          ],
+          "a": 2,
+          "e": "Has been reopened by the new management becomes the new management reopened it.",
+          "topic": "Passive to active",
+          "ctx": "# Audio 10\nMan: Is the cafeteria still closed?\nWoman: It has been reopened by the new management.\nNarrator: What does the woman say?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvjs8rj",
+          "q": "Who made the phone call?",
+          "o": [
+            "Jim.",
+            "The landlord.",
+            "The plumber.",
+            "The man."
+          ],
+          "a": 1,
+          "e": "He was called by the landlord means the landlord called Jim.",
+          "topic": "Agent confusion",
+          "ctx": "# Audio 11\nWoman: Did Jim call the landlord about the leak?\nMan: No, he was called by the landlord first.\nNarrator: Who made the phone call?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvukh03",
+          "q": "What does the woman mean?",
+          "o": [
+            "Students must go to the office.",
+            "The dean must sign the forms.",
+            "Registration is closed.",
+            "Students can register over the internet."
+          ],
+          "a": 3,
+          "e": "Can be submitted online means students are able to submit forms online.",
+          "topic": "Passive with modal",
+          "ctx": "# Audio 12\nMan: Do students have to register in person?\nWoman: No, the forms can be submitted online.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvfrx9q",
+          "q": "What does the man say about the textbook?",
+          "o": [
+            "A senior student loaned it to him.",
+            "He lent it to a senior.",
+            "He bought it from a senior.",
+            "A senior wrote it."
+          ],
+          "a": 0,
+          "e": "Lent to me by a senior: the senior is the lender and the man is the receiver.",
+          "topic": "Receiver confusion",
+          "ctx": "# Audio 13\nWoman: Where did you get your textbook?\nMan: It was lent to me by a senior.\nNarrator: What does the man say about the textbook?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvwflxb",
+          "q": "What caused the road to be blocked?",
+          "o": [
+            "A truck hit a tree.",
+            "The storm knocked down a tree.",
+            "Workers cut down a tree.",
+            "The road is under repair."
+          ],
+          "a": 1,
+          "e": "Was knocked over by the storm becomes the storm knocked over a tree.",
+          "topic": "Passive to active",
+          "ctx": "# Audio 14\nMan: Why is the road blocked?\nWoman: A tree was knocked over by the storm.\nNarrator: What caused the road to be blocked?\nPause: 12"
+        },
+        {
+          "id": "q-mydhtvvvjwysa",
+          "q": "Who approved the policy?",
+          "o": [
+            "The students.",
+            "The librarian.",
+            "The university president.",
+            "The board."
+          ],
+          "a": 3,
+          "e": "Two agents appear: students proposed it, but the board approved it.",
+          "topic": "Agent confusion (two agents)",
+          "ctx": "# Audio 15\nWoman: I heard the new library policy was written by students.\nMan: Not exactly. It was proposed by students but approved by the board.\nNarrator: Who approved the policy?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4hu9kr0": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydibgc6ndkh4",
+          "q": "What does the man imply?",
+          "o": [
+            "He trained every day.",
+            "He made the team easily.",
+            "He did not train hard enough.",
+            "He did not attend the tryouts."
+          ],
+          "a": 2,
+          "e": "I wish + past perfect expresses a past fact in reverse: he did not train harder.",
+          "topic": "Wish (past perfect)",
+          "ctx": "# Audio 1\nWoman: How did the soccer tryouts go?\nMan: I wish I had trained harder.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc6gsomf",
+          "q": "What does the woman imply?",
+          "o": [
+            "She does not have a car.",
+            "She owns a new car.",
+            "She dislikes the lake.",
+            "She will rent a car."
+          ],
+          "a": 0,
+          "e": "I wish + past simple means the present fact is the opposite: she has no car.",
+          "topic": "Wish (past simple)",
+          "ctx": "# Audio 2\nMan: Why don't you drive to the lake this weekend?\nWoman: I wish I owned a car.\nNarrator: What does the woman imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc6pd3qt",
+          "q": "What can be inferred about the man?",
+          "o": [
+            "He will attend the concert.",
+            "He already wrote the paper.",
+            "He dislikes concerts.",
+            "He has to finish a paper."
+          ],
+          "a": 3,
+          "e": "If I didn't have a paper... implies the opposite: he does have a paper, so he cannot go.",
+          "topic": "Conditional (present)",
+          "ctx": "# Audio 3\nWoman: Are you going to the concert tonight?\nMan: If I didn't have a paper due tomorrow, I would.\nNarrator: What can be inferred about the man?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc6zgnnn",
+          "q": "What does the woman mean?",
+          "o": [
+            "She caught the bus.",
+            "She left too late.",
+            "She left early.",
+            "She missed the bus on purpose."
+          ],
+          "a": 1,
+          "e": "Had I left earlier... means she did not leave earlier, so she missed the bus.",
+          "topic": "Conditional (past, inversion)",
+          "ctx": "# Audio 4\nMan: Why did you miss the bus?\nWoman: Had I left five minutes earlier, I would have caught it.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc6rivmd",
+          "q": "What does the man mean?",
+          "o": [
+            "Tom is sure to arrive soon.",
+            "Tom plans to sleep late tomorrow.",
+            "Tom never wakes up early.",
+            "Tom probably overslept."
+          ],
+          "a": 3,
+          "e": "Must have + V3 is a logical guess about the past, not a certainty.",
+          "topic": "Must have (deduction)",
+          "ctx": "# Audio 5\nWoman: Where's Tom? He's usually here by now.\nMan: He must have overslept.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc65ypvb",
+          "q": "What does the woman imply?",
+          "o": [
+            "He saved it many times.",
+            "He did not save his work often enough.",
+            "He wrote the essay by hand.",
+            "He should buy a new computer."
+          ],
+          "a": 1,
+          "e": "Should have + V3 means it was advisable but not done.",
+          "topic": "Should have (regret)",
+          "ctx": "# Audio 6\nMan: My computer crashed and I lost my whole essay.\nWoman: You should have saved it more often.\nNarrator: What does the woman imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc69kniu",
+          "q": "What does the man imply?",
+          "o": [
+            "Kim did not apply last year.",
+            "Kim won it last year too.",
+            "Kim was not qualified last year.",
+            "Kim applied last year and lost."
+          ],
+          "a": 0,
+          "e": "If she had applied implies she did not apply, so she missed the chance.",
+          "topic": "Could have + conditional",
+          "ctx": "# Audio 7\nWoman: Kim just won the scholarship.\nMan: She could have won it last year if she had applied.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc68ll9o",
+          "q": "What does the man mean?",
+          "o": [
+            "He bought the tickets.",
+            "The show is cancelled.",
+            "He did not call in time.",
+            "He called yesterday."
+          ],
+          "a": 2,
+          "e": "If only + past perfect is a strong regret: he did not call yesterday.",
+          "topic": "If only (past)",
+          "ctx": "# Audio 8\nWoman: Did you get tickets for the show?\nMan: If only I had called yesterday! They're sold out now.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc747jk9",
+          "q": "What does the man imply?",
+          "o": [
+            "He walks to the lab daily.",
+            "He does not live within walking distance.",
+            "He lives next to the lab.",
+            "He prefers driving."
+          ],
+          "a": 1,
+          "e": "I wish I lived means he does not live close enough.",
+          "topic": "Wish (present)",
+          "ctx": "# Audio 9\nWoman: Do you walk to the lab every morning?\nMan: I wish I lived close enough to walk.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc7nusni",
+          "q": "What does the woman imply?",
+          "o": [
+            "She will lend her notes.",
+            "She lost her notes.",
+            "She has no class today.",
+            "Her notes are not good enough to share."
+          ],
+          "a": 3,
+          "e": "If I had taken better notes reverses the fact: she did not take good notes.",
+          "topic": "Conditional (mixed)",
+          "ctx": "# Audio 10\nMan: Will you lend me your notes?\nWoman: If I had taken better notes, I would.\nNarrator: What does the woman imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc78qjp1",
+          "q": "What does the woman mean?",
+          "o": [
+            "Calling ahead was an option he did not take.",
+            "He did call the bakery.",
+            "The bakery gave him wrong hours.",
+            "He should not visit bakeries."
+          ],
+          "a": 0,
+          "e": "Could have + V3 is a past possibility that did not happen.",
+          "topic": "Could have (missed option)",
+          "ctx": "# Audio 11\nMan: The bakery was closed when I got there.\nWoman: You could have called ahead to check the hours.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc7l0cba",
+          "q": "What does the man mean?",
+          "o": [
+            "Someone should use the wrong paper.",
+            "He used the wrong paper on purpose.",
+            "Someone probably put in the wrong paper.",
+            "The printer needs new ink."
+          ],
+          "a": 2,
+          "e": "Must have used is a strong guess about something that happened.",
+          "topic": "Must have (deduction)",
+          "ctx": "# Audio 12\nWoman: Why is the printer jammed again?\nMan: Someone must have used the wrong paper.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc7rdtql",
+          "q": "What can be inferred?",
+          "o": [
+            "The team won by one point.",
+            "The team missed the last shot.",
+            "The team made the last shot.",
+            "The game was cancelled."
+          ],
+          "a": 1,
+          "e": "If we had made... reverses the fact: they did not make the shot.",
+          "topic": "Conditional (past)",
+          "ctx": "# Audio 13\nMan: Our team lost by one point.\nWoman: If we had made that last shot, we would have won.\nNarrator: What can be inferred?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc71wofw",
+          "q": "What does the man imply?",
+          "o": [
+            "She skipped the review session.",
+            "She attended the review session.",
+            "The quiz was cancelled.",
+            "The review session was too hard."
+          ],
+          "a": 0,
+          "e": "Would have passed if you'd come means she did not come and did not pass.",
+          "topic": "Conditional (past)",
+          "ctx": "# Audio 14\nWoman: I can't believe I failed the quiz.\nMan: You'd have passed if you'd come to the review session.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydibgc7dxnx6",
+          "q": "What does the woman imply?",
+          "o": [
+            "They checked the traffic report.",
+            "The highway is empty.",
+            "She will drive.",
+            "They did not check the traffic report."
+          ],
+          "a": 3,
+          "e": "I wish we had checked reverses the fact: they did not check.",
+          "topic": "Wish (past perfect)",
+          "ctx": "# Audio 15\nMan: Should we take the highway?\nWoman: I wish we had checked the traffic report before leaving.\nNarrator: What does the woman imply?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4h3w7gl": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydic2y7xuoov",
+          "q": "What does the man mean?",
+          "o": [
+            "He wants her to repeat herself.",
+            "He did not hear her.",
+            "He disagrees with her.",
+            "He strongly agrees with her."
+          ],
+          "a": 3,
+          "e": "You can say that again! is a strong agreement, not a request to repeat.",
+          "topic": "Agreement (idiom)",
+          "ctx": "# Audio 1\nWoman: This heat wave is unbearable.\nMan: You can say that again!\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7wif67",
+          "q": "What does the woman mean?",
+          "o": [
+            "She wants the man to describe it.",
+            "She agrees the lecture was too long.",
+            "She enjoyed the lecture.",
+            "She missed the lecture."
+          ],
+          "a": 1,
+          "e": "Tell me about it means I know exactly what you mean.",
+          "topic": "Agreement (idiom)",
+          "ctx": "# Audio 2\nMan: The lecture was way too long.\nWoman: Tell me about it. I nearly fell asleep.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7iedy3",
+          "q": "What does the man imply?",
+          "o": [
+            "He also dislikes early classes.",
+            "He likes early classes.",
+            "He has no classes in the morning.",
+            "He will join her class."
+          ],
+          "a": 0,
+          "e": "Neither do I agrees with a negative statement.",
+          "topic": "Agreement (negative)",
+          "ctx": "# Audio 3\nWoman: I don't like these early morning classes.\nMan: Neither do I.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7scsfd",
+          "q": "What does the woman mean?",
+          "o": [
+            "She has finished her paper.",
+            "She started her paper yesterday.",
+            "She has not started her paper either.",
+            "She will ask him for help."
+          ],
+          "a": 2,
+          "e": "Me neither means she also has not started.",
+          "topic": "Agreement (negative)",
+          "ctx": "# Audio 4\nMan: I haven't started my term paper yet.\nWoman: Me neither.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7fqvbw",
+          "q": "What does the woman mean?",
+          "o": [
+            "She is asking him to explain.",
+            "She finds them confusing too.",
+            "She wrote the new rules.",
+            "She thinks they are clear."
+          ],
+          "a": 1,
+          "e": "You're telling me! means I already know that, so I agree.",
+          "topic": "Agreement (idiom)",
+          "ctx": "# Audio 5\nMan: The new parking rules are so confusing.\nWoman: You're telling me!\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7hgzs7",
+          "q": "What does the man mean?",
+          "o": [
+            "He thinks next week, but he is not certain.",
+            "They were posted already.",
+            "They will be posted tomorrow.",
+            "They will never be posted."
+          ],
+          "a": 0,
+          "e": "As far as I know signals limited knowledge, so the answer is probable, not certain.",
+          "topic": "Uncertainty",
+          "ctx": "# Audio 6\nWoman: Do you know when the results will be posted?\nMan: As far as I know, sometime next week.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7ini1z",
+          "q": "What does the woman mean?",
+          "o": [
+            "The professor will definitely accept them.",
+            "The professor has already refused.",
+            "The woman is the professor.",
+            "She is not sure the professor will accept them."
+          ],
+          "a": 3,
+          "e": "It's hard to say means she cannot be sure.",
+          "topic": "Uncertainty",
+          "ctx": "# Audio 7\nMan: Will the professor accept late assignments?\nWoman: It's hard to say. She's pretty strict.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y72vl2l",
+          "q": "What does the man imply?",
+          "o": [
+            "It will definitely happen.",
+            "He counted the hours.",
+            "It probably will not happen.",
+            "He does not know the hours."
+          ],
+          "a": 2,
+          "e": "Don't count on it means do not expect it.",
+          "topic": "Uncertainty (doubt)",
+          "ctx": "# Audio 8\nWoman: Do you think the library will extend its hours?\nMan: Don't count on it.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7pyeiq",
+          "q": "What does the woman mean?",
+          "o": [
+            "She needs to confirm the room.",
+            "She is certain about the room.",
+            "She teaches the review.",
+            "The review was cancelled."
+          ],
+          "a": 0,
+          "e": "I'm not quite sure shows doubt, and check the schedule is the next step.",
+          "topic": "Uncertainty",
+          "ctx": "# Audio 9\nMan: Is this the right room for the chemistry review?\nWoman: I'm not quite sure. Let me check the schedule.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7a7khx",
+          "q": "What had the man assumed?",
+          "o": [
+            "That Kevin would take another job.",
+            "That Kevin would not pass.",
+            "That Kevin already had the job.",
+            "That Kevin would skip the interview."
+          ],
+          "a": 1,
+          "e": "Stressed did shows the opposite was expected.",
+          "topic": "Surprise (stress on did)",
+          "ctx": "# Audio 10\nWoman: Kevin finally got the job at the bank.\nMan: So he DID pass the interview!\nNarrator: What had the man assumed?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y71lhkh",
+          "q": "What does the woman mean?",
+          "o": [
+            "She agrees with the date.",
+            "She already knew about it.",
+            "She is happy about the exam.",
+            "She is surprised by the date."
+          ],
+          "a": 3,
+          "e": "No way! expresses surprise and disbelief.",
+          "topic": "Surprise",
+          "ctx": "# Audio 11\nMan: I just heard the midterm is next Monday.\nWoman: No way! The syllabus said the following week.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7gekom",
+          "q": "How does the man feel?",
+          "o": [
+            "Relieved.",
+            "Amused.",
+            "Shocked.",
+            "Indifferent."
+          ],
+          "a": 2,
+          "e": "You're kidding! shows surprise. The last month detail explains the shock.",
+          "topic": "Surprise",
+          "ctx": "# Audio 12\nWoman: They raised the cafeteria prices again.\nMan: You're kidding! They just raised them last month.\nNarrator: How does the man feel?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y73ondj",
+          "q": "What had the woman assumed?",
+          "o": [
+            "That the professor would keep teaching.",
+            "That the professor was already retired.",
+            "That the professor was moving abroad.",
+            "That the semester was over."
+          ],
+          "a": 0,
+          "e": "Are you serious? plus I thought she'd teach for years shows a different expectation.",
+          "topic": "Surprise",
+          "ctx": "# Audio 13\nMan: Professor Reed is retiring after this semester.\nWoman: Are you serious? I thought she'd teach for years.\nNarrator: What had the woman assumed?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7niosl",
+          "q": "What does the woman mean?",
+          "o": [
+            "She dislikes spring break.",
+            "She has no plans.",
+            "She will be working.",
+            "She is also looking forward to it."
+          ],
+          "a": 3,
+          "e": "So am I agrees with a positive statement.",
+          "topic": "Agreement (positive)",
+          "ctx": "# Audio 14\nMan: I'm really looking forward to spring break.\nWoman: So am I.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydic2y7s5di7",
+          "q": "What does the man imply?",
+          "o": [
+            "The team already qualified.",
+            "The team probably will not make it.",
+            "The team will surely win.",
+            "The man plays on the team."
+          ],
+          "a": 1,
+          "e": "Doubtful means unlikely, and five losses in a row is the reason.",
+          "topic": "Uncertainty (doubt)",
+          "ctx": "# Audio 15\nWoman: Do you think the team will make the playoffs?\nMan: It's doubtful, given they've lost five games in a row.\nNarrator: What does the man imply?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4hj159o": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydifowhpyiwx",
+          "q": "What does the man mean?",
+          "o": [
+            "The presentation was cancelled.",
+            "The presentation was moved earlier.",
+            "The professor gave the presentation.",
+            "The presentation was postponed."
+          ],
+          "a": 3,
+          "e": "Put off means postpone. The presentation still exists but happens later.",
+          "topic": "Phrasal verb: put off",
+          "ctx": "# Audio 1\nWoman: Are you still planning to present on Tuesday?\nMan: The professor put it off until next week.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhp0v0n",
+          "q": "What does the woman mean?",
+          "o": [
+            "The match was cancelled.",
+            "The match was played in the rain.",
+            "The match finished early.",
+            "The match started an hour late."
+          ],
+          "a": 0,
+          "e": "Called off means cancelled.",
+          "topic": "Phrasal verb: call off",
+          "ctx": "# Audio 2\nMan: Did the soccer match go ahead in the rain?\nWoman: They called it off an hour before kickoff.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhw579h",
+          "q": "What does the man mean?",
+          "o": [
+            "He will ignore the problem.",
+            "He already repaired it.",
+            "He will investigate the problem.",
+            "He will move her to another room."
+          ],
+          "a": 2,
+          "e": "Look into means investigate or check on.",
+          "topic": "Phrasal verb: look into",
+          "ctx": "# Audio 3\nWoman: The heating in my room has been broken for a week.\nMan: I'll look into it and call the maintenance office.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhftq02",
+          "q": "What does the man mean?",
+          "o": [
+            "He submitted it late.",
+            "He submitted it early.",
+            "He has not started it.",
+            "He lost it."
+          ],
+          "a": 1,
+          "e": "Ahead of the deadline is restated as early.",
+          "topic": "Review Skill 1: Restatement",
+          "ctx": "# Audio 4\nWoman: How did you do on the lab report?\nMan: I handed it in two days ahead of the deadline.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhcgt0z",
+          "q": "What does the woman mean?",
+          "o": [
+            "She saw a poster on the bus.",
+            "She lost the group's ideas.",
+            "She met someone on the bus.",
+            "She thought of some ideas."
+          ],
+          "a": 3,
+          "e": "Came up with means thought of or created.",
+          "topic": "Phrasal verb: come up with",
+          "ctx": "# Audio 5\nMan: We need a title for our group poster.\nWoman: I came up with a few ideas on the bus this morning.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhexuhr",
+          "q": "What does the man mean?",
+          "o": [
+            "The pizza was too expensive.",
+            "There was no pizza left.",
+            "He ate the last slice.",
+            "The cafeteria was closed."
+          ],
+          "a": 1,
+          "e": "Ran out of means had no more of something.",
+          "topic": "Phrasal verb: run out of",
+          "ctx": "# Audio 6\nWoman: Did you get lunch at the cafeteria?\nMan: They ran out of pizza before I got there.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhbuzth",
+          "q": "What does the woman suggest?",
+          "o": [
+            "Studying in an empty classroom.",
+            "Studying in the cafeteria.",
+            "Moving to a third-floor dorm.",
+            "Asking for a quieter classroom."
+          ],
+          "a": 0,
+          "e": "Why not try...? is a suggestion: the empty classrooms on the third floor.",
+          "topic": "Review Skill 3: Suggestion",
+          "ctx": "# Audio 7\nMan: I can't find a quiet place to study.\nWoman: Why not try the empty classrooms on the third floor?\nNarrator: What does the woman suggest?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhuglvo",
+          "q": "What does the man mean?",
+          "o": [
+            "He is writing a new book.",
+            "He is visiting a sick friend.",
+            "He is doing the reading he fell behind on.",
+            "He is waiting for his classmates."
+          ],
+          "a": 2,
+          "e": "Catch up on means do work that was missed.",
+          "topic": "Phrasal verb: catch up on",
+          "ctx": "# Audio 8\nWoman: You look busy. What are you working on?\nMan: I'm trying to catch up on the reading I missed while I was sick.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhmnqpd",
+          "q": "What does the woman mean?",
+          "o": [
+            "She accepted the offer.",
+            "She refused the offer.",
+            "She did not get an offer.",
+            "She will decide later."
+          ],
+          "a": 1,
+          "e": "Turned down means refused.",
+          "topic": "Phrasal verb: turn down",
+          "ctx": "# Audio 9\nMan: Did the company give you the internship?\nWoman: They offered it, but I turned it down.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhbom60",
+          "q": "According to the man, who organized the career fair?",
+          "o": [
+            "The student council.",
+            "The career fair committee will organize it next year.",
+            "The professors.",
+            "No one has organized it yet."
+          ],
+          "a": 0,
+          "e": "Was put together by the student council: the agent after by organized it.",
+          "topic": "Review Skill 4: Passive and agent",
+          "ctx": "# Audio 10\nWoman: Who organized the career fair?\nMan: It was put together by the student council.\nNarrator: According to the man, who organized the career fair?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhmpsbt",
+          "q": "What does the man mean?",
+          "o": [
+            "Sam is outside in the rain.",
+            "Sam is studying the weather.",
+            "Sam is working on another project.",
+            "Sam is not feeling well."
+          ],
+          "a": 3,
+          "e": "Under the weather means sick or not feeling well.",
+          "topic": "Idiom: under the weather",
+          "ctx": "# Audio 11\nWoman: Why isn't Sam at the lab today?\nMan: He's been a little under the weather since Monday.\nNarrator: What does the man mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowh4pe9m",
+          "q": "What does the man imply?",
+          "o": [
+            "She charged it many times.",
+            "She should buy a new phone.",
+            "She did not charge it in advance.",
+            "She cancelled the call."
+          ],
+          "a": 2,
+          "e": "Should have + V3 means it was advisable but not done.",
+          "topic": "Review Skill 5: Should have",
+          "ctx": "# Audio 12\nWoman: My phone died during the interview call.\nMan: You should have charged it beforehand.\nNarrator: What does the man imply?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhkcap5",
+          "q": "What does the woman mean?",
+          "o": [
+            "They are in agreement.",
+            "They are reading the same book.",
+            "They need more practice.",
+            "They disagree about the plan."
+          ],
+          "a": 0,
+          "e": "On the same page means in agreement.",
+          "topic": "Idiom: on the same page",
+          "ctx": "# Audio 13\nMan: Do we agree on how to split the presentation?\nWoman: I think we're on the same page.\nNarrator: What does the woman mean?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhlm5an",
+          "q": "What does the man say about orientation week?",
+          "o": [
+            "It went well in every detail.",
+            "It mostly went well.",
+            "It was cancelled by the school.",
+            "It was too short."
+          ],
+          "a": 1,
+          "e": "By and large means generally, with a few exceptions.",
+          "topic": "Idiom: by and large",
+          "ctx": "# Audio 14\nWoman: How was the orientation week?\nMan: By and large, it went smoothly.\nNarrator: What does the man say about orientation week?\nPause: 12"
+        },
+        {
+          "id": "q-mydifowhqidly",
+          "q": "What does the man mean?",
+          "o": [
+            "It runs all break.",
+            "It stops on Friday for sure.",
+            "He believes it stops after Friday but is not sure.",
+            "He drives the shuttle."
+          ],
+          "a": 2,
+          "e": "I'm not certain, but I think marks a belief without full certainty.",
+          "topic": "Review Skill 6: Uncertainty",
+          "ctx": "# Audio 15\nWoman: Is the shuttle running during the break?\nMan: I'm not certain, but I think it stops after Friday.\nNarrator: What does the man mean?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4h6ev7q": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydigkmyzglkq",
+          "q": "Where does the conversation most likely take place?",
+          "o": [
+            "At a university bookstore.",
+            "In a graduate student lounge.",
+            "At a recreation center front desk.",
+            "At the entrance of a swimming pool."
+          ],
+          "a": 2,
+          "e": "Hello, recreation center front desk opens the conversation.",
+          "topic": "Anticipate: Where",
+          "ctx": "# Audio 1\nWoman: Hello, recreation center front desk. How can I help you?\nMan: Hi, I'd like to sign up for a membership. I'm a graduate student.\nWoman: Great. Graduate students get a discount. The semester pass is forty dollars, and it includes the pool.\nMan: Does the pool stay open late? I'd like to swim after my evening class.\nWoman: It closes at nine on weekdays, but it opens at six in the morning. Have you thought about swimming before class instead?\nMan: That's a good idea. I'll try the morning hours first.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What time does the pool close on weekdays?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmymw5b6",
+          "q": "What time does the pool close on weekdays?",
+          "o": [
+            "At nine.",
+            "At six.",
+            "At eight.",
+            "At ten."
+          ],
+          "a": 0,
+          "e": "The woman says it closes at nine on weekdays. Six is the opening time.",
+          "topic": "Anticipate: When",
+          "ctx": "# Audio 1\nWoman: Hello, recreation center front desk. How can I help you?\nMan: Hi, I'd like to sign up for a membership. I'm a graduate student.\nWoman: Great. Graduate students get a discount. The semester pass is forty dollars, and it includes the pool.\nMan: Does the pool stay open late? I'd like to swim after my evening class.\nWoman: It closes at nine on weekdays, but it opens at six in the morning. Have you thought about swimming before class instead?\nMan: That's a good idea. I'll try the morning hours first.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What time does the pool close on weekdays?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmy75ib7",
+          "q": "What does the woman suggest the man do?",
+          "o": [
+            "Take an evening class later.",
+            "Join as an undergraduate.",
+            "Use the gym on weekends only.",
+            "Swim in the morning."
+          ],
+          "a": 3,
+          "e": "Have you thought about + verb-ing is a suggestion: swimming before class.",
+          "topic": "Review Skill 3: Suggestion",
+          "ctx": "# Audio 1\nWoman: Hello, recreation center front desk. How can I help you?\nMan: Hi, I'd like to sign up for a membership. I'm a graduate student.\nWoman: Great. Graduate students get a discount. The semester pass is forty dollars, and it includes the pool.\nMan: Does the pool stay open late? I'd like to swim after my evening class.\nWoman: It closes at nine on weekdays, but it opens at six in the morning. Have you thought about swimming before class instead?\nMan: That's a good idea. I'll try the morning hours first.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What time does the pool close on weekdays?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmy3r6k4",
+          "q": "Why does the man want to change sections?",
+          "o": [
+            "The Tuesday lab was cancelled.",
+            "His work schedule changed.",
+            "He dislikes the teaching assistant.",
+            "He failed the last lab."
+          ],
+          "a": 1,
+          "e": "Because my work schedule changed is the stated reason.",
+          "topic": "Anticipate: Why",
+          "ctx": "# Audio 2\nMan: Hi Maria, did you get my message about the biology lab?\nWoman: I did. You wanted to switch to the Thursday section, right?\nMan: Yes. My work schedule changed, so I can't make Tuesday afternoons anymore.\nWoman: Thursday's section is full, I'm afraid. But one student just dropped the course, so there may be a spot.\nMan: Could you look into that for me?\nWoman: Sure. I'll check the roster this afternoon and email you.\nNarrator: Why does the man want to change sections?\nPause: 12\nNarrator: Which section does the man want to attend?\nPause: 12\nNarrator: What does the man ask the woman to do when he says look into that?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyw9s7x",
+          "q": "Which section does the man want to attend?",
+          "o": [
+            "The Tuesday section.",
+            "The Friday section.",
+            "The evening section.",
+            "The Thursday section."
+          ],
+          "a": 3,
+          "e": "He wants to switch to Thursday, and Tuesday is the section he cannot make.",
+          "topic": "Anticipate: Which / When",
+          "ctx": "# Audio 2\nMan: Hi Maria, did you get my message about the biology lab?\nWoman: I did. You wanted to switch to the Thursday section, right?\nMan: Yes. My work schedule changed, so I can't make Tuesday afternoons anymore.\nWoman: Thursday's section is full, I'm afraid. But one student just dropped the course, so there may be a spot.\nMan: Could you look into that for me?\nWoman: Sure. I'll check the roster this afternoon and email you.\nNarrator: Why does the man want to change sections?\nPause: 12\nNarrator: Which section does the man want to attend?\nPause: 12\nNarrator: What does the man ask the woman to do when he says look into that?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyhd3xn",
+          "q": "What does the man ask the woman to do when he says look into that?",
+          "o": [
+            "Drop the course for him.",
+            "Find out whether a space is open.",
+            "Move him to a later lab.",
+            "Speak to his employer."
+          ],
+          "a": 1,
+          "e": "Look into means investigate or check.",
+          "topic": "Review Skill 7: Phrasal verb",
+          "ctx": "# Audio 2\nMan: Hi Maria, did you get my message about the biology lab?\nWoman: I did. You wanted to switch to the Thursday section, right?\nMan: Yes. My work schedule changed, so I can't make Tuesday afternoons anymore.\nWoman: Thursday's section is full, I'm afraid. But one student just dropped the course, so there may be a spot.\nMan: Could you look into that for me?\nWoman: Sure. I'll check the roster this afternoon and email you.\nNarrator: Why does the man want to change sections?\nPause: 12\nNarrator: Which section does the man want to attend?\nPause: 12\nNarrator: What does the man ask the woman to do when he says look into that?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmy1qt99",
+          "q": "Why does the man want to transfer?",
+          "o": [
+            "It is too noisy to sleep.",
+            "He dislikes his roommate.",
+            "His room is too small.",
+            "He wants a cheaper room."
+          ],
+          "a": 0,
+          "e": "The thin walls keep him from sleeping. He says his roommate is nice.",
+          "topic": "Anticipate: Why",
+          "ctx": "# Audio 3\nWoman: Housing office, this is Laura speaking.\nMan: Hi, I'm calling about my room in Baker Hall. I'd like to request a transfer.\nWoman: Can I ask why? Is there a problem with your roommate?\nMan: Not exactly. He's a nice guy, but the walls are so thin that I can hardly sleep at night.\nWoman: I see. Transfers are processed on Wednesdays, and the form is due by noon the day before.\nMan: Then I'll turn it in on Tuesday morning.\nWoman: Great. You'll hear back within three days.\nNarrator: Why does the man want to transfer?\nPause: 12\nNarrator: By when must the transfer form be submitted?\nPause: 12\nNarrator: What does the man say about sleeping in his room?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyy79bi",
+          "q": "By when must the transfer form be submitted?",
+          "o": [
+            "By noon on Wednesday.",
+            "By Friday afternoon.",
+            "By noon on Tuesday.",
+            "By midnight on Monday."
+          ],
+          "a": 2,
+          "e": "Transfers are processed on Wednesdays, and the form is due at noon the day before.",
+          "topic": "Anticipate: When",
+          "ctx": "# Audio 3\nWoman: Housing office, this is Laura speaking.\nMan: Hi, I'm calling about my room in Baker Hall. I'd like to request a transfer.\nWoman: Can I ask why? Is there a problem with your roommate?\nMan: Not exactly. He's a nice guy, but the walls are so thin that I can hardly sleep at night.\nWoman: I see. Transfers are processed on Wednesdays, and the form is due by noon the day before.\nMan: Then I'll turn it in on Tuesday morning.\nWoman: Great. You'll hear back within three days.\nNarrator: Why does the man want to transfer?\nPause: 12\nNarrator: By when must the transfer form be submitted?\nPause: 12\nNarrator: What does the man say about sleeping in his room?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmy4ulej",
+          "q": "What does the man say about sleeping in his room?",
+          "o": [
+            "He has great difficulty sleeping.",
+            "He sleeps very well.",
+            "He never sleeps there.",
+            "He sleeps in the lobby."
+          ],
+          "a": 0,
+          "e": "Can hardly sleep means he can barely sleep.",
+          "topic": "Review Skill 2: Almost negative",
+          "ctx": "# Audio 3\nWoman: Housing office, this is Laura speaking.\nMan: Hi, I'm calling about my room in Baker Hall. I'd like to request a transfer.\nWoman: Can I ask why? Is there a problem with your roommate?\nMan: Not exactly. He's a nice guy, but the walls are so thin that I can hardly sleep at night.\nWoman: I see. Transfers are processed on Wednesdays, and the form is due by noon the day before.\nMan: Then I'll turn it in on Tuesday morning.\nWoman: Great. You'll hear back within three days.\nNarrator: Why does the man want to transfer?\nPause: 12\nNarrator: By when must the transfer form be submitted?\nPause: 12\nNarrator: What does the man say about sleeping in his room?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyfopb9",
+          "q": "What is the conversation mainly about?",
+          "o": [
+            "Getting a password for a lab.",
+            "Choosing a focus for a research paper.",
+            "Studying in Denmark.",
+            "Choosing a major."
+          ],
+          "a": 1,
+          "e": "The opening sentence states the research paper, and the woman asks about the focus.",
+          "topic": "Anticipate: Topic",
+          "ctx": "# Audio 4\nMan: Professor Chen, I wanted to talk about my research paper on renewable energy.\nWoman: Of course. Have you chosen a focus yet?\nMan: I was thinking of wind power, but many of the best studies were published by one lab in Denmark, and I can't access their database.\nWoman: The database is maintained by our library. You can get a temporary password at the reference desk.\nMan: Great. Should I include solar power too?\nWoman: I'd stay with wind. A narrow topic will let you go deeper.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Where can the man get a temporary password?\nPause: 12\nNarrator: According to the woman, who maintains the database?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyruwwf",
+          "q": "Where can the man get a temporary password?",
+          "o": [
+            "At the professor's office.",
+            "At the lab in Denmark.",
+            "At the computer center.",
+            "At the library's reference desk."
+          ],
+          "a": 3,
+          "e": "The woman says to go to the reference desk.",
+          "topic": "Anticipate: Where",
+          "ctx": "# Audio 4\nMan: Professor Chen, I wanted to talk about my research paper on renewable energy.\nWoman: Of course. Have you chosen a focus yet?\nMan: I was thinking of wind power, but many of the best studies were published by one lab in Denmark, and I can't access their database.\nWoman: The database is maintained by our library. You can get a temporary password at the reference desk.\nMan: Great. Should I include solar power too?\nWoman: I'd stay with wind. A narrow topic will let you go deeper.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Where can the man get a temporary password?\nPause: 12\nNarrator: According to the woman, who maintains the database?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmyqmibz",
+          "q": "According to the woman, who maintains the database?",
+          "o": [
+            "The professor.",
+            "A lab in Denmark.",
+            "The library.",
+            "The student council."
+          ],
+          "a": 2,
+          "e": "Maintained by our library: the agent after by. The Denmark lab published the studies.",
+          "topic": "Review Skill 4: Passive and agent",
+          "ctx": "# Audio 4\nMan: Professor Chen, I wanted to talk about my research paper on renewable energy.\nWoman: Of course. Have you chosen a focus yet?\nMan: I was thinking of wind power, but many of the best studies were published by one lab in Denmark, and I can't access their database.\nWoman: The database is maintained by our library. You can get a temporary password at the reference desk.\nMan: Great. Should I include solar power too?\nWoman: I'd stay with wind. A narrow topic will let you go deeper.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Where can the man get a temporary password?\nPause: 12\nNarrator: According to the woman, who maintains the database?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmymqovc",
+          "q": "By what time must the students sign up today?",
+          "o": [
+            "Noon.",
+            "Two o'clock.",
+            "Five o'clock.",
+            "Friday evening."
+          ],
+          "a": 1,
+          "e": "The sign-up table closes at two today.",
+          "topic": "Anticipate: When",
+          "ctx": "# Audio 5\nWoman: Did you sign up for the museum trip on Saturday?\nMan: Not yet. I thought the deadline was Friday.\nWoman: It was yesterday, but I heard a few seats are still open. The sign-up table closes at two today.\nMan: I can't stand standing in long lines.\nWoman: Neither can I. Let's go now, before the lunch crowd arrives.\nMan: Good idea. I'll grab my wallet first, since the ticket costs fifteen dollars.\nNarrator: By what time must the students sign up today?\nPause: 12\nNarrator: What will the speakers do next?\nPause: 12\nNarrator: What does the woman mean when she says Neither can I?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmykvgbn",
+          "q": "What will the speakers do next?",
+          "o": [
+            "Eat lunch.",
+            "Call the museum.",
+            "Buy tickets online.",
+            "Go to the sign-up table."
+          ],
+          "a": 3,
+          "e": "They agree to go now, after the man grabs his wallet.",
+          "topic": "Anticipate: Next action",
+          "ctx": "# Audio 5\nWoman: Did you sign up for the museum trip on Saturday?\nMan: Not yet. I thought the deadline was Friday.\nWoman: It was yesterday, but I heard a few seats are still open. The sign-up table closes at two today.\nMan: I can't stand standing in long lines.\nWoman: Neither can I. Let's go now, before the lunch crowd arrives.\nMan: Good idea. I'll grab my wallet first, since the ticket costs fifteen dollars.\nNarrator: By what time must the students sign up today?\nPause: 12\nNarrator: What will the speakers do next?\nPause: 12\nNarrator: What does the woman mean when she says Neither can I?\nPause: 12"
+        },
+        {
+          "id": "q-mydigkmy45yjo",
+          "q": "What does the woman mean when she says Neither can I?",
+          "o": [
+            "She also dislikes long lines.",
+            "She can wait in line.",
+            "She cannot sign up.",
+            "She will not go on the trip."
+          ],
+          "a": 0,
+          "e": "Neither can I agrees with a negative statement.",
+          "topic": "Review Skill 6: Agreement (negative)",
+          "ctx": "# Audio 5\nWoman: Did you sign up for the museum trip on Saturday?\nMan: Not yet. I thought the deadline was Friday.\nWoman: It was yesterday, but I heard a few seats are still open. The sign-up table closes at two today.\nMan: I can't stand standing in long lines.\nWoman: Neither can I. Let's go now, before the lunch crowd arrives.\nMan: Good idea. I'll grab my wallet first, since the ticket costs fifteen dollars.\nNarrator: By what time must the students sign up today?\nPause: 12\nNarrator: What will the speakers do next?\nPause: 12\nNarrator: What does the woman mean when she says Neither can I?\nPause: 12"
         }
       ]
     }
