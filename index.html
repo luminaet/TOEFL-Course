@@ -7,8 +7,7 @@
 <meta name="theme-color" content="#981f34">
 <meta name="description" content="Platform latihan TOEFL Lumina Project: materi per skill, latihan, Pre-Test, dan pemantauan belajar.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -823,6 +822,7 @@ R.pretest=function(){
 /* ---------- MENGERJAKAN ---------- */
 (function(){const prev=window.LuminaTrOf;window.LuminaTrOf=function(c){if(!c||!c.closest||!c.closest("#run"))return prev?prev(c):null;return run&&run.script?{key:"run:"+run.id,segs:[{label:"",text:run.script}]}:null;};})();
 function stopAllAudio(){
+ if(window.__lisA){try{window.__lisA.stop();}catch(e){}window.__lisA=null;}
  if("speechSynthesis" in window)speechSynthesis.cancel();
  if(window.__trk){window.__trk.stop();window.__trk=null;if(window.LuminaBoard&&run)LuminaBoard.trEnd("run:"+run.id);}
  document.querySelectorAll("#run-extra audio").forEach(a=>a.pause());
@@ -857,17 +857,21 @@ R.run=function(){
  const cnt={};QS.forEach(q=>{if(q.ctx)cnt[q.ctx]=(cnt[q.ctx]||0)+1;});
  const sv=c=>{const i=String(c).indexOf("\n@@VOCAB\n");return i<0?[c,""]:[String(c).slice(0,i),String(c).slice(i+9)];};
  const bd=t=>t.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>");
- const isPass=c=>!!c&&(cnt[c]>1||/^#\s/.test(c)||c.length>400);
+ const LIS=run.section==="listening"&&run.origin==="practice"&&QS.some(q=>q.ctx&&/^#\s/.test(q.ctx));
+ const LG=[];if(LIS)QS.forEach(q=>{if(q.ctx&&LG.indexOf(q.ctx)<0)LG.push(q.ctx);});run.lis=LG.map(c=>{const ls=String(c).split("\n");let t="";if(/^#\s/.test(ls[0]))t=ls.shift().replace(/^#\s*/,"").trim();return {title:t,script:ls.join("\n")};});
+ const isPass=c=>!LIS&&!!c&&(cnt[c]>1||/^#\s/.test(c)||c.length>400);
  const P=[];QS.forEach(q=>{if(isPass(q.ctx)&&P.indexOf(q.ctx)<0)P.push(q.ctx);});
  const PI=P.map((c0,n)=>{const c=sv(c0)[0],vl=run.origin==="practice"?sv(c0)[1].split("\n").map(x=>x.trim()).filter(Boolean):[];const vh=vl.map(l=>{const k=l.indexOf("=");const L=(k<0?l:l.slice(0,k)).trim(),R=k<0?"":l.slice(k+1).trim();const m=L.match(/^(.*?)\s*\(([^)]*)\)\s*$/);return `<div class="vc-r"><b>${esc(m?m[1]:L)}</b>${m?` <i>(${esc(m[2])})</i>`:""}<span>${esc(R)}</span></div>`;}).join("");const ls=String(c).split("\n");if(/^#\s/.test(ls[0]))ls.shift();const ti="Passage "+(n+1);
   return {title:ti,vn:vl.length,vh,html:ls.join("\n").split(/\n\s*\n/).map(p=>"<p>"+bd(esc(p)).replace(/\n/g,"<br>")+"</p>").join("")};});
  const CH='<svg class="pc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
  const dock=P.length?`<div class="pdock"><div class="pd-tabs">${PI.map((p,n)=>`<button type="button" class="pd-tab" data-p="${n}" aria-expanded="false"><span>📄 ${esc(p.title)}</span>${CH}</button>`).join("")}</div><div class="pd-vc" id="pd-vc" hidden></div><div class="pd-body" id="pd-body"></div></div>`:"";
  const qhtml=t=>{let h=esc(t);if(((String(t).match(/__(.+?)__/g))||[]).length===4){let k=0;h=h.replace(/__(.+?)__/g,(m,x)=>"<u>"+x+"</u><sup>("+"ABCD"[k++]+")</sup>");}return h;};
- const qArt=(item,i)=>{const pn=P.indexOf(item.ctx);return `
+ const CHL='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+ const lisBox=(item,i)=>{if(!LIS||!item.ctx||(i&&QS[i-1].ctx===item.ctx))return "";const g=LG.indexOf(item.ctx),n=QS.filter(q=>q.ctx===item.ctx).length;return `<div class="audio-box lis-box" data-g="${g}" style="margin:14px 0 8px"><b style="font-size:13px">🎧 ${esc(run.lis[g].title||("Audio "+(g+1)))}</b> <span class="sk-meta">· ${n} question${n>1?"s":""}</span><div class="row" style="margin-top:8px"><button class="btn small" data-act="lis-play" data-g="${g}">${CHL} Play</button><button class="btn secondary small" data-act="tts-stop">■ Stop</button></div></div>`;};
+ const qArt=(item,i)=>{const pn=P.indexOf(item.ctx);return lisBox(item,i)+`
   <article class="question" data-q="${i}">
    <div class="q-meta">Question ${i+1} of ${QS.length}${item.topic?" · "+esc(item.topic):""}${pn>=0?` <button type="button" class="q-pref" data-p="${pn}">📄 ${esc(PI[pn].title)}</button>`:""}</div>
-   ${item.ctx&&pn<0?`<div class="q-ctx">${bd(esc(sv(item.ctx)[0]))}</div>`:""}
+   ${item.ctx&&pn<0&&!LIS?`<div class="q-ctx">${bd(esc(sv(item.ctx)[0]))}</div>`:""}
    <div class="q-text">${qhtml(item.q)}</div>
    <div class="options">${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="rq-${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${esc(opt)}</span></label>`).join("")}</div>
    <div class="explanation" id="exp-${i}"></div>
@@ -971,6 +975,13 @@ document.addEventListener("click",e=>{
   window.__trk=window.LuminaExam&&LuminaExam.trackSpeech?LuminaExam.trackSpeech(u,run.script,u.rate,ci=>{if(window.LuminaBoard)LuminaBoard.trProg(key,0,ci);}):null;
   u.onend=u.onerror=()=>{if(window.__trk)window.__trk.stop();if(window.LuminaBoard)LuminaBoard.trEnd(key);};
   speechSynthesis.speak(u);
+ }
+ else if(a==="lis-play"){
+  const g=run&&run.lis&&run.lis[Number(b.dataset.g)];if(!g)return;
+  if(!("speechSynthesis" in window)){alert("Speech synthesis is not supported by this browser.");return;}
+  stopAllAudio();const X=window.LuminaExam;
+  if(X&&X.speakScript)window.__lisA=X.speakScript(g.script,null,function(){window.__lisA=null;},null);
+  else{const u=new SpeechSynthesisUtterance(g.script.replace(/^[A-Za-z ]{1,12}:\s*/gm,"").replace(/^pause.*$/gim,""));u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);}
  }
  else if(a==="tts-stop")stopAllAudio();
  else if(a==="dl-prog")downloadProgress();
