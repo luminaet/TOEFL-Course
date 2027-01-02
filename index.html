@@ -867,10 +867,11 @@ R.run=function(){
  const dock=P.length?`<div class="pdock"><div class="pd-tabs">${PI.map((p,n)=>`<button type="button" class="pd-tab" data-p="${n}" aria-expanded="false"><span>📄 ${esc(p.title)}</span>${CH}</button>`).join("")}</div><div class="pd-vc" id="pd-vc" hidden></div><div class="pd-body" id="pd-body"></div></div>`:"";
  const qhtml=t=>{let h=esc(t);if(((String(t).match(/__(.+?)__/g))||[]).length===4){let k=0;h=h.replace(/__(.+?)__/g,(m,x)=>"<u>"+x+"</u><sup>("+"ABCD"[k++]+")</sup>");}return h;};
  const CHL='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
- const lisBox=(item,i)=>{if(!LIS||!item.ctx||(i&&QS[i-1].ctx===item.ctx))return "";const g=LG.indexOf(item.ctx),n=QS.filter(q=>q.ctx===item.ctx).length;return `<div class="audio-box lis-box" data-g="${g}" style="margin:14px 0 8px"><b style="font-size:13px">🎧 ${esc(run.lis[g].title||("Audio "+(g+1)))}</b> <span class="sk-meta">· ${n} question${n>1?"s":""}</span><div class="row" style="margin-top:8px"><button class="btn small" data-act="lis-play" data-g="${g}">${CHL} Play</button><button class="btn secondary small" data-act="tts-stop">■ Stop</button></div></div>`;};
- const qArt=(item,i)=>{const pn=P.indexOf(item.ctx);return lisBox(item,i)+`
+ const lisBtn=(item,i)=>{if(!LIS||!item.ctx||(i&&QS[i-1].ctx===item.ctx))return "";const g=LG.indexOf(item.ctx),n=QS.filter(q=>q.ctx===item.ctx).length;return `<div class="lis-play" style="display:flex;align-items:center;gap:8px;margin:2px 0 8px"><button type="button" class="btn small" data-act="lis-play" data-g="${g}">${CHL} Play</button>${n>1?`<span class="sk-meta">${n} questions</span>`:""}</div>`;};
+ const qArt=(item,i)=>{const pn=P.indexOf(item.ctx);return `
   <article class="question" data-q="${i}">
    <div class="q-meta">Question ${i+1} of ${QS.length}${item.topic?" · "+esc(item.topic):""}${pn>=0?` <button type="button" class="q-pref" data-p="${pn}">📄 ${esc(PI[pn].title)}</button>`:""}</div>
+   ${lisBtn(item,i)}
    ${item.ctx&&pn<0&&!LIS?`<div class="q-ctx">${bd(esc(sv(item.ctx)[0]))}</div>`:""}
    <div class="q-text">${qhtml(item.q)}</div>
    <div class="options">${item.o.map((opt,j)=>`<label class="option"><input type="radio" name="rq-${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${esc(opt)}</span></label>`).join("")}</div>
