@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": 1798839276168,
+  "updatedAt": 1798859732359,
   "materials": [],
   "materialPages": {
     "listening": [
@@ -8394,8 +8394,7 @@
           "topic": "Paraphrase",
           "ctx": "# Audio 15\nMan: Why did you change your major?\nWoman: Engineering suits my interests much better.\nNarrator: What does the woman mean?\nPause: 12"
         }
-      ],
-      "part": "A"
+      ]
     },
     "p-mxragv4hu9syn": {
       "passage": "",
@@ -9708,6 +9707,663 @@
           "e": "Neither can I agrees with a negative statement.",
           "topic": "Review Skill 6: Agreement (negative)",
           "ctx": "# Audio 5\nWoman: Did you sign up for the museum trip on Saturday?\nMan: Not yet. I thought the deadline was Friday.\nWoman: It was yesterday, but I heard a few seats are still open. The sign-up table closes at two today.\nMan: I can't stand standing in long lines.\nWoman: Neither can I. Let's go now, before the lunch crowd arrives.\nMan: Good idea. I'll grab my wallet first, since the ticket costs fifteen dollars.\nNarrator: By what time must the students sign up today?\nPause: 12\nNarrator: What will the speakers do next?\nPause: 12\nNarrator: What does the woman mean when she says Neither can I?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4hnyuoq": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-myduivrisdbnb",
+          "q": "What are the speakers mainly discussing?",
+          "o": [
+            "Improving a Spanish grade.",
+            "Studying abroad in Spain.",
+            "Choosing a new advisor.",
+            "Applying for a scholarship."
+          ],
+          "a": 1,
+          "e": "The topic is introduced in the first line: studying abroad next fall.",
+          "topic": "Main topic",
+          "ctx": "# Audio 1\nMan: Good afternoon, Dr. Lopez. I wanted to ask about studying abroad next fall.\nWoman: Of course. Which country are you considering?\nMan: Spain, mainly. I'm hoping to improve my Spanish, but I haven't found a program that accepts my credits.\nWoman: Our exchange office keeps a list of partner universities. Hardly any of them in Spain require more than a B average.\nMan: Good, I have a 3.4. Would I need to apply this month?\nWoman: The deadline is the end of October, so start the essay soon.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: What specific problem does the man mention?\nPause: 12\nNarrator: What does the woman say about the partner universities in Spain?\nPause: 12"
+        },
+        {
+          "id": "q-myduivril6mh3",
+          "q": "What specific problem does the man mention?",
+          "o": [
+            "He cannot afford the tuition.",
+            "He dislikes Spanish.",
+            "He missed the deadline.",
+            "He has not found a program that takes his credits."
+          ],
+          "a": 3,
+          "e": "I haven't found a program that accepts my credits is the problem.",
+          "topic": "Specific focus",
+          "ctx": "# Audio 1\nMan: Good afternoon, Dr. Lopez. I wanted to ask about studying abroad next fall.\nWoman: Of course. Which country are you considering?\nMan: Spain, mainly. I'm hoping to improve my Spanish, but I haven't found a program that accepts my credits.\nWoman: Our exchange office keeps a list of partner universities. Hardly any of them in Spain require more than a B average.\nMan: Good, I have a 3.4. Would I need to apply this month?\nWoman: The deadline is the end of October, so start the essay soon.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: What specific problem does the man mention?\nPause: 12\nNarrator: What does the woman say about the partner universities in Spain?\nPause: 12"
+        },
+        {
+          "id": "q-myduivritzclz",
+          "q": "What does the woman say about the partner universities in Spain?",
+          "o": [
+            "Very few of them require more than a B average.",
+            "Most require an A average.",
+            "All of them accept any student.",
+            "None of them are in Spain."
+          ],
+          "a": 0,
+          "e": "Hardly any means almost none.",
+          "topic": "Review Skill 2: Almost negative",
+          "ctx": "# Audio 1\nMan: Good afternoon, Dr. Lopez. I wanted to ask about studying abroad next fall.\nWoman: Of course. Which country are you considering?\nMan: Spain, mainly. I'm hoping to improve my Spanish, but I haven't found a program that accepts my credits.\nWoman: Our exchange office keeps a list of partner universities. Hardly any of them in Spain require more than a B average.\nMan: Good, I have a 3.4. Would I need to apply this month?\nWoman: The deadline is the end of October, so start the essay soon.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: What specific problem does the man mention?\nPause: 12\nNarrator: What does the woman say about the partner universities in Spain?\nPause: 12"
+        },
+        {
+          "id": "q-myduivrii2dmj",
+          "q": "What is the conversation mainly about?",
+          "o": [
+            "Designing posters for a club.",
+            "Reserving the student union for a meeting.",
+            "Finding a location for a bake sale.",
+            "Raising money for the robotics club."
+          ],
+          "a": 2,
+          "e": "The bake sale is introduced first, and the problem is the location.",
+          "topic": "Main topic",
+          "ctx": "# Audio 2\nWoman: Hey Carlos, I wanted to talk about the charity bake sale.\nMan: Sure. Is it still on for the fifteenth?\nWoman: Yes, but the student union is being reserved by the robotics club that day, so we need a new location.\nMan: Hmm. What about the courtyard by the library?\nWoman: That could work. I'll email the events office to ask for permission.\nMan: I can make the posters. They were designed by the art club last year, so I'll reuse their template.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Why does the woman bring up the student union?\nPause: 12\nNarrator: According to the man, who designed last year's posters?\nPause: 12"
+        },
+        {
+          "id": "q-myduivribcg28",
+          "q": "Why does the woman bring up the student union?",
+          "o": [
+            "It is reserved for another group.",
+            "It is too small.",
+            "It is being repaired.",
+            "It costs too much."
+          ],
+          "a": 0,
+          "e": "It is being reserved by the robotics club that day.",
+          "topic": "Purpose of detail",
+          "ctx": "# Audio 2\nWoman: Hey Carlos, I wanted to talk about the charity bake sale.\nMan: Sure. Is it still on for the fifteenth?\nWoman: Yes, but the student union is being reserved by the robotics club that day, so we need a new location.\nMan: Hmm. What about the courtyard by the library?\nWoman: That could work. I'll email the events office to ask for permission.\nMan: I can make the posters. They were designed by the art club last year, so I'll reuse their template.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Why does the woman bring up the student union?\nPause: 12\nNarrator: According to the man, who designed last year's posters?\nPause: 12"
+        },
+        {
+          "id": "q-myduivriuy26i",
+          "q": "According to the man, who designed last year's posters?",
+          "o": [
+            "The robotics club.",
+            "The events office.",
+            "The woman.",
+            "The art club."
+          ],
+          "a": 3,
+          "e": "Were designed by the art club: the agent after by.",
+          "topic": "Review Skill 4: Passive and agent",
+          "ctx": "# Audio 2\nWoman: Hey Carlos, I wanted to talk about the charity bake sale.\nMan: Sure. Is it still on for the fifteenth?\nWoman: Yes, but the student union is being reserved by the robotics club that day, so we need a new location.\nMan: Hmm. What about the courtyard by the library?\nWoman: That could work. I'll email the events office to ask for permission.\nMan: I can make the posters. They were designed by the art club last year, so I'll reuse their template.\nNarrator: What is the conversation mainly about?\nPause: 12\nNarrator: Why does the woman bring up the student union?\nPause: 12\nNarrator: According to the man, who designed last year's posters?\nPause: 12"
+        },
+        {
+          "id": "q-myduivrikwwgi",
+          "q": "Why did the man go to see the professor?",
+          "o": [
+            "To join the debate team.",
+            "To ask about a quiz he missed.",
+            "To drop the course.",
+            "To discuss a conference paper."
+          ],
+          "a": 1,
+          "e": "I'm here about the quiz I missed states the purpose.",
+          "topic": "Purpose",
+          "ctx": "# Audio 3\nMan: Professor Hart, do you have a minute? I'm here about the quiz I missed on Monday.\nWoman: Yes, I heard you were at a conference. Was it related to the course?\nMan: It was for the debate team. I should have emailed you before I left, but I forgot.\nWoman: That's all right. You can take a makeup quiz if you bring a note from your coach.\nMan: Thank you. I'll get it signed tomorrow.\nWoman: Then come to my office on Thursday afternoon.\nNarrator: Why did the man go to see the professor?\nPause: 12\nNarrator: What does the woman require from the man?\nPause: 12\nNarrator: What does the man imply about emailing the professor?\nPause: 12"
+        },
+        {
+          "id": "q-myduivrizf9ns",
+          "q": "What does the woman require from the man?",
+          "o": [
+            "A signed attendance sheet.",
+            "A doctor's note.",
+            "A note from his coach.",
+            "A copy of his conference schedule."
+          ],
+          "a": 2,
+          "e": "She says he can take a makeup quiz if he brings a note from his coach.",
+          "topic": "Specific focus",
+          "ctx": "# Audio 3\nMan: Professor Hart, do you have a minute? I'm here about the quiz I missed on Monday.\nWoman: Yes, I heard you were at a conference. Was it related to the course?\nMan: It was for the debate team. I should have emailed you before I left, but I forgot.\nWoman: That's all right. You can take a makeup quiz if you bring a note from your coach.\nMan: Thank you. I'll get it signed tomorrow.\nWoman: Then come to my office on Thursday afternoon.\nNarrator: Why did the man go to see the professor?\nPause: 12\nNarrator: What does the woman require from the man?\nPause: 12\nNarrator: What does the man imply about emailing the professor?\nPause: 12"
+        },
+        {
+          "id": "q-myduivrijt0ub",
+          "q": "What does the man imply about emailing the professor?",
+          "o": [
+            "He did not email her.",
+            "He emailed her before leaving.",
+            "He emailed her coach.",
+            "He emailed her after the quiz."
+          ],
+          "a": 0,
+          "e": "Should have emailed means he did not.",
+          "topic": "Review Skill 5: Should have",
+          "ctx": "# Audio 3\nMan: Professor Hart, do you have a minute? I'm here about the quiz I missed on Monday.\nWoman: Yes, I heard you were at a conference. Was it related to the course?\nMan: It was for the debate team. I should have emailed you before I left, but I forgot.\nWoman: That's all right. You can take a makeup quiz if you bring a note from your coach.\nMan: Thank you. I'll get it signed tomorrow.\nWoman: Then come to my office on Thursday afternoon.\nNarrator: Why did the man go to see the professor?\nPause: 12\nNarrator: What does the woman require from the man?\nPause: 12\nNarrator: What does the man imply about emailing the professor?\nPause: 12"
+        },
+        {
+          "id": "q-myduivri0k07u",
+          "q": "What are the speakers mainly discussing?",
+          "o": [
+            "Studying for midterms.",
+            "Sharing household chores.",
+            "Buying kitchen supplies.",
+            "Moving to a new apartment."
+          ],
+          "a": 1,
+          "e": "The dishes and the schedule show the topic: dividing housework.",
+          "topic": "Main topic",
+          "ctx": "# Audio 4\nWoman: We need to talk about the kitchen. Dishes have been piling up all week.\nMan: I know, I know. Midterms have kept me in the library until midnight.\nWoman: Me too, but I still washed mine. How about making a schedule?\nMan: Good idea. I'll take Monday, Wednesday, and Friday.\nWoman: Then I'll take the other days. And I could do the grocery shopping too.\nMan: You'd really do the groceries as well? That's great. I honestly didn't expect that.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: Why does the woman suggest making a schedule?\nPause: 12\nNarrator: What does the man imply when he says he did not expect that?\nPause: 12"
+        },
+        {
+          "id": "q-myduivri0fznn",
+          "q": "Why does the woman suggest making a schedule?",
+          "o": [
+            "To plan their study time.",
+            "To save money on food.",
+            "To invite friends over.",
+            "To stop the dishes from piling up."
+          ],
+          "a": 3,
+          "e": "The problem is the dishes piling up all week.",
+          "topic": "Purpose",
+          "ctx": "# Audio 4\nWoman: We need to talk about the kitchen. Dishes have been piling up all week.\nMan: I know, I know. Midterms have kept me in the library until midnight.\nWoman: Me too, but I still washed mine. How about making a schedule?\nMan: Good idea. I'll take Monday, Wednesday, and Friday.\nWoman: Then I'll take the other days. And I could do the grocery shopping too.\nMan: You'd really do the groceries as well? That's great. I honestly didn't expect that.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: Why does the woman suggest making a schedule?\nPause: 12\nNarrator: What does the man imply when he says he did not expect that?\nPause: 12"
+        },
+        {
+          "id": "q-myduivri13zi4",
+          "q": "What does the man imply when he says he did not expect that?",
+          "o": [
+            "He is annoyed.",
+            "He is confused about the schedule.",
+            "He is pleasantly surprised.",
+            "He disagrees with the plan."
+          ],
+          "a": 2,
+          "e": "You'd really...? and That's great show pleasant surprise.",
+          "topic": "Review Skill 6: Surprise",
+          "ctx": "# Audio 4\nWoman: We need to talk about the kitchen. Dishes have been piling up all week.\nMan: I know, I know. Midterms have kept me in the library until midnight.\nWoman: Me too, but I still washed mine. How about making a schedule?\nMan: Good idea. I'll take Monday, Wednesday, and Friday.\nWoman: Then I'll take the other days. And I could do the grocery shopping too.\nMan: You'd really do the groceries as well? That's great. I honestly didn't expect that.\nNarrator: What are the speakers mainly discussing?\nPause: 12\nNarrator: Why does the woman suggest making a schedule?\nPause: 12\nNarrator: What does the man imply when he says he did not expect that?\nPause: 12"
+        },
+        {
+          "id": "q-myduivrim9k9i",
+          "q": "What is the talk mainly about?",
+          "o": [
+            "What causes the tides.",
+            "How storms change the ocean.",
+            "Why the moon has phases.",
+            "How currents are measured."
+          ],
+          "a": 0,
+          "e": "The first sentence states the topic: why ocean tides rise and fall.",
+          "topic": "Main idea (Part C)",
+          "ctx": "# Audio 5\nMan: Today we'll look at why ocean tides rise and fall twice a day. The main cause is the moon's gravity, which pulls the water on the side of Earth facing it into a bulge. A second bulge forms on the opposite side, and that is why most coasts see two high tides daily. The sun also plays a part, although its effect is weaker. Storm surges, which we'll put off until we finish the chapter on currents, are a topic for later.\nNarrator: What is the talk mainly about?\nPause: 12\nNarrator: What does the speaker explain about the opposite side of Earth?\nPause: 12\nNarrator: What does the speaker mean by put off storm surges until later?\nPause: 12"
+        },
+        {
+          "id": "q-myduivri4wd8m",
+          "q": "What does the speaker explain about the opposite side of Earth?",
+          "o": [
+            "Tides disappear there.",
+            "The sun's pull is strongest there.",
+            "Storms are more common there.",
+            "A second bulge of water forms there."
+          ],
+          "a": 3,
+          "e": "A second bulge forms on the opposite side.",
+          "topic": "Specific focus",
+          "ctx": "# Audio 5\nMan: Today we'll look at why ocean tides rise and fall twice a day. The main cause is the moon's gravity, which pulls the water on the side of Earth facing it into a bulge. A second bulge forms on the opposite side, and that is why most coasts see two high tides daily. The sun also plays a part, although its effect is weaker. Storm surges, which we'll put off until we finish the chapter on currents, are a topic for later.\nNarrator: What is the talk mainly about?\nPause: 12\nNarrator: What does the speaker explain about the opposite side of Earth?\nPause: 12\nNarrator: What does the speaker mean by put off storm surges until later?\nPause: 12"
+        },
+        {
+          "id": "q-myduivri772tu",
+          "q": "What does the speaker mean by put off storm surges until later?",
+          "o": [
+            "Cancel that topic.",
+            "Postpone that topic.",
+            "Begin that topic right away.",
+            "Shorten that topic."
+          ],
+          "a": 1,
+          "e": "Put off means postpone.",
+          "topic": "Review Skill 7: Phrasal verb",
+          "ctx": "# Audio 5\nMan: Today we'll look at why ocean tides rise and fall twice a day. The main cause is the moon's gravity, which pulls the water on the side of Earth facing it into a bulge. A second bulge forms on the opposite side, and that is why most coasts see two high tides daily. The sun also plays a part, although its effect is weaker. Storm surges, which we'll put off until we finish the chapter on currents, are a topic for later.\nNarrator: What is the talk mainly about?\nPause: 12\nNarrator: What does the speaker explain about the opposite side of Earth?\nPause: 12\nNarrator: What does the speaker mean by put off storm surges until later?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4hlqz6o": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydujinteysx7",
+          "q": "What time does the Saturday tour start now?",
+          "o": [
+            "9:30.",
+            "9:00.",
+            "10:30.",
+            "8:45."
+          ],
+          "a": 0,
+          "e": "The website time (9:00) is corrected to 9:30.",
+          "topic": "Correction of time",
+          "ctx": "# Audio 1\nWoman: Campus visitor center. How can I help you?\nMan: I'd like to book a campus tour for my sister. The website says 9:00 on Saturday.\nWoman: That has changed. Saturday tours now start at 9:30 because of a football game.\nMan: Okay. Where do we meet?\nWoman: At the fountain in front of the admissions building, not at the visitor center. Please arrive fifteen minutes early with a photo ID.\nMan: Perfect. How long does the tour last?\nWoman: About ninety minutes, including the library.\nNarrator: What time does the Saturday tour start now?\nPause: 12\nNarrator: Where will the group meet?\nPause: 12\nNarrator: What is the conversation mainly about?\nPause: 12"
+        },
+        {
+          "id": "q-mydujintg9nbz",
+          "q": "Where will the group meet?",
+          "o": [
+            "At the visitor center.",
+            "At the library entrance.",
+            "At the fountain by the admissions building.",
+            "At the football stadium."
+          ],
+          "a": 2,
+          "e": "Not at the visitor center: the fountain in front of admissions is the meeting point.",
+          "topic": "Correction of place",
+          "ctx": "# Audio 1\nWoman: Campus visitor center. How can I help you?\nMan: I'd like to book a campus tour for my sister. The website says 9:00 on Saturday.\nWoman: That has changed. Saturday tours now start at 9:30 because of a football game.\nMan: Okay. Where do we meet?\nWoman: At the fountain in front of the admissions building, not at the visitor center. Please arrive fifteen minutes early with a photo ID.\nMan: Perfect. How long does the tour last?\nWoman: About ninety minutes, including the library.\nNarrator: What time does the Saturday tour start now?\nPause: 12\nNarrator: Where will the group meet?\nPause: 12\nNarrator: What is the conversation mainly about?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinttjmxk",
+          "q": "What is the conversation mainly about?",
+          "o": [
+            "Attending a football game.",
+            "Getting a photo ID.",
+            "Visiting the library.",
+            "Booking a campus tour."
+          ],
+          "a": 3,
+          "e": "The man opens by asking to book a tour.",
+          "topic": "Review Skill 9: Main topic",
+          "ctx": "# Audio 1\nWoman: Campus visitor center. How can I help you?\nMan: I'd like to book a campus tour for my sister. The website says 9:00 on Saturday.\nWoman: That has changed. Saturday tours now start at 9:30 because of a football game.\nMan: Okay. Where do we meet?\nWoman: At the fountain in front of the admissions building, not at the visitor center. Please arrive fifteen minutes early with a photo ID.\nMan: Perfect. How long does the tour last?\nWoman: About ninety minutes, including the library.\nNarrator: What time does the Saturday tour start now?\nPause: 12\nNarrator: Where will the group meet?\nPause: 12\nNarrator: What is the conversation mainly about?\nPause: 12"
+        },
+        {
+          "id": "q-mydujintzyaw9",
+          "q": "What should the man do first?",
+          "o": [
+            "Pay at the office.",
+            "Fill out the online form.",
+            "Show his registration.",
+            "Print the permit."
+          ],
+          "a": 1,
+          "e": "First, fill out the online form. Payment comes after approval.",
+          "topic": "Sequence",
+          "ctx": "# Audio 2\nMan: Hi, I need a parking permit for the fall.\nWoman: First, fill out the online form. Then bring the confirmation email to our office along with your car registration.\nMan: Do I pay online?\nWoman: No, you pay at our office after the paperwork is approved. Permits cost ninety dollars a semester.\nMan: Ninety? I thought it was nineteen.\nWoman: That was the summer rate. The fall rate is ninety.\nMan: Can I pick it up the same day?\nWoman: Yes, it's printed while you wait.\nNarrator: What should the man do first?\nPause: 12\nNarrator: How much is the permit for the fall?\nPause: 12\nNarrator: Where does the man pay for the permit?\nPause: 12"
+        },
+        {
+          "id": "q-mydujint4uwon",
+          "q": "How much is the permit for the fall?",
+          "o": [
+            "$19.",
+            "$9.",
+            "$90.",
+            "$190."
+          ],
+          "a": 2,
+          "e": "Ninety and nineteen sound alike; the fall rate is ninety.",
+          "topic": "Numbers (sound-alike)",
+          "ctx": "# Audio 2\nMan: Hi, I need a parking permit for the fall.\nWoman: First, fill out the online form. Then bring the confirmation email to our office along with your car registration.\nMan: Do I pay online?\nWoman: No, you pay at our office after the paperwork is approved. Permits cost ninety dollars a semester.\nMan: Ninety? I thought it was nineteen.\nWoman: That was the summer rate. The fall rate is ninety.\nMan: Can I pick it up the same day?\nWoman: Yes, it's printed while you wait.\nNarrator: What should the man do first?\nPause: 12\nNarrator: How much is the permit for the fall?\nPause: 12\nNarrator: Where does the man pay for the permit?\nPause: 12"
+        },
+        {
+          "id": "q-mydujintae1z5",
+          "q": "Where does the man pay for the permit?",
+          "o": [
+            "At the parking office.",
+            "Online.",
+            "At the bank.",
+            "At the bookstore."
+          ],
+          "a": 0,
+          "e": "You pay at our office after the paperwork is approved.",
+          "topic": "Review Skill 8: Anticipate: Where",
+          "ctx": "# Audio 2\nMan: Hi, I need a parking permit for the fall.\nWoman: First, fill out the online form. Then bring the confirmation email to our office along with your car registration.\nMan: Do I pay online?\nWoman: No, you pay at our office after the paperwork is approved. Permits cost ninety dollars a semester.\nMan: Ninety? I thought it was nineteen.\nWoman: That was the summer rate. The fall rate is ninety.\nMan: Can I pick it up the same day?\nWoman: Yes, it's printed while you wait.\nNarrator: What should the man do first?\nPause: 12\nNarrator: How much is the permit for the fall?\nPause: 12\nNarrator: Where does the man pay for the permit?\nPause: 12"
+        },
+        {
+          "id": "q-mydujint6c83x",
+          "q": "When will the students study?",
+          "o": [
+            "Tonight at seven.",
+            "Tomorrow at five.",
+            "Tonight at six.",
+            "Tomorrow at seven."
+          ],
+          "a": 3,
+          "e": "The plan moves from tonight to tomorrow at seven.",
+          "topic": "Time correction",
+          "ctx": "# Audio 3\nWoman: Are we still meeting tonight to prepare for the economics exam?\nMan: Let's make it tomorrow instead. The reserved library room is only free at seven.\nWoman: Seven works. Before that, I'll meet the teaching assistant at five to get the practice questions.\nMan: Would you like to grab dinner at six, between your meeting and our study session?\nWoman: Sure. Let's eat at the student center.\nNarrator: When will the students study?\nPause: 12\nNarrator: What will the woman do first tomorrow?\nPause: 12\nNarrator: What does the man invite the woman to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydujintt13vm",
+          "q": "What will the woman do first tomorrow?",
+          "o": [
+            "Have dinner.",
+            "Meet the teaching assistant.",
+            "Reserve the room.",
+            "Take the exam."
+          ],
+          "a": 1,
+          "e": "She meets the TA at five, before dinner at six and study at seven.",
+          "topic": "Sequence",
+          "ctx": "# Audio 3\nWoman: Are we still meeting tonight to prepare for the economics exam?\nMan: Let's make it tomorrow instead. The reserved library room is only free at seven.\nWoman: Seven works. Before that, I'll meet the teaching assistant at five to get the practice questions.\nMan: Would you like to grab dinner at six, between your meeting and our study session?\nWoman: Sure. Let's eat at the student center.\nNarrator: When will the students study?\nPause: 12\nNarrator: What will the woman do first tomorrow?\nPause: 12\nNarrator: What does the man invite the woman to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinu5z0m3",
+          "q": "What does the man invite the woman to do?",
+          "o": [
+            "Meet the teaching assistant.",
+            "Reserve a room.",
+            "Study at five.",
+            "Have dinner at six."
+          ],
+          "a": 3,
+          "e": "Would you like to grab dinner at six? is an invitation.",
+          "topic": "Review Skill 3: Invitation",
+          "ctx": "# Audio 3\nWoman: Are we still meeting tonight to prepare for the economics exam?\nMan: Let's make it tomorrow instead. The reserved library room is only free at seven.\nWoman: Seven works. Before that, I'll meet the teaching assistant at five to get the practice questions.\nMan: Would you like to grab dinner at six, between your meeting and our study session?\nWoman: Sure. Let's eat at the student center.\nNarrator: When will the students study?\nPause: 12\nNarrator: What will the woman do first tomorrow?\nPause: 12\nNarrator: What does the man invite the woman to do?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinux93s8",
+          "q": "What is the new deadline?",
+          "o": [
+            "Monday at noon.",
+            "Friday at noon.",
+            "Wednesday evening.",
+            "Monday at midnight."
+          ],
+          "a": 0,
+          "e": "Friday is the original due date; the extension is until Monday at noon.",
+          "topic": "Correction of time",
+          "ctx": "# Audio 4\nMan: Dr. Kim, my lab report is due Friday, but I'm behind.\nWoman: How far behind? Have you finished the data analysis?\nMan: I've done only half of it. The equipment was booked solid, so I couldn't run my last two experiments until Wednesday.\nWoman: I can give you until Monday at noon, but not a minute later.\nMan: Thank you. That gives me the weekend.\nWoman: After the analysis, write the discussion section last. It goes faster.\nNarrator: What is the new deadline?\nPause: 12\nNarrator: Why is the man behind on his report?\nPause: 12\nNarrator: What does the woman mean by not a minute later?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinunbube",
+          "q": "Why is the man behind on his report?",
+          "o": [
+            "He was ill.",
+            "He lost his data.",
+            "The equipment was booked.",
+            "He started late on purpose."
+          ],
+          "a": 2,
+          "e": "The equipment was booked solid, so he could not run his experiments.",
+          "topic": "Reason",
+          "ctx": "# Audio 4\nMan: Dr. Kim, my lab report is due Friday, but I'm behind.\nWoman: How far behind? Have you finished the data analysis?\nMan: I've done only half of it. The equipment was booked solid, so I couldn't run my last two experiments until Wednesday.\nWoman: I can give you until Monday at noon, but not a minute later.\nMan: Thank you. That gives me the weekend.\nWoman: After the analysis, write the discussion section last. It goes faster.\nNarrator: What is the new deadline?\nPause: 12\nNarrator: Why is the man behind on his report?\nPause: 12\nNarrator: What does the woman mean by not a minute later?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinunzn8w",
+          "q": "What does the woman mean by not a minute later?",
+          "o": [
+            "The class ends early.",
+            "The deadline will not be extended further.",
+            "She will grade it immediately.",
+            "The report must be short."
+          ],
+          "a": 1,
+          "e": "Not a minute later restates a strict final deadline.",
+          "topic": "Review Skill 1: Restatement",
+          "ctx": "# Audio 4\nMan: Dr. Kim, my lab report is due Friday, but I'm behind.\nWoman: How far behind? Have you finished the data analysis?\nMan: I've done only half of it. The equipment was booked solid, so I couldn't run my last two experiments until Wednesday.\nWoman: I can give you until Monday at noon, but not a minute later.\nMan: Thank you. That gives me the weekend.\nWoman: After the analysis, write the discussion section last. It goes faster.\nNarrator: What is the new deadline?\nPause: 12\nNarrator: Why is the man behind on his report?\nPause: 12\nNarrator: What does the woman mean by not a minute later?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinuml60p",
+          "q": "Where does the shuttle leave from now?",
+          "o": [
+            "This bus stop.",
+            "The airport terminal.",
+            "The student center.",
+            "Lot C behind the gym."
+          ],
+          "a": 3,
+          "e": "It used to leave from this stop; now it leaves from Lot C.",
+          "topic": "Correction of place",
+          "ctx": "# Audio 5\nWoman: Excuse me, does the airport shuttle leave from this stop?\nMan: It used to, but since last week it leaves from Lot C, behind the gym.\nWoman: What time is the next one?\nMan: I think it's at 4:40, but I'm not sure. The schedule changes on holidays.\nWoman: And how long is the ride?\nMan: About forty minutes without traffic.\nWoman: Then I should leave now. My flight boards at six.\nNarrator: Where does the shuttle leave from now?\nPause: 12\nNarrator: How long is the ride without traffic?\nPause: 12\nNarrator: What does the man imply about the 4:40 shuttle time?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinuaqk0c",
+          "q": "How long is the ride without traffic?",
+          "o": [
+            "About fourteen minutes.",
+            "About an hour.",
+            "About forty minutes.",
+            "About twenty minutes."
+          ],
+          "a": 2,
+          "e": "Forty and fourteen sound alike; the man says forty.",
+          "topic": "Numbers (sound-alike)",
+          "ctx": "# Audio 5\nWoman: Excuse me, does the airport shuttle leave from this stop?\nMan: It used to, but since last week it leaves from Lot C, behind the gym.\nWoman: What time is the next one?\nMan: I think it's at 4:40, but I'm not sure. The schedule changes on holidays.\nWoman: And how long is the ride?\nMan: About forty minutes without traffic.\nWoman: Then I should leave now. My flight boards at six.\nNarrator: Where does the shuttle leave from now?\nPause: 12\nNarrator: How long is the ride without traffic?\nPause: 12\nNarrator: What does the man imply about the 4:40 shuttle time?\nPause: 12"
+        },
+        {
+          "id": "q-mydujinuszeyk",
+          "q": "What does the man imply about the 4:40 shuttle time?",
+          "o": [
+            "He is not certain of it.",
+            "It is the final shuttle.",
+            "It is cancelled on holidays.",
+            "He drives the shuttle."
+          ],
+          "a": 0,
+          "e": "I think... but I'm not sure marks uncertainty.",
+          "topic": "Review Skill 6: Uncertainty",
+          "ctx": "# Audio 5\nWoman: Excuse me, does the airport shuttle leave from this stop?\nMan: It used to, but since last week it leaves from Lot C, behind the gym.\nWoman: What time is the next one?\nMan: I think it's at 4:40, but I'm not sure. The schedule changes on holidays.\nWoman: And how long is the ride?\nMan: About forty minutes without traffic.\nWoman: Then I should leave now. My flight boards at six.\nNarrator: Where does the shuttle leave from now?\nPause: 12\nNarrator: How long is the ride without traffic?\nPause: 12\nNarrator: What does the man imply about the 4:40 shuttle time?\nPause: 12"
+        }
+      ]
+    },
+    "p-mxragv4ha6ptw": {
+      "passage": "",
+      "audioUrl": "",
+      "audioScript": "",
+      "audioPlays": 0,
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "q-mydulq6o1j395",
+          "q": "Where does the conversation most likely take place?",
+          "o": [
+            "In a chemistry lab.",
+            "In a bakery.",
+            "In a woodworking shop.",
+            "In a pottery studio."
+          ],
+          "a": 3,
+          "e": "Clay, wheel, bowl, and kiln all point to a pottery studio.",
+          "topic": "Setting",
+          "ctx": "# Audio 1\nWoman: Take your time with the clay, Ben. Don't press so hard on the wheel.\nMan: Sorry, Ms. Reed. It keeps collapsing on me.\nWoman: That's normal for beginners. Keep your hands wet, and center the clay first.\nMan: Like this? Oh, it finally looks like a bowl.\nWoman: Exactly! When it dries, we'll put it in the kiln on Thursday.\nMan: I can't wait to show it to my roommates.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What is the woman's role?\nPause: 12\nNarrator: What will happen on Thursday?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ojaynd",
+          "q": "What is the woman's role?",
+          "o": [
+            "A museum guard.",
+            "An art instructor.",
+            "A student in the class.",
+            "A kiln repairer."
+          ],
+          "a": 1,
+          "e": "She gives instructions and calls him a beginner, so she teaches.",
+          "topic": "Role",
+          "ctx": "# Audio 1\nWoman: Take your time with the clay, Ben. Don't press so hard on the wheel.\nMan: Sorry, Ms. Reed. It keeps collapsing on me.\nWoman: That's normal for beginners. Keep your hands wet, and center the clay first.\nMan: Like this? Oh, it finally looks like a bowl.\nWoman: Exactly! When it dries, we'll put it in the kiln on Thursday.\nMan: I can't wait to show it to my roommates.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What is the woman's role?\nPause: 12\nNarrator: What will happen on Thursday?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6odhj5m",
+          "q": "What will happen on Thursday?",
+          "o": [
+            "The bowl will be fired in the kiln.",
+            "The bowl will be shown to the roommates.",
+            "The class will end.",
+            "The clay will be delivered."
+          ],
+          "a": 0,
+          "e": "When it dries, we'll put it in the kiln on Thursday: drying first, then the kiln.",
+          "topic": "Review Skill 10: Sequence and time",
+          "ctx": "# Audio 1\nWoman: Take your time with the clay, Ben. Don't press so hard on the wheel.\nMan: Sorry, Ms. Reed. It keeps collapsing on me.\nWoman: That's normal for beginners. Keep your hands wet, and center the clay first.\nMan: Like this? Oh, it finally looks like a bowl.\nWoman: Exactly! When it dries, we'll put it in the kiln on Thursday.\nMan: I can't wait to show it to my roommates.\nNarrator: Where does the conversation most likely take place?\nPause: 12\nNarrator: What is the woman's role?\nPause: 12\nNarrator: What will happen on Thursday?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ofzr4n",
+          "q": "How does the man feel at the beginning of the conversation?",
+          "o": [
+            "Proud.",
+            "Bored.",
+            "Frustrated.",
+            "Relieved."
+          ],
+          "a": 2,
+          "e": "A 72 after two weeks of study upsets him, and the woman names the frustration.",
+          "topic": "Attitude",
+          "ctx": "# Audio 2\nMan: I got a 72 on the midterm, and I studied for two weeks.\nWoman: I understand how frustrating that is. Did you go over the essay questions with me after class?\nMan: No. I thought I understood them well.\nWoman: Then why not come to my office hours this week? We can go through your answers together.\nMan: Okay, that might help. Honestly, I was ready to give up on this course.\nWoman: Don't. You're much closer than you think.\nNarrator: How does the man feel at the beginning of the conversation?\nPause: 12\nNarrator: What can be inferred about the woman?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ol5gky",
+          "q": "What can be inferred about the woman?",
+          "o": [
+            "She is the man's classmate.",
+            "She is supportive of the man.",
+            "She graded the exam unfairly.",
+            "She plans to change his grade."
+          ],
+          "a": 1,
+          "e": "She offers help and encouragement, but she never mentions changing the grade.",
+          "topic": "Role and attitude",
+          "ctx": "# Audio 2\nMan: I got a 72 on the midterm, and I studied for two weeks.\nWoman: I understand how frustrating that is. Did you go over the essay questions with me after class?\nMan: No. I thought I understood them well.\nWoman: Then why not come to my office hours this week? We can go through your answers together.\nMan: Okay, that might help. Honestly, I was ready to give up on this course.\nWoman: Don't. You're much closer than you think.\nNarrator: How does the man feel at the beginning of the conversation?\nPause: 12\nNarrator: What can be inferred about the woman?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ogag42",
+          "q": "What does the woman suggest the man do?",
+          "o": [
+            "Retake the midterm.",
+            "Drop the course.",
+            "Write another essay.",
+            "Come to her office hours."
+          ],
+          "a": 3,
+          "e": "Why not come to my office hours? is a suggestion.",
+          "topic": "Review Skill 3: Suggestion",
+          "ctx": "# Audio 2\nMan: I got a 72 on the midterm, and I studied for two weeks.\nWoman: I understand how frustrating that is. Did you go over the essay questions with me after class?\nMan: No. I thought I understood them well.\nWoman: Then why not come to my office hours this week? We can go through your answers together.\nMan: Okay, that might help. Honestly, I was ready to give up on this course.\nWoman: Don't. You're much closer than you think.\nNarrator: How does the man feel at the beginning of the conversation?\nPause: 12\nNarrator: What can be inferred about the woman?\nPause: 12\nNarrator: What does the woman suggest the man do?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ochwie",
+          "q": "Where does the conversation take place?",
+          "o": [
+            "At a radio station.",
+            "At a movie theater.",
+            "At a film club meeting.",
+            "At a popcorn stand."
+          ],
+          "a": 0,
+          "e": "Welcome back, listeners, in the studio, and on air reveal a radio show.",
+          "topic": "Setting",
+          "ctx": "# Audio 3\nWoman: Welcome back, listeners. With me in the studio is Tom Rivera, president of the film club.\nMan: Thanks for having me. I'm a little nervous; this is my first time on air.\nWoman: You're doing great. Tell us about Friday's outdoor screening.\nMan: It's free, and it starts at sunset. Bring a blanket, and the club will sell popcorn.\nWoman: Sounds like a fun night. Stay with us, everyone, after the break.\nNarrator: Where does the conversation take place?\nPause: 12\nNarrator: How does the man feel at first?\nPause: 12\nNarrator: What is the main purpose of the man's visit?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6oy65mf",
+          "q": "How does the man feel at first?",
+          "o": [
+            "Angry.",
+            "Confident.",
+            "Nervous.",
+            "Bored."
+          ],
+          "a": 2,
+          "e": "I'm a little nervous is stated directly.",
+          "topic": "Attitude",
+          "ctx": "# Audio 3\nWoman: Welcome back, listeners. With me in the studio is Tom Rivera, president of the film club.\nMan: Thanks for having me. I'm a little nervous; this is my first time on air.\nWoman: You're doing great. Tell us about Friday's outdoor screening.\nMan: It's free, and it starts at sunset. Bring a blanket, and the club will sell popcorn.\nWoman: Sounds like a fun night. Stay with us, everyone, after the break.\nNarrator: Where does the conversation take place?\nPause: 12\nNarrator: How does the man feel at first?\nPause: 12\nNarrator: What is the main purpose of the man's visit?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ov86wh",
+          "q": "What is the main purpose of the man's visit?",
+          "o": [
+            "To apply for a radio job.",
+            "To sell popcorn.",
+            "To join the film club.",
+            "To promote a film screening."
+          ],
+          "a": 3,
+          "e": "He describes Friday's screening to the listeners, so he is promoting it.",
+          "topic": "Review Skill 9: Purpose",
+          "ctx": "# Audio 3\nWoman: Welcome back, listeners. With me in the studio is Tom Rivera, president of the film club.\nMan: Thanks for having me. I'm a little nervous; this is my first time on air.\nWoman: You're doing great. Tell us about Friday's outdoor screening.\nMan: It's free, and it starts at sunset. Bring a blanket, and the club will sell popcorn.\nWoman: Sounds like a fun night. Stay with us, everyone, after the break.\nNarrator: Where does the conversation take place?\nPause: 12\nNarrator: How does the man feel at first?\nPause: 12\nNarrator: What is the main purpose of the man's visit?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6obvjca",
+          "q": "Who is the woman most likely to be?",
+          "o": [
+            "A career counselor.",
+            "A hospital manager.",
+            "The man's professor.",
+            "A librarian."
+          ],
+          "a": 0,
+          "e": "She reviews résumés and prepares students for employers.",
+          "topic": "Role",
+          "ctx": "# Audio 4\nMan: I'm graduating in May, but I haven't applied anywhere. I wish I had started earlier.\nWoman: Plenty of students are in the same situation. Do you have a résumé?\nMan: Only a rough draft. I've never had a real job, just volunteering at a hospital.\nWoman: That counts. Employers like to see responsibility. Bring the draft on Monday, and we'll polish it.\nMan: Thank you. I feel a little less worried now.\nNarrator: Who is the woman most likely to be?\nPause: 12\nNarrator: What can be inferred about the man's experience?\nPause: 12\nNarrator: What does the man imply by saying I wish I had started earlier?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ou5sal",
+          "q": "What can be inferred about the man's experience?",
+          "o": [
+            "He has worked at many companies.",
+            "He has no paid work experience.",
+            "He has already applied for jobs.",
+            "He manages the hospital volunteers."
+          ],
+          "a": 1,
+          "e": "Never had a real job, just volunteering means no paid work.",
+          "topic": "Inference",
+          "ctx": "# Audio 4\nMan: I'm graduating in May, but I haven't applied anywhere. I wish I had started earlier.\nWoman: Plenty of students are in the same situation. Do you have a résumé?\nMan: Only a rough draft. I've never had a real job, just volunteering at a hospital.\nWoman: That counts. Employers like to see responsibility. Bring the draft on Monday, and we'll polish it.\nMan: Thank you. I feel a little less worried now.\nNarrator: Who is the woman most likely to be?\nPause: 12\nNarrator: What can be inferred about the man's experience?\nPause: 12\nNarrator: What does the man imply by saying I wish I had started earlier?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6ohmaeo",
+          "q": "What does the man imply by saying I wish I had started earlier?",
+          "o": [
+            "He started too early.",
+            "He will start earlier next year.",
+            "He did not start his job search early.",
+            "He already has a job."
+          ],
+          "a": 2,
+          "e": "I wish I had started reverses the fact: he did not start earlier.",
+          "topic": "Review Skill 5: Wish (past perfect)",
+          "ctx": "# Audio 4\nMan: I'm graduating in May, but I haven't applied anywhere. I wish I had started earlier.\nWoman: Plenty of students are in the same situation. Do you have a résumé?\nMan: Only a rough draft. I've never had a real job, just volunteering at a hospital.\nWoman: That counts. Employers like to see responsibility. Bring the draft on Monday, and we'll polish it.\nMan: Thank you. I feel a little less worried now.\nNarrator: Who is the woman most likely to be?\nPause: 12\nNarrator: What can be inferred about the man's experience?\nPause: 12\nNarrator: What does the man imply by saying I wish I had started earlier?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6o1pf6i",
+          "q": "Where are the speakers?",
+          "o": [
+            "In a greenhouse.",
+            "In a chemistry lab.",
+            "At a flower shop.",
+            "In a weather station."
+          ],
+          "a": 0,
+          "e": "The speakers talk about this greenhouse, orchids, and humidity.",
+          "topic": "Setting",
+          "ctx": "# Audio 5\nWoman: Isn't this greenhouse amazing? I didn't think orchids could grow in winter.\nMan: They need constant humidity. That's why it feels so warm and damp in here.\nWoman: I could stay all afternoon, but I have a lab report due, and I'm already behind.\nMan: I'd love to stay too, but I'll be burning the midnight oil tonight to finish my thesis draft.\nNarrator: Where are the speakers?\nPause: 12\nNarrator: How does the woman feel about the greenhouse?\nPause: 12\nNarrator: What does the man mean by burning the midnight oil?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6o1onu0",
+          "q": "How does the woman feel about the greenhouse?",
+          "o": [
+            "She is bored.",
+            "She is worried about the plants.",
+            "She wants to leave immediately.",
+            "She is impressed by it."
+          ],
+          "a": 3,
+          "e": "Isn't this amazing? and I could stay all afternoon show admiration.",
+          "topic": "Attitude",
+          "ctx": "# Audio 5\nWoman: Isn't this greenhouse amazing? I didn't think orchids could grow in winter.\nMan: They need constant humidity. That's why it feels so warm and damp in here.\nWoman: I could stay all afternoon, but I have a lab report due, and I'm already behind.\nMan: I'd love to stay too, but I'll be burning the midnight oil tonight to finish my thesis draft.\nNarrator: Where are the speakers?\nPause: 12\nNarrator: How does the woman feel about the greenhouse?\nPause: 12\nNarrator: What does the man mean by burning the midnight oil?\nPause: 12"
+        },
+        {
+          "id": "q-mydulq6of7r03",
+          "q": "What does the man mean by burning the midnight oil?",
+          "o": [
+            "Lighting a lamp for the plants.",
+            "Working late into the night.",
+            "Finishing early.",
+            "Cleaning the greenhouse."
+          ],
+          "a": 1,
+          "e": "Burn the midnight oil means stay up late to work.",
+          "topic": "Review Skill 7: Idiom",
+          "ctx": "# Audio 5\nWoman: Isn't this greenhouse amazing? I didn't think orchids could grow in winter.\nMan: They need constant humidity. That's why it feels so warm and damp in here.\nWoman: I could stay all afternoon, but I have a lab report due, and I'm already behind.\nMan: I'd love to stay too, but I'll be burning the midnight oil tonight to finish my thesis draft.\nNarrator: Where are the speakers?\nPause: 12\nNarrator: How does the woman feel about the greenhouse?\nPause: 12\nNarrator: What does the man mean by burning the midnight oil?\nPause: 12"
         }
       ]
     }
